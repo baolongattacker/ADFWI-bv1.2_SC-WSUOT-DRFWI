@@ -1,0 +1,145 @@
+{
+  "reliable_traces": 106,
+  "references": {
+    "initial": {
+      "model_rmse_m_s": 537.7558415486355,
+      "background_rmse_m_s": 544.579942909654,
+      "stripe_rms_m_s": 0.3971420552084789,
+      "stripe_reference_m_s": 2580.115478515625,
+      "median_abs_lag_ms": 79.0,
+      "cycle_skipped_fraction": 0.7641509433962265,
+      "unresolved_fraction": 0.7641509433962265,
+      "pressure_normalized_rmse": 1.210658291516318,
+      "mean_update_m_s_by_depth": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "grid_l2": {
+      "model_rmse_m_s": 654.9403670696805,
+      "background_rmse_m_s": 661.1348831957928,
+      "stripe_rms_m_s": 15.161529447722154,
+      "stripe_reference_m_s": 2580.115478515625,
+      "median_abs_lag_ms": 6.0,
+      "cycle_skipped_fraction": 0.0,
+      "unresolved_fraction": 0.0,
+      "pressure_normalized_rmse": 0.3817960657706852,
+      "mean_update_m_s_by_depth": [
+        287.2241516113281,
+        -36.42272186279297,
+        -110.36308288574219,
+        -116.9107894897461
+      ]
+    },
+    "grid_ws_duot": {
+      "model_rmse_m_s": 470.8970029627449,
+      "background_rmse_m_s": 457.52977679772783,
+      "stripe_rms_m_s": 11.401939101522734,
+      "stripe_reference_m_s": 2580.115478515625,
+      "median_abs_lag_ms": 40.0,
+      "cycle_skipped_fraction": 0.04716981132075472,
+      "unresolved_fraction": 0.04716981132075472,
+      "pressure_normalized_rmse": 0.8113136882264295,
+      "mean_update_m_s_by_depth": [
+        177.58944702148438,
+        95.74629211425781,
+        153.65565490722656,
+        20.990259170532227
+      ]
+    }
+  },
+  "substitutions": {
+    "50.0": {
+      "shallow_l2_only": {
+        "model_rmse_m_s": 530.597801968712,
+        "background_rmse_m_s": 540.2752451370943,
+        "stripe_rms_m_s": 2.3091172067063566,
+        "stripe_reference_m_s": 2580.115478515625,
+        "median_abs_lag_ms": 55.0,
+        "cycle_skipped_fraction": 0.42452830188679247,
+        "unresolved_fraction": 0.42452830188679247,
+        "pressure_normalized_rmse": 0.5761332795099496
+      },
+      "deep_l2_only": {
+        "model_rmse_m_s": 660.7527541244309,
+        "background_rmse_m_s": 664.3915982418368,
+        "stripe_rms_m_s": 15.181113352676077,
+        "stripe_reference_m_s": 2580.115478515625,
+        "median_abs_lag_ms": 139.0,
+        "cycle_skipped_fraction": 0.6886792452830188,
+        "unresolved_fraction": 0.6886792452830188,
+        "pressure_normalized_rmse": 0.9985702066758192
+      }
+    },
+    "100.0": {
+      "shallow_l2_only": {
+        "model_rmse_m_s": 527.1519532205955,
+        "background_rmse_m_s": 534.1362086211524,
+        "stripe_rms_m_s": 7.085918076578632,
+        "stripe_reference_m_s": 2580.115478515625,
+        "median_abs_lag_ms": 4.0,
+        "cycle_skipped_fraction": 0.24528301886792453,
+        "unresolved_fraction": 0.3113207547169811,
+        "pressure_normalized_rmse": 0.4122122402306924
+      },
+      "deep_l2_only": {
+        "model_rmse_m_s": 663.5051226273692,
+        "background_rmse_m_s": 672.9010140121368,
+        "stripe_rms_m_s": 12.34926135751488,
+        "stripe_reference_m_s": 2580.115478515625,
+        "median_abs_lag_ms": 148.0,
+        "cycle_skipped_fraction": 0.7830188679245284,
+        "unresolved_fraction": 0.7830188679245284,
+        "pressure_normalized_rmse": 1.1503806293027812
+      }
+    },
+    "175.0": {
+      "shallow_l2_only": {
+        "model_rmse_m_s": 543.6521640302316,
+        "background_rmse_m_s": 550.9905991697376,
+        "stripe_rms_m_s": 10.178246038709265,
+        "stripe_reference_m_s": 2580.115478515625,
+        "median_abs_lag_ms": 8.0,
+        "cycle_skipped_fraction": 0.1320754716981132,
+        "unresolved_fraction": 0.1320754716981132,
+        "pressure_normalized_rmse": 0.4085106880575098
+      },
+      "deep_l2_only": {
+        "model_rmse_m_s": 650.0542701054238,
+        "background_rmse_m_s": 655.1145544088081,
+        "stripe_rms_m_s": 11.27231946463661,
+        "stripe_reference_m_s": 2580.115478515625,
+        "median_abs_lag_ms": 76.0,
+        "cycle_skipped_fraction": 0.6792452830188679,
+        "unresolved_fraction": 0.6886792452830188,
+        "pressure_normalized_rmse": 1.1996524028835365
+      }
+    }
+  },
+  "depth_bands_m": [
+    [
+      0.0,
+      50.0
+    ],
+    [
+      50.0,
+      175.0
+    ],
+    [
+      175.0,
+      425.0
+    ],
+    [
+      425.0,
+      800.0
+    ]
+  ],
+  "true_minus_initial_m_s_by_depth": [
+    376.1904602050781,
+    265.0793762207031,
+    556.9255981445312,
+    580.1587524414062
+  ]
+}

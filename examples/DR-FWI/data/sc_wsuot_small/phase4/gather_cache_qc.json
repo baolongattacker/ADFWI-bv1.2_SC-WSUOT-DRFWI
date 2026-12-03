@@ -1,0 +1,47 @@
+{
+  "device": "cuda:0",
+  "pressure_shape": [
+    8,
+    800,
+    32
+  ],
+  "dtype": "torch.float32",
+  "tests": {
+    "dip_cnn_multiscale_ws_duot": {
+      "coarse": {
+        "loss_and_gradient_bitwise_equal": true,
+        "hits": 1,
+        "misses": 1
+      },
+      "fine": {
+        "loss_and_gradient_bitwise_equal": true,
+        "hits": 1,
+        "misses": 1
+      }
+    },
+    "dip_cnn_multiscale_trace_ws_duot": {
+      "coarse": {
+        "loss_and_gradient_bitwise_equal": true,
+        "hits": 1,
+        "misses": 1
+      },
+      "fine": {
+        "loss_and_gradient_bitwise_equal": true,
+        "hits": 1,
+        "misses": 1
+      }
+    },
+    "dip_cnn_multiscale_trace_gain_ws_duot": {
+      "coarse": {
+        "loss_and_gradient_bitwise_equal": true,
+        "hits": 1,
+        "misses": 1
+      },
+      "fine": {
+        "loss_and_gradient_bitwise_equal": true,
+        "hits": 1,
+        "misses": 1
+      }
+    }
+  }
+}

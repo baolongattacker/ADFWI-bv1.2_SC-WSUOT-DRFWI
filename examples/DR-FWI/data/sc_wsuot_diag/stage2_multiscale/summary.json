@@ -1,0 +1,141 @@
+{
+  "model_rmse_m_s": 380.13672799051915,
+  "background_rmse_m_s": 314.886289563464,
+  "illuminated_background_rmse_m_s": 56.24970219401422,
+  "deep_background_rmse_m_s": 458.15970300822045,
+  "stripe_rms_m_s": 2.7303671863086407,
+  "footprint_rms_m_s": 17.707653008208002,
+  "anomaly_contrast_m_s": 260.393310546875,
+  "stripe_reference_m_s": 2635.0078125,
+  "interface_jump_m_s": {
+    "175": 300.4256591796875,
+    "425": 267.180908203125,
+    "650": -4.6036376953125
+  },
+  "rmse_shallow_50_425": 69.23748038056127,
+  "rmse_deep_425_650": 332.280434476826,
+  "mean_bias_425_650": -286.59063720703125,
+  "mean_bias_below_650": -703.2489624023438,
+  "anomaly_rel_l2_err": 0.04478826610164863,
+  "anomaly_contrast_relative_l2_err": 0.358306128813189,
+  "updates": 150,
+  "wall_seconds": 1066.6115163289942,
+  "device": "cuda:0",
+  "initial": {
+    "model_rmse_m_s": 412.80295290853513,
+    "background_rmse_m_s": 345.9952273198559,
+    "illuminated_background_rmse_m_s": 126.60838021399759,
+    "deep_background_rmse_m_s": 489.230973929897,
+    "stripe_rms_m_s": 7.107552673558694,
+    "footprint_rms_m_s": 34.329090426296325,
+    "anomaly_contrast_m_s": 47.6796875,
+    "stripe_reference_m_s": 2635.0078125,
+    "interface_jump_m_s": {
+      "175": 43.908447265625,
+      "425": 44.2822265625,
+      "650": -19.3240966796875
+    },
+    "rmse_shallow_50_425": 157.56310618513922,
+    "rmse_deep_425_650": 392.31445426755977,
+    "mean_bias_425_650": -378.2899475097656,
+    "mean_bias_below_650": -700.0005493164062,
+    "anomaly_rel_l2_err": 0.13847750222473518,
+    "anomaly_contrast_relative_l2_err": 1.1078200177978814
+  },
+  "gradient_history": [
+    {
+      "update": 25,
+      "filter_high_hz": 12,
+      "data_loss": 17.441242218017578,
+      "tv_loss": 2.206666946411133,
+      "grad_ratio_deep_to_shallow": 0.029599725505292763,
+      "tv_to_data_grad_ratio_deep": 1.3802992823876297,
+      "deep_data_tv_cosine": -0.6739683779727131
+    },
+    {
+      "update": 40,
+      "filter_high_hz": 12,
+      "data_loss": 11.198704719543457,
+      "tv_loss": 2.291457414627075,
+      "grad_ratio_deep_to_shallow": 0.05312960084939057,
+      "tv_to_data_grad_ratio_deep": 1.1025507815414775,
+      "deep_data_tv_cosine": -0.8867169344019913
+    },
+    {
+      "update": 50,
+      "filter_high_hz": 18,
+      "data_loss": 18.62082290649414,
+      "tv_loss": 2.3400089740753174,
+      "grad_ratio_deep_to_shallow": 0.009209024439717998,
+      "tv_to_data_grad_ratio_deep": 0.5154455879260447,
+      "deep_data_tv_cosine": -0.25542474756636674
+    },
+    {
+      "update": 75,
+      "filter_high_hz": 18,
+      "data_loss": 10.571197509765625,
+      "tv_loss": 2.365931272506714,
+      "grad_ratio_deep_to_shallow": 0.016856540429200928,
+      "tv_to_data_grad_ratio_deep": 0.7342848901453334,
+      "deep_data_tv_cosine": -0.6691626586077627
+    },
+    {
+      "update": 90,
+      "filter_high_hz": 18,
+      "data_loss": 8.870389938354492,
+      "tv_loss": 2.3693456649780273,
+      "grad_ratio_deep_to_shallow": 0.06544279910013599,
+      "tv_to_data_grad_ratio_deep": 0.64652716853729,
+      "deep_data_tv_cosine": -0.7965052265875012
+    },
+    {
+      "update": 100,
+      "filter_high_hz": 28,
+      "data_loss": 22.373756408691406,
+      "tv_loss": 2.6128594875335693,
+      "grad_ratio_deep_to_shallow": 0.013119253666523943,
+      "tv_to_data_grad_ratio_deep": 0.334780006016303,
+      "deep_data_tv_cosine": -0.14586844158843204
+    },
+    {
+      "update": 125,
+      "filter_high_hz": 28,
+      "data_loss": 15.492055892944336,
+      "tv_loss": 2.6255955696105957,
+      "grad_ratio_deep_to_shallow": 0.020466233817852186,
+      "tv_to_data_grad_ratio_deep": 0.5084460654330718,
+      "deep_data_tv_cosine": -0.5412500799413134
+    },
+    {
+      "update": 150,
+      "filter_high_hz": 28,
+      "data_loss": 13.269116401672363,
+      "tv_loss": 2.6355531215667725,
+      "grad_ratio_deep_to_shallow": 0.0997727454890578,
+      "tv_to_data_grad_ratio_deep": 0.5953308087956942,
+      "deep_data_tv_cosine": -0.7266776299803734
+    }
+  ],
+  "filter_qc": [
+    {
+      "high_hz": 12,
+      "filter": "causal",
+      "replay_relative_errors": {
+        "zero_phase": 0.0012966250439378796,
+        "causal": 3.1321305236674403e-07
+      }
+    },
+    {
+      "high_hz": 18,
+      "filter": "zero_phase",
+      "replay_relative_errors": {
+        "zero_phase": 3.539950544706328e-05
+      }
+    },
+    {
+      "high_hz": 28,
+      "filter": "frozen_full"
+    }
+  ],
+  "pressure_normalized_rmse": 0.012171552575727142
+}

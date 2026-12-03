@@ -1,0 +1,9 @@
+{
+  "seconds_per_iteration": 102.21588380658068,
+  "peak_allocated_bytes": 30488742912,
+  "world_size": 1,
+  "checkpoint_segments": 16,
+  "warmup": 1,
+  "measured_steps": 2,
+  "data_sha256": "adbdeec129b92aab9c26eaf9c6a27e42bad78b55561ac6c24610b69129d4483b"
+}

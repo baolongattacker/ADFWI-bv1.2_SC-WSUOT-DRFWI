@@ -1,0 +1,279 @@
+{
+  "passed": true,
+  "device": "cuda:0",
+  "data_sha256": "b671a43183524ae17bb0f19af058ca411ee49518e04119275ec4c674f66345ec",
+  "original_numerics": {
+    "single_bin_error": 3.469446951953614e-18,
+    "symmetry_error": 1.0842021724855044e-19,
+    "identity_error": 0.0,
+    "finite_difference": 0.00023524069837178386,
+    "autodiff": 0.00023524069271051238,
+    "observation_cache_exact": true
+  },
+  "cases": {
+    "dip_cnn_multiscale_ws_duot": {
+      "coarse": {
+        "config": {
+          "frequencies": [
+            6.0,
+            9.0,
+            12.0
+          ],
+          "J": 6,
+          "epsilon": 0.0036,
+          "rho": 0.09,
+          "time_bin": 10,
+          "chunk_size": 128,
+          "max_iter": 256,
+          "tolerance": 1e-05
+        },
+        "numerics": {
+          "finite_difference": -0.0005280300112626458,
+          "autodiff": -0.00052803000696958,
+          "forward_formula_exact": true,
+          "observation_cache_exact": true
+        },
+        "trace": {
+          "shot": 2,
+          "receiver": 27,
+          "source_x_m": 525.0,
+          "receiver_x_m": 1375.0,
+          "observed_initial_lag_ms": 90.0,
+          "sweep_span_ms": 200.0,
+          "half_period_ms": 61.134328358208954,
+          "minimum_delay_ms": 0.0,
+          "local_minima_ms": [
+            0.0
+          ],
+          "finite": true,
+          "nonzero_gradient_outside_zero": true,
+          "tested_delay_count": 14,
+          "restoring_fraction": 1.0,
+          "max_solver_iterations": 64,
+          "max_solver_residual_s2": 8.248477047003225e-06,
+          "passed": true
+        }
+      },
+      "fine": {
+        "config": {
+          "frequencies": [
+            6.0,
+            9.0,
+            12.0
+          ],
+          "J": 4,
+          "epsilon": 0.0009,
+          "rho": 0.09,
+          "time_bin": 4,
+          "chunk_size": 128,
+          "max_iter": 512,
+          "tolerance": 1e-05
+        },
+        "numerics": {
+          "finite_difference": -0.0007084067602403793,
+          "autodiff": -0.0007084067349743455,
+          "forward_formula_exact": true,
+          "observation_cache_exact": true
+        },
+        "trace": {
+          "shot": 2,
+          "receiver": 27,
+          "source_x_m": 525.0,
+          "receiver_x_m": 1375.0,
+          "observed_initial_lag_ms": 90.0,
+          "sweep_span_ms": 200.0,
+          "half_period_ms": 61.134328358208954,
+          "minimum_delay_ms": 0.0,
+          "local_minima_ms": [
+            0.0
+          ],
+          "finite": true,
+          "nonzero_gradient_outside_zero": true,
+          "tested_delay_count": 14,
+          "restoring_fraction": 1.0,
+          "max_solver_iterations": 176,
+          "max_solver_residual_s2": 9.771818981317223e-06,
+          "passed": true
+        }
+      }
+    },
+    "dip_cnn_multiscale_trace_ws_duot": {
+      "coarse": {
+        "config": {
+          "frequencies": [
+            6.0,
+            9.0,
+            12.0
+          ],
+          "J": 6,
+          "epsilon": 0.0036,
+          "rho": 0.09,
+          "time_bin": 10,
+          "chunk_size": 128,
+          "max_iter": 256,
+          "tolerance": 1e-05,
+          "trace_normalize": true
+        },
+        "numerics": {
+          "finite_difference": -0.00011717216061020268,
+          "autodiff": -0.00011717215992045022,
+          "forward_formula_exact": true,
+          "observation_cache_exact": true
+        },
+        "trace": {
+          "shot": 2,
+          "receiver": 27,
+          "source_x_m": 525.0,
+          "receiver_x_m": 1375.0,
+          "observed_initial_lag_ms": 90.0,
+          "sweep_span_ms": 200.0,
+          "half_period_ms": 61.134328358208954,
+          "minimum_delay_ms": 0.0,
+          "local_minima_ms": [
+            0.0
+          ],
+          "finite": true,
+          "nonzero_gradient_outside_zero": true,
+          "tested_delay_count": 14,
+          "restoring_fraction": 1.0,
+          "max_solver_iterations": 64,
+          "max_solver_residual_s2": 8.248477047003225e-06,
+          "passed": true
+        }
+      },
+      "fine": {
+        "config": {
+          "frequencies": [
+            6.0,
+            9.0,
+            12.0
+          ],
+          "J": 4,
+          "epsilon": 0.0009,
+          "rho": 0.09,
+          "time_bin": 4,
+          "chunk_size": 128,
+          "max_iter": 512,
+          "tolerance": 1e-05,
+          "trace_normalize": true
+        },
+        "numerics": {
+          "finite_difference": -0.00015935976983979735,
+          "autodiff": -0.0001593597652880666,
+          "forward_formula_exact": true,
+          "observation_cache_exact": true
+        },
+        "trace": {
+          "shot": 2,
+          "receiver": 27,
+          "source_x_m": 525.0,
+          "receiver_x_m": 1375.0,
+          "observed_initial_lag_ms": 90.0,
+          "sweep_span_ms": 200.0,
+          "half_period_ms": 61.134328358208954,
+          "minimum_delay_ms": 0.0,
+          "local_minima_ms": [
+            0.0
+          ],
+          "finite": true,
+          "nonzero_gradient_outside_zero": true,
+          "tested_delay_count": 14,
+          "restoring_fraction": 1.0,
+          "max_solver_iterations": 176,
+          "max_solver_residual_s2": 9.771818981317223e-06,
+          "passed": true
+        }
+      }
+    },
+    "dip_cnn_multiscale_trace_gain_ws_duot": {
+      "coarse": {
+        "config": {
+          "frequencies": [
+            6.0,
+            9.0,
+            12.0
+          ],
+          "J": 6,
+          "epsilon": 0.0036,
+          "rho": 0.09,
+          "time_bin": 10,
+          "chunk_size": 128,
+          "max_iter": 256,
+          "tolerance": 1e-05,
+          "trace_normalize": true,
+          "time_gain_power": 0.5
+        },
+        "numerics": {
+          "finite_difference": -8.455355025147504e-05,
+          "autodiff": -8.455355017674673e-05,
+          "forward_formula_exact": true,
+          "observation_cache_exact": true
+        },
+        "trace": {
+          "shot": 2,
+          "receiver": 27,
+          "source_x_m": 525.0,
+          "receiver_x_m": 1375.0,
+          "observed_initial_lag_ms": 90.0,
+          "sweep_span_ms": 200.0,
+          "half_period_ms": 61.134328358208954,
+          "minimum_delay_ms": 0.0,
+          "local_minima_ms": [
+            0.0
+          ],
+          "finite": true,
+          "nonzero_gradient_outside_zero": true,
+          "tested_delay_count": 14,
+          "restoring_fraction": 1.0,
+          "max_solver_iterations": 72,
+          "max_solver_residual_s2": 9.528935610837036e-06,
+          "passed": true
+        }
+      },
+      "fine": {
+        "config": {
+          "frequencies": [
+            6.0,
+            9.0,
+            12.0
+          ],
+          "J": 4,
+          "epsilon": 0.0009,
+          "rho": 0.09,
+          "time_bin": 4,
+          "chunk_size": 128,
+          "max_iter": 512,
+          "tolerance": 1e-05,
+          "trace_normalize": true,
+          "time_gain_power": 0.5
+        },
+        "numerics": {
+          "finite_difference": -0.00011395022725966056,
+          "autodiff": -0.00011395022512695033,
+          "forward_formula_exact": true,
+          "observation_cache_exact": true
+        },
+        "trace": {
+          "shot": 2,
+          "receiver": 27,
+          "source_x_m": 525.0,
+          "receiver_x_m": 1375.0,
+          "observed_initial_lag_ms": 90.0,
+          "sweep_span_ms": 200.0,
+          "half_period_ms": 61.134328358208954,
+          "minimum_delay_ms": 0.0,
+          "local_minima_ms": [
+            0.0
+          ],
+          "finite": true,
+          "nonzero_gradient_outside_zero": true,
+          "tested_delay_count": 14,
+          "restoring_fraction": 1.0,
+          "max_solver_iterations": 192,
+          "max_solver_residual_s2": 9.829169864156856e-06,
+          "passed": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "nx": 200,
+  "nz": 76,
+  "nt": 2500,
+  "dt_s": 0.003,
+  "dx_m": 40.0,
+  "dz_m": 40.0,
+  "x_start_m": 5000.0,
+  "z_start_m": 500.0,
+  "vp_bound_m_s": [
+    1400.0,
+    4800.0
+  ],
+  "nabc": 40,
+  "acquisition_z": 2,
+  "free_surface": false,
+  "source_f0_hz": 5.0,
+  "source_delay_s": 0.45,
+  "minimum_stage1_offset_m": 1600.0,
+  "center_x_m": [
+    7000.0,
+    11000.0
+  ],
+  "gaussian_sigma_grid": 15.0,
+  "initial_vp_factor": 0.86,
+  "stage1_updates": 150,
+  "stage2_schedule": [
+    [
+      3,
+      40
+    ],
+    [
+      4,
+      50
+    ],
+    [
+      5,
+      60
+    ]
+  ],
+  "smoke": false,
+  "ws_duot": {
+    "frequencies": [
+      2.0,
+      3.0,
+      4.0
+    ],
+    "J": 6,
+    "epsilon": 0.032,
+    "rho": 0.81,
+    "time_bin": 31,
+    "chunk_size": 128,
+    "max_iter": 256,
+    "tolerance": 1e-05
+  },
+  "bands": {
+    "3": {
+      "replay_relative_error": 4.285657903461676e-07,
+      "f99_hz": 3.865559895833333,
+      "source_peak_hz": 2.7262369791666665,
+      "bound_min_points_per_wavelength": 9.054315789473685
+    },
+    "4": {
+      "replay_relative_error": 4.1738985655192774e-07,
+      "f99_hz": 4.720052083333333,
+      "source_peak_hz": 3.5400390625,
+      "bound_min_points_per_wavelength": 7.415172413793104
+    },
+    "5": {
+      "replay_relative_error": 5.906453622780201e-07,
+      "f99_hz": 5.411783854166666,
+      "source_peak_hz": 4.435221354166666,
+      "bound_min_points_per_wavelength": 6.467368421052632
+    }
+  },
+  "pressure_scale": 17304.110242423587,
+  "shots": 40,
+  "receivers": 100,
+  "stage1_traces": 2576,
+  "max_offset_m": 7880.0,
+  "last_sample_s": 7.497,
+  "vp_true_range_m_s": [
+    1538.99951171875,
+    4700.0
+  ],
+  "vp_init_range_m_s": [
+    1534.4610595703125,
+    3396.4404296875
+  ],
+  "rho_range_kg_m3": [
+    1719.999267578125,
+    2626.999755859375
+  ],
+  "pml_qc": {
+    "uniform_vp_m_s": 4800.0,
+    "early_rms": 0.24570884040482815,
+    "late_rms": 8.376424239578872e-05,
+    "tail_ratio": 0.0003409085414174734,
+    "cfl_axial": 0.36
+  },
+  "data_sha256": "289f9ab80dc9b4a7d65117692bc0a7a4eeed0b6401eb4422e4742b86e1b74cb9"
+}

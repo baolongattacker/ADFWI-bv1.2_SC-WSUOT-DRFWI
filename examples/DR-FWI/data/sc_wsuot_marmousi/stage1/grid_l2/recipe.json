@@ -1,0 +1,11 @@
+{
+  "case": "grid_l2",
+  "seed": 1234,
+  "updates": 150,
+  "lr": 10.0,
+  "checkpoint_segments": 0,
+  "ws_duot": null,
+  "band_hz": 3,
+  "data_sha256": "289f9ab80dc9b4a7d65117692bc0a7a4eeed0b6401eb4422e4742b86e1b74cb9",
+  "scheduler": "StepLR(50, .75)"
+}

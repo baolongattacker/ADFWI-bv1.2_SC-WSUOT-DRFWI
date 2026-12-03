@@ -1,0 +1,22 @@
+{
+  "iterations": 75,
+  "learning_rate": 1.5e-05,
+  "start": "dip_cnn_restore_ws_duot",
+  "ws_duot": {
+    "frequencies": [
+      6.0,
+      9.0,
+      12.0
+    ],
+    "J": 4,
+    "epsilon": 0.0009,
+    "rho": 0.09,
+    "time_bin": 4,
+    "chunk_size": 128,
+    "max_iter": 512,
+    "tolerance": 1e-05,
+    "cache_observed": true
+  },
+  "optimizer": "fresh Adam",
+  "batch_size": 8
+}

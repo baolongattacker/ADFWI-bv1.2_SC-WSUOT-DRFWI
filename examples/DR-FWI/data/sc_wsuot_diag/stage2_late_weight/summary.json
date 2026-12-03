@@ -1,0 +1,108 @@
+{
+  "model_rmse_m_s": 384.08919087527244,
+  "background_rmse_m_s": 304.03769929341655,
+  "illuminated_background_rmse_m_s": 62.47768029278076,
+  "deep_background_rmse_m_s": 441.12948775268035,
+  "stripe_rms_m_s": 4.168214694367717,
+  "footprint_rms_m_s": 25.14427824276752,
+  "anomaly_contrast_m_s": 205.94775390625,
+  "stripe_reference_m_s": 2635.0078125,
+  "interface_jump_m_s": {
+    "175": 346.05078125,
+    "425": 178.3353271484375,
+    "650": -4.4581298828125
+  },
+  "rmse_shallow_50_425": 86.3808758025454,
+  "rmse_deep_425_650": 318.4803393577438,
+  "mean_bias_425_650": -266.38232421875,
+  "mean_bias_below_650": -675.1683349609375,
+  "anomaly_rel_l2_err": 0.05566646083252679,
+  "anomaly_contrast_relative_l2_err": 0.44533168666021433,
+  "updates": 150,
+  "wall_seconds": 942.7070538848639,
+  "device": "cuda:1",
+  "initial": {
+    "model_rmse_m_s": 412.80295290853513,
+    "background_rmse_m_s": 345.9952273198559,
+    "illuminated_background_rmse_m_s": 126.60838021399759,
+    "deep_background_rmse_m_s": 489.230973929897,
+    "stripe_rms_m_s": 7.107552673558694,
+    "footprint_rms_m_s": 34.329090426296325,
+    "anomaly_contrast_m_s": 47.6796875,
+    "stripe_reference_m_s": 2635.0078125,
+    "interface_jump_m_s": {
+      "175": 43.908447265625,
+      "425": 44.2822265625,
+      "650": -19.3240966796875
+    },
+    "rmse_shallow_50_425": 157.56310618513922,
+    "rmse_deep_425_650": 392.31445426755977,
+    "mean_bias_425_650": -378.2899475097656,
+    "mean_bias_below_650": -700.0005493164062,
+    "anomaly_rel_l2_err": 0.13847750222473518,
+    "anomaly_contrast_relative_l2_err": 1.1078200177978814
+  },
+  "gradient_history": [
+    {
+      "update": 25,
+      "filter_high_hz": 28,
+      "data_loss": 98.4171142578125,
+      "tv_loss": 2.600878953933716,
+      "grad_ratio_deep_to_shallow": 0.05435650770960861,
+      "tv_to_data_grad_ratio_deep": 0.16864144143731258,
+      "deep_data_tv_cosine": -0.15085157344723552
+    },
+    {
+      "update": 50,
+      "filter_high_hz": 28,
+      "data_loss": 53.829917907714844,
+      "tv_loss": 2.9195659160614014,
+      "grad_ratio_deep_to_shallow": 0.04667373747548678,
+      "tv_to_data_grad_ratio_deep": 0.3443442584907085,
+      "deep_data_tv_cosine": -0.24760675370492405
+    },
+    {
+      "update": 75,
+      "filter_high_hz": 28,
+      "data_loss": 36.2529411315918,
+      "tv_loss": 3.013874053955078,
+      "grad_ratio_deep_to_shallow": 0.06101515248203337,
+      "tv_to_data_grad_ratio_deep": 0.38080495868404673,
+      "deep_data_tv_cosine": -0.4090317908232223
+    },
+    {
+      "update": 100,
+      "filter_high_hz": 28,
+      "data_loss": 27.909381866455078,
+      "tv_loss": 3.027031421661377,
+      "grad_ratio_deep_to_shallow": 0.16333731530731604,
+      "tv_to_data_grad_ratio_deep": 0.4769793455817539,
+      "deep_data_tv_cosine": -0.5524173364922017
+    },
+    {
+      "update": 125,
+      "filter_high_hz": 28,
+      "data_loss": 23.814228057861328,
+      "tv_loss": 3.0115842819213867,
+      "grad_ratio_deep_to_shallow": 0.28073815319755574,
+      "tv_to_data_grad_ratio_deep": 0.49729579776378907,
+      "deep_data_tv_cosine": -0.565269930142145
+    },
+    {
+      "update": 150,
+      "filter_high_hz": 28,
+      "data_loss": 21.51307487487793,
+      "tv_loss": 2.996168851852417,
+      "grad_ratio_deep_to_shallow": 0.35098873465916625,
+      "tv_to_data_grad_ratio_deep": 0.4934198415293412,
+      "deep_data_tv_cosine": -0.5734628418742025
+    }
+  ],
+  "filter_qc": [
+    {
+      "high_hz": 28,
+      "filter": "frozen_full"
+    }
+  ],
+  "pressure_normalized_rmse": 0.010765720720998073
+}

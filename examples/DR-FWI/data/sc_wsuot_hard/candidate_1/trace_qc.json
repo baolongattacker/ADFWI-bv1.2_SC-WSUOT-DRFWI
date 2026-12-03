@@ -1,0 +1,48 @@
+{
+  "shot": 1,
+  "receiver": 23,
+  "source_x_m": 337.5,
+  "receiver_x_m": 1175.0,
+  "observed_initial_lag_ms": 168.0,
+  "sweep_span_ms": 220.0,
+  "half_period_ms": 59.362318840579704,
+  "minimum_delay_ms": 0.0,
+  "local_minima_ms": [
+    0.0
+  ],
+  "finite": true,
+  "nonzero_gradient_outside_zero": true,
+  "tested_delay_count": 56,
+  "restoring_fraction": 1.0,
+  "max_solver_iterations": 56,
+  "max_solver_residual_s2": 9.878649508188175e-06,
+  "passed": true,
+  "numerics": {
+    "single_bin_error": 3.469446951953614e-18,
+    "symmetry_error": 1.0842021724855044e-19,
+    "identity_error": 0.0,
+    "finite_difference": 0.00023524069837178386,
+    "autodiff": 0.00023524069271051238,
+    "observation_cache_exact": true
+  },
+  "smoke_updates": {
+    "grid_ws_duot": {
+      "loss": 0.681983470916748,
+      "max_parameter_step": 9.99951171875,
+      "max_vp_step_m_s": 9.99951171875,
+      "seconds": 6.4781814608722925,
+      "peak_mib": 278.8671875,
+      "max_solver_iterations": 72,
+      "max_solver_residual_s2": 8.42500594444573e-06
+    },
+    "dip_ws_duot": {
+      "loss": 0.6819833517074585,
+      "max_parameter_step": 0.00010000169277191162,
+      "max_vp_step_m_s": 19.6317138671875,
+      "seconds": 3.8166179009713233,
+      "peak_mib": 318.091796875,
+      "max_solver_iterations": 72,
+      "max_solver_residual_s2": 8.422968676313758e-06
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schedule": [
+    [
+      12,
+      40
+    ],
+    [
+      18,
+      50
+    ],
+    [
+      28,
+      60
+    ]
+  ],
+  "tv_scale": 1.0,
+  "optimizer": "fresh Adam per band",
+  "lr": 8.0,
+  "eta_min": 1.5,
+  "frozen_shallow": false,
+  "native_illumination": true,
+  "data_sha256": "aac3579bc858e35e73e117e6bd1627ce02c26670ecb384354b9508f7b001c8cf",
+  "input_stage1_vp_sha256": "03ec777fa84d4955a80a38fa3182ed1e8efbf8b8e76a946d634cea986379c86f",
+  "tv_z": 0.25,
+  "band_tv_energy_scaling": true,
+  "scaled_parameter": false,
+  "scheduler": "global cosine across bands"
+}

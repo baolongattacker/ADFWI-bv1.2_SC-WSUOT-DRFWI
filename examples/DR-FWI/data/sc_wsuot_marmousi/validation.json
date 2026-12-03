@@ -1,0 +1,155 @@
+{
+  "gates": {
+    "replay": true,
+    "wavelength_sampling": true,
+    "derivative_under_one_percent": true,
+    "cnn_first_step_8_to_12_m_s": true,
+    "stage1_unresolved_under_ten_percent": true,
+    "stage1_median_lag_under_30_ms": true,
+    "band_center_rmse_decreasing": true,
+    "band_center_ssim_increasing": true,
+    "final_pressure_relative_rms_under_0_15": true,
+    "source_fingerprints_match": true,
+    "smoke_unchanged": true,
+    "completed_all_updates": true,
+    "ablation_results_consistent": true,
+    "resume_prefixes_unchanged": true
+  },
+  "resume_checks": {
+    "dip_l2": {
+      "velocity_prefix_unchanged": true,
+      "loss_prefix_unchanged": true
+    },
+    "grid_ws_duot": {
+      "velocity_prefix_unchanged": true,
+      "loss_prefix_unchanged": true
+    }
+  },
+  "ablation_checks": {
+    "grid_l2": {
+      "recipe_data_matches": true,
+      "recipe_updates_match": true,
+      "metrics_updates_match": true,
+      "pressure_metric_matches": true
+    },
+    "dip_l2": {
+      "recipe_data_matches": true,
+      "recipe_updates_match": true,
+      "metrics_updates_match": true,
+      "pressure_metric_matches": true
+    },
+    "grid_ws_duot": {
+      "recipe_data_matches": true,
+      "recipe_updates_match": true,
+      "metrics_updates_match": true,
+      "pressure_metric_matches": true
+    }
+  },
+  "final_pressure_relative_rms_recomputed": 0.02226581354135704,
+  "pressure_by_offset": {
+    "near_lt_1600m": {
+      "relative_rms": 0.018733773119825176,
+      "residual_energy_fraction": 0.5727491966417433,
+      "traces": 1424
+    },
+    "long_ge_1600m": {
+      "relative_rms": 0.03330838294688126,
+      "residual_energy_fraction": 0.4272508033582573,
+      "traces": 2576
+    }
+  },
+  "pressure_by_time": {
+    "0_3_s": {
+      "relative_rms": 0.018207122955069394,
+      "residual_energy_fraction": 0.643495958713171
+    },
+    "3_5_s": {
+      "relative_rms": 0.06745075843899861,
+      "residual_energy_fraction": 0.3379828419582866
+    },
+    "5_7.5_s": {
+      "relative_rms": 0.10685268480179472,
+      "residual_energy_fraction": 0.018521199328542223
+    }
+  },
+  "band_center_rmse_m_s": [
+    430.2604723698389,
+    370.92521379365934,
+    346.50670367276996
+  ],
+  "band_center_ssim": [
+    0.41219186730032037,
+    0.5393425419999551,
+    0.5945183412630485
+  ],
+  "history_checks": {
+    "band_3": {
+      "updates": 40,
+      "expected_updates": 40,
+      "finite": true,
+      "first_loss": 1191.2218229472637,
+      "final_loss": 308.22921389341354,
+      "increases": 0
+    },
+    "band_4": {
+      "updates": 50,
+      "expected_updates": 50,
+      "finite": true,
+      "first_loss": 884.3452191352844,
+      "final_loss": 313.7717342376709,
+      "increases": 1
+    },
+    "band_5": {
+      "updates": 60,
+      "expected_updates": 60,
+      "finite": true,
+      "first_loss": 677.5508804321289,
+      "final_loss": 369.34892559051514,
+      "increases": 9
+    },
+    "dip_ws_duot": {
+      "updates": 150,
+      "expected_updates": 150,
+      "finite": true,
+      "first_loss": 151.99293518066406,
+      "final_loss": 2.9203646183013916,
+      "increases": 0,
+      "loss_at_100": 4.284971475601196
+    },
+    "grid_l2": {
+      "updates": 150,
+      "expected_updates": 150,
+      "finite": true,
+      "first_loss": 1485.259521484375,
+      "final_loss": 187.37240600585938,
+      "increases": 0
+    },
+    "dip_l2": {
+      "updates": 150,
+      "expected_updates": 150,
+      "finite": true,
+      "first_loss": 1485.259521484375,
+      "final_loss": 188.2154083251953,
+      "increases": 20
+    },
+    "grid_ws_duot": {
+      "updates": 150,
+      "expected_updates": 150,
+      "finite": true,
+      "first_loss": 151.992919921875,
+      "final_loss": 4.455036163330078,
+      "increases": 0
+    }
+  },
+  "source_checks": {
+    "examples/DR-FWI/run_sc_wsuot_marmousi.py": true,
+    "examples/DR-FWI/run_sc_wsuot_wide.py": true,
+    "examples/DR-FWI/run_sc_wsuot_imaging.py": true,
+    "examples/DR-FWI/run_sc_wsuot_ablation.py": true,
+    "examples/DR-FWI/run_sc_wsuot_small.py": true,
+    "ADFWI/fwi/misfit/ws_duot.py": true
+  },
+  "smoke_changes": [],
+  "smoke_added": [],
+  "data_sha256": "289f9ab80dc9b4a7d65117692bc0a7a4eeed0b6401eb4422e4742b86e1b74cb9"
+}

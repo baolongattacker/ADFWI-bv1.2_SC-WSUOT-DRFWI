@@ -1,0 +1,14 @@
+{
+  "model_rmse_m_s": 470.8970029627449,
+  "background_rmse_m_s": 457.52977679772783,
+  "stripe_rms_m_s": 11.401939101522734,
+  "stripe_reference_m_s": 2580.115478515625,
+  "median_abs_lag_ms": 40.0,
+  "cycle_skipped_fraction": 0.04716981132075472,
+  "unresolved_fraction": 0.04716981132075472,
+  "pressure_normalized_rmse": 0.8113136882264295,
+  "iterations": 100,
+  "wall_seconds": 384.21529928408563,
+  "last_native_loss": 0.045783866196870804,
+  "device": "cuda:1"
+}
