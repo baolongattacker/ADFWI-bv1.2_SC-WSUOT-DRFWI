@@ -1,0 +1,20 @@
+{
+  "l2": {
+    "autodiff": 8.435529457693725,
+    "finite_difference": 8.43505859375,
+    "relative_error": 5.5819133355756595e-05,
+    "step_m_s": 1.0
+  },
+  "smooth_tv": {
+    "autodiff": 0.06399517647721932,
+    "finite_difference": 0.06399431698768865,
+    "relative_error": 1.3430536143263666e-05,
+    "step_m_s": 1.0
+  },
+  "scaled_grid": {
+    "autodiff": 12.127642954084912,
+    "finite_difference": 12.126953125,
+    "relative_error": 5.6880721795974895e-05,
+    "step_m_s": 1.0
+  }
+}

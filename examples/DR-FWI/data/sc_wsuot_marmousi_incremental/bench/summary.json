@@ -1,0 +1,44 @@
+{
+  "results": [
+    {
+      "checkpoint_segments": 4,
+      "seconds_per_iteration": 72.34868848370388,
+      "peak_allocated_bytes": 60242903552,
+      "measured_steps": 2,
+      "inputs": {
+        "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/config.json": "bc5108a34e9ddc5c8b0cd08ae3547d0b2f4f031a2b927af8ebb8a1869d556f98",
+        "examples/DR-FWI/run_sc_wsuot_marmousi_incremental.py": "0cd5f9af41732d96095d22061793fff6a5c8d75f394f837e587e3604769ba212"
+      }
+    },
+    {
+      "checkpoint_segments": 8,
+      "seconds_per_iteration": 72.2806703352835,
+      "peak_allocated_bytes": 32040791040,
+      "measured_steps": 2,
+      "inputs": {
+        "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/config.json": "bc5108a34e9ddc5c8b0cd08ae3547d0b2f4f031a2b927af8ebb8a1869d556f98",
+        "examples/DR-FWI/run_sc_wsuot_marmousi_incremental.py": "0cd5f9af41732d96095d22061793fff6a5c8d75f394f837e587e3604769ba212"
+      }
+    },
+    {
+      "checkpoint_segments": 12,
+      "seconds_per_iteration": 72.13437675172463,
+      "peak_allocated_bytes": 22946098688,
+      "measured_steps": 2,
+      "inputs": {
+        "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/config.json": "bc5108a34e9ddc5c8b0cd08ae3547d0b2f4f031a2b927af8ebb8a1869d556f98",
+        "examples/DR-FWI/run_sc_wsuot_marmousi_incremental.py": "0cd5f9af41732d96095d22061793fff6a5c8d75f394f837e587e3604769ba212"
+      }
+    }
+  ],
+  "recommended_mode_a": {
+    "checkpoint_segments": 12,
+    "seconds_per_iteration": 72.13437675172463,
+    "peak_allocated_bytes": 22946098688,
+    "measured_steps": 2,
+    "inputs": {
+      "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/config.json": "bc5108a34e9ddc5c8b0cd08ae3547d0b2f4f031a2b927af8ebb8a1869d556f98",
+      "examples/DR-FWI/run_sc_wsuot_marmousi_incremental.py": "0cd5f9af41732d96095d22061793fff6a5c8d75f394f837e587e3604769ba212"
+    }
+  }
+}

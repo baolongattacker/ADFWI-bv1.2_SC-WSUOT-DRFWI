@@ -1,0 +1,61 @@
+{
+  "initial": {
+    "model_rmse_m_s": 303.072613980646,
+    "background_rmse_m_s": 248.58914622836573,
+    "illuminated_background_rmse_m_s": 103.08666147466188,
+    "deep_background_rmse_m_s": 347.61836775643945,
+    "stripe_rms_m_s": 7.426361142345189,
+    "footprint_rms_m_s": 36.67163678184715,
+    "anomaly_contrast_m_s": 27.556396484375,
+    "stripe_reference_m_s": 2580.115478515625,
+    "interface_jump_m_s": {
+      "175": 59.279052734375,
+      "425": 34.4278564453125
+    }
+  },
+  "cases": {
+    "far_tv": {
+      "model_rmse_m_s": 283.9458598042232,
+      "background_rmse_m_s": 247.14038758485682,
+      "illuminated_background_rmse_m_s": 84.54788185266565,
+      "deep_background_rmse_m_s": 351.14857999581733,
+      "stripe_rms_m_s": 3.4937466677510858,
+      "footprint_rms_m_s": 17.51012193567757,
+      "anomaly_contrast_m_s": 106.26513671875,
+      "stripe_reference_m_s": 2580.115478515625,
+      "interface_jump_m_s": {
+        "175": 60.548095703125,
+        "425": 44.91162109375
+      },
+      "iterations": 100,
+      "wall_seconds": 418.699988742359,
+      "device": "cuda:0",
+      "active_traces": 97,
+      "active_pressure_residual": 0.02981646206730827,
+      "full_pressure_residual": 0.07230301600664762,
+      "native_loss_increases": 0
+    },
+    "full_tv": {
+      "model_rmse_m_s": 281.90549657204184,
+      "background_rmse_m_s": 248.2747748575477,
+      "illuminated_background_rmse_m_s": 73.03455525049395,
+      "deep_background_rmse_m_s": 355.8218540166809,
+      "stripe_rms_m_s": 2.964992568986008,
+      "footprint_rms_m_s": 17.759391567826395,
+      "anomaly_contrast_m_s": 169.043701171875,
+      "stripe_reference_m_s": 2580.115478515625,
+      "interface_jump_m_s": {
+        "175": 204.547119140625,
+        "425": 195.8526611328125
+      },
+      "iterations": 100,
+      "wall_seconds": 383.0743697970174,
+      "device": "cuda:1",
+      "active_traces": 256,
+      "active_pressure_residual": 0.021655190117199345,
+      "full_pressure_residual": 0.021655190117199342,
+      "native_loss_increases": 0
+    }
+  },
+  "complete": true
+}

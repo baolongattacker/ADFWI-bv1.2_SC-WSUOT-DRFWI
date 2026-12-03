@@ -1,0 +1,23 @@
+{
+  "source": {
+    "reference": "stage2/stage1_replay/dip_ws_duot",
+    "data_sha256": "d1e33efba5e6deaa507ed67c3898449f51e56316aefc532a2c057efca45a2f6e",
+    "model_state_sha256": "d3e68c3cfc1dd0f1b82591b5372a3d19b6f6c911af59c8b95130cdc816ed8b92",
+    "start_vp_sha256": "e113e6b63a4ec9b0d99a15ed9e9df1eb2f88006cd013856197527451fb2c6522"
+  },
+  "iterations": 60,
+  "initial_learning_rate": 1.0,
+  "optimizer": "L-BFGS",
+  "scheduler": "StepLR(1000, 1.0)",
+  "cosine_min_lr": null,
+  "ws_duot": null,
+  "compact_traces": false,
+  "batch_size": 8,
+  "grad_smooth": 0,
+  "forw_illumination": false,
+  "max_iter": 1,
+  "history_size": 15,
+  "line_search_fn": "strong_wolfe",
+  "quadratic_tikhonov_weight_x": 0.05,
+  "quadratic_tikhonov_weight_z": 0.05
+}

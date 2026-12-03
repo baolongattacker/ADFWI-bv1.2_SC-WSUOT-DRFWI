@@ -1,0 +1,23 @@
+{
+  "gates": {
+    "both_runs_complete": true,
+    "histories_complete_finite_bounded": true,
+    "recipes_consistent": true,
+    "finite_difference": true,
+    "replay": true,
+    "ppw": true,
+    "boundary": true,
+    "tv_coefficients_capped": true,
+    "original_files_unchanged": true,
+    "coarse_budget_equal": true
+  },
+  "histories": {
+    "dip_l2_8": true,
+    "dip_l2_11": true,
+    "dip_ws_duot_8": true,
+    "dip_ws_duot_11": true
+  },
+  "frozen_changes": [],
+  "smoke": false,
+  "note": "Numerical consistency is not evidence of improved model recovery."
+}

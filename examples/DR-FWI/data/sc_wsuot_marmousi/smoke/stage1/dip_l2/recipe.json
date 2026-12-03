@@ -1,0 +1,11 @@
+{
+  "case": "dip_l2",
+  "seed": 1234,
+  "updates": 1,
+  "lr": 0.0001,
+  "checkpoint_segments": 24,
+  "ws_duot": null,
+  "band_hz": 3,
+  "data_sha256": "cdb95d6d88e2e9c7e87c985bc81f24defccf3a813a3bebe554daa6d9b1dd1bed",
+  "scheduler": "StepLR(50, .75)"
+}

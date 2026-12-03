@@ -1,0 +1,14 @@
+{
+  "device": "cuda:1",
+  "finite_difference": -0.04520416259765625,
+  "autodiff": -0.04520653933286667,
+  "relative_directional_error": 5.257503107942472e-05,
+  "initial_data_term": 11.719690322875977,
+  "initial_quadratic_regularization": 0.0785231962800026,
+  "smoke_updates": 2,
+  "smoke_loss_before_update": [
+    11.798214472830296,
+    11.497980535030365
+  ],
+  "smoke_closure_evaluations": 8
+}

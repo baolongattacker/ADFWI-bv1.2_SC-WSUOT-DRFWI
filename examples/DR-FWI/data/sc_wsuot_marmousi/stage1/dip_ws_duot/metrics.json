@@ -1,0 +1,37 @@
+{
+  "full": {
+    "rmse_m_s": 553.1938605689481,
+    "relative_l2": 0.18485707478533925,
+    "ssim": 0.313855948586751,
+    "snr_db": 14.663278472124532,
+    "shallow_rmse_m_s": 167.8007781791812,
+    "middle_rmse_m_s": 591.9787991970479,
+    "deep_rmse_m_s": 742.016843545858
+  },
+  "center": {
+    "rmse_m_s": 458.03300376519667,
+    "relative_l2": 0.15271558660545526,
+    "ssim": 0.3129022625628227,
+    "snr_db": 16.32233270598514,
+    "shallow_rmse_m_s": 187.09366156351433,
+    "middle_rmse_m_s": 510.00349572561555,
+    "deep_rmse_m_s": 584.1803672998196
+  },
+  "stage1_pressure_relative_rms": 0.302421769486181,
+  "pressure_relative_rms": 0.275832626281133,
+  "arrivals": {
+    "half_cycle_ms": 183.40298507462688,
+    "traces": 2576,
+    "matched_traces": 2560,
+    "beyond_half_cycle_traces": 0,
+    "beyond_half_cycle_fraction_matched": 0.0,
+    "unresolved_fraction": 0.006211180124223602,
+    "median_lag_ms": 12.0,
+    "median_abs_lag_ms": 15.0
+  },
+  "updates": 150,
+  "wall_seconds": 1476.711516150739,
+  "native_loss_increases": 0,
+  "device": "2xGPU",
+  "world_size": 2
+}

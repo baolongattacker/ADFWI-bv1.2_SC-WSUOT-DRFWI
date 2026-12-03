@@ -1,0 +1,22 @@
+{
+  "vp_m_s": 3300.0,
+  "dt_s": 0.002,
+  "dx_m": 12.5,
+  "dz_m": 12.5,
+  "nt": 800,
+  "reference_vp_m_s": 3300.0,
+  "runs": {
+    "20": {
+      "pressure_finite": false,
+      "gradient_finite": false,
+      "first_400_samples_rms": null,
+      "last_75_samples_rms": null
+    },
+    "40": {
+      "pressure_finite": true,
+      "gradient_finite": true,
+      "first_400_samples_rms": 0.5883773193562812,
+      "last_75_samples_rms": 0.0004454981797890155
+    }
+  }
+}

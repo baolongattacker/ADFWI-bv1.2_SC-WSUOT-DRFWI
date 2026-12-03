@@ -1,0 +1,28 @@
+{
+  "iterations": 100,
+  "rate": 10.0,
+  "source_count": 16,
+  "active_traces": 410,
+  "start_vp_sha256": "79f195f1dfae77530055c3f533238b56428f95857198ccc1c80954d2d1132abc",
+  "ws_duot": {
+    "frequencies": [
+      6.0,
+      9.0,
+      12.0
+    ],
+    "J": 6,
+    "epsilon": 0.0036,
+    "rho": 0.09,
+    "time_bin": 13,
+    "chunk_size": 128,
+    "max_iter": 256,
+    "tolerance": 1e-05
+  },
+  "tv_weight": 0.0,
+  "tv_delta_m_s": null,
+  "scheduler": "StepLR(50, 0.75)",
+  "forw_illumination": false,
+  "pressure_sha256": "e634a29c15ed6f20b0c1655eea60a68530c925a6efe294fccb11bb125229b1ed",
+  "wavelet_sha256": "bd27037658c09aec33068a7b8ebc47a47df388d3c19175ae20abbc07a38bc0c1",
+  "mask_sha256": "1860d351dd37fb3cfa34cfb055f441674c54aa514e4c5471bcb2954791d8c8de"
+}

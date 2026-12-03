@@ -53,13 +53,45 @@ cmp/
 examples/**/data/**
 examples/datasets/**
 
-# 允许审查通过的结果证据目录，具体文件在下面逐项放行
+# 各 SC-WSUOT 实验保留参数、配方、指标、QC 和说明
+# 父目录可遍历，数值炮集/权重/逐轮数组仍由上面的规则排除。
 !examples/DR-FWI/data/
 !examples/DR-FWI/data/**/
-!examples/datasets/marmousi2_source/
-!examples/datasets/marmousi2_source/checksums.sha256
+!/examples/DR-FWI/data/sc_wsuot_*/**/*.json
+!/examples/DR-FWI/data/sc_wsuot_*/**/*.yaml
+!/examples/DR-FWI/data/sc_wsuot_*/**/*.yml
+!/examples/DR-FWI/data/sc_wsuot_*/**/*.toml
+!/examples/DR-FWI/data/sc_wsuot_*/**/*.md
+!/examples/DR-FWI/data/sc_wsuot_*/**/*.csv
+!/examples/DR-FWI/data/sc_wsuot_*/**/*.tsv
+
+# 代表性对比图、剖面、汇总历史和数值 QC 图
+!/examples/DR-FWI/data/sc_wsuot_*/**/*comparison.png
+!/examples/DR-FWI/data/sc_wsuot_*/**/*profiles.png
+!/examples/DR-FWI/data/sc_wsuot_*/**/*history.png
+!/examples/DR-FWI/data/sc_wsuot_*/**/*qc.png
+!/examples/DR-FWI/data/sc_wsuot_*/**/preparation.png
+!/examples/DR-FWI/data/sc_wsuot_*/**/l2_shift.png
+
+# 放行之后再次排除运行日志、脚本快照、临时状态和批量迭代图
+/examples/DR-FWI/data/**/logs/**
+/examples/DR-FWI/data/**/log/**
+/examples/DR-FWI/data/**/__pycache__/**
+/examples/DR-FWI/data/**/run_status.json
+/examples/DR-FWI/data/**/progress_*.json
+/examples/DR-FWI/data/**/iter_*.png
+/examples/DR-FWI/data/**/epoch_*.png
+/examples/DR-FWI/data/**/step_*.png
+/examples/DR-FWI/data/**/*.tmp
+/examples/DR-FWI/data/**/*.bak
+/examples/DR-FWI/data/**/*.log
+/examples/DR-FWI/data/**/*.out
+
+# 两份小体积终模及公开基准模型指纹
 !/examples/DR-FWI/data/sc_wsuot_marmousi/representative_models.npz
 !/examples/DR-FWI/data/sc_wsuot_marmousi_hd/representative_models.npz
+!examples/datasets/marmousi2_source/
+!examples/datasets/marmousi2_source/checksums.sha256
 
 # 原科研目录中保留本地的历史文件
 /examples/DR-FWI/Figures/Figure10_FBC.png

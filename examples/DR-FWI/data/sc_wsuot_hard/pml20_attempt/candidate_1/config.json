@@ -1,0 +1,63 @@
+{
+  "candidate": 1,
+  "cutoff_hz": 6.0,
+  "vp_init_bounds": [
+    1350.0,
+    2350.0
+  ],
+  "vp_bounds": [
+    1300.0,
+    3300.0
+  ],
+  "rho_kg_m3": 2000,
+  "source_delay_s": 0.2,
+  "source_f0_hz": 8.0,
+  "shape": [
+    64,
+    128
+  ],
+  "dx_m": 12.5,
+  "dz_m": 12.5,
+  "dt_s": 0.002,
+  "nt": 800,
+  "nabc": 20,
+  "source_count": 8,
+  "receiver_count": 32,
+  "source_peak_hz": 8.4228515625,
+  "source_f99_hz": 15.869140625,
+  "half_period_s": 0.05936231884057971,
+  "source_energy_below_cutoff": 0.05263367720675417,
+  "pressure_energy_below_cutoff": 0.023406885708241648,
+  "highpass_relative_difference": 4.347540674182584e-07,
+  "pressure_gain": 31447.386892041988,
+  "batch_size": 8,
+  "checkpoint_segments": 4,
+  "iterations": 100,
+  "seed": 1234,
+  "adam_lr_grid": 10.0,
+  "adam_lr_dip": 0.0001,
+  "scheduler_step": 50,
+  "scheduler_gamma": 0.75,
+  "ws_duot": {
+    "frequencies": [
+      6.0,
+      9.0,
+      12.0
+    ],
+    "J": 6,
+    "epsilon": 0.0036,
+    "rho": 0.09,
+    "time_bin": 10,
+    "chunk_size": 128,
+    "max_iter": 256,
+    "tolerance": 1e-05
+  },
+  "torch_version": "2.1.0+cu121",
+  "prepare_device": "cuda:1",
+  "baseline_profile": "hard",
+  "dip_parameterization": "ZeroInit-CNN",
+  "min_offset_m": 600.0,
+  "deep_vp_bias_m_s": 0.0,
+  "active_traces": 97,
+  "total_traces": 256
+}

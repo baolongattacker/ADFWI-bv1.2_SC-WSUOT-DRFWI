@@ -1,0 +1,56 @@
+{
+  "nx": 256,
+  "nz": 64,
+  "nt": 1467,
+  "dt_s": 0.0015,
+  "dx_m": 12.5,
+  "dz_m": 12.5,
+  "nabc": 40,
+  "source_f0_hz": 15.0,
+  "source_delay_s": 0.2,
+  "minimum_stage1_offset_m": 600.0,
+  "interface_rows": [
+    14,
+    34,
+    52
+  ],
+  "center_x_m": [
+    800.0,
+    2400.0
+  ],
+  "anomaly_center_x_m": 1800.0,
+  "bands": {
+    "12": {
+      "replay_relative_error": 3.5641068536413247e-07,
+      "f99_hz": 14.322916666666666,
+      "source_peak_hz": 10.904947916666666,
+      "min_points_per_wavelength": 7.2610909090909095
+    },
+    "18": {
+      "replay_relative_error": 3.359878510560249e-07,
+      "f99_hz": 20.833333333333332,
+      "source_peak_hz": 14.485677083333332,
+      "min_points_per_wavelength": 4.992000000000001
+    },
+    "28": {
+      "replay_relative_error": 3.3621818392095616e-07,
+      "f99_hz": 27.018229166666664,
+      "source_peak_hz": 14.973958333333332,
+      "min_points_per_wavelength": 3.849253012048193
+    }
+  },
+  "gain": 39694.19408383826,
+  "shots": 32,
+  "receivers": 128,
+  "stage1_traces": 2730,
+  "max_offset_m": 3150.0,
+  "last_sample_s": 2.199,
+  "pml_qc": {
+    "uniform_vp_m_s": 3300.0,
+    "early_rms": 0.5365941223414076,
+    "late_rms": 0.00012034218335887354,
+    "tail_ratio": 0.00022427040913859642,
+    "cfl_axial": 0.396
+  },
+  "data_sha256": "5dcadf917b63dbb0caa00bc6e11003bb4464b550978bace6b8910c16cb46f1a3"
+}

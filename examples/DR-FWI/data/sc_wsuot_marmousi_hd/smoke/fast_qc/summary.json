@@ -1,0 +1,93 @@
+{
+  "data_sha256": "794680fd10a9c2296d7a9ea9e11b4c63a1a740910d8846ccefce5906e23c017b",
+  "finite_difference": {
+    "l2": {
+      "autodiff": 0.20576624505362945,
+      "finite_difference": 0.20576570695868668,
+      "relative_error": 2.6150787882142403e-06,
+      "step_m_s": 1.0
+    },
+    "smooth_tv": {
+      "autodiff": 0.05001855179213879,
+      "finite_difference": 0.05001801728172239,
+      "relative_error": 1.0686243348694391e-05,
+      "step_m_s": 1.0
+    },
+    "scaled_grid": {
+      "autodiff": 0.35488884646843,
+      "finite_difference": 0.3548874648072342,
+      "relative_error": 3.893222369585566e-06,
+      "step_m_s": 1.0
+    }
+  },
+  "tv_weights": {
+    "3": {
+      "energy_scale": 0.001963793817048176,
+      "initial_weight": 0.000490948454262044,
+      "calibration_multiplier": 67.29860698735574,
+      "final_weight": 0.0330401470744311
+    },
+    "5": {
+      "energy_scale": 0.0350794845268063,
+      "initial_weight": 0.008769871131701575,
+      "calibration_multiplier": 16.11127801669387,
+      "final_weight": 0.14129383197342177
+    },
+    "8": {
+      "energy_scale": 0.33271588829022347,
+      "initial_weight": 0.08317897207255587,
+      "calibration_multiplier": 5.105191113749797,
+      "final_weight": 0.42464454907565474
+    },
+    "11": {
+      "energy_scale": 1.0,
+      "initial_weight": 0.25,
+      "calibration_multiplier": 3.2710321163240406,
+      "final_weight": 0.8177580290810101
+    }
+  },
+  "gradient_ratios": {
+    "dip_ws_duot_3": {
+      "shallow": 0.0005907323372936331,
+      "middle": 0.009872568920819742,
+      "deep": 0.05
+    },
+    "dip_l2_3": {
+      "shallow": 0.0004950433700727741,
+      "middle": 0.0212999407821209,
+      "deep": 0.05717084788916387
+    },
+    "dip_ws_duot_5": {
+      "shallow": 0.0005454466016587074,
+      "middle": 0.01220888858261232,
+      "deep": 0.05
+    },
+    "dip_l2_5": {
+      "shallow": 0.0004953580102145655,
+      "middle": 0.0124775468224658,
+      "deep": 0.03331574902408807
+    },
+    "dip_ws_duot_8": {
+      "shallow": 0.0004026919795516707,
+      "middle": 0.009065348472232417,
+      "deep": 0.05000000000000001
+    },
+    "dip_l2_8": {
+      "shallow": 0.0004574704653881748,
+      "middle": 0.011699625531482882,
+      "deep": 0.03962475212285805
+    },
+    "dip_ws_duot_11": {
+      "shallow": 0.0003891404399972015,
+      "middle": 0.008210288959348609,
+      "deep": 0.05000000000000001
+    },
+    "dip_l2_11": {
+      "shallow": 0.00048070671310222204,
+      "middle": 0.011576231423970835,
+      "deep": 0.03725670171742647
+    }
+  },
+  "calibration_source": "dip_ws_duot; shared frozen coefficients for all starts",
+  "tv_ratio_definition": "RMS physical Vp TV gradient / RMS physical Vp data gradient before preconditioning"
+}

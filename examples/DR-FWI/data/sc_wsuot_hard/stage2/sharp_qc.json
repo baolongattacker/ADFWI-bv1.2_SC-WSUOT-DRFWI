@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "numerics": {
+    "finite_difference": -0.0007535854211569021,
+    "autodiff": -0.0007535853573514181,
+    "forward_formula_verified": true,
+    "observation_cache_exact": true,
+    "muted_trace_zero_loss_and_gradient": false
+  },
+  "trace": {
+    "shot": 1,
+    "receiver": 23,
+    "source_x_m": 337.5,
+    "receiver_x_m": 1175.0,
+    "observed_initial_lag_ms": 168.0,
+    "sweep_span_ms": 24.0,
+    "half_period_ms": 59.362318840579704,
+    "minimum_delay_ms": 0.0,
+    "local_minima_ms": [
+      0.0
+    ],
+    "finite": true,
+    "nonzero_gradient_outside_zero": true,
+    "tested_delay_count": 24,
+    "restoring_fraction": 1.0,
+    "max_solver_iterations": 512,
+    "max_solver_residual_s2": 9.852004568839529e-08,
+    "passed": true
+  },
+  "packed_relative_gradient_difference": 0.00010306193871656433,
+  "packed_muted_gradient_zero": true,
+  "data_sha256": "d1e33efba5e6deaa507ed67c3898449f51e56316aefc532a2c057efca45a2f6e",
+  "ws_config": {
+    "frequencies": [
+      6.0,
+      9.0,
+      12.0
+    ],
+    "J": 3,
+    "epsilon": 0.0004,
+    "rho": 0.09,
+    "time_bin": 2,
+    "chunk_size": 64,
+    "max_iter": 1536,
+    "tolerance": 1e-07
+  }
+}

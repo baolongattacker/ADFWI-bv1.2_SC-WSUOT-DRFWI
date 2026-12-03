@@ -1,0 +1,286 @@
+{
+  "config": {
+    "nx": 399,
+    "nz": 151,
+    "dx_m": 20.0,
+    "dz_m": 20.0,
+    "nt": 4000,
+    "dt_s": 0.0015,
+    "x_start_m": 5000.0,
+    "z_start_m": 500.0,
+    "acquisition_z": 4,
+    "nabc": 240,
+    "free_surface": false,
+    "vp_bound_m_s": [
+      1400.0,
+      4800.0
+    ],
+    "source_f0_hz": 10.0,
+    "source_delay_s": 0.45,
+    "center_x_m": [
+      7000.0,
+      11000.0
+    ],
+    "smoke": true,
+    "bandpass_order": 16,
+    "lowpass_order": 8,
+    "lr_start": 8.0,
+    "lr_end": 1.5,
+    "schedule": [
+      [
+        3,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        11,
+        1
+      ]
+    ],
+    "tv_alpha_x": 0.25,
+    "tv_alpha_z": 0.25,
+    "tv_initial_base_scale": 0.25,
+    "tv_target_deep_ratio": 0.05,
+    "tv_ratio_interval": [
+      0.03,
+      0.1
+    ],
+    "coarse_inputs": {
+      "examples/DR-FWI/data/sc_wsuot_marmousi/config.json": "9e0c73dc908edd820804b0098d2b18ff5245b9c3079e9c66b5d5e480393f0409",
+      "examples/DR-FWI/data/sc_wsuot_marmousi/data.npz": "289f9ab80dc9b4a7d65117692bc0a7a4eeed0b6401eb4422e4742b86e1b74cb9",
+      "examples/DR-FWI/data/sc_wsuot_marmousi/stage1/dip_ws_duot/final.npz": "0bd353abb38d90903b1844fa6c1569173ea0827093c0094958553c1d0239c4e3",
+      "examples/DR-FWI/data/sc_wsuot_marmousi/stage1/dip_ws_duot/metrics.json": "5f3ffcbd60f093dadee89d3a4496e33ed900267aa177e479870e56b0f39d73ea",
+      "examples/DR-FWI/data/sc_wsuot_marmousi/stage1/dip_l2/final.npz": "5fe4a5a48c992d0f8e426e40270cf89f50365d980a4315fae75e0e348248a695",
+      "examples/DR-FWI/data/sc_wsuot_marmousi/stage1/dip_l2/metrics.json": "ed6402cb5b3b20f2fd7b05cc728fb972fe31cd82863c11b439e564b9c1d9b1ce",
+      "examples/DR-FWI/data/sc_wsuot_marmousi/stage2/final.npz": "acdea2a5900764f3bf55cf3010d56467fe998e35f1d8fbb3047926815585f1ce"
+    },
+    "bands": {
+      "3": {
+        "replay_relative_error": 1.0778550055788738e-06,
+        "f99_hz": 4.08935546875,
+        "source_peak_hz": 2.8076171875,
+        "bound_min_points_per_wavelength": 17.117611940298506,
+        "truth_min_points_per_wavelength": 18.756004477611942
+      },
+      "5": {
+        "replay_relative_error": 7.102604765860945e-07,
+        "f99_hz": 6.571451822916666,
+        "source_peak_hz": 4.57763671875,
+        "bound_min_points_per_wavelength": 10.652136222910219,
+        "truth_min_points_per_wavelength": 11.67169318885449
+      },
+      "8": {
+        "replay_relative_error": 6.331927564549904e-07,
+        "f99_hz": 9.745279947916666,
+        "source_peak_hz": 7.080078125,
+        "bound_min_points_per_wavelength": 7.182964509394573,
+        "truth_min_points_per_wavelength": 7.8704736951983305
+      },
+      "11": {
+        "replay_relative_error": 9.082537331450841e-07,
+        "f99_hz": 11.41357421875,
+        "source_peak_hz": 9.745279947916666,
+        "bound_min_points_per_wavelength": 6.133048128342246,
+        "truth_min_points_per_wavelength": 6.7200657754010695
+      }
+    },
+    "data_sha256": "794680fd10a9c2296d7a9ea9e11b4c63a1a740910d8846ccefce5906e23c017b",
+    "shots": 6,
+    "receivers": 64,
+    "pressure_scale": 52297.5628644918,
+    "vp_true_range_m_s": [
+      1533.9993896484375,
+      4700.0
+    ],
+    "last_sample_s": 5.9985,
+    "old_pressure_energy_after_6_s": 1.831466838702043e-05,
+    "cfl_axial": 0.36,
+    "pml_qc": {
+      "cells": 240,
+      "reference_cells": 320,
+      "physical_thickness_m": 4800.0,
+      "tail_ratio": 0.0008330827784849822,
+      "relative_to_reference": 0.004222992412560807,
+      "comparison_vp_m_s": 4800.0
+    }
+  },
+  "runs": {
+    "dip_l2": {
+      "full": {
+        "rmse_m_s": 680.7615941934167,
+        "relative_l2": 0.22751747244208761,
+        "ssim": 0.3776313349186415,
+        "snr_db": 12.8597049125501,
+        "shallow_rmse_m_s": 149.7033507881704,
+        "middle_rmse_m_s": 714.3334953835841,
+        "deep_rmse_m_s": 930.8308727260729
+      },
+      "center": {
+        "rmse_m_s": 630.7562669323768,
+        "relative_l2": 0.21018023207382552,
+        "ssim": 0.3538098551619543,
+        "snr_db": 13.548162655305644,
+        "shallow_rmse_m_s": 174.84238811360055,
+        "middle_rmse_m_s": 565.4407668292487,
+        "deep_rmse_m_s": 922.2868076154791
+      },
+      "updates": 4,
+      "wall_seconds": 74.8620117441751,
+      "source": "dip_l2",
+      "pressure_relative_rms": 0.33792689839400825,
+      "deep_high_wavenumber": {
+        "radial_band_cycles_per_km": [
+          2.0,
+          4.0
+        ],
+        "energy_ratio": 0.08720612038148963,
+        "spectral_coherence": 0.0682213891879232,
+        "relative_complex_spectral_error": 1.0617993957020238,
+        "note": "Hann window; 250–500 m spatial wavelengths; energy alone is not recovery accuracy"
+      },
+      "pressure_by_time": {
+        "0_3_s": 0.3197991107569604,
+        "3_5_s": 0.915875101442525,
+        "5_6_s": 0.5971539063238828
+      }
+    },
+    "dip_ws_duot": {
+      "full": {
+        "rmse_m_s": 553.4392480701144,
+        "relative_l2": 0.1849650449513852,
+        "ssim": 0.38158955607930817,
+        "snr_db": 14.658206752921846,
+        "shallow_rmse_m_s": 163.85700715250232,
+        "middle_rmse_m_s": 589.1384112696428,
+        "deep_rmse_m_s": 741.9843227030984
+      },
+      "center": {
+        "rmse_m_s": 461.2354041180082,
+        "relative_l2": 0.15369258992805354,
+        "ssim": 0.35815849765038593,
+        "snr_db": 16.266941417856103,
+        "shallow_rmse_m_s": 181.17460538002635,
+        "middle_rmse_m_s": 506.8195355596605,
+        "deep_rmse_m_s": 593.3989315660542
+      },
+      "updates": 4,
+      "wall_seconds": 75.60970576386899,
+      "source": "dip_ws_duot",
+      "pressure_relative_rms": 0.3819579542381627,
+      "deep_high_wavenumber": {
+        "radial_band_cycles_per_km": [
+          2.0,
+          4.0
+        ],
+        "energy_ratio": 0.05652900711958039,
+        "spectral_coherence": 0.1275602948710174,
+        "relative_complex_spectral_error": 1.0132896258154305,
+        "note": "Hann window; 250–500 m spatial wavelengths; energy alone is not recovery accuracy"
+      },
+      "pressure_by_time": {
+        "0_3_s": 0.35756371725790564,
+        "3_5_s": 1.1159111671416482,
+        "5_6_s": 0.6193065259497657
+      }
+    }
+  },
+  "references": {
+    "True 20m": {
+      "full": {
+        "rmse_m_s": 0.0,
+        "relative_l2": 0.0,
+        "ssim": 1.0,
+        "snr_db": null,
+        "shallow_rmse_m_s": 0.0,
+        "middle_rmse_m_s": 0.0,
+        "deep_rmse_m_s": 0.0
+      },
+      "center": {
+        "rmse_m_s": 0.0,
+        "relative_l2": 0.0,
+        "ssim": 1.0,
+        "snr_db": null,
+        "shallow_rmse_m_s": 0.0,
+        "middle_rmse_m_s": 0.0,
+        "deep_rmse_m_s": 0.0
+      },
+      "deep_high_wavenumber": {
+        "radial_band_cycles_per_km": [
+          2.0,
+          4.0
+        ],
+        "energy_ratio": 1.0,
+        "spectral_coherence": 0.9999999999999998,
+        "relative_complex_spectral_error": 0.0,
+        "note": "Hann window; 250–500 m spatial wavelengths; energy alone is not recovery accuracy"
+      }
+    },
+    "40m Stage1 WS interpolated": {
+      "full": {
+        "rmse_m_s": 553.8800497012895,
+        "relative_l2": 0.18511236535522219,
+        "ssim": 0.37982968833032066,
+        "snr_db": 14.651291395209547,
+        "shallow_rmse_m_s": 167.49393275151775,
+        "middle_rmse_m_s": 591.9077410945952,
+        "deep_rmse_m_s": 739.9425077220551
+      },
+      "center": {
+        "rmse_m_s": 460.4926974513853,
+        "relative_l2": 0.15344510564967648,
+        "ssim": 0.356185787869422,
+        "snr_db": 16.28093918905334,
+        "shallow_rmse_m_s": 186.3593200168935,
+        "middle_rmse_m_s": 513.0542460620246,
+        "deep_rmse_m_s": 584.5960932333587
+      },
+      "deep_high_wavenumber": {
+        "radial_band_cycles_per_km": [
+          2.0,
+          4.0
+        ],
+        "energy_ratio": 0.049659823392725906,
+        "spectral_coherence": 0.07692522589367616,
+        "relative_complex_spectral_error": 1.0077507348782793,
+        "note": "Hann window; 250–500 m spatial wavelengths; energy alone is not recovery accuracy"
+      }
+    },
+    "40m Stage2 interpolated": {
+      "full": {
+        "rmse_m_s": 510.4848512854679,
+        "relative_l2": 0.17060924716538278,
+        "ssim": 0.46731737561449727,
+        "snr_db": 15.359948668051988,
+        "shallow_rmse_m_s": 105.40150974929965,
+        "middle_rmse_m_s": 492.4353033276101,
+        "deep_rmse_m_s": 730.1863118805652
+      },
+      "center": {
+        "rmse_m_s": 349.07562635128085,
+        "relative_l2": 0.11631877478546568,
+        "ssim": 0.49085925172759054,
+        "snr_db": 18.687003619850987,
+        "shallow_rmse_m_s": 115.58367626415432,
+        "middle_rmse_m_s": 335.30134615663536,
+        "deep_rmse_m_s": 491.8787288735959
+      },
+      "deep_high_wavenumber": {
+        "radial_band_cycles_per_km": [
+          2.0,
+          4.0
+        ],
+        "energy_ratio": 0.7863846225037612,
+        "spectral_coherence": 0.7141923066708916,
+        "relative_complex_spectral_error": 0.7218398100358827,
+        "note": "Hann window; 250–500 m spatial wavelengths; energy alone is not recovery accuracy"
+      }
+    }
+  }
+}

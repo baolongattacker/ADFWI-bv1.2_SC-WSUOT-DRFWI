@@ -1,0 +1,83 @@
+{
+  "gates": {
+    "mode_a_complete": true,
+    "histories_complete": true,
+    "histories_finite_and_bounded": true,
+    "recipes_consistent": true,
+    "finite_difference_under_one_percent": true,
+    "deep_tv_ratio_in_range": true,
+    "replay_under_1e_4": true,
+    "bound_ppw_at_least_six": true,
+    "pml_convergence": true,
+    "original_files_unchanged": true,
+    "ddp_consistent": true
+  },
+  "history_checks": {
+    "dip_l2/band_3": {
+      "expected": 1,
+      "completed": 1,
+      "finite": true,
+      "in_bounds": true
+    },
+    "dip_l2/band_5": {
+      "expected": 1,
+      "completed": 1,
+      "finite": true,
+      "in_bounds": true
+    },
+    "dip_l2/band_8": {
+      "expected": 1,
+      "completed": 1,
+      "finite": true,
+      "in_bounds": true
+    },
+    "dip_l2/band_11": {
+      "expected": 1,
+      "completed": 1,
+      "finite": true,
+      "in_bounds": true
+    },
+    "dip_ws_duot/band_3": {
+      "expected": 1,
+      "completed": 1,
+      "finite": true,
+      "in_bounds": true
+    },
+    "dip_ws_duot/band_5": {
+      "expected": 1,
+      "completed": 1,
+      "finite": true,
+      "in_bounds": true
+    },
+    "dip_ws_duot/band_8": {
+      "expected": 1,
+      "completed": 1,
+      "finite": true,
+      "in_bounds": true
+    },
+    "dip_ws_duot/band_11": {
+      "expected": 1,
+      "completed": 1,
+      "finite": true,
+      "in_bounds": true
+    }
+  },
+  "recipe_checks": {
+    "dip_l2": {
+      "data_matches": true,
+      "config_matches": true,
+      "driver_matches": true,
+      "qc_matches": true
+    },
+    "dip_ws_duot": {
+      "data_matches": true,
+      "config_matches": true,
+      "driver_matches": true,
+      "qc_matches": true
+    }
+  },
+  "frozen_manifest_checked": true,
+  "frozen_changes": [],
+  "data_sha256": "794680fd10a9c2296d7a9ea9e11b4c63a1a740910d8846ccefce5906e23c017b",
+  "driver_sha256": "0dff81d7edaead1d88dad027fbd39d78b0321e1debc6e7aa1a25abba7c6d4f0d"
+}

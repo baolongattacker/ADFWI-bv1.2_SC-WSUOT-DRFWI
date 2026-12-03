@@ -1,0 +1,9 @@
+# 元数据入库时转换服务器路径，本地运行原文及指纹保持原样。
+# 新克隆仓库先执行 python examples/DR-FWI/filter_research_metadata.py --install
+examples/DR-FWI/data/sc_wsuot_*/**/*.json filter=research-metadata
+examples/DR-FWI/data/sc_wsuot_*/**/*.yaml filter=research-metadata
+examples/DR-FWI/data/sc_wsuot_*/**/*.yml filter=research-metadata
+examples/DR-FWI/data/sc_wsuot_*/**/*.toml filter=research-metadata
+examples/DR-FWI/data/sc_wsuot_*/**/*.md filter=research-metadata
+examples/DR-FWI/data/sc_wsuot_*/**/*.csv filter=research-metadata
+examples/DR-FWI/data/sc_wsuot_*/**/*.tsv filter=research-metadata

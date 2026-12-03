@@ -1,0 +1,74 @@
+{
+  "full": {
+    "full_depth_rmse_m_s": 553.2749910802397,
+    "anomaly_contrast_m_s": 64.795166015625,
+    "interface_jump_m_s": {
+      "175": 22.5421142578125,
+      "425": 41.439208984375,
+      "650": -14.776611328125
+    },
+    "basement_ridge_depth_m": 587.5,
+    "basement_ridge_positive_jump_m_s": 11.673828125,
+    "basement_ridge_amp_m_s": 30.19921875,
+    "rmse_50_425_m_s": 370.1827369918483,
+    "mean_bias_50_425_m_s": -335.6982421875,
+    "rmse_425_500_m_s": 657.6514238501398,
+    "mean_bias_425_500_m_s": -628.842529296875,
+    "rmse_500_650_m_s": 581.434145044315,
+    "mean_bias_500_650_m_s": -546.7695922851562,
+    "rmse_425_650_m_s": 607.9026033115675,
+    "mean_bias_425_650_m_s": -574.1272583007812,
+    "rmse_650_750_m_s": 836.1670992151303,
+    "mean_bias_650_750_m_s": -814.5284423828125,
+    "rmse_650_800_m_s": 821.6100695671271,
+    "mean_bias_650_800_m_s": -799.7582397460938
+  },
+  "center": {
+    "full_depth_rmse_m_s": 443.5068658796752,
+    "anomaly_contrast_m_s": 9.940185546875,
+    "interface_jump_m_s": {
+      "175": 29.025390625,
+      "425": 41.91357421875,
+      "650": 6.1474609375
+    },
+    "basement_ridge_depth_m": 587.5,
+    "basement_ridge_positive_jump_m_s": 19.77001953125,
+    "basement_ridge_amp_m_s": 79.18896484375,
+    "rmse_50_425_m_s": 319.9871261778718,
+    "mean_bias_50_425_m_s": -295.0160827636719,
+    "rmse_425_500_m_s": 500.00980063638843,
+    "mean_bias_425_500_m_s": -498.2940368652344,
+    "rmse_500_650_m_s": 402.3546126909835,
+    "mean_bias_500_650_m_s": -394.3292541503906,
+    "rmse_425_650_m_s": 437.3359766586263,
+    "mean_bias_425_650_m_s": -428.9841613769531,
+    "rmse_650_750_m_s": 650.658859396752,
+    "mean_bias_650_750_m_s": -646.138916015625,
+    "rmse_650_800_m_s": 639.129086265873,
+    "mean_bias_650_800_m_s": -632.7548217773438
+  },
+  "pressure_relative_rms": 1.2647873997728558,
+  "arrivals": {
+    "half_cycle_ms": 45.85074626865672,
+    "critical_offset_m": 1688.1444300450387,
+    "crossover_offset_m": 2804.701747561433,
+    "stage1": {
+      "traces": 2730,
+      "matched_traces": 2730,
+      "unresolved_fraction": 0.9183150183150183,
+      "median_lag_ms": 79.5,
+      "median_abs_lag_ms": 79.5
+    },
+    "basement_first_arrival": {
+      "traces": 60,
+      "matched_traces": 60,
+      "unresolved_fraction": 1.0,
+      "median_lag_ms": 281.25,
+      "median_abs_lag_ms": 281.25
+    }
+  },
+  "updates": 100,
+  "wall_seconds": 1346.8064123061486,
+  "native_loss_increases": 0,
+  "device": "cuda:0"
+}

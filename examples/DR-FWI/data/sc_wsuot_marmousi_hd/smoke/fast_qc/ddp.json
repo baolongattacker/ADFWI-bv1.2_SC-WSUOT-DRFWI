@@ -1,0 +1,7 @@
+{
+  "data_sha256": "794680fd10a9c2296d7a9ea9e11b4c63a1a740910d8846ccefce5906e23c017b",
+  "raw_gradient_relative_l2": 2.716474796216062e-07,
+  "illumination_relative_l2": 3.06653191728401e-07,
+  "adam_update_relative_l2": 9.707445315143559e-06,
+  "passed": true
+}

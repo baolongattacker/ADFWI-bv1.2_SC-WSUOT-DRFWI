@@ -1,0 +1,38 @@
+[
+  {
+    "update": 25,
+    "filter_high_hz": 28,
+    "data_loss": 106.55816650390625,
+    "tv_loss": 2.3684122562408447,
+    "grad_ratio_deep_to_shallow": 0.006828884793007091,
+    "tv_to_data_grad_ratio_deep": 0.5836451820761929,
+    "deep_data_tv_cosine": -0.4416943680470677
+  },
+  {
+    "update": 50,
+    "filter_high_hz": 28,
+    "data_loss": 32.738372802734375,
+    "tv_loss": 2.5673041343688965,
+    "grad_ratio_deep_to_shallow": 0.027375546387514754,
+    "tv_to_data_grad_ratio_deep": 0.6012839618613207,
+    "deep_data_tv_cosine": -0.5314170195382986
+  },
+  {
+    "update": 75,
+    "filter_high_hz": 28,
+    "data_loss": 16.136886596679688,
+    "tv_loss": 2.538428544998169,
+    "grad_ratio_deep_to_shallow": 0.02068436204413531,
+    "tv_to_data_grad_ratio_deep": 0.686959786304812,
+    "deep_data_tv_cosine": -0.7113438525014529
+  },
+  {
+    "update": 100,
+    "filter_high_hz": 28,
+    "data_loss": 11.400579452514648,
+    "tv_loss": 2.477156400680542,
+    "grad_ratio_deep_to_shallow": 0.0537565396657867,
+    "tv_to_data_grad_ratio_deep": 0.7998483151614239,
+    "deep_data_tv_cosine": -0.8324934433304075
+  }
+]

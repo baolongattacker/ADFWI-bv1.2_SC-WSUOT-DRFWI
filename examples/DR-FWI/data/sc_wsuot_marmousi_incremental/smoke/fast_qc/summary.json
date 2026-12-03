@@ -1,0 +1,67 @@
+{
+  "inputs": {
+    "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/smoke/data.npz": "3b4fef319a72afb47ea60b1ff59e61c6d635780830cc1434e87531aa71d63c64",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/smoke/config.json": "f700da00b1fc77b257793aa633a50c2eba8b6b706395b4d6f2e5a2f75c9cef96",
+    "examples/DR-FWI/run_sc_wsuot_marmousi_incremental.py": "0cd5f9af41732d96095d22061793fff6a5c8d75f394f837e587e3604769ba212"
+  },
+  "finite_difference": {
+    "l2": {
+      "autodiff": 0.5354189560110029,
+      "finite_difference": 0.5353851318359375,
+      "relative_error": 6.317328642483035e-05,
+      "step_m_s": 1.0
+    },
+    "smooth_tv": {
+      "autodiff": 0.06399517647721932,
+      "finite_difference": 0.06399431698768865,
+      "relative_error": 1.3430536143263666e-05,
+      "step_m_s": 1.0
+    },
+    "scaled_grid": {
+      "autodiff": 0.5756164630782319,
+      "finite_difference": 0.5755767822265625,
+      "relative_error": 6.893626957294835e-05,
+      "step_m_s": 1.0
+    }
+  },
+  "tv_weights": {
+    "8": {
+      "final_weight": 0.08174700226554996,
+      "unit_deep_ratio": 0.15291080594484116,
+      "cap": 1.5
+    },
+    "11": {
+      "final_weight": 0.16525831753991152,
+      "unit_deep_ratio": 0.07563915805315595,
+      "cap": 1.5
+    }
+  },
+  "gradient_ratios": {
+    "dip_l2_8": {
+      "shallow": 9.775391494188802e-05,
+      "middle": 0.0032569726896160066,
+      "deep": 0.005428742287556732,
+      "bottom500": 0.0042776352553600535
+    },
+    "dip_ws_duot_8": {
+      "shallow": 0.000484524605849077,
+      "middle": 0.004998633173534479,
+      "deep": 0.0125,
+      "bottom500": 0.00993302847789652
+    },
+    "dip_l2_11": {
+      "shallow": 0.00011062557944566668,
+      "middle": 0.003521807739155531,
+      "deep": 0.00524845014672844,
+      "bottom500": 0.004487836724738657
+    },
+    "dip_ws_duot_11": {
+      "shallow": 0.0003737901356467636,
+      "middle": 0.005791925295819062,
+      "deep": 0.0125,
+      "bottom500": 0.011199594258667287
+    }
+  },
+  "calibration_reference": "40m WS Stage2 interpolated; shared by both sources",
+  "ratio_definition": "raw physical Vp RMS TV/data gradient before illumination preconditioning"
+}

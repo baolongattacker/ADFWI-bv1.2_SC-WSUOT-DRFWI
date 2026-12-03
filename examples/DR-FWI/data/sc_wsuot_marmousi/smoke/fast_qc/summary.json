@@ -1,0 +1,44 @@
+{
+  "data_sha256": "cdb95d6d88e2e9c7e87c985bc81f24defccf3a813a3bebe554daa6d9b1dd1bed",
+  "late_gain": {
+    "formula": "1 + 3*(t/t_end)**1.5",
+    "maximum": 4.0
+  },
+  "finite_difference": {
+    "l2": {
+      "autodiff": 0.008223645128009213,
+      "finite_difference": 0.00823974609375,
+      "relative_error": 0.0019578867388074196
+    },
+    "smooth_tv": {
+      "autodiff": 0.012775323044492706,
+      "finite_difference": 0.01277530946815375,
+      "relative_error": 1.0627002470732511e-06
+    },
+    "scaled_grid": {
+      "autodiff": 0.018399371693094524,
+      "finite_difference": 0.018402099609375,
+      "relative_error": 0.0001482613822894778
+    }
+  },
+  "initial_arrivals": {
+    "half_cycle_ms": 183.40298507462688,
+    "traces": 130,
+    "matched_traces": 128,
+    "beyond_half_cycle_traces": 53,
+    "beyond_half_cycle_fraction_matched": 0.4140625,
+    "unresolved_fraction": 0.4230769230769231,
+    "median_lag_ms": 94.5,
+    "median_abs_lag_ms": 112.5
+  },
+  "cnn_calibration": {
+    "lr": 0.0001,
+    "trials": [
+      {
+        "lr": 0.0001,
+        "interior_rms_m_s": 8.045145093878606
+      }
+    ],
+    "loss": "WS-dUOT"
+  }
+}

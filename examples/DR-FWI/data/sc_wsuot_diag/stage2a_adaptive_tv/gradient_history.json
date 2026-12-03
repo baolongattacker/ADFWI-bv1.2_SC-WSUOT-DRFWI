@@ -1,0 +1,82 @@
+[
+  {
+    "update": 25,
+    "filter_high_hz": 12,
+    "data_loss": 17.670991897583008,
+    "tv_loss": 0.25178757309913635,
+    "band_tv_scale": 0.17829230438139868,
+    "grad_ratio_deep_to_shallow": 0.02584021254890535,
+    "tv_to_data_grad_ratio_deep": 0.1863941148664725,
+    "deep_data_tv_cosine": 0.0749318953103994
+  },
+  {
+    "update": 40,
+    "filter_high_hz": 12,
+    "data_loss": 11.39148998260498,
+    "tv_loss": 0.2654057443141937,
+    "band_tv_scale": 0.17829230438139868,
+    "grad_ratio_deep_to_shallow": 0.03591615814016363,
+    "tv_to_data_grad_ratio_deep": 0.17667466401311854,
+    "deep_data_tv_cosine": -0.11673851831491996
+  },
+  {
+    "update": 50,
+    "filter_high_hz": 18,
+    "data_loss": 19.33765411376953,
+    "tv_loss": 0.6268345713615417,
+    "band_tv_scale": 0.4219214193354602,
+    "grad_ratio_deep_to_shallow": 0.008879023811394765,
+    "tv_to_data_grad_ratio_deep": 0.1257555182052414,
+    "deep_data_tv_cosine": 0.12691364527573987
+  },
+  {
+    "update": 75,
+    "filter_high_hz": 18,
+    "data_loss": 10.714363098144531,
+    "tv_loss": 0.6310962438583374,
+    "band_tv_scale": 0.4219214193354602,
+    "grad_ratio_deep_to_shallow": 0.03821470104922012,
+    "tv_to_data_grad_ratio_deep": 0.21130962560866653,
+    "deep_data_tv_cosine": -0.21747191332533963
+  },
+  {
+    "update": 90,
+    "filter_high_hz": 18,
+    "data_loss": 9.013750076293945,
+    "tv_loss": 0.6329132914543152,
+    "band_tv_scale": 0.4219214193354602,
+    "grad_ratio_deep_to_shallow": 0.01915737927583068,
+    "tv_to_data_grad_ratio_deep": 0.324090580679457,
+    "deep_data_tv_cosine": -0.16632499687630312
+  },
+  {
+    "update": 100,
+    "filter_high_hz": 28,
+    "data_loss": 23.559091567993164,
+    "tv_loss": 1.5390933752059937,
+    "band_tv_scale": 1.0,
+    "grad_ratio_deep_to_shallow": 0.014676535403591,
+    "tv_to_data_grad_ratio_deep": 0.11725799809292563,
+    "deep_data_tv_cosine": 0.0815111245502592
+  },
+  {
+    "update": 125,
+    "filter_high_hz": 28,
+    "data_loss": 15.595365524291992,
+    "tv_loss": 1.5183175802230835,
+    "band_tv_scale": 1.0,
+    "grad_ratio_deep_to_shallow": 0.030712070897166287,
+    "tv_to_data_grad_ratio_deep": 0.3356089152775699,
+    "deep_data_tv_cosine": -0.26274019811483607
+  },
+  {
+    "update": 150,
+    "filter_high_hz": 28,
+    "data_loss": 13.465806007385254,
+    "tv_loss": 1.5085712671279907,
+    "band_tv_scale": 1.0,
+    "grad_ratio_deep_to_shallow": 0.06552290077334731,
+    "tv_to_data_grad_ratio_deep": 0.4016721437633922,
+    "deep_data_tv_cosine": -0.4885429379821231
+  }
+]

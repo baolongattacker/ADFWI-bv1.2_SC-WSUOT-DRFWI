@@ -1,0 +1,76 @@
+{
+  "inputs": {
+    "examples/DR-FWI/data/sc_wsuot_marmousi_hd/data.npz": "adbdeec129b92aab9c26eaf9c6a27e42bad78b55561ac6c24610b69129d4483b",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_hd/config.json": "a5671b48ab4abb01317fd6ccb2d48ecf498203b0534611e2811baa7f8f6c608f",
+    "examples/DR-FWI/run_sc_wsuot_marmousi_incremental.py": "0cd5f9af41732d96095d22061793fff6a5c8d75f394f837e587e3604769ba212"
+  },
+  "selected": {
+    "nabc": 160,
+    "pml_power": 4,
+    "pml_reflection": 1e-06
+  },
+  "candidates": [
+    {
+      "nabc": 80,
+      "pml_power": 4,
+      "pml_reflection": 1e-06,
+      "errors": {
+        "truth_8": 0.04122995053869196,
+        "truth_11": 0.027889658941891722,
+        "coarse_stage2_ws_8": 0.04191263276545755,
+        "coarse_stage2_ws_11": 0.028364799463253248,
+        "upper_8": 0.07662250757729454,
+        "upper_11": 0.0595230265591355
+      },
+      "tail_ratios": {
+        "8": 0.0012455776121896077,
+        "11": 0.000785065872703939
+      },
+      "passed": false
+    },
+    {
+      "nabc": 120,
+      "pml_power": 4,
+      "pml_reflection": 1e-06,
+      "errors": {
+        "truth_8": 0.007029755456657628,
+        "truth_11": 0.004485860185399077,
+        "coarse_stage2_ws_8": 0.007064171456054663,
+        "coarse_stage2_ws_11": 0.004490909398973668,
+        "upper_8": 0.02192076607676737,
+        "upper_11": 0.014500935408651546
+      },
+      "tail_ratios": {
+        "8": 0.0014835548671388863,
+        "11": 0.0008502245829809494
+      },
+      "passed": false
+    },
+    {
+      "nabc": 160,
+      "pml_power": 4,
+      "pml_reflection": 1e-06,
+      "errors": {
+        "truth_8": 0.0033745582042569687,
+        "truth_11": 0.002430554848948015,
+        "coarse_stage2_ws_8": 0.00336576108503839,
+        "coarse_stage2_ws_11": 0.002395455104872883,
+        "upper_8": 0.007484969094346023,
+        "upper_11": 0.005094195100810387
+      },
+      "tail_ratios": {
+        "8": 0.0015105860804340997,
+        "11": 0.0008929708106099433
+      },
+      "passed": true
+    }
+  ],
+  "reference_cells": 320,
+  "test_shot_indices": [
+    0,
+    20,
+    39
+  ],
+  "passed": true,
+  "scope": "three diagnostic models, not all possible velocities"
+}

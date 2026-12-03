@@ -1,0 +1,16 @@
+{
+  "schedule": [
+    [
+      28,
+      100
+    ]
+  ],
+  "tv_scale": 1.0,
+  "optimizer": "fresh Adam per band",
+  "lr": 8.0,
+  "eta_min": 1.5,
+  "frozen_shallow": false,
+  "native_illumination": true,
+  "data_sha256": "aac3579bc858e35e73e117e6bd1627ce02c26670ecb384354b9508f7b001c8cf",
+  "input_stage1_vp_sha256": "13e31aba28080293ed0fc0206030038fccf74b8e4f00fc2c083f9be4b9b0eeb7"
+}

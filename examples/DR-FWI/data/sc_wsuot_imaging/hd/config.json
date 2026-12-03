@@ -1,0 +1,49 @@
+{
+  "nt": 1067,
+  "dt_s": 0.0015,
+  "dx_m": 12.5,
+  "dz_m": 12.5,
+  "nabc": 40,
+  "source_f0_hz": 15.0,
+  "source_delay_s": 0.2,
+  "minimum_stage1_offset_m": 600.0,
+  "low_band_hz": [
+    6.0,
+    12.0
+  ],
+  "full_band_hz": [
+    6.0,
+    28.0
+  ],
+  "interface_depths_m": [
+    175.0,
+    425.0,
+    650.0
+  ],
+  "spectra": {
+    "low": {
+      "source_peak_hz": 10.904947916666666,
+      "source_f99_hz": 14.322916666666666,
+      "replay_relative_error": 3.15338211662393e-07,
+      "true_min_points_per_wavelength_f99": 10.891636363636366,
+      "bound_min_points_per_wavelength_f99": 7.2610909090909095
+    },
+    "full": {
+      "source_peak_hz": 14.973958333333332,
+      "source_f99_hz": 27.018229166666664,
+      "replay_relative_error": 2.9502955218335027e-07,
+      "true_min_points_per_wavelength_f99": 5.773879518072289,
+      "bound_min_points_per_wavelength_f99": 3.849253012048193
+    }
+  },
+  "gain": 27250.460526077553,
+  "stability_qc": {
+    "cfl_axial": 0.396,
+    "uniform_vp_m_s": 3300.0,
+    "early_rms": 0.5816891539590145,
+    "late_rms": 0.00013821391383114532
+  },
+  "shots": 16,
+  "receivers": 64,
+  "data_sha256": "aac3579bc858e35e73e117e6bd1627ce02c26670ecb384354b9508f7b001c8cf"
+}

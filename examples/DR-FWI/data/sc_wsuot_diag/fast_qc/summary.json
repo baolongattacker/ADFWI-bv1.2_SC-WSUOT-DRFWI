@@ -1,0 +1,53 @@
+{
+  "basement": {
+    "basement_amp_ratio_pct": 2.0539332734876927,
+    "basement_energy_ratio_pct": 0.042186418919398685,
+    "peak_s": 0.7635000000000001,
+    "energy_5_95_time_s": [
+      0.732,
+      1.0050000000000001
+    ],
+    "tail_5pct_energy_frac": 5.802774152166322e-06,
+    "energy_outside_record_fraction": 6.750031800441149e-06,
+    "record_last_sample_s": 1.599,
+    "max_offset_m": 1550.0,
+    "layered_specular_arrival_plus_source_delay_s": [
+      0.7131002002923186,
+      1.0046636025023248
+    ],
+    "deepest_layer_head_wave_critical_offset_m": 1688.1444300450387,
+    "stage1_vertical_delay_estimate_ms": 25.903925019885023,
+    "stage1_425_650_vertical_delay_estimate_ms": 22.8308129630148
+  },
+  "gradient": {
+    "data_loss": 254.17794799804688,
+    "tv_loss": 1.8371542692184448,
+    "grad_ratio_deep_to_shallow": 0.019551333312947314,
+    "tv_to_data_grad_ratio_deep": 0.19355371418581985,
+    "deep_data_tv_cosine": -0.14945812864037478
+  },
+  "finite_difference": {
+    "l2": {
+      "finite_difference": 0.0113983154296875,
+      "autodiff": 0.011406045657703484,
+      "relative_error": 0.0006777307620860586,
+      "passed": true
+    },
+    "tv": {
+      "finite_difference": 0.001461435801187072,
+      "autodiff": 0.00146144957149387,
+      "relative_error": 9.42236192520093e-06,
+      "passed": true
+    }
+  },
+  "grid_qc": {
+    "0.25-0.6": {
+      "median_abs_lag_ms": 0.0,
+      "amplitude_ratio_n1_n0": 1.0460748086025577
+    },
+    "0.7-1.3": {
+      "median_abs_lag_ms": 3.0,
+      "amplitude_ratio_n1_n0": 0.9972294250755863
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "model_rmse_m_s": 780.6600086399269,
+  "background_rmse_m_s": 792.0133728871403,
+  "stripe_rms_m_s": 9.452867083367185,
+  "footprint_rms_m_s": 21.014879877303034,
+  "anomaly_contrast_m_s": -15.2681884765625,
+  "stripe_reference_m_s": 2580.115478515625,
+  "median_abs_lag_ms": 88.0,
+  "cycle_skipped_fraction": 0.611764705882353,
+  "unresolved_fraction": 0.6588235294117647,
+  "pressure_normalized_rmse": 0.9851184615949868,
+  "iterations": 100,
+  "wall_seconds": 372.5918408771977,
+  "last_native_loss": 77.55631256103516,
+  "initial_learning_rate": 10.0,
+  "device": "cuda:1"
+}

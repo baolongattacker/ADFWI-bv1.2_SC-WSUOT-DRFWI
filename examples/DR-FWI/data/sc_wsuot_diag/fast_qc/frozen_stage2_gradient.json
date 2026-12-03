@@ -1,0 +1,7 @@
+{
+  "data_loss": 10.25886058807373,
+  "tv_loss": 2.7373924255371094,
+  "grad_ratio_deep_to_shallow": 0.2633833931981761,
+  "tv_to_data_grad_ratio_deep": 0.7437985844986972,
+  "deep_data_tv_cosine": -0.8768151226083492
+}
