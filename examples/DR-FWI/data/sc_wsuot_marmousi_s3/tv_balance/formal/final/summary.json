@@ -1,0 +1,22 @@
+{
+  "data_value": 552.40673828125,
+  "tv_value": 32.7791748046875,
+  "decomposition_relative_error": 1.845485877161626e-08,
+  "chain_relative_error": 0.0,
+  "snapshot": "final",
+  "band_hz": 11,
+  "smoke": false,
+  "parameterization": "ScaledGrid; no DIP parameters in fine Stage2",
+  "objective_before": 585.1859130859375,
+  "objective_after": 582.9041137695312,
+  "raw_gradient_dot_actual_update": -2.3094694686306427,
+  "adam_counterfactual_nonadditivity": 0.9048206961189097,
+  "illumination_multiplier_range": [
+    1.0000000002400888,
+    37.11789045516733
+  ],
+  "seconds": 140.18768468638882,
+  "peak_allocated_bytes": 22857973760,
+  "explanation": "Adam component probes share the same moments; component updates are not additive.",
+  "historical_outputs_unchanged": true
+}

@@ -78,6 +78,11 @@ class GradProcessor():
                  norm_grad=True,
                  forw_illumination=True,
                  marine_or_land="land",
+                 bounded_illumination=False,
+                 illumination_power=0.5,
+                 illumination_floor=0.05,
+                 illumination_max_gain=5.0,
+                 illumination_span=None,
                  ):
         self.grad_mute      = grad_mute
         self.grad_smooth    = grad_smooth   
@@ -85,6 +90,15 @@ class GradProcessor():
         self.marine_or_land = marine_or_land
         self.norm_grad      = norm_grad
         self.forw_illumination = forw_illumination
+        # 可选S3照明补偿：默认关闭，保留历史逆平方补偿的完整数值路径。
+        self.bounded_illumination = bounded_illumination
+        self.illumination_power = illumination_power
+        self.illumination_floor = illumination_floor
+        self.illumination_max_gain = illumination_max_gain
+        self.illumination_span = illumination_span
+        if bounded_illumination:
+            if illumination_power < 0 or not 0 < illumination_floor <= 1 or illumination_max_gain < 1:
+                raise ValueError("Invalid bounded illumination parameters")
 
     def forward(self,nx,nz,vmax,grad,forw=None):
         # tapper mask
@@ -113,12 +127,24 @@ class GradProcessor():
             else:                     # in case the grid number is less than 40
                 span = int(min(nz, nx)/2)
             
-            forw = smooth2d(forw, span)
-            epsilon = 0.0001
-            precond = forw
-            precond = precond / np.max(precond+1e-5)
-            precond[precond < epsilon] = epsilon
-            grad = grad / np.power(precond, 2)
+            if self.bounded_illumination:
+                # 输入源波场能量与物理Vp梯度；输出乘有界无量纲倍率的梯度。
+                # 此分支替代经验逆平方补偿；S3调用方同时去掉经验深度参数倍率。
+                if self.illumination_span is not None:
+                    span = self.illumination_span
+                illumination = smooth2d(forw, span)
+                normalized = illumination / np.max(illumination + 1e-5)
+                stabilized = np.maximum(normalized, self.illumination_floor)
+                compensation = np.minimum(self.illumination_max_gain,
+                                          np.power(stabilized, -self.illumination_power))
+                grad = grad * compensation
+            else:
+                forw = smooth2d(forw, span)
+                epsilon = 0.0001
+                precond = forw
+                precond = precond / np.max(precond+1e-5)
+                precond[precond < epsilon] = epsilon
+                grad = grad / np.power(precond, 2)
         
         # smooth the gradient
         if self.grad_smooth > 0:

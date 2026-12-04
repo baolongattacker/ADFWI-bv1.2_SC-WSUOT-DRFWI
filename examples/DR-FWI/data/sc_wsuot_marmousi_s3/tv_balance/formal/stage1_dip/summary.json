@@ -1,0 +1,35 @@
+{
+  "gradient_chain": [
+    {
+      "parameter": "DIP_model_vp.backbone.FNN_in.0.weight",
+      "norm": 1.2202669382095337,
+      "relative_error": 1.369208714684642e-06
+    },
+    {
+      "parameter": "DIP_model_vp.backbone.CNN_Blocks.0.1.weight",
+      "norm": 3.1872246265411377,
+      "relative_error": 2.0163127636129464e-06
+    },
+    {
+      "parameter": "DIP_model_vp.backbone.CNN_Blocks.1.1.weight",
+      "norm": 2.9996232986450195,
+      "relative_error": 0.0
+    },
+    {
+      "parameter": "DIP_model_vp.backbone.CNN_out.0.weight",
+      "norm": 3.9106717109680176,
+      "relative_error": 0.0
+    }
+  ],
+  "passed": true,
+  "data_loss": 2.9002280235290527,
+  "tv_gradient": "not applicable: original Stage1 has no TV",
+  "data_loss_after_probe": 2.885183811187744,
+  "parameter_gradient_dot_update": -0.015093900408828631,
+  "physical_gradient_dot_velocity_update": -0.015106862188405047,
+  "scope": "Frozen 40m Stage1 WS-dUOT DIP only; fine Stage2 remains ScaledGrid",
+  "actual_delta_v_rms_m_s": 1.015081332012924,
+  "smoke": false,
+  "source_sha256": "36d46a465ee9a4f1496f0f43ac643feaf8c3c22713efd7a195153a454de34614",
+  "seed": 1234
+}

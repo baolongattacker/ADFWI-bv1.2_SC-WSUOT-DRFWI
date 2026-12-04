@@ -1,0 +1,17 @@
+{
+  "data": {
+    "autodiff": 0.4869710037622855,
+    "finite_difference": 0.4857749938964844,
+    "relative_error": 0.002456018647026019
+  },
+  "adaptive_tv": {
+    "autodiff": 0.016706093244185753,
+    "finite_difference": 0.016705751419067383,
+    "relative_error": 2.046110442304354e-05
+  },
+  "total": {
+    "autodiff": 0.48562860629207294,
+    "finite_difference": 0.4844374656677246,
+    "relative_error": 0.0024527810118993264
+  }
+}

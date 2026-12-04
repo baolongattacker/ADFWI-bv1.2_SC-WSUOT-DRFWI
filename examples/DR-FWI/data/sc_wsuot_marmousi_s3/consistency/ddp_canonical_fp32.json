@@ -1,0 +1,27 @@
+{
+  "raw_gradient_relative_error": 5.619771296028714e-09,
+  "illumination_relative_error": 0.0,
+  "policies": {
+    "current": {
+      "update_relative_error": 0.0,
+      "rms_difference_m_s": 0.0,
+      "max_difference_m_s": 0.0
+    },
+    "bounded": {
+      "update_relative_error": 2.9159840265395604e-07,
+      "rms_difference_m_s": 1.5726610648572268e-06,
+      "max_difference_m_s": 0.0003662109375
+    },
+    "adaptive_current": {
+      "update_relative_error": 0.0,
+      "rms_difference_m_s": 0.0,
+      "max_difference_m_s": 0.0
+    },
+    "adaptive_bounded": {
+      "update_relative_error": 0.0,
+      "rms_difference_m_s": 0.0,
+      "max_difference_m_s": 0.0
+    }
+  },
+  "passed": true
+}

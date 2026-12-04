@@ -1,0 +1,22 @@
+[
+  {
+    "update": 1,
+    "center_rmse_m_s": 307.0845097227706,
+    "bottom500_center_rmse_m_s": 587.9535275043705,
+    "bottom500_center_bias_m_s": -232.1140899658203,
+    "actual_update_rms_m_s": 12.7171211790209,
+    "raw_gradient_dot_actual_update": -43.43697920757831,
+    "learning_rate": 5.473193035358022,
+    "processed_decomposition_relative_error": 2.5398826305476694e-08
+  },
+  {
+    "update": 2,
+    "center_rmse_m_s": 307.0634519886763,
+    "bottom500_center_rmse_m_s": 588.0888403122439,
+    "bottom500_center_bias_m_s": -228.14846801757812,
+    "actual_update_rms_m_s": 8.53894661068145,
+    "raw_gradient_dot_actual_update": -73.28264991594206,
+    "learning_rate": 5.401915601295636,
+    "processed_decomposition_relative_error": 2.460306698977398e-08
+  }
+]

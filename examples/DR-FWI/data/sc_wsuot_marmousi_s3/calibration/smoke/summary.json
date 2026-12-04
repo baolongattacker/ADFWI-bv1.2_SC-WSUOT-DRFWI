@@ -1,0 +1,61 @@
+{
+  "smoke": true,
+  "band_hz": 11,
+  "coefficient": 1.5,
+  "global_calibration_unchanged": true,
+  "target_local_ratio": 0.0125,
+  "cell_weights_bounds": [
+    0.05,
+    1.0
+  ],
+  "smoothing_sigma_m": [
+    200.0,
+    400.0
+  ],
+  "iterations": [
+    {
+      "iteration": 1,
+      "weight_range": [
+        0.052462488412857056,
+        0.9999393820762634
+      ],
+      "actual_deep_ratios": {
+        "shallow": 0.008618011442806352,
+        "middle": 0.014580096797237015,
+        "deep": 0.013945464652685586,
+        "bottom500": 0.012362863817427154
+      }
+    },
+    {
+      "iteration": 2,
+      "weight_range": [
+        0.05000000074505806,
+        0.9978665113449097
+      ],
+      "actual_deep_ratios": {
+        "shallow": 0.008306978832960344,
+        "middle": 0.013433395863929913,
+        "deep": 0.01283660298321999,
+        "bottom500": 0.011549514670661473
+      }
+    },
+    {
+      "iteration": 3,
+      "weight_range": [
+        0.05000000074505806,
+        0.9914506673812866
+      ],
+      "actual_deep_ratios": {
+        "shallow": 0.008055665788058488,
+        "middle": 0.013092490605890598,
+        "deep": 0.012566301153735427,
+        "bottom500": 0.011180466813778702
+      }
+    }
+  ],
+  "frozen_for_entire_band": true,
+  "uses_truth_error": false,
+  "data_sha256": "e0e3e44379117fa8dc5cb7bf4f422dfe9cba3c79d3c039ffeb22aeeecbb233dc",
+  "weights_sha256": "9ff288b6d3ca5daffb58083d7950198c3993fdb6bc1449170bde624be9cc53a1",
+  "caveat": "Local gradient ratios are remeasured; smoothing and nonzero weight floor prevent an exact per-cell target."
+}

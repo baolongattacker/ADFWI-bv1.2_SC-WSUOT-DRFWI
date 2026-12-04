@@ -1,0 +1,41 @@
+{
+  "pid": 564785,
+  "state": "complete",
+  "steps": [
+    {
+      "label": "geometry_smoke_GEO-A",
+      "exit_code": 0
+    },
+    {
+      "label": "geometry_smoke_GEO-B",
+      "exit_code": 0
+    },
+    {
+      "label": "geometry_smoke_GEO-C",
+      "exit_code": 0
+    },
+    {
+      "label": "geometry_smoke_report",
+      "exit_code": 0
+    },
+    {
+      "label": "geometry_formal_GEO-A",
+      "exit_code": 0
+    },
+    {
+      "label": "geometry_formal_GEO-B",
+      "exit_code": 0
+    },
+    {
+      "label": "geometry_formal_GEO-C",
+      "exit_code": 0
+    },
+    {
+      "label": "geometry_formal_report",
+      "exit_code": 0
+    }
+  ],
+  "phase": "geometry_formal_report",
+  "child_pid": 573163,
+  "finished_utc": "2026-12-03T10:35:10.136492+00:00"
+}

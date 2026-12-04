@@ -1,0 +1,13 @@
+{
+  "examples/DR-FWI/sc_wsuot_s3_utils.py": "0beb0d6e0e40af9fc802ec0249592f1cdb06f8ac27553d42a423d47a666c918a",
+  "examples/DR-FWI/diagnose_tv_balance.py": "13de458a35d8676a4f695d24e14cb255ef88a07e8a6b10fdf5c781371bc46478",
+  "examples/DR-FWI/diagnose_illumination.py": "1e0ae17f39b847e2745e331477c992c799a9b174255a44ca16647161c33fd2c8",
+  "examples/DR-FWI/run_sc_wsuot_marmousi_s3.py": "ef784566cc6d17446fbb563917bc66d193c5a51a43fd5068072484898e80a571",
+  "examples/DR-FWI/check_s3_ddp_precision.py": "6d1df2920dff0337f41c144066bff4d44504fdf92c4df4d6aa340dfe2d66bdfd",
+  "examples/DR-FWI/run_sc_wsuot_marmousi_incremental.py": "7547bd47ab8dc42c85936336072b7ee3b4d2237752c6bfa879b2a8e90fdc7235",
+  "ADFWI/propagator/gradient_process.py": "0c50f7513f67c4737d1cff5c4db3e743e8b0dcdbb995203f94abce9abe74273f",
+  "ADFWI/propagator/acoustic_kernels.py": "642013910a9746e5f802fadb04b1a5156ab0a69bf5e5efef68b7d3a2f887a808",
+  "ADFWI/propagator/acoustic_propagator.py": "85876e2b77e29afc1b1494497f5e62e49093b49c05709e56e7320d1debd225e5",
+  "ADFWI/fwi/misfit/ws_duot.py": "1bc0c9fce8358509c3d9bfa8661fffe7e7f69fa196cf8d4bfeb9257df6f3015f",
+  "ADFWI/fwi/misfit/L2.py": "2dd15c0d06ef402485aed93b8f162d0b8aa6d32b88b7a0847cf01eb185aa1a9e"
+}

@@ -1,0 +1,16 @@
+{
+  "errors": {
+    "raw_gradient": 3.5251599086786318e-06,
+    "illumination": 2.1982727924275594e-07,
+    "current_processed_gradient": 3.027998047515686e-06,
+    "current_velocity_update": 0.00014856308187102653,
+    "bounded_processed_gradient": 3.443897306635954e-06,
+    "bounded_velocity_update": 7.862380063127953e-05,
+    "adaptive_current_processed_gradient": 3.034437553850867e-06,
+    "adaptive_current_velocity_update": 3.40656674393329e-05,
+    "adaptive_bounded_processed_gradient": 3.4440434145425963e-06,
+    "adaptive_bounded_velocity_update": 4.369337094414437e-05
+  },
+  "passed": false,
+  "reduction": "raw physical data gradient and source energy SUM before preconditioning; TV global once"
+}

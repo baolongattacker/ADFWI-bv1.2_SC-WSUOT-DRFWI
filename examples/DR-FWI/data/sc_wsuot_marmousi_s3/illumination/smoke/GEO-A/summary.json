@@ -1,0 +1,131 @@
+{
+  "geometry": "GEO-A",
+  "smoke": true,
+  "records": [
+    {
+      "region": "shallow",
+      "center_m": [
+        9000.0,
+        1100.0
+      ],
+      "diameter_m": 600.0,
+      "linearity_relative_error": 0.003977405653865495,
+      "passed": true,
+      "source_energy_per_shot": 1651.7882486979167,
+      "sensitivity": {
+        "0.01": {
+          "derivative_l2_time": 33.00166565895467,
+          "derivative_rms_per_trace": 1.6841091984660241,
+          "even_to_odd_ratio": 0.038787905126810074
+        },
+        "0.02": {
+          "derivative_l2_time": 32.91624137950412,
+          "derivative_rms_per_trace": 1.6797499089598016,
+          "even_to_odd_ratio": 0.07761462777853012
+        }
+      },
+      "meaning": "Jacobian times a specified local velocity direction, not full Jacobian diagonal"
+    },
+    {
+      "region": "center_deep",
+      "center_m": [
+        9000.0,
+        3100.0
+      ],
+      "diameter_m": 600.0,
+      "linearity_relative_error": 0.001861701507027664,
+      "passed": true,
+      "source_energy_per_shot": 448.1758219401042,
+      "sensitivity": {
+        "0.01": {
+          "derivative_l2_time": 2.760017614712421,
+          "derivative_rms_per_trace": 0.1408465591070618,
+          "even_to_odd_ratio": 0.027115778997540474
+        },
+        "0.02": {
+          "derivative_l2_time": 2.7571119190369515,
+          "derivative_rms_per_trace": 0.14069827844554678,
+          "even_to_odd_ratio": 0.05424834415316582
+        }
+      },
+      "meaning": "Jacobian times a specified local velocity direction, not full Jacobian diagonal"
+    },
+    {
+      "region": "left_bottom",
+      "center_m": [
+        6000.0,
+        3100.0
+      ],
+      "diameter_m": 600.0,
+      "linearity_relative_error": 0.002982427418995482,
+      "passed": true,
+      "source_energy_per_shot": 368.19091796875,
+      "sensitivity": {
+        "0.01": {
+          "derivative_l2_time": 1.2659073693506198,
+          "derivative_rms_per_trace": 0.06460056492787453,
+          "even_to_odd_ratio": 0.034530993551015854
+        },
+        "0.02": {
+          "derivative_l2_time": 1.2641968072322394,
+          "derivative_rms_per_trace": 0.0645132731703043,
+          "even_to_odd_ratio": 0.06907199323177338
+        }
+      },
+      "meaning": "Jacobian times a specified local velocity direction, not full Jacobian diagonal"
+    },
+    {
+      "region": "right_bottom",
+      "center_m": [
+        12000.0,
+        3100.0
+      ],
+      "diameter_m": 600.0,
+      "linearity_relative_error": 0.0027014412209329756,
+      "passed": true,
+      "source_energy_per_shot": 484.8022867838542,
+      "sensitivity": {
+        "0.01": {
+          "derivative_l2_time": 1.7412662196126176,
+          "derivative_rms_per_trace": 0.08885861967491562,
+          "even_to_odd_ratio": 0.032606225460767746
+        },
+        "0.02": {
+          "derivative_l2_time": 1.7386437570302424,
+          "derivative_rms_per_trace": 0.08872479269165795,
+          "even_to_odd_ratio": 0.0652390643954277
+        }
+      },
+      "meaning": "Jacobian times a specified local velocity direction, not full Jacobian diagonal"
+    }
+  ],
+  "replay_error": 6.720145419661167e-07,
+  "qc": {
+    "pml_records": [
+      {
+        "nabc": 160,
+        "relative_to_320_native": 0.0030099094843768015,
+        "uniform_tail_ratio": 4.388732795187113e-05,
+        "passed": true
+      }
+    ],
+    "nabc": 160,
+    "source_f99_hz": 11.41357421875,
+    "bound_ppw": 6.133048128342246,
+    "cfl_axial": 0.36,
+    "energy_after_6_s": 1.4455094122097387e-05,
+    "energy_after_9_s": 2.615460568808583e-08,
+    "energy_last_second_12s": 7.798673069598052e-10,
+    "record_prefix_relative_error": 0.0,
+    "passed": true
+  },
+  "seconds": 73.84841306414455,
+  "peak_allocated_bytes": 130316800,
+  "native_geology": "loaded true Vp/rho; no fabricated exterior; no inversion of exterior",
+  "errors_roi_m": [
+    5000.0,
+    12960.0,
+    500.0,
+    3500.0
+  ]
+}

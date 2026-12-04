@@ -1,0 +1,36 @@
+{
+  "case": "C",
+  "smoke": true,
+  "updates": 2,
+  "band_hz": 11,
+  "start": "frozen Incremental band8 end; fresh Adam as original band11 entry",
+  "seed": 1234,
+  "shot_order": [
+    4,
+    84,
+    164,
+    234,
+    314,
+    394
+  ],
+  "shots": 6,
+  "receivers": 64,
+  "disable_tv": false,
+  "adaptive_tv": true,
+  "bounded_illumination": false,
+  "empirical_depth_multiplier": "original .5 to 3.5",
+  "illumination_parameters": "original inverse square",
+  "lr": "original global60:110 of140, lr8 to1.5",
+  "checkpoint_segments": 12,
+  "inputs": {
+    "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/data.npz": "e0e3e44379117fa8dc5cb7bf4f422dfe9cba3c79d3c039ffeb22aeeecbb233dc",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/config.json": "bc5108a34e9ddc5c8b0cd08ae3547d0b2f4f031a2b927af8ebb8a1869d556f98",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/runs/dip_ws_duot/band_8/checkpoint.pt": "3c2b70e7c2ec0d55796e3659c4d7c84111a2d8a2c9f8a38474b6cfb378d7dbad",
+    "examples/DR-FWI/run_sc_wsuot_marmousi_s3.py": "caf86003b86c205a690a9eb2c6cb75ba755c05b11414afad691432c33549fec3",
+    "examples/DR-FWI/sc_wsuot_s3_utils.py": "685f1b76c5f0864fad9dcb71fbac3b676507a681258a295ab99ca33419df2173",
+    "examples/DR-FWI/run_sc_wsuot_marmousi_incremental.py": "7547bd47ab8dc42c85936336072b7ee3b4d2237752c6bfa879b2a8e90fdc7235",
+    "ADFWI/propagator/gradient_process.py": "0c50f7513f67c4737d1cff5c4db3e743e8b0dcdbb995203f94abce9abe74273f",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_s3/calibration/smoke/weights.npz": "9ff288b6d3ca5daffb58083d7950198c3993fdb6bc1449170bde624be9cc53a1",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_s3/calibration/smoke/summary.json": "4559e34e831c7d2c1b458b71f705c849fc9006e49a61fce2c9777616e7493e33"
+  }
+}

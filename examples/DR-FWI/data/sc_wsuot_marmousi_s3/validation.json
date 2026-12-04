@@ -1,0 +1,25 @@
+{
+  "gates": {
+    "A_fifty_finite_bounded": true,
+    "A_reproduces_native_history": true,
+    "A_independent_gradient": true,
+    "B_fifty_finite_bounded": true,
+    "B_independent_gradient": true,
+    "C_fifty_finite_bounded": true,
+    "C_independent_gradient": true,
+    "D_fifty_finite_bounded": true,
+    "D_independent_gradient": true,
+    "D_no_empirical_depth_stacking": true,
+    "E_fifty_finite_bounded": true,
+    "E_independent_gradient": true,
+    "E_no_empirical_depth_stacking": true,
+    "common_start_optimizer_data_order": true,
+    "prerequisites": true,
+    "geometry_qc": true,
+    "historical_outputs_unchanged": true
+  },
+  "passed": true,
+  "frozen_changes": [],
+  "native_batched_fp32_adam_step_certified": false,
+  "ddp_scope": "Fixed-shot FP32 and full FP64 checks; formal experiments use single-GPU full batches."
+}

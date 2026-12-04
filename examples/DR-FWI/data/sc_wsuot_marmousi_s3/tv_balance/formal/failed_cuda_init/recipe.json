@@ -1,0 +1,14 @@
+{
+  "snapshot": "final",
+  "smoke": false,
+  "band_hz": 11,
+  "checkpoint": "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/runs/dip_ws_duot/band_11/checkpoint.pt",
+  "inputs": {
+    "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/data.npz": "e0e3e44379117fa8dc5cb7bf4f422dfe9cba3c79d3c039ffeb22aeeecbb233dc",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/config.json": "bc5108a34e9ddc5c8b0cd08ae3547d0b2f4f031a2b927af8ebb8a1869d556f98",
+    "examples/DR-FWI/diagnose_tv_balance.py": "b75b78040227ecd9cce250f327b6672b9bea2d879ffcd1742675a3eaba0ac920",
+    "examples/DR-FWI/sc_wsuot_s3_utils.py": "476586b91d0821c3bf8bc20e5fc625df2c96f2b3da47d9ac265ff4b294deed9a"
+  },
+  "checkpoint_segments": 12,
+  "tv_coefficient": 1.5
+}

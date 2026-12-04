@@ -1,0 +1,127 @@
+{
+  "measurements": {
+    "fp32": {
+      "raw_gradient": 3.5251599086786318e-06,
+      "illumination": 2.1982727924275594e-07,
+      "policies": {
+        "current": {
+          "processed_gradient_relative_error": 3.028108423957351e-06,
+          "update_relative_error": 0.00014860888231671733,
+          "update_difference_rms_m_s": 0.0018647706142008505,
+          "update_difference_max_m_s": 0.42578125,
+          "significant_update_sign_mismatches": 1,
+          "single_update_rms_m_s": 12.54818355870326
+        },
+        "bounded": {
+          "processed_gradient_relative_error": 3.4443784461597694e-06,
+          "update_relative_error": 7.867999955738545e-05,
+          "update_difference_rms_m_s": 0.00042440699930069894,
+          "update_difference_max_m_s": 0.07373046875,
+          "significant_update_sign_mismatches": 0,
+          "single_update_rms_m_s": 5.394088883143235
+        },
+        "adaptive_current": {
+          "processed_gradient_relative_error": 3.034437553850867e-06,
+          "update_relative_error": 3.40656674393329e-05,
+          "update_difference_rms_m_s": 0.00042744163971240287,
+          "update_difference_max_m_s": 0.088623046875,
+          "significant_update_sign_mismatches": 0,
+          "single_update_rms_m_s": 12.547583940795224
+        },
+        "adaptive_bounded": {
+          "processed_gradient_relative_error": 3.4440434145425963e-06,
+          "update_relative_error": 4.369337094414437e-05,
+          "update_difference_rms_m_s": 0.0002356694393614085,
+          "update_difference_max_m_s": 0.040771484375,
+          "significant_update_sign_mismatches": 0,
+          "single_update_rms_m_s": 5.3937103061344995
+        }
+      }
+    },
+    "fp64": {
+      "raw_gradient": 7.996823869034401e-15,
+      "illumination": 4.2548654336361752e-16,
+      "policies": {
+        "current": {
+          "processed_gradient_relative_error": 6.697490842144208e-15,
+          "update_relative_error": 3.6303538253406774e-13,
+          "update_difference_rms_m_s": 4.5554192114122784e-12,
+          "update_difference_max_m_s": 8.758433978073299e-10,
+          "significant_update_sign_mismatches": 0,
+          "single_update_rms_m_s": 12.548141119508626
+        },
+        "bounded": {
+          "processed_gradient_relative_error": 7.779845179493127e-15,
+          "update_relative_error": 3.4498871606735007e-13,
+          "update_difference_rms_m_s": 1.8608935192700744e-12,
+          "update_difference_max_m_s": 3.8608050090260804e-10,
+          "significant_update_sign_mismatches": 0,
+          "single_update_rms_m_s": 5.3940706828996206
+        },
+        "adaptive_current": {
+          "processed_gradient_relative_error": 6.706162900229306e-15,
+          "update_relative_error": 6.424955418115201e-14,
+          "update_difference_rms_m_s": 8.061803557910541e-13,
+          "update_difference_max_m_s": 1.4551915228366852e-10,
+          "significant_update_sign_mismatches": 0,
+          "single_update_rms_m_s": 12.547641241494434
+        },
+        "adaptive_bounded": {
+          "processed_gradient_relative_error": 7.77734181896932e-15,
+          "update_relative_error": 1.1320152106852713e-13,
+          "update_difference_rms_m_s": 6.105744966691507e-13,
+          "update_difference_max_m_s": 1.1368683772161603e-10,
+          "significant_update_sign_mismatches": 0,
+          "single_update_rms_m_s": 5.393695163332093
+        }
+      }
+    }
+  },
+  "gates": {
+    "fp32_raw_and_processed_gradients": true,
+    "fp64_raw_and_processed_gradients": true,
+    "fp64_actual_update": true,
+    "fixed_shot_fp32_actual_update": true
+  },
+  "passed": true,
+  "canonical_fp32": {
+    "raw_gradient_relative_error": 5.619771296028714e-09,
+    "illumination_relative_error": 0.0,
+    "policies": {
+      "current": {
+        "update_relative_error": 0.0,
+        "rms_difference_m_s": 0.0,
+        "max_difference_m_s": 0.0
+      },
+      "bounded": {
+        "update_relative_error": 2.9159840265395604e-07,
+        "rms_difference_m_s": 1.5726610648572268e-06,
+        "max_difference_m_s": 0.0003662109375
+      },
+      "adaptive_current": {
+        "update_relative_error": 0.0,
+        "rms_difference_m_s": 0.0,
+        "max_difference_m_s": 0.0
+      },
+      "adaptive_bounded": {
+        "update_relative_error": 0.0,
+        "rms_difference_m_s": 0.0,
+        "max_difference_m_s": 0.0
+      }
+    },
+    "passed": true
+  },
+  "native_batched_fp32_update_within_probe_limits": false,
+  "native_batched_fp32_step_certified": false,
+  "thresholds": {
+    "fp32_gradient_relative": 1e-05,
+    "fp64_gradient_relative": 1e-10,
+    "fp64_update_relative": 1e-08,
+    "fp32_update_rms_difference_m_s": 0.005,
+    "fp32_update_max_difference_m_s": 0.05,
+    "fp32_update_relative": 0.001,
+    "significant_update_sign_threshold_m_s": 0.1
+  },
+  "meaning": "FP64 and fixed-shot FP32 are diagnostics only. Formal runs keep original single-GPU full-batch FP32. Native FP32 batched-vs-sharded Adam update equality is not certified.",
+  "reduction": "raw physical data gradients and source energy SUM before preconditioning; TV global once"
+}

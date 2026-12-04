@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "data_gradient": 4.409213326949193e-06,
+    "illumination": 1.9394013250010543e-07,
+    "total_gradient": 4.411701426936639e-06,
+    "data_loss": 5.584736423896685e-08
+  },
+  "passed": true,
+  "shot_reduction": "SUM over physical shots, no batch mean; one global TV term per optimizer update",
+  "native_behavior": "AcousticFWI.forward adds full TV in each batch; native smaller batch_size multiplies TV by number of batches.",
+  "native_two_batch_tv_relative_error": 0.016397806310131584
+}

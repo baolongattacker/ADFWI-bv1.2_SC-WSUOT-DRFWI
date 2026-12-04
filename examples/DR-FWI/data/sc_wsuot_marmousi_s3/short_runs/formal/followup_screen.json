@@ -1,0 +1,30 @@
+{
+  "B": {
+    "reference": "A",
+    "bottom500_relative_change": 0.001069494705579821,
+    "high_k_relative_change": 0.002584367966737222,
+    "spectral_coherence_change": -0.00030715766102462627,
+    "worth_controlled_followup": false
+  },
+  "C": {
+    "reference": "A",
+    "bottom500_relative_change": 5.590811254840844e-06,
+    "high_k_relative_change": 0.00026563343772201264,
+    "spectral_coherence_change": -8.913368740426364e-06,
+    "worth_controlled_followup": false
+  },
+  "D": {
+    "reference": "A",
+    "bottom500_relative_change": -0.001138642368871623,
+    "high_k_relative_change": -0.004799952952476927,
+    "spectral_coherence_change": -0.008128770326100043,
+    "worth_controlled_followup": false
+  },
+  "E": {
+    "reference": "C",
+    "bottom500_relative_change": -0.0011425080674358767,
+    "high_k_relative_change": -0.004935945451448154,
+    "spectral_coherence_change": -0.00812744026963197,
+    "worth_controlled_followup": false
+  }
+}

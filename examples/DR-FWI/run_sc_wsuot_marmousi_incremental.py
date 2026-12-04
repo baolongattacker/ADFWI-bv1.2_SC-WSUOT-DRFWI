@@ -66,9 +66,12 @@ def late_gain(t):
 
 class DepthTaperTV(imaging.SmoothTV):
     """输入物理Vp(m/s)；返回原生光滑TV标量，2800–3500m惩罚权重平滑降至1/4。"""
-    def __init__(self, config, coefficient):
+    def __init__(self, config, coefficient, spatial_weights=None):
         super().__init__()
         self.coefficient = coefficient
+        # S3可选接口：传入[nz-1,nx-1]无量纲空间权重；默认None严格保留历史路径。
+        # 权重只乘TV惩罚标量，保持原光滑TV形式及完整自动微分；每频段由调用方冻结。
+        self.spatial_weights = spatial_weights
         cell_depth = config['z_start_m'] + (np.arange(config['nz'] - 1) + .5) * config['dz_m']
         fraction = np.clip((cell_depth - 2800.) / 700., 0., 1.)
         self.depth_weight = 1. - .75 * fraction ** 2 * (3. - 2. * fraction)
@@ -80,6 +83,13 @@ class DepthTaperTV(imaging.SmoothTV):
         delta_z = vp[1:, :-1] - vp[:-1, :-1]
         penalty = torch.sqrt(self.alphax * delta_x ** 2 + self.alphaz * delta_z ** 2 + imaging.TV_DELTA_M_S ** 2) - imaging.TV_DELTA_M_S
         weight = torch.as_tensor(self.depth_weight[:, None], dtype=vp.dtype, device=vp.device)
+        if self.spatial_weights is not None:
+            local_weight = torch.as_tensor(self.spatial_weights, dtype=vp.dtype, device=vp.device)
+            if local_weight.shape != penalty.shape:
+                raise ValueError('TV spatial weights must have shape [nz-1, nx-1]')
+            if not torch.isfinite(local_weight).all() or torch.any(local_weight < 0):
+                raise ValueError('TV spatial weights must be finite and nonnegative')
+            weight = weight * local_weight
         return self.coefficient * imaging.TV_WEIGHT * torch.sum(weight * penalty) / 1000.
 
 

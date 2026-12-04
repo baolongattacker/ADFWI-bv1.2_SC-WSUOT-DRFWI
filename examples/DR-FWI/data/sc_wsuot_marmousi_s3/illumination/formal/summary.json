@@ -1,0 +1,518 @@
+{
+  "geometries": {
+    "GEO-A": {
+      "geometry": "GEO-A",
+      "smoke": false,
+      "records": [
+        {
+          "region": "shallow",
+          "center_m": [
+            9000.0,
+            1100.0
+          ],
+          "diameter_m": 600.0,
+          "linearity_relative_error": 0.004211827769514379,
+          "passed": true,
+          "source_energy_per_shot": 1927.943359375,
+          "sensitivity": {
+            "0.01": {
+              "derivative_l2_time": 157.01463530810346,
+              "derivative_rms_per_trace": 1.7554769900562588,
+              "even_to_odd_ratio": 0.03950214385986328
+            },
+            "0.02": {
+              "derivative_l2_time": 156.58476433260952,
+              "derivative_rms_per_trace": 1.7506708864424714,
+              "even_to_odd_ratio": 0.07904238998889923
+            }
+          },
+          "meaning": "Jacobian times a specified local velocity direction, not full Jacobian diagonal"
+        },
+        {
+          "region": "center_deep",
+          "center_m": [
+            9000.0,
+            3100.0
+          ],
+          "diameter_m": 600.0,
+          "linearity_relative_error": 0.0020032637082346497,
+          "passed": true,
+          "source_energy_per_shot": 672.03642578125,
+          "sensitivity": {
+            "0.01": {
+              "derivative_l2_time": 14.176670449812034,
+              "derivative_rms_per_trace": 0.15849999410195476,
+              "even_to_odd_ratio": 0.028042737394571304
+            },
+            "0.02": {
+              "derivative_l2_time": 14.160752091668357,
+              "derivative_rms_per_trace": 0.15832202144745602,
+              "even_to_odd_ratio": 0.05611097812652588
+            }
+          },
+          "meaning": "Jacobian times a specified local velocity direction, not full Jacobian diagonal"
+        },
+        {
+          "region": "left_bottom",
+          "center_m": [
+            6000.0,
+            3100.0
+          ],
+          "diameter_m": 600.0,
+          "linearity_relative_error": 0.003203655887703678,
+          "passed": true,
+          "source_energy_per_shot": 411.712060546875,
+          "sensitivity": {
+            "0.01": {
+              "derivative_l2_time": 5.139867312617261,
+              "derivative_rms_per_trace": 0.057465463531704404,
+              "even_to_odd_ratio": 0.035480957478284836
+            },
+            "0.02": {
+              "derivative_l2_time": 5.131250452146424,
+              "derivative_rms_per_trace": 0.05736912410287668,
+              "even_to_odd_ratio": 0.0709788054227829
+            }
+          },
+          "meaning": "Jacobian times a specified local velocity direction, not full Jacobian diagonal"
+        },
+        {
+          "region": "right_bottom",
+          "center_m": [
+            12000.0,
+            3100.0
+          ],
+          "diameter_m": 600.0,
+          "linearity_relative_error": 0.002854097249002939,
+          "passed": true,
+          "source_energy_per_shot": 466.12421875,
+          "sensitivity": {
+            "0.01": {
+              "derivative_l2_time": 7.064404143794341,
+              "derivative_rms_per_trace": 0.07898243943027453,
+              "even_to_odd_ratio": 0.033668167889118195
+            },
+            "0.02": {
+              "derivative_l2_time": 7.054334605144945,
+              "derivative_rms_per_trace": 0.07886985856566324,
+              "even_to_odd_ratio": 0.06736519187688828
+            }
+          },
+          "meaning": "Jacobian times a specified local velocity direction, not full Jacobian diagonal"
+        }
+      ],
+      "replay_error": 6.52023496171999e-07,
+      "qc": {
+        "pml_records": [
+          {
+            "nabc": 160,
+            "relative_to_320_native": 0.0024571391996700514,
+            "uniform_tail_ratio": 4.305229889833117e-05,
+            "passed": true
+          }
+        ],
+        "nabc": 160,
+        "source_f99_hz": 11.41357421875,
+        "bound_ppw": 6.133048128342246,
+        "cfl_axial": 0.36,
+        "energy_after_6_s": 1.0678185574975176e-05,
+        "energy_after_9_s": 1.6447303685774903e-08,
+        "energy_last_second_12s": 3.9328476752848753e-10,
+        "record_prefix_relative_error": 0.0,
+        "passed": true
+      },
+      "seconds": 197.5639662160538,
+      "peak_allocated_bytes": 805257216,
+      "native_geology": "loaded true Vp/rho; no fabricated exterior; no inversion of exterior",
+      "errors_roi_m": [
+        5000.0,
+        12960.0,
+        500.0,
+        3500.0
+      ]
+    },
+    "GEO-B": {
+      "geometry": "GEO-B",
+      "smoke": false,
+      "records": [
+        {
+          "region": "shallow",
+          "center_m": [
+            9000.0,
+            1100.0
+          ],
+          "diameter_m": 600.0,
+          "linearity_relative_error": 0.004214782376417525,
+          "passed": true,
+          "source_energy_per_shot": 1928.53984375,
+          "sensitivity": {
+            "0.01": {
+              "derivative_l2_time": 157.10635737302024,
+              "derivative_rms_per_trace": 1.7565024739172108,
+              "even_to_odd_ratio": 0.0395125113427639
+            },
+            "0.02": {
+              "derivative_l2_time": 156.67598299900973,
+              "derivative_rms_per_trace": 1.7516907421369083,
+              "even_to_odd_ratio": 0.07906298339366913
+            }
+          },
+          "meaning": "Jacobian times a specified local velocity direction, not full Jacobian diagonal"
+        },
+        {
+          "region": "center_deep",
+          "center_m": [
+            9000.0,
+            3100.0
+          ],
+          "diameter_m": 600.0,
+          "linearity_relative_error": 0.0020042126326249425,
+          "passed": true,
+          "source_energy_per_shot": 672.577978515625,
+          "sensitivity": {
+            "0.01": {
+              "derivative_l2_time": 14.199313091394993,
+              "derivative_rms_per_trace": 0.15875314653080247,
+              "even_to_odd_ratio": 0.02803890034556389
+            },
+            "0.02": {
+              "derivative_l2_time": 14.183380730071242,
+              "derivative_rms_per_trace": 0.15857501731599175,
+              "even_to_odd_ratio": 0.0561034269630909
+            }
+          },
+          "meaning": "Jacobian times a specified local velocity direction, not full Jacobian diagonal"
+        },
+        {
+          "region": "left_bottom",
+          "center_m": [
+            6000.0,
+            3100.0
+          ],
+          "diameter_m": 600.0,
+          "linearity_relative_error": 0.0031696135281353843,
+          "passed": true,
+          "source_energy_per_shot": 412.2919921875,
+          "sensitivity": {
+            "0.01": {
+              "derivative_l2_time": 5.2108091130309395,
+              "derivative_rms_per_trace": 0.0582586169725599,
+              "even_to_odd_ratio": 0.0352548249065876
+            },
+            "0.02": {
+              "derivative_l2_time": 5.202241445620377,
+              "derivative_rms_per_trace": 0.05816282753886638,
+              "even_to_odd_ratio": 0.07052096724510193
+            }
+          },
+          "meaning": "Jacobian times a specified local velocity direction, not full Jacobian diagonal"
+        },
+        {
+          "region": "right_bottom",
+          "center_m": [
+            12000.0,
+            3100.0
+          ],
+          "diameter_m": 600.0,
+          "linearity_relative_error": 0.002860481614727589,
+          "passed": true,
+          "source_energy_per_shot": 466.473974609375,
+          "sensitivity": {
+            "0.01": {
+              "derivative_l2_time": 7.087414110645822,
+              "derivative_rms_per_trace": 0.07923969868047404,
+              "even_to_odd_ratio": 0.033678069710731506
+            },
+            "0.02": {
+              "derivative_l2_time": 7.077283768132506,
+              "derivative_rms_per_trace": 0.07912643800799786,
+              "even_to_odd_ratio": 0.06738470494747162
+            }
+          },
+          "meaning": "Jacobian times a specified local velocity direction, not full Jacobian diagonal"
+        }
+      ],
+      "replay_error": 6.620679239258816e-07,
+      "qc": {
+        "pml_records": [
+          {
+            "nabc": 160,
+            "relative_to_320_native": 0.0024648954625889744,
+            "uniform_tail_ratio": 4.3315126839597705e-05,
+            "passed": true
+          }
+        ],
+        "nabc": 160,
+        "source_f99_hz": 11.41357421875,
+        "bound_ppw": 6.133048128342246,
+        "cfl_axial": 0.36,
+        "energy_after_6_s": 1.797119752494888e-05,
+        "energy_after_9_s": 5.552387330975564e-08,
+        "energy_last_second_12s": 1.5668938345229248e-09,
+        "record_prefix_relative_error": 0.0,
+        "passed": true
+      },
+      "seconds": 205.27667722292244,
+      "peak_allocated_bytes": 883010048,
+      "native_geology": "loaded true Vp/rho; no fabricated exterior; no inversion of exterior",
+      "errors_roi_m": [
+        5000.0,
+        12960.0,
+        500.0,
+        3500.0
+      ]
+    },
+    "GEO-C": {
+      "geometry": "GEO-C",
+      "smoke": false,
+      "records": [
+        {
+          "region": "shallow",
+          "center_m": [
+            9000.0,
+            1100.0
+          ],
+          "diameter_m": 600.0,
+          "linearity_relative_error": 0.004150098824071088,
+          "passed": true,
+          "source_energy_per_shot": 1596.51859375,
+          "sensitivity": {
+            "0.01": {
+              "derivative_l2_time": 163.92308157040853,
+              "derivative_rms_per_trace": 1.4661726138906765,
+              "even_to_odd_ratio": 0.03916094824671745
+            },
+            "0.02": {
+              "derivative_l2_time": 163.48342425853775,
+              "derivative_rms_per_trace": 1.4622401993461014,
+              "even_to_odd_ratio": 0.07835850119590759
+            }
+          },
+          "meaning": "Jacobian times a specified local velocity direction, not full Jacobian diagonal"
+        },
+        {
+          "region": "center_deep",
+          "center_m": [
+            9000.0,
+            3100.0
+          ],
+          "diameter_m": 600.0,
+          "linearity_relative_error": 0.0020051379799264067,
+          "passed": true,
+          "source_energy_per_shot": 616.1191015625,
+          "sensitivity": {
+            "0.01": {
+              "derivative_l2_time": 16.07880580336895,
+              "derivative_rms_per_trace": 0.14381321109339423,
+              "even_to_odd_ratio": 0.028129681944847107
+            },
+            "0.02": {
+              "derivative_l2_time": 16.060850305165424,
+              "derivative_rms_per_trace": 0.14365261223518322,
+              "even_to_odd_ratio": 0.056284815073013306
+            }
+          },
+          "meaning": "Jacobian times a specified local velocity direction, not full Jacobian diagonal"
+        },
+        {
+          "region": "left_bottom",
+          "center_m": [
+            6000.0,
+            3100.0
+          ],
+          "diameter_m": 600.0,
+          "linearity_relative_error": 0.00276540127490763,
+          "passed": true,
+          "source_energy_per_shot": 373.85484375,
+          "sensitivity": {
+            "0.01": {
+              "derivative_l2_time": 8.214664752277482,
+              "derivative_rms_per_trace": 0.07347419519385237,
+              "even_to_odd_ratio": 0.03292391821742058
+            },
+            "0.02": {
+              "derivative_l2_time": 8.203506385424204,
+              "derivative_rms_per_trace": 0.07337439172664394,
+              "even_to_odd_ratio": 0.06586302816867828
+            }
+          },
+          "meaning": "Jacobian times a specified local velocity direction, not full Jacobian diagonal"
+        },
+        {
+          "region": "right_bottom",
+          "center_m": [
+            12000.0,
+            3100.0
+          ],
+          "diameter_m": 600.0,
+          "linearity_relative_error": 0.0024751392696430214,
+          "passed": true,
+          "source_energy_per_shot": 426.0726953125,
+          "sensitivity": {
+            "0.01": {
+              "derivative_l2_time": 10.070306561523049,
+              "derivative_rms_per_trace": 0.09007156010330458,
+              "even_to_odd_ratio": 0.03067409060895443
+            },
+            "0.02": {
+              "derivative_l2_time": 10.05803337061559,
+              "derivative_rms_per_trace": 0.08996178534662586,
+              "even_to_odd_ratio": 0.06136687844991684
+            }
+          },
+          "meaning": "Jacobian times a specified local velocity direction, not full Jacobian diagonal"
+        }
+      ],
+      "replay_error": 7.033494372497376e-07,
+      "qc": {
+        "pml_records": [
+          {
+            "nabc": 160,
+            "relative_to_320_native": 0.0020562196854167357,
+            "uniform_tail_ratio": 4.775025329098499e-05,
+            "passed": true
+          }
+        ],
+        "nabc": 160,
+        "source_f99_hz": 11.41357421875,
+        "bound_ppw": 6.133048128342246,
+        "cfl_axial": 0.36,
+        "energy_after_6_s": 0.00012555321589968329,
+        "energy_after_9_s": 6.251330610416231e-07,
+        "energy_last_second_12s": 6.630197205320839e-09,
+        "record_prefix_relative_error": 0.0,
+        "passed": true
+      },
+      "seconds": 219.0896014869213,
+      "peak_allocated_bytes": 1162457088,
+      "native_geology": "loaded true Vp/rho; no fabricated exterior; no inversion of exterior",
+      "errors_roi_m": [
+        5000.0,
+        12960.0,
+        500.0,
+        3500.0
+      ]
+    }
+  },
+  "records": [
+    {
+      "geometry": "GEO-A",
+      "region": "shallow",
+      "jacobian_rms": 1.7554769900562588,
+      "jacobian_total_norm": 157.01463530810346,
+      "source_energy": 1927.943359375,
+      "linearity": 0.004211827769514379
+    },
+    {
+      "geometry": "GEO-A",
+      "region": "center_deep",
+      "jacobian_rms": 0.15849999410195476,
+      "jacobian_total_norm": 14.176670449812034,
+      "source_energy": 672.03642578125,
+      "linearity": 0.0020032637082346497
+    },
+    {
+      "geometry": "GEO-A",
+      "region": "left_bottom",
+      "jacobian_rms": 0.057465463531704404,
+      "jacobian_total_norm": 5.139867312617261,
+      "source_energy": 411.712060546875,
+      "linearity": 0.003203655887703678
+    },
+    {
+      "geometry": "GEO-A",
+      "region": "right_bottom",
+      "jacobian_rms": 0.07898243943027453,
+      "jacobian_total_norm": 7.064404143794341,
+      "source_energy": 466.12421875,
+      "linearity": 0.002854097249002939
+    },
+    {
+      "geometry": "GEO-B",
+      "region": "shallow",
+      "jacobian_rms": 1.7565024739172108,
+      "jacobian_total_norm": 157.10635737302024,
+      "source_energy": 1928.53984375,
+      "linearity": 0.004214782376417525
+    },
+    {
+      "geometry": "GEO-B",
+      "region": "center_deep",
+      "jacobian_rms": 0.15875314653080247,
+      "jacobian_total_norm": 14.199313091394993,
+      "source_energy": 672.577978515625,
+      "linearity": 0.0020042126326249425
+    },
+    {
+      "geometry": "GEO-B",
+      "region": "left_bottom",
+      "jacobian_rms": 0.0582586169725599,
+      "jacobian_total_norm": 5.2108091130309395,
+      "source_energy": 412.2919921875,
+      "linearity": 0.0031696135281353843
+    },
+    {
+      "geometry": "GEO-B",
+      "region": "right_bottom",
+      "jacobian_rms": 0.07923969868047404,
+      "jacobian_total_norm": 7.087414110645822,
+      "source_energy": 466.473974609375,
+      "linearity": 0.002860481614727589
+    },
+    {
+      "geometry": "GEO-C",
+      "region": "shallow",
+      "jacobian_rms": 1.4661726138906765,
+      "jacobian_total_norm": 163.92308157040853,
+      "source_energy": 1596.51859375,
+      "linearity": 0.004150098824071088
+    },
+    {
+      "geometry": "GEO-C",
+      "region": "center_deep",
+      "jacobian_rms": 0.14381321109339423,
+      "jacobian_total_norm": 16.07880580336895,
+      "source_energy": 616.1191015625,
+      "linearity": 0.0020051379799264067
+    },
+    {
+      "geometry": "GEO-C",
+      "region": "left_bottom",
+      "jacobian_rms": 0.07347419519385237,
+      "jacobian_total_norm": 8.214664752277482,
+      "source_energy": 373.85484375,
+      "linearity": 0.00276540127490763
+    },
+    {
+      "geometry": "GEO-C",
+      "region": "right_bottom",
+      "jacobian_rms": 0.09007156010330458,
+      "jacobian_total_norm": 10.070306561523049,
+      "source_energy": 426.0726953125,
+      "linearity": 0.0024751392696430214
+    }
+  ],
+  "matched_B_C_jacobian_errors": {
+    "shallow": 0.0,
+    "center_deep": 0.0,
+    "left_bottom": 0.0,
+    "right_bottom": 0.0
+  },
+  "actual_vp_ranges_m_s": {
+    "GEO-A": [
+      1533.9993896484375,
+      4700.0
+    ],
+    "GEO-B": [
+      1496.7994384765625,
+      4700.0
+    ],
+    "GEO-C": [
+      1496.7994384765625,
+      4700.0
+    ]
+  },
+  "overlap_geology_matches": true,
+  "matched_forward_consistency_passed": true,
+  "caveat": "Source energy and directional data sensitivity are different quantities; aperture gains include added traces."
+}

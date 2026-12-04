@@ -1,0 +1,1 @@
+Rejected: native true gas pocket at x=3000–3400m has Vp_min=1028m/s, only4.50ppw at20m/11Hz. Retained for provenance; excluded from valid geometry comparisons. New 1km-per-side extension retains20m/11Hz and passes sampling.

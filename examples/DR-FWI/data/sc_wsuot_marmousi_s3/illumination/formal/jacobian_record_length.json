@@ -1,0 +1,74 @@
+{
+  "records": {
+    "GEO-A": {
+      "shallow": {
+        "energy_fraction_after6": 0.00023341563212079378,
+        "norm_first6": 156.99630940347362,
+        "norm_full9": 157.0146353081005
+      },
+      "center_deep": {
+        "energy_fraction_after6": 0.002299974954537442,
+        "norm_first6": 14.160358071409991,
+        "norm_full9": 14.176670449811457
+      },
+      "left_bottom": {
+        "energy_fraction_after6": 0.011405260508689435,
+        "norm_first6": 5.110472495537766,
+        "norm_full9": 5.139867312617021
+      },
+      "right_bottom": {
+        "energy_fraction_after6": 0.0013747345109930559,
+        "norm_first6": 7.059546633685229,
+        "norm_full9": 7.064404143794119
+      }
+    },
+    "GEO-B": {
+      "shallow": {
+        "energy_fraction_after6": 0.00047931664231738827,
+        "norm_first6": 157.06870101429533,
+        "norm_full9": 157.10635737301737
+      },
+      "center_deep": {
+        "energy_fraction_after6": 0.003569164824462983,
+        "norm_first6": 14.173950596024811,
+        "norm_full9": 14.199313091394384
+      },
+      "left_bottom": {
+        "energy_fraction_after6": 0.01727789497093527,
+        "norm_first6": 5.165597063558919,
+        "norm_full9": 5.210809113030655
+      },
+      "right_bottom": {
+        "energy_fraction_after6": 0.00283861887441781,
+        "norm_first6": 7.077347728180391,
+        "norm_full9": 7.087414110645591
+      }
+    },
+    "GEO-C": {
+      "shallow": {
+        "energy_fraction_after6": 0.0008827249485222254,
+        "norm_first6": 163.85071610030752,
+        "norm_full9": 163.92308157040517
+      },
+      "center_deep": {
+        "energy_fraction_after6": 0.009600250149449475,
+        "norm_first6": 16.001439392428995,
+        "norm_full9": 16.078805803367782
+      },
+      "left_bottom": {
+        "energy_fraction_after6": 0.0160564785254751,
+        "norm_first6": 8.148448582953232,
+        "norm_full9": 8.214664752277058
+      },
+      "right_bottom": {
+        "energy_fraction_after6": 0.0036199552884795885,
+        "norm_first6": 10.052063006593372,
+        "norm_full9": 10.070306561522319
+      }
+    }
+  },
+  "dt_s": 0.0015,
+  "cut_s": 6.0,
+  "full_s": 9.0,
+  "meaning": "Energy of local directional data sensitivity, not global pressure energy"
+}

@@ -1,0 +1,98 @@
+{
+  "measurements": {
+    "fp32": {
+      "raw_gradient": 3.5251599086786318e-06,
+      "illumination": 2.1982727924275594e-07,
+      "policies": {
+        "current": {
+          "processed_gradient_relative_error": 3.028108423957351e-06,
+          "update_relative_error": 0.00014860888231671733,
+          "update_difference_rms_m_s": 0.0018647706142008505,
+          "update_difference_max_m_s": 0.42578125,
+          "significant_update_sign_mismatches": 1,
+          "single_update_rms_m_s": 12.54818355870326
+        },
+        "bounded": {
+          "processed_gradient_relative_error": 3.4443784461597694e-06,
+          "update_relative_error": 7.867999955738545e-05,
+          "update_difference_rms_m_s": 0.00042440699930069894,
+          "update_difference_max_m_s": 0.07373046875,
+          "significant_update_sign_mismatches": 0,
+          "single_update_rms_m_s": 5.394088883143235
+        },
+        "adaptive_current": {
+          "processed_gradient_relative_error": 3.034437553850867e-06,
+          "update_relative_error": 3.40656674393329e-05,
+          "update_difference_rms_m_s": 0.00042744163971240287,
+          "update_difference_max_m_s": 0.088623046875,
+          "significant_update_sign_mismatches": 0,
+          "single_update_rms_m_s": 12.547583940795224
+        },
+        "adaptive_bounded": {
+          "processed_gradient_relative_error": 3.4440434145425963e-06,
+          "update_relative_error": 4.369337094414437e-05,
+          "update_difference_rms_m_s": 0.0002356694393614085,
+          "update_difference_max_m_s": 0.040771484375,
+          "significant_update_sign_mismatches": 0,
+          "single_update_rms_m_s": 5.3937103061344995
+        }
+      }
+    },
+    "fp64": {
+      "raw_gradient": 3.578340056552647e-07,
+      "illumination": 3.883863322163576e-16,
+      "policies": {
+        "current": {
+          "processed_gradient_relative_error": 3.575442589392098e-07,
+          "update_relative_error": 1.9645226152198116e-05,
+          "update_difference_rms_m_s": 0.000246511497138825,
+          "update_difference_max_m_s": 0.05843229544643691,
+          "significant_update_sign_mismatches": 0,
+          "single_update_rms_m_s": 12.548162857939031
+        },
+        "bounded": {
+          "processed_gradient_relative_error": 3.528949153759741e-07,
+          "update_relative_error": 8.71636021609964e-06,
+          "update_difference_rms_m_s": 4.701684650827881e-05,
+          "update_difference_max_m_s": 0.007464570012189142,
+          "significant_update_sign_mismatches": 0,
+          "single_update_rms_m_s": 5.394091724368604
+        },
+        "adaptive_current": {
+          "processed_gradient_relative_error": 3.582771842656634e-07,
+          "update_relative_error": 4.6755498653494344e-06,
+          "update_difference_rms_m_s": 5.8667010907928694e-05,
+          "update_difference_max_m_s": 0.010258439469453151,
+          "significant_update_sign_mismatches": 0,
+          "single_update_rms_m_s": 12.547617413453484
+        },
+        "adaptive_bounded": {
+          "processed_gradient_relative_error": 3.5290144387823297e-07,
+          "update_relative_error": 5.7817721296860224e-06,
+          "update_difference_rms_m_s": 3.118516037418613e-05,
+          "update_difference_max_m_s": 0.004622848826329573,
+          "significant_update_sign_mismatches": 0,
+          "single_update_rms_m_s": 5.393702773941667
+        }
+      }
+    }
+  },
+  "gates": {
+    "fp32_raw_and_processed_gradients": true,
+    "fp64_raw_and_processed_gradients": false,
+    "fp64_actual_update": false,
+    "fp32_dimensional_update": false
+  },
+  "passed": false,
+  "thresholds": {
+    "fp32_gradient_relative": 1e-05,
+    "fp64_gradient_relative": 1e-10,
+    "fp64_update_relative": 1e-08,
+    "fp32_update_rms_difference_m_s": 0.005,
+    "fp32_update_max_difference_m_s": 0.05,
+    "fp32_update_relative": 0.001,
+    "significant_update_sign_threshold_m_s": 0.1
+  },
+  "meaning": "FP64 is a numerical diagnostic only. Formal runs keep original FP32, Adam, propagator and loss mathematics.",
+  "reduction": "raw physical data gradients and source energy SUM before preconditioning; TV global once"
+}

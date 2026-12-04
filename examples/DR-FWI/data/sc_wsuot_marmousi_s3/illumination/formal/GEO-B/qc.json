@@ -1,0 +1,19 @@
+{
+  "pml_records": [
+    {
+      "nabc": 160,
+      "relative_to_320_native": 0.0024648954625889744,
+      "uniform_tail_ratio": 4.3315126839597705e-05,
+      "passed": true
+    }
+  ],
+  "nabc": 160,
+  "source_f99_hz": 11.41357421875,
+  "bound_ppw": 6.133048128342246,
+  "cfl_axial": 0.36,
+  "energy_after_6_s": 1.797119752494888e-05,
+  "energy_after_9_s": 5.552387330975564e-08,
+  "energy_last_second_12s": 1.5668938345229248e-09,
+  "record_prefix_relative_error": 0.0,
+  "passed": true
+}

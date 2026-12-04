@@ -1,0 +1,32 @@
+{
+  "full": {
+    "rmse_m_s": 497.090787820535,
+    "relative_l2": 0.16613281445933234,
+    "ssim": 0.6082196836427856,
+    "snr_db": 15.590891549517135,
+    "shallow_rmse_m_s": 74.22875025592843,
+    "middle_rmse_m_s": 435.61458698944983,
+    "deep_rmse_m_s": 742.1991411508128
+  },
+  "center": {
+    "rmse_m_s": 306.4789832887146,
+    "relative_l2": 0.10212474645183053,
+    "ssim": 0.6698358117222033,
+    "snr_db": 19.81738017388238,
+    "shallow_rmse_m_s": 77.00294093215354,
+    "middle_rmse_m_s": 248.98114576197477,
+    "deep_rmse_m_s": 464.3565828343729
+  },
+  "case": "D",
+  "smoke": true,
+  "updates": 2,
+  "seconds": 75.52386245597154,
+  "iteration_block_seconds": 73.4616527101025,
+  "peak_allocated_bytes": 4704217088,
+  "final_objective": {
+    "data": 89.67793273925781,
+    "tv": 30.17549705505371
+  },
+  "native_loss_increases": 1,
+  "device": "cuda:1"
+}

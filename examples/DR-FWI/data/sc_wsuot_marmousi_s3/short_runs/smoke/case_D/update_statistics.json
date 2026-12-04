@@ -1,0 +1,22 @@
+[
+  {
+    "update": 1,
+    "center_rmse_m_s": 306.69742982893666,
+    "bottom500_center_rmse_m_s": 587.3578829486969,
+    "bottom500_center_bias_m_s": -232.74961853027344,
+    "actual_update_rms_m_s": 5.46720219137978,
+    "raw_gradient_dot_actual_update": -45.800385188577636,
+    "learning_rate": 5.473193035358022,
+    "processed_decomposition_relative_error": 3.578673639632636e-08
+  },
+  {
+    "update": 2,
+    "center_rmse_m_s": 306.4789832887146,
+    "bottom500_center_rmse_m_s": 587.2029873588335,
+    "bottom500_center_bias_m_s": -231.8816375732422,
+    "actual_update_rms_m_s": 3.53611521239924,
+    "raw_gradient_dot_actual_update": -106.7527808499153,
+    "learning_rate": 5.401915601295636,
+    "processed_decomposition_relative_error": 3.459367250780381e-08
+  }
+]
