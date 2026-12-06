@@ -1,0 +1,21 @@
+{
+  "seed": 1234,
+  "case": "cnn_l2",
+  "fine": true,
+  "band": [
+    6,
+    28
+  ],
+  "iterations": 1,
+  "lr": 8.0,
+  "tv_coefficient": 0.09006459337780126,
+  "source": {
+    "fine_12.npz": "5624aba411ccc7a92099e22a2c4aa13c5a5cffbe1df432d6bf6c049adb917b04",
+    "coarse_12.npz": "c863d99e8e005db285230306b057212f2ecc3df3d3077c1010bedbd4b2ad83d2",
+    "fine_18.npz": "bdbfd77c06aa0c041119223c0e33c23b0989e2b061b0d3fc744243e17e330c3a",
+    "fine_28.npz": "d839c7445a3fca66eff2889538f64bc1f6624474547e80f65b09fb8df2e4252a"
+  },
+  "shots": 4,
+  "batch": 2,
+  "initial_vp_sha256": "b3a912ea06978148366ccf5e820702dcafaa714f6f04eb99a814c20980025efa"
+}

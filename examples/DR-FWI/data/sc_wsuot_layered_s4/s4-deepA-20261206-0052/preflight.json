@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "scope": "8 fixed edge shots, complete time/receiver axes; cold and warm gradients for each batch",
+  "gradient_relative_l2": 0.0003977695379184815,
+  "objective_relative_difference": 2.1160216599824427e-07,
+  "records": [
+    {
+      "batch": 2,
+      "objective": 0.0003782358908210881,
+      "warm_objective": 0.0003782358762691729,
+      "cold_seconds": 29.731436191126704,
+      "warm_seconds": 26.29867053218186,
+      "total_seconds": 56.445608598180115,
+      "peak_reserved_bytes": 465567744,
+      "denominator": 6600.000297546387,
+      "sinkhorn": {
+        "max_residual_s2": 9.998679161071777e-06,
+        "max_iterations": 96
+      }
+    },
+    {
+      "batch": 8,
+      "objective": 0.00037823597085662186,
+      "warm_objective": 0.00037823597085662186,
+      "cold_seconds": 9.703891830518842,
+      "warm_seconds": 8.163522542454302,
+      "total_seconds": 17.968818123452365,
+      "peak_reserved_bytes": 926941184,
+      "denominator": 6600.000297546387,
+      "sinkhorn": {
+        "max_residual_s2": 9.998679161071777e-06,
+        "max_iterations": 96
+      },
+      "frozen_shallow_max_change_m_s": 0.0,
+      "actual_update_rms_m_s": 0.6206467653976274
+    }
+  ],
+  "active_shots": 40,
+  "estimated_warm_iteration_seconds": 40.81761271227151,
+  "estimated_30_updates_minutes_range": [
+    15.617235514475032,
+    29.04786190278828
+  ],
+  "full_acquisition_cold_gradient_seconds": 36.746436504647136,
+  "full_objective": 0.0002793375333567383,
+  "full_selected_traces": 1580,
+  "final_optimizer_update_check": {
+    "adam_eps": 1e-12,
+    "frozen_shallow_max_change_m_s": 0.0,
+    "full_actual_update_rms_m_s": 5.601557149073687,
+    "deep_core_mean_update_m_s": 5.672003269195557,
+    "deep_core_positive_update_fraction": 0.80078125,
+    "full_update_min_max_m_s": [
+      -9.994140625,
+      9.994873046875
+    ]
+  }
+}

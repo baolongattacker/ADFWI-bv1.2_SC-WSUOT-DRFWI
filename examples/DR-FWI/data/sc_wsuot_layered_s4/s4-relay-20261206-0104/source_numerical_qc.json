@@ -1,0 +1,55 @@
+{
+  "data_sha256": {
+    "fine_12.npz": "e92d85cb724f8b8ef2f0b82db32d8fd282117ffd19e212ed8211f9384edcf0e8",
+    "coarse_12.npz": "abeb8bd60e2655ee28a243cc99fe0c0945f5b7679891a5d806e3a476ad05a919",
+    "fine_18.npz": "a71ea37e0f728c4fe9a0cfae7bc65230d93584287487f1e75da65440b3963a7b",
+    "fine_28.npz": "d7c4b29067bfa4e787313af6fd2e19a84cb13b054bd0b7d69b1905efe80684ef"
+  },
+  "bands": {
+    "coarse_12": {
+      "f99_hz": 14.2822265625,
+      "ppw": 7.281777777777778,
+      "cfl_axial": 0.396,
+      "pml_relative_error": 0.0008941037765117013,
+      "tail_energy_fraction": 2.5812350210554972e-08,
+      "prefix_error": 0.0,
+      "replay_error": 4.4193197943178613e-07,
+      "shared_window_reference": 576,
+      "shared_window_relative_error": 0.04941580173234304,
+      "shared_quarter_cycle_fraction": 1.0,
+      "uniform_cross_grid_error": 0.10768834606774885,
+      "passed": true
+    },
+    "fine_12": {
+      "f99_hz": 14.322916666666666,
+      "ppw": 14.522181818181819,
+      "cfl_axial": 0.396,
+      "pml_relative_error": 0.000618566923961893,
+      "tail_energy_fraction": 2.1647804080455547e-08,
+      "prefix_error": 0.0,
+      "replay_error": 6.770140207502157e-07,
+      "passed": true
+    },
+    "fine_18": {
+      "f99_hz": 20.751953125,
+      "ppw": 10.02315294117647,
+      "cfl_axial": 0.396,
+      "pml_relative_error": 0.0005272706026830437,
+      "tail_energy_fraction": 4.047557980354893e-10,
+      "prefix_error": 0.0,
+      "replay_error": 6.141587565106659e-07,
+      "passed": true
+    },
+    "fine_28": {
+      "f99_hz": 26.936848958333332,
+      "ppw": 7.721764350453173,
+      "cfl_axial": 0.396,
+      "pml_relative_error": 0.000480059443282244,
+      "tail_energy_fraction": 2.5861515967282368e-11,
+      "prefix_error": 0.0,
+      "replay_error": 5.710350815215941e-07,
+      "passed": true
+    }
+  },
+  "passed": true
+}

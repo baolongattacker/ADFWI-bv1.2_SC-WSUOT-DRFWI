@@ -27,7 +27,7 @@ class ScaledGrid(imaging.AcousticModel):
         vp_bound = cfg.get("vp_bound_m_s", imaging.small.VP_BOUND)
         super().__init__(0,0,nx,nz,cfg["dx_m"],cfg["dz_m"],vp,rho,vp_bound=vp_bound,
                          vp_grad=True,auto_update_vp=False,auto_update_rho=False,
-                         free_surface=False,abc_type="PML",nabc=cfg["nabc"],device=device)
+                         free_surface=False,abc_type=cfg.get("abc_type", "PML"),nabc=cfg["nabc"],device=device)
         self.register_buffer("vp_start", self.vp.detach().clone())
         self.register_buffer("scale", torch.as_tensor(scale,device=device))
         del self.vp

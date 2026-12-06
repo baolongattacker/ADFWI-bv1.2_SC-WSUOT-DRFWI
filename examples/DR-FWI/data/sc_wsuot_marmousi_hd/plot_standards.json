@@ -1,0 +1,112 @@
+{
+  "velocity_limits_m_s": [
+    1400.0,
+    4800.0
+  ],
+  "velocity_cmap": "viridis",
+  "residual_definition": "estimate - true",
+  "residual_limits_m_s": [
+    -3400.0,
+    3400.0
+  ],
+  "residual_cmap": "RdBu_r",
+  "interpolation": "nearest",
+  "map_aspect": "equal",
+  "pixel_extent": "node coordinates +/- half cell",
+  "center_x_m": [
+    7000.0,
+    11000.0
+  ],
+  "center_right_endpoint": "excluded",
+  "depth_bands_m": [
+    [
+      500.0,
+      1500.0
+    ],
+    [
+      1500.0,
+      2500.0
+    ],
+    [
+      2500.0,
+      3500.0
+    ],
+    [
+      3000.0,
+      3500.0
+    ]
+  ],
+  "depth_upper_endpoint": "excluded except 3500 m",
+  "deep_zoom_x_m": [
+    6000,
+    12000
+  ],
+  "deep_zoom_z_m": [
+    2000,
+    3500
+  ],
+  "rmse_limits_m_s": [
+    0,
+    1400.0
+  ],
+  "fine_update_limits": [
+    0,
+    200
+  ],
+  "dpi": 180,
+  "history_note": "actual saved update numbers, includes update 0; unequal budgets remain unequal",
+  "comparison_note": "HD/incremental/S3 have different experimental conditions; common plotting is not a controlled ablation",
+  "unchanged_diagnostics": "gradient/illumination/update figures have different quantities and retain their own scales",
+  "plot_driver_sha256": "1bbeeb2cb79f9d3e1902b0724eda4b0c4bd9c645cab9622c3be9246167614be3",
+  "input_sha256": {
+    "examples/DR-FWI/data/sc_wsuot_marmousi_hd/data.npz": "adbdeec129b92aab9c26eaf9c6a27e42bad78b55561ac6c24610b69129d4483b",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/data.npz": "e0e3e44379117fa8dc5cb7bf4f422dfe9cba3c79d3c039ffeb22aeeecbb233dc",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_hd/config.json": "a5671b48ab4abb01317fd6ccb2d48ecf498203b0534611e2811baa7f8f6c608f",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_hd/runs/dip_l2/final.npz": "ef143b730032525d282f96cc33172960bc1a27337e1d962364d9ebdb8d355f39",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_hd/runs/dip_ws_duot/final.npz": "a194b0e295359501b62dc837d5557931abab21f912bbb85d7acec5f74a0de4a8",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_hd/runs/dip_l2/band_3/history.npz": "02ebbf00eeac082fd5da4648be4be04c2c5c60c0807fd954cc142d03e273c796",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_hd/runs/dip_l2/band_5/history.npz": "1b2486f27bf6acf9eaee6d54533518e78ad081b31157b740efd0970bb507e70b",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_hd/runs/dip_l2/band_8/history.npz": "461dc8c7599789855f7eb12fac9253ac94c73d4580fa57357951ed7b4bb845ea",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_hd/runs/dip_l2/band_11/history.npz": "1404b792d09b08cf2ad93f7cf71ccd80a723861a0986e7f1aa7e54f2bc33460a",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_hd/runs/dip_ws_duot/band_3/history.npz": "34ba81939079cc5b21ef9ada1578e9b831523b0fd9285964c53f2b68d6a5e3ec",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_hd/runs/dip_ws_duot/band_5/history.npz": "5785ace57bb352be2093b72618aa5ebbd9c3cc00c50b9137c519b4a19665feb6",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_hd/runs/dip_ws_duot/band_8/history.npz": "e96d31a484745e38a1e20b20d3f4f4be05944a4d81f534235476275aa0586f00",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_hd/runs/dip_ws_duot/band_11/history.npz": "2d359701784fca52b36b1a7ac6a23194e878f6dcf4b585635e82e2f99cb80a05",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/config.json": "bc5108a34e9ddc5c8b0cd08ae3547d0b2f4f031a2b927af8ebb8a1869d556f98",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/runs/dip_l2/final.npz": "2f71405693ce78b89da867ec0746ac21a758624282b0ab44863d1edb82d81e0f",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/runs/dip_ws_duot/final.npz": "fe4ecfc63131113c09d913e4bf53f97966c270bc2a3476918e70549aa71cb61c",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/runs/dip_l2/band_8/history.npz": "c7a3dae2fa45233d41afbff0ac6cd0904d9eb7833bf8edf882b88df8ba7fc26f",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/runs/dip_l2/band_11/history.npz": "2feaa047955c19d94a9f10872c814131c233b88f0c9e6c25bc6d07253f98860c",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/runs/dip_ws_duot/band_8/history.npz": "c6c46e241fb859457203256aadbd5355d4aca54634f4c0ff94ef40dc7470e060",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/runs/dip_ws_duot/band_11/history.npz": "664a53e6a680e86f5c7c5e6c608c6eb2dabc756416564d7205000599fb66bcaf",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_s3/short_runs/formal/case_A/final.npz": "8cc1779efdeae766edaafd0889fa710a8942b85b671c81d545d5c3074f9438c1",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_s3/short_runs/formal/case_B/final.npz": "207b8343a3588786cd6018d9838004fcfde0b6980fb875422ac1b3b0a1625f16",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_s3/short_runs/formal/case_C/final.npz": "160cff7f417d13bec7211a2f334314202836d0d9bd9085f0068a828f32312396",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_s3/short_runs/formal/case_D/final.npz": "c8b7ac621fbd05381ed0487e3b5c6a5e0e1590af1684cccc099a341286d8bf4d",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_s3/short_runs/formal/case_E/final.npz": "6664101711bcd2273e4f3558e2f5261b72a6ad0a3b0748eec16609f58a18bf5f",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_s3/short_runs/formal/case_A/wavenumber_error.npz": "61808f28da5561c509387000f0b82bda6255ed84cbfab525b38179fdf71b8f04",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_s3/short_runs/formal/case_B/wavenumber_error.npz": "28954fd1cba2f8f38b2f5df16fd72e932a6e7b7894ee4a152902781c784b774c",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_s3/short_runs/formal/case_C/wavenumber_error.npz": "31d4a153cfb8e05dfc47419041298b364902dbff156c5440ee17234fbd155dc7",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_s3/short_runs/formal/case_D/wavenumber_error.npz": "4c02c02aeca15c1f45467eb1746d624bdb9851ae7e7b237866be7eb59cf2fef4",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_s3/short_runs/formal/case_E/wavenumber_error.npz": "7766f40034ca95f45f30758dfe95a2cfe637c8c4647f5e6027ae7e95dd3143ba",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_s3/short_runs/formal/summary.json": "3264160fec62d4d214c12423f3cf21f34c51d2579243e595a7a34983506f230c"
+  },
+  "protected_archive_sha256": {
+    "examples/DR-FWI/data/sc_wsuot_marmousi_hd/metrics_table.md": "0230e75d13937bdcde1902427a2bd1b14c8cb3f3abf5e9df5c799334b5ca1ad2",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_hd/summary.json": "ec5cb94c3ccf5fa23f7dfaefe9f3899b996dd2038aeb76a02a127524ac52ffde",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_hd/validation.json": "0e92bb6d154c01b7a5fd50725602f69748770d29a122006925b1c15ece11e6cf",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/metrics_table.md": "e0990d8132b9dfc81d6f986174599dbc5c6527840e7de3a7d2f4ba84840896a9",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/summary.json": "a5d8c7226fc4a0c8d65b8575e94f099d2f6262a84b28de6c918743aee8c366eb",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_incremental/validation.json": "921a8afc798aa10f9bcfd116edb50906147ac7b3342a3b7c96f072cdf4622503",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_s3/short_runs/formal/metrics_table.md": "d35bce9db6c6579361f3d745c1e1a593235d7625a511be26e062314d03dc12ae",
+    "examples/DR-FWI/data/sc_wsuot_marmousi_s3/short_runs/formal/summary.json": "3264160fec62d4d214c12423f3cf21f34c51d2579243e595a7a34983506f230c"
+  },
+  "inputs_and_archives_unchanged": true,
+  "figures": [
+    "velocity_comparison.png",
+    "deep_zoom_comparison.png",
+    "center_profiles.png",
+    "depth_rmse_history.png"
+  ],
+  "original_figures_backup": "examples/DR-FWI/data/sc_wsuot_marmousi_hd/logs/plot_standardization/20261204-134119-992278"
+}

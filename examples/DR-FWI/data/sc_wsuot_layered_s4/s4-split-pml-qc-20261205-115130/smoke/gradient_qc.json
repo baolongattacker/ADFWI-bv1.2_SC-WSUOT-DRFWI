@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "records": {
+    "l2": {
+      "autodiff": 0.27179435739461116,
+      "finite_difference": 0.2718048095703125,
+      "relative_error": 3.845619092879568e-05
+    },
+    "ws": {
+      "autodiff": 0.0030772797144263037,
+      "finite_difference": 0.0030754804611206055,
+      "relative_error": 0.0005846895546294889
+    },
+    "tv": {
+      "autodiff": -8.26606808995891e-05,
+      "finite_difference": -8.266066742201872e-05,
+      "relative_error": 1.6304693152068016e-07
+    },
+    "shot_accumulation": {
+      "relative_error": 1.2321562762195195e-07
+    },
+    "fixed_shot_two_gpu": {
+      "relative_error": 1.2649430056550357e-07,
+      "passed": true,
+      "aggregation": "FP64 physical gradient sum"
+    }
+  },
+  "case_devices": [
+    "cuda:0",
+    "cuda:1"
+  ]
+}

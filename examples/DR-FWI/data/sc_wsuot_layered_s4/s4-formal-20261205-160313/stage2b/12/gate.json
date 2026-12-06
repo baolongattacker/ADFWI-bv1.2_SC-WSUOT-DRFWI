@@ -1,0 +1,222 @@
+{
+  "passed": false,
+  "smoke": false,
+  "arrivals": {
+    "cnn_l2": {
+      "first": {
+        "0": {
+          "traces": 2118,
+          "reference": 2118,
+          "matched": 2114,
+          "low_correlation": 0,
+          "unmatched": 4,
+          "cycle_risk": 1333,
+          "unresolved_fraction": 0.6312559017941454,
+          "median_abs_lag_ms": 178.12499999999997
+        },
+        "1": {
+          "traces": 3223,
+          "reference": 3223,
+          "matched": 3220,
+          "low_correlation": 0,
+          "unmatched": 3,
+          "cycle_risk": 3220,
+          "unresolved_fraction": 1.0,
+          "median_abs_lag_ms": 171.0
+        },
+        "2": {
+          "traces": 2295,
+          "reference": 2295,
+          "matched": 2291,
+          "low_correlation": 0,
+          "unmatched": 4,
+          "cycle_risk": 2291,
+          "unresolved_fraction": 1.0,
+          "median_abs_lag_ms": 475.50000000000006
+        },
+        "3": {
+          "traces": 1580,
+          "reference": 1580,
+          "matched": 1575,
+          "low_correlation": 0,
+          "unmatched": 5,
+          "cycle_risk": 1575,
+          "unresolved_fraction": 1.0,
+          "median_abs_lag_ms": 519.0
+        },
+        "all": {
+          "traces": 9216,
+          "reference": 9216,
+          "matched": 9200,
+          "low_correlation": 0,
+          "unmatched": 16,
+          "cycle_risk": 8419,
+          "unresolved_fraction": 0.9152560763888888,
+          "median_abs_lag_ms": 380.625
+        }
+      },
+      "basement": {
+        "0": {
+          "traces": 2118,
+          "reference": 1161,
+          "matched": 1159,
+          "low_correlation": 0,
+          "unmatched": 2,
+          "cycle_risk": 686,
+          "unresolved_fraction": 0.5925925925925926,
+          "median_abs_lag_ms": 174.75000000000003
+        },
+        "1": {
+          "traces": 3223,
+          "reference": 0,
+          "matched": 0,
+          "low_correlation": 0,
+          "unmatched": 0,
+          "cycle_risk": 0,
+          "unresolved_fraction": null,
+          "median_abs_lag_ms": null
+        },
+        "2": {
+          "traces": 2295,
+          "reference": 0,
+          "matched": 0,
+          "low_correlation": 0,
+          "unmatched": 0,
+          "cycle_risk": 0,
+          "unresolved_fraction": null,
+          "median_abs_lag_ms": null
+        },
+        "3": {
+          "traces": 1580,
+          "reference": 0,
+          "matched": 0,
+          "low_correlation": 0,
+          "unmatched": 0,
+          "cycle_risk": 0,
+          "unresolved_fraction": null,
+          "median_abs_lag_ms": null
+        },
+        "all": {
+          "traces": 9216,
+          "reference": 1161,
+          "matched": 1159,
+          "low_correlation": 0,
+          "unmatched": 2,
+          "cycle_risk": 686,
+          "unresolved_fraction": 0.5925925925925926,
+          "median_abs_lag_ms": 174.75000000000003
+        }
+      },
+      "critical_offset_m": 1688.1444300450387,
+      "crossover_offset_m": 2804.701747561433
+    },
+    "cnn_ws_duot": {
+      "first": {
+        "0": {
+          "traces": 2118,
+          "reference": 2118,
+          "matched": 2118,
+          "low_correlation": 0,
+          "unmatched": 0,
+          "cycle_risk": 0,
+          "unresolved_fraction": 0.0,
+          "median_abs_lag_ms": 0.0
+        },
+        "1": {
+          "traces": 3223,
+          "reference": 3223,
+          "matched": 3223,
+          "low_correlation": 0,
+          "unmatched": 0,
+          "cycle_risk": 1,
+          "unresolved_fraction": 0.00031026993484331366,
+          "median_abs_lag_ms": 0.0
+        },
+        "2": {
+          "traces": 2295,
+          "reference": 2295,
+          "matched": 2295,
+          "low_correlation": 0,
+          "unmatched": 0,
+          "cycle_risk": 47,
+          "unresolved_fraction": 0.020479302832244008,
+          "median_abs_lag_ms": 1.5
+        },
+        "3": {
+          "traces": 1580,
+          "reference": 1580,
+          "matched": 1578,
+          "low_correlation": 0,
+          "unmatched": 2,
+          "cycle_risk": 1507,
+          "unresolved_fraction": 0.9550632911392405,
+          "median_abs_lag_ms": 408.00000000000006
+        },
+        "all": {
+          "traces": 9216,
+          "reference": 9216,
+          "matched": 9214,
+          "low_correlation": 0,
+          "unmatched": 2,
+          "cycle_risk": 1555,
+          "unresolved_fraction": 0.1689453125,
+          "median_abs_lag_ms": 0.75
+        }
+      },
+      "basement": {
+        "0": {
+          "traces": 2118,
+          "reference": 1161,
+          "matched": 1161,
+          "low_correlation": 0,
+          "unmatched": 0,
+          "cycle_risk": 290,
+          "unresolved_fraction": 0.24978466838931956,
+          "median_abs_lag_ms": 2.2500000000000004
+        },
+        "1": {
+          "traces": 3223,
+          "reference": 0,
+          "matched": 0,
+          "low_correlation": 0,
+          "unmatched": 0,
+          "cycle_risk": 0,
+          "unresolved_fraction": null,
+          "median_abs_lag_ms": null
+        },
+        "2": {
+          "traces": 2295,
+          "reference": 0,
+          "matched": 0,
+          "low_correlation": 0,
+          "unmatched": 0,
+          "cycle_risk": 0,
+          "unresolved_fraction": null,
+          "median_abs_lag_ms": null
+        },
+        "3": {
+          "traces": 1580,
+          "reference": 0,
+          "matched": 0,
+          "low_correlation": 0,
+          "unmatched": 0,
+          "cycle_risk": 0,
+          "unresolved_fraction": null,
+          "median_abs_lag_ms": null
+        },
+        "all": {
+          "traces": 9216,
+          "reference": 1161,
+          "matched": 1161,
+          "low_correlation": 0,
+          "unmatched": 0,
+          "cycle_risk": 290,
+          "unresolved_fraction": 0.24978466838931956,
+          "median_abs_lag_ms": 2.2500000000000004
+        }
+      },
+      "critical_offset_m": 1688.1444300450387,
+      "crossover_offset_m": 2804.701747561433
+    }
+  }
+}

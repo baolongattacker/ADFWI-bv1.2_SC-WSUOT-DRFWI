@@ -1,0 +1,19 @@
+{
+  "pid": 3992890,
+  "submitted_utc": "2026-12-05T16:58:27.692458+00:00",
+  "physical_gpu": 0,
+  "gpu": {
+    "index": 0,
+    "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+    "name": "NVIDIA A10",
+    "free_mib": 22588,
+    "util": 0,
+    "busy": false
+  },
+  "python": "python",
+  "mechanism": "nohup + setsid + DEVNULL stdin + file stdout/stderr",
+  "stage": "2a-deep-A only",
+  "case": "cnn_ws_duot",
+  "batch": 8,
+  "iterations": 30
+}

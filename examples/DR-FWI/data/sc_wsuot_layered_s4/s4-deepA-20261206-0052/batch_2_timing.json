@@ -1,0 +1,14 @@
+{
+  "batch": 2,
+  "objective": 0.0003782358908210881,
+  "warm_objective": 0.0003782358762691729,
+  "cold_seconds": 29.731436191126704,
+  "warm_seconds": 26.29867053218186,
+  "total_seconds": 56.445608598180115,
+  "peak_reserved_bytes": 465567744,
+  "denominator": 6600.000297546387,
+  "sinkhorn": {
+    "max_residual_s2": 9.998679161071777e-06,
+    "max_iterations": 96
+  }
+}

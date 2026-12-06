@@ -1,0 +1,32 @@
+{
+  "weighted_l2_batch_equivalence": true,
+  "grid_checks": [
+    {
+      "fine": false,
+      "shape": [
+        64,
+        384
+      ],
+      "shots": 2,
+      "loss": 0.4999999701976776,
+      "seconds": 8.48406323324889,
+      "update_rms_m_s": 0.09850379512398279,
+      "peak_reserved_bytes": 268435456
+    },
+    {
+      "fine": true,
+      "shape": [
+        128,
+        768
+      ],
+      "shots": 2,
+      "loss": 0.3789866864681244,
+      "seconds": 14.980064677074552,
+      "update_rms_m_s": 7.9680774666627485,
+      "peak_reserved_bytes": 1098907648
+    }
+  ],
+  "passed": true,
+  "gate_failure_check": true,
+  "source_numerical_qc_passed": true
+}

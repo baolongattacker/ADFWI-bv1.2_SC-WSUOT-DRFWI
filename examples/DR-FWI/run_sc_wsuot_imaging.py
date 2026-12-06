@@ -61,7 +61,7 @@ def make_model(vp, rho, config, device, *, network=None, trainable=False):
     nz, nx = vp.shape
     geometry = (0, 0, nx, nz, config["dx_m"], config["dz_m"])
     bounds = dict(vp_bound=config.get("vp_bound_m_s", small.VP_BOUND), auto_update_rho=False, auto_update_vp=False,
-                  free_surface=False, abc_type="PML", nabc=config["nabc"], device=device)
+                  free_surface=False, abc_type=config.get("abc_type", "PML"), nabc=config["nabc"], device=device)
     if network is None:
         return AcousticModel(*geometry, vp, rho, vp_grad=trainable, **bounds)
     return DIP_AcousticModel(*geometry, DIP_model_vp=network, reparameterization_strategy="vel_diff",

@@ -84,7 +84,7 @@ DEPTH_BANDS = ((0, 4), (4, 14), (14, 34), (34, NZ))
 def save_json(path, value):
     """先写同目录临时文件，再发布完整 JSON。"""
     temporary = path.with_suffix(".json.tmp")
-    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
+    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     temporary.replace(path)
 
 

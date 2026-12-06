@@ -1,0 +1,36 @@
+{
+  "exit_codes": {
+    "cnn_ws_duot": 0,
+    "cnn_l2": 0
+  },
+  "cases": {
+    "cnn_ws_duot": {
+      "state": "stopped_by_gate",
+      "phase": "deep_A",
+      "pid": 4000058,
+      "utc": "2026-12-05T17:16:27.474566+00:00",
+      "physical_gpu": 0,
+      "reason": [
+        "local_first_unresolved_le_15pct",
+        "jump650_gt_150",
+        "deep_abs_bias_lt_150",
+        "local_lag_lt_15ms"
+      ],
+      "next_stage": "deep_B"
+    },
+    "cnn_l2": {
+      "state": "stopped_by_gate",
+      "phase": "deep_A",
+      "pid": 4000059,
+      "utc": "2026-12-05T17:24:13.628614+00:00",
+      "physical_gpu": 1,
+      "reason": [
+        "local_first_unresolved_le_15pct",
+        "jump650_gt_150",
+        "deep_abs_bias_lt_150",
+        "local_lag_lt_15ms"
+      ],
+      "next_stage": "deep_B"
+    }
+  }
+}

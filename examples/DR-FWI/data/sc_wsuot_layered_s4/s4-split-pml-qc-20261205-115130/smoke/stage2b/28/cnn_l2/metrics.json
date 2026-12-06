@@ -1,0 +1,181 @@
+{
+  "regions": {
+    "full": {
+      "rmse_m_s": 775.6030549582342,
+      "bias_m_s": -751.873046875,
+      "relative_l2": 0.29233938642245305
+    },
+    "core": {
+      "rmse_m_s": 781.4314550627643,
+      "bias_m_s": -757.1168212890625,
+      "relative_l2": 0.29385266081578326
+    },
+    "core_0_175": {
+      "rmse_m_s": 483.339451329126,
+      "bias_m_s": -478.57354736328125,
+      "relative_l2": 0.2478663852969877
+    },
+    "core_175_425": {
+      "rmse_m_s": 750.4190281619273,
+      "bias_m_s": -737.8126831054688,
+      "relative_l2": 0.3031853408334693
+    },
+    "core_425_650": {
+      "rmse_m_s": 859.6317329508181,
+      "bias_m_s": -855.4754638671875,
+      "relative_l2": 0.29711485348496236
+    },
+    "core_650_800": {
+      "rmse_m_s": 968.0751525020453,
+      "bias_m_s": -966.719970703125,
+      "relative_l2": 0.2985758330887533
+    },
+    "left": {
+      "rmse_m_s": 769.7679763796536,
+      "bias_m_s": -746.6740112304688,
+      "relative_l2": 0.2904784807661308
+    },
+    "middle": {
+      "rmse_m_s": 798.9849359873837,
+      "bias_m_s": -773.22314453125,
+      "relative_l2": 0.29893739834677435
+    },
+    "right": {
+      "rmse_m_s": 775.3699394722607,
+      "bias_m_s": -751.576416015625,
+      "relative_l2": 0.2920311115365474
+    }
+  },
+  "interfaces": {
+    "175": {
+      "depth_m": 187.5,
+      "error_m": 12.5,
+      "jump_m_s": 79.1968994140625
+    },
+    "425": {
+      "depth_m": 400.0,
+      "error_m": -25.0,
+      "jump_m_s": 67.955078125
+    },
+    "650": {
+      "depth_m": 668.75,
+      "error_m": 18.75,
+      "jump_m_s": 93.470947265625
+    }
+  },
+  "anomaly_rmse_m_s": 1065.9768162641471,
+  "anomaly_contrast_m_s": 1.27783203125,
+  "updates": 1,
+  "arrivals": {
+    "first": {
+      "0": {
+        "traces": 145,
+        "reference": 145,
+        "matched": 145,
+        "low_correlation": 0,
+        "unmatched": 0,
+        "cycle_risk": 108,
+        "unresolved_fraction": 0.7448275862068966,
+        "median_abs_lag_ms": 54.75
+      },
+      "1": {
+        "traces": 253,
+        "reference": 253,
+        "matched": 253,
+        "low_correlation": 0,
+        "unmatched": 0,
+        "cycle_risk": 253,
+        "unresolved_fraction": 1.0,
+        "median_abs_lag_ms": 210.75
+      },
+      "2": {
+        "traces": 180,
+        "reference": 180,
+        "matched": 180,
+        "low_correlation": 0,
+        "unmatched": 0,
+        "cycle_risk": 180,
+        "unresolved_fraction": 1.0,
+        "median_abs_lag_ms": 474.00000000000006
+      },
+      "3": {
+        "traces": 190,
+        "reference": 190,
+        "matched": 190,
+        "low_correlation": 0,
+        "unmatched": 0,
+        "cycle_risk": 190,
+        "unresolved_fraction": 1.0,
+        "median_abs_lag_ms": 802.875
+      },
+      "all": {
+        "traces": 768,
+        "reference": 768,
+        "matched": 768,
+        "low_correlation": 0,
+        "unmatched": 0,
+        "cycle_risk": 731,
+        "unresolved_fraction": 0.9518229166666666,
+        "median_abs_lag_ms": 452.625
+      }
+    },
+    "basement": {
+      "0": {
+        "traces": 145,
+        "reference": 79,
+        "matched": 79,
+        "low_correlation": 0,
+        "unmatched": 0,
+        "cycle_risk": 79,
+        "unresolved_fraction": 1.0,
+        "median_abs_lag_ms": 920.25
+      },
+      "1": {
+        "traces": 253,
+        "reference": 0,
+        "matched": 0,
+        "low_correlation": 0,
+        "unmatched": 0,
+        "cycle_risk": 0,
+        "unresolved_fraction": null,
+        "median_abs_lag_ms": null
+      },
+      "2": {
+        "traces": 180,
+        "reference": 0,
+        "matched": 0,
+        "low_correlation": 0,
+        "unmatched": 0,
+        "cycle_risk": 0,
+        "unresolved_fraction": null,
+        "median_abs_lag_ms": null
+      },
+      "3": {
+        "traces": 190,
+        "reference": 0,
+        "matched": 0,
+        "low_correlation": 0,
+        "unmatched": 0,
+        "cycle_risk": 0,
+        "unresolved_fraction": null,
+        "median_abs_lag_ms": null
+      },
+      "all": {
+        "traces": 768,
+        "reference": 79,
+        "matched": 79,
+        "low_correlation": 0,
+        "unmatched": 0,
+        "cycle_risk": 79,
+        "unresolved_fraction": 1.0,
+        "median_abs_lag_ms": 920.25
+      }
+    },
+    "critical_offset_m": 1688.1444300450387,
+    "crossover_offset_m": 2804.701747561433
+  },
+  "pressure_relative_rms": 1.1349804481361205,
+  "device": "cuda:0",
+  "free_device_bytes_before": 23060414464,
+  "peak_reserved_bytes": 1115684864
+}

@@ -1,0 +1,10 @@
+{
+  "starting_models": [
+    "ccab7f2b5b7a8163c998874ae98f2b2223225f345a4aea062972d24b4aa01331",
+    "3e0e944d7da1cc7d82d1de1de9ea789f812ce9f1175b5372b2accd89b0d159af"
+  ],
+  "coefficient": 0.5655384653576324,
+  "data_norm_sq": 6.985176832770054e-05,
+  "tv_norm_sq": 3.4125037158554626e-08,
+  "target_ratio": 0.0125
+}

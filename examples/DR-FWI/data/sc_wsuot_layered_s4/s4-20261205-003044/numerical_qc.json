@@ -1,0 +1,24 @@
+{
+  "data_sha256": {
+    "fine_12.npz": "c325b630b167978a1dfb259abce7424b5fab3811d42cc61c98d2b81c1f017204",
+    "coarse_12.npz": "ec9397ce7df4dfa095ec162f84d66987e7a8ea7a682a88156d1a957d80099a63",
+    "fine_18.npz": "2eb485c91748d6f8f08ec5138b044108cd3b00fcd55d951741f0c0d4fb156a7b",
+    "fine_28.npz": "7177e5252888063b62f98e390398087a1ed6af9744b6d38e5fdd00a4dcdcdce9"
+  },
+  "bands": {
+    "coarse_12": {
+      "f99_hz": 14.2822265625,
+      "ppw": 7.281777777777778,
+      "cfl_axial": 0.396,
+      "pml_relative_error": 0.34034938839113127,
+      "tail_energy_fraction": 4.180423506149746e-08,
+      "prefix_error": 0.0,
+      "replay_error": 3.7612200767948346e-07,
+      "shared_window_reference": 576,
+      "shared_window_relative_error": 0.16774704897260134,
+      "shared_quarter_cycle_fraction": 1.0,
+      "uniform_cross_grid_error": 0.11222074529574261,
+      "passed": false
+    }
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "passed": true,
+  "records": {
+    "A": {
+      "2400,100": {
+        "relative_difference": 0.00023071291374227002,
+        "sensitivity": {
+          "all": {
+            "traces": 4096,
+            "total_norm": 0.008436756804486467,
+            "per_trace_norm": 0.00013182432507010105
+          },
+          "ultralong": {
+            "traces": 60,
+            "total_norm": 0.0002921345160346785,
+            "per_trace_norm": 3.771440384848912e-05
+          }
+        }
+      },
+      "2400,550": {
+        "relative_difference": 0.0011410916517501845,
+        "sensitivity": {
+          "all": {
+            "traces": 4096,
+            "total_norm": 0.0008588824085821756,
+            "per_trace_norm": 1.3420037634096494e-05
+          },
+          "ultralong": {
+            "traces": 60,
+            "total_norm": 6.934098991395689e-05,
+            "per_trace_norm": 8.951883304876384e-06
+          }
+        }
+      },
+      "2400,725": {
+        "relative_difference": 0.0015226115293423984,
+        "sensitivity": {
+          "all": {
+            "traces": 4096,
+            "total_norm": 0.0005915722955799644,
+            "per_trace_norm": 9.243317118436944e-06
+          },
+          "ultralong": {
+            "traces": 60,
+            "total_norm": 3.6530506409461454e-05,
+            "per_trace_norm": 4.716068098412251e-06
+          }
+        }
+      },
+      "1800,725": {
+        "relative_difference": 0.0015262750110374222,
+        "sensitivity": {
+          "all": {
+            "traces": 4096,
+            "total_norm": 0.0005550042665594889,
+            "per_trace_norm": 8.671941664992014e-06
+          },
+          "ultralong": {
+            "traces": 60,
+            "total_norm": 3.0266693622853376e-05,
+            "per_trace_norm": 3.907413344869112e-06
+          }
+        }
+      },
+      "3000,725": {
+        "relative_difference": 0.0015217676168183835,
+        "sensitivity": {
+          "all": {
+            "traces": 4096,
+            "total_norm": 0.000555177240606301,
+            "per_trace_norm": 8.674644384473452e-06
+          },
+          "ultralong": {
+            "traces": 60,
+            "total_norm": 4.072227624684006e-05,
+            "per_trace_norm": 5.257223257455647e-06
+          }
+        }
+      }
+    },
+    "C": {
+      "2400,100": {
+        "relative_difference": 0.0002405018951463712,
+        "sensitivity": {
+          "all": {
+            "traces": 9216,
+            "total_norm": 0.00911300880219732,
+            "per_trace_norm": 9.492717502288875e-05
+          },
+          "ultralong": {
+            "traces": 1580,
+            "total_norm": 0.00182257564302125,
+            "per_trace_norm": 4.585186642622695e-05
+          },
+          "common": {
+            "traces": 4096,
+            "total_norm": 0.008436754779541079,
+            "per_trace_norm": 0.00013182429343032935
+          },
+          "added_ultralong": {
+            "traces": 1520,
+            "total_norm": 0.0017990108150051454,
+            "per_trace_norm": 4.6143653784058726e-05
+          }
+        }
+      },
+      "2400,550": {
+        "relative_difference": 0.0012508613252761246,
+        "sensitivity": {
+          "all": {
+            "traces": 9216,
+            "total_norm": 0.0009845313131319592,
+            "per_trace_norm": 1.0255534511791242e-05
+          },
+          "ultralong": {
+            "traces": 1580,
+            "total_norm": 0.0003017758949368466,
+            "per_trace_norm": 7.591996567210823e-06
+          },
+          "common": {
+            "traces": 4096,
+            "total_norm": 0.0008588830831378906,
+            "per_trace_norm": 1.3420048174029541e-05
+          },
+          "added_ultralong": {
+            "traces": 1520,
+            "total_norm": 0.0002937015048251906,
+            "per_trace_norm": 7.533284648136974e-06
+          }
+        }
+      },
+      "2400,725": {
+        "relative_difference": 0.0017934885041255362,
+        "sensitivity": {
+          "all": {
+            "traces": 9216,
+            "total_norm": 0.0006474597293675511,
+            "per_trace_norm": 6.7443721809119915e-06
+          },
+          "ultralong": {
+            "traces": 1580,
+            "total_norm": 0.00014165025004682138,
+            "per_trace_norm": 3.563598783544578e-06
+          },
+          "common": {
+            "traces": 4096,
+            "total_norm": 0.0005915725151752651,
+            "per_trace_norm": 9.243320549613518e-06
+          },
+          "added_ultralong": {
+            "traces": 1520,
+            "total_norm": 0.0001368588526709512,
+            "per_trace_norm": 3.510355503290185e-06
+          }
+        }
+      },
+      "1800,725": {
+        "relative_difference": 0.0017859308221546252,
+        "sensitivity": {
+          "all": {
+            "traces": 9216,
+            "total_norm": 0.0006340332239707389,
+            "per_trace_norm": 6.604512749695197e-06
+          },
+          "ultralong": {
+            "traces": 1580,
+            "total_norm": 0.00014267304927001234,
+            "per_trace_norm": 3.5893300905233425e-06
+          },
+          "common": {
+            "traces": 4096,
+            "total_norm": 0.0005550045441696459,
+            "per_trace_norm": 8.671946002650717e-06
+          },
+          "added_ultralong": {
+            "traces": 1520,
+            "total_norm": 0.00013942563150420466,
+            "per_trace_norm": 3.5761919912278964e-06
+          }
+        }
+      },
+      "3000,725": {
+        "relative_difference": 0.001789063864632122,
+        "sensitivity": {
+          "all": {
+            "traces": 9216,
+            "total_norm": 0.0006362468206660577,
+            "per_trace_norm": 6.627571048604768e-06
+          },
+          "ultralong": {
+            "traces": 1580,
+            "total_norm": 0.0001420532416999065,
+            "per_trace_norm": 3.5737371388544915e-06
+          },
+          "common": {
+            "traces": 4096,
+            "total_norm": 0.000555177391455648,
+            "per_trace_norm": 8.6746467414945e-06
+          },
+          "added_ultralong": {
+            "traces": 1520,
+            "total_norm": 0.00013609107539043125,
+            "per_trace_norm": 3.4906624315642778e-06
+          }
+        }
+      }
+    },
+    "B": {
+      "2400,100": {
+        "relative_difference": 0.00023264031894179574,
+        "sensitivity": {
+          "all": {
+            "traces": 4096,
+            "total_norm": 0.008436754779541079,
+            "per_trace_norm": 0.00013182429343032935
+          },
+          "ultralong": {
+            "traces": 60,
+            "total_norm": 0.000292133637277267,
+            "per_trace_norm": 3.7714290401395116e-05
+          }
+        }
+      },
+      "2400,550": {
+        "relative_difference": 0.0011696486896135454,
+        "sensitivity": {
+          "all": {
+            "traces": 4096,
+            "total_norm": 0.0008588830831378906,
+            "per_trace_norm": 1.3420048174029541e-05
+          },
+          "ultralong": {
+            "traces": 60,
+            "total_norm": 6.934058572259979e-05,
+            "per_trace_norm": 8.95183112399656e-06
+          }
+        }
+      },
+      "2400,725": {
+        "relative_difference": 0.001573050219135303,
+        "sensitivity": {
+          "all": {
+            "traces": 4096,
+            "total_norm": 0.0005915725151752651,
+            "per_trace_norm": 9.243320549613518e-06
+          },
+          "ultralong": {
+            "traces": 60,
+            "total_norm": 3.653009422268024e-05,
+            "per_trace_norm": 4.716014885327612e-06
+          }
+        }
+      },
+      "1800,725": {
+        "relative_difference": 0.001589617062388261,
+        "sensitivity": {
+          "all": {
+            "traces": 4096,
+            "total_norm": 0.0005550045441696459,
+            "per_trace_norm": 8.671946002650717e-06
+          },
+          "ultralong": {
+            "traces": 60,
+            "total_norm": 3.026701616706043e-05,
+            "per_trace_norm": 3.90745498514719e-06
+          }
+        }
+      },
+      "3000,725": {
+        "relative_difference": 0.0015864146893242225,
+        "sensitivity": {
+          "all": {
+            "traces": 4096,
+            "total_norm": 0.000555177391455648,
+            "per_trace_norm": 8.6746467414945e-06
+          },
+          "ultralong": {
+            "traces": 60,
+            "total_norm": 4.072275379352457e-05,
+            "per_trace_norm": 5.2572849084675185e-06
+          }
+        }
+      }
+    }
+  }
+}

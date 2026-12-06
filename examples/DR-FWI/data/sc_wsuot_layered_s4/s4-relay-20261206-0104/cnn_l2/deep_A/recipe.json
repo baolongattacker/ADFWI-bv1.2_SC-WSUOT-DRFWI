@@ -1,0 +1,20 @@
+{
+  "case": "cnn_l2",
+  "phase": "deep_A",
+  "seed": 1234,
+  "band_hz": [
+    6,
+    12
+  ],
+  "fine": false,
+  "iterations": 30,
+  "batch": 8,
+  "initial_vp_sha256": "0599dabd1ce18cf398c298ad7416767a4efabc80e3b12bd7311828d871808ac7",
+  "loss": "observed-energy-normalized L2",
+  "lr_start_m_s": 10.0,
+  "lr_end_m_s": 2.0,
+  "adam_eps": 1e-12,
+  "freeze_z_lt_m": 425,
+  "tv_target_gradient_ratio": 0.0,
+  "checkpoint_segments": 24
+}

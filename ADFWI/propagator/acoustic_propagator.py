@@ -17,6 +17,7 @@ from ADFWI.survey import Survey
 from ADFWI.utils import numpy2tensor
 from .boundary_condition import bc_pml,bc_gerjan,bc_sincos
 from .acoustic_kernels import forward_kernel
+from .acoustic_split_pml import forward_split_pml, split_pml_profiles
 
 class AcousticPropagator(torch.nn.Module):
     """Defines the propagator for the isotropic acoustic wave
@@ -104,6 +105,14 @@ class AcousticPropagator(torch.nn.Module):
         
     def boundary_condition(self, vmax=None):
         """Set boundary conditions based on the specified ABC type."""
+        if self.abc_type.lower() == "split_pml":
+            if self.free_surface:
+                raise ValueError("split_pml 暂只用于无自由表面的声学正演")
+            if vmax is None:
+                vmax = float(self.model.vp.detach().max())
+            profiles = split_pml_profiles(self.nx, self.nz, self.dx, self.dz, self.nabc, vmax)
+            self.split_profiles = tuple(torch.as_tensor(p, dtype=self.dtype, device=self.device) for p in profiles)
+            return
         if self.abc_type.lower() == "pml":
             if vmax is not None:
                 damp = bc_pml(self.nx, self.nz, self.dx, self.dz, pml=self.nabc, vmax=vmax, free_surface=False)
@@ -146,6 +155,14 @@ class AcousticPropagator(torch.nn.Module):
         src_z = self.src_z[shot_index] if shot_index is not None else self.src_z
         src_n = len(src_x)
         wavelet = self.wavelet[shot_index] if shot_index is not None else self.wavelet
+
+        if self.abc_type.lower() == "split_pml":
+            return forward_split_pml(
+                self.nx, self.nz, self.dx, self.dz, self.dt, self.nabc,
+                src_x, src_z, wavelet, self.rcv_x, self.rcv_z, self.split_profiles,
+                model.vp, model.rho, checkpoint_segments=checkpoint_segments,
+                device=self.device, dtype=self.dtype, record_velocity=self.record_velocity,
+            )
         
         record_waveform = forward_kernel(
             self.nx,self.nz,self.dx,self.dz,self.nt,self.dt,

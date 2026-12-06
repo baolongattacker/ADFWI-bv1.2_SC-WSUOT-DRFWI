@@ -1,0 +1,10 @@
+{
+  "python": "python",
+  "python_version": "3.8.20",
+  "torch": "2.1.0+cu121",
+  "cuda": "12.1",
+  "numpy": "1.24.4",
+  "scipy": "1.10.1",
+  "host": "titan",
+  "gpu_inventory": "0, GPU-a73531db-f258-696a-7e8f-042e6a0da27f, NVIDIA A10, 23028 MiB\n1, GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb, NVIDIA A10, 23028 MiB\n"
+}

@@ -1,0 +1,239 @@
+{
+  "update": 30,
+  "band_hz": [
+    6,
+    12
+  ],
+  "model": {
+    "regions": {
+      "full": {
+        "rmse_m_s": 741.8481861021188,
+        "bias_m_s": -693.1726684570312,
+        "relative_l2": 0.28023187351784595
+      },
+      "core": {
+        "rmse_m_s": 686.8228990638199,
+        "bias_m_s": -644.6695556640625,
+        "relative_l2": 0.2588420872955534
+      },
+      "core_0_175": {
+        "rmse_m_s": 396.0435307260535,
+        "bias_m_s": -357.7890625,
+        "relative_l2": 0.2030992465261813
+      },
+      "core_175_425": {
+        "rmse_m_s": 653.7085428925784,
+        "bias_m_s": -617.1268310546875,
+        "relative_l2": 0.26484493770656337
+      },
+      "core_425_650": {
+        "rmse_m_s": 728.1031415079091,
+        "bias_m_s": -723.7601928710938,
+        "relative_l2": 0.2522432024114595
+      },
+      "core_650_800": {
+        "rmse_m_s": 908.5439477106117,
+        "bias_m_s": -906.6320190429688,
+        "relative_l2": 0.28088293752033366
+      },
+      "left": {
+        "rmse_m_s": 680.886950130409,
+        "bias_m_s": -640.3317260742188,
+        "relative_l2": 0.2575048773405321
+      },
+      "middle": {
+        "rmse_m_s": 697.8265306585065,
+        "bias_m_s": -654.205322265625,
+        "relative_l2": 0.2616472319830985
+      },
+      "right": {
+        "rmse_m_s": 681.4974054319758,
+        "bias_m_s": -639.347900390625,
+        "relative_l2": 0.2572708141323399
+      }
+    },
+    "interfaces": {
+      "175": {
+        "depth_m": 137.5,
+        "error_m": -37.5,
+        "jump_m_s": 235.108154296875
+      },
+      "425": {
+        "depth_m": 375.0,
+        "error_m": -50.0,
+        "jump_m_s": 134.925537109375
+      },
+      "650": {
+        "depth_m": 612.5,
+        "error_m": -37.5,
+        "jump_m_s": 58.498046875
+      }
+    },
+    "anomaly_rmse_m_s": 990.5136738195739,
+    "anomaly_contrast_m_s": -19.470458984375
+  },
+  "deep_regions": {
+    "full": {
+      "rmse_m_s": 976.6261865267275,
+      "bias_m_s": -972.6580810546875
+    },
+    "core": {
+      "rmse_m_s": 908.5439477106117,
+      "bias_m_s": -906.6320190429688
+    },
+    "core_650_800": {
+      "rmse_m_s": 908.5439477106117,
+      "bias_m_s": -906.6320190429688
+    },
+    "left": {
+      "rmse_m_s": 932.5203573179175,
+      "bias_m_s": -930.4485473632812
+    },
+    "middle": {
+      "rmse_m_s": 880.9457652929668,
+      "bias_m_s": -879.7537231445312
+    },
+    "right": {
+      "rmse_m_s": 911.494117831827,
+      "bias_m_s": -909.7669677734375
+    }
+  },
+  "wave_qc_audit": {
+    "first": {
+      "0": {
+        "traces": 2118,
+        "reference": 2118,
+        "matched": 2117,
+        "low_correlation": 0,
+        "unmatched": 1,
+        "cycle_risk": 1336,
+        "unresolved_fraction": 0.6312559017941454,
+        "median_abs_lag_ms": 96.0
+      },
+      "1": {
+        "traces": 3223,
+        "reference": 3223,
+        "matched": 3221,
+        "low_correlation": 0,
+        "unmatched": 2,
+        "cycle_risk": 3221,
+        "unresolved_fraction": 1.0,
+        "median_abs_lag_ms": 169.5
+      },
+      "2": {
+        "traces": 2295,
+        "reference": 2295,
+        "matched": 2289,
+        "low_correlation": 0,
+        "unmatched": 6,
+        "cycle_risk": 2289,
+        "unresolved_fraction": 1.0,
+        "median_abs_lag_ms": 378.0
+      },
+      "3": {
+        "traces": 1580,
+        "reference": 1580,
+        "matched": 1574,
+        "low_correlation": 0,
+        "unmatched": 6,
+        "cycle_risk": 1574,
+        "unresolved_fraction": 1.0,
+        "median_abs_lag_ms": 534.7500000000001
+      },
+      "all": {
+        "traces": 9216,
+        "reference": 9216,
+        "matched": 9201,
+        "low_correlation": 0,
+        "unmatched": 15,
+        "cycle_risk": 8420,
+        "unresolved_fraction": 0.9152560763888888,
+        "median_abs_lag_ms": 337.5
+      }
+    },
+    "basement": {
+      "0": {
+        "traces": 2118,
+        "reference": 1161,
+        "matched": 1160,
+        "low_correlation": 0,
+        "unmatched": 1,
+        "cycle_risk": 678,
+        "unresolved_fraction": 0.5848406546080964,
+        "median_abs_lag_ms": 174.00000000000003
+      },
+      "1": {
+        "traces": 3223,
+        "reference": 0,
+        "matched": 0,
+        "low_correlation": 0,
+        "unmatched": 0,
+        "cycle_risk": 0,
+        "unresolved_fraction": null,
+        "median_abs_lag_ms": null
+      },
+      "2": {
+        "traces": 2295,
+        "reference": 0,
+        "matched": 0,
+        "low_correlation": 0,
+        "unmatched": 0,
+        "cycle_risk": 0,
+        "unresolved_fraction": null,
+        "median_abs_lag_ms": null
+      },
+      "3": {
+        "traces": 1580,
+        "reference": 0,
+        "matched": 0,
+        "low_correlation": 0,
+        "unmatched": 0,
+        "cycle_risk": 0,
+        "unresolved_fraction": null,
+        "median_abs_lag_ms": null
+      },
+      "all": {
+        "traces": 9216,
+        "reference": 1161,
+        "matched": 1160,
+        "low_correlation": 0,
+        "unmatched": 1,
+        "cycle_risk": 678,
+        "unresolved_fraction": 0.5848406546080964,
+        "median_abs_lag_ms": 174.00000000000003
+      }
+    },
+    "critical_offset_m": 1688.1444300450387,
+    "crossover_offset_m": 2804.701747561433
+  },
+  "local_first": {
+    "ultralong": {
+      "reference": 1580,
+      "matched": 1,
+      "unresolved_fraction": 1.0,
+      "median_abs_lag_ms": 141.0,
+      "median_signed_lag_ms": 141.0,
+      "median_early_window_rms_ratio": 1.253025949058545e-12,
+      "median_fixed_first_window_rms_ratio": 2.313512812808119e-20,
+      "rms_ratio_p10_p90": [
+        0.0,
+        1.0996110290761865e-06
+      ],
+      "within_15ms_fraction_of_references": 0.0
+    },
+    "3": {
+      "reference": 1580,
+      "matched": 1,
+      "unresolved_fraction": 1.0,
+      "median_abs_lag_ms": 141.0,
+      "median_signed_lag_ms": 141.0,
+      "median_early_window_rms_ratio": 1.253025949058545e-12,
+      "median_fixed_first_window_rms_ratio": 2.313512812808119e-20,
+      "rms_ratio_p10_p90": [
+        0.0,
+        1.0996110290761865e-06
+      ],
+      "within_15ms_fraction_of_references": 0.0
+    }
+  }
+}

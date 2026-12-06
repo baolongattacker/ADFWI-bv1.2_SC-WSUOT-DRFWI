@@ -1,0 +1,10 @@
+{
+  "pid": 4000003,
+  "utc": "2026-12-05T17:07:47.196035+00:00",
+  "root": "examples/DR-FWI/data/sc_wsuot_layered_s4/s4-relay-20261206-0104",
+  "mechanism": "nohup + setsid + DEVNULL + file logs",
+  "case_gpu": {
+    "cnn_ws_duot": 0,
+    "cnn_l2": 1
+  }
+}
