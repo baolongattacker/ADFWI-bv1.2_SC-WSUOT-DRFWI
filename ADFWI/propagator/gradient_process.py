@@ -7,6 +7,7 @@
 * Copyright (c) 2024 by liufeng, Email: liufeng2317@sjtu.edu.cn, All Rights Reserved.
 '''
 
+import scipy.ndimage as _ndimage
 import scipy.signal as _signal
 import scipy
 import numpy as np
@@ -27,26 +28,24 @@ def gauss2(X, Y, mu, sigma, normalize=True):
 
 
 def smooth2d(Z, span=10):
-    ''' Smooths values on 2D rectangular grid
+    ''' Smooths values on 2D rectangular grid using exact separable 1D Gaussian convolution.
     '''
-    import warnings
-    warnings.filterwarnings('ignore')
+    Z = np.asarray(Z, dtype=np.float64).copy()
+    if span is None or span <= 0:
+        return Z
 
-    Z = np.copy(Z)
+    span_int = int(span)
+    t = np.linspace(-2.0 * span_int, 2.0 * span_int, 2 * span_int + 1)
+    k = np.exp(-0.5 * (t / float(span_int)) ** 2)
+    k = k / np.sum(k)
 
-    x = np.linspace(-2.*span, 2.*span, 2*span + 1)
-    y = np.linspace(-2.*span, 2.*span, 2*span + 1)
-    (X, Y) = np.meshgrid(x, y)
-    mu = np.array([0., 0.])
-    sigma = np.diag([span, span])**2.
-    F = gauss2(X, Y, mu, sigma)
-    F = F/np.sum(F)
-    W = np.ones(Z.shape)
-    Z = _signal.convolve2d(Z, F, 'same')
-    W = _signal.convolve2d(W, F, 'same')
-    Z = Z/W
-
-    return Z
+    # 2D isotropic Gaussian kernel F = k[:, None] * k[None, :] is strictly separable;
+    # mode='constant', cval=0.0 with symmetric odd kernel matches convolve2d(..., 'same').
+    Z_smooth = _ndimage.convolve1d(Z, k, axis=0, mode='constant', cval=0.0)
+    Z_smooth = _ndimage.convolve1d(Z_smooth, k, axis=1, mode='constant', cval=0.0)
+    w0 = _ndimage.convolve1d(np.ones(Z.shape[0], dtype=np.float64), k, mode='constant', cval=0.0)
+    w1 = _ndimage.convolve1d(np.ones(Z.shape[1], dtype=np.float64), k, mode='constant', cval=0.0)
+    return Z_smooth / (w0[:, None] * w1[None, :])
 
 def grad_taper(nz, nx, tapersize=20, thred=0.05, marine_or_land='marine'):
     ''' Gradient taper

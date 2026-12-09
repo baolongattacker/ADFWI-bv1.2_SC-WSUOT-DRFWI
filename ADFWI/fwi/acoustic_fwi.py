@@ -186,6 +186,8 @@ class AcousticFWI(torch.nn.Module):
             observed_waveform  = self._normalize(observed_waveform)
         
         if isinstance(loss_fn, Misfit):
+            if getattr(loss_fn, "_supports_shot_index", False):
+                return loss_fn.forward(synthetic_waveform, observed_waveform, shot_index=shot_index)
             return loss_fn.forward(synthetic_waveform, observed_waveform)
         elif isinstance(loss_fn,Misfit_NIM):
             return loss_fn.apply(synthetic_waveform,observed_waveform,loss_fn.p,loss_fn.trans_type,loss_fn.theta)
@@ -273,6 +275,8 @@ class AcousticFWI(torch.nn.Module):
             # batch
             self.optimizer.zero_grad()
             loss_batch = 0
+            vp_grad_accum = None
+            rho_grad_accum = None
             pbar_batch = tqdm(range(math.ceil(n_shots/batch_size)),position=1,leave=False,colour='red',ncols=80)
             for batch in pbar_batch:
                 # forward simulation
@@ -300,20 +304,44 @@ class AcousticFWI(torch.nn.Module):
                     data_mask = self.data_masks[shot_index]
                     syn_p = syn_p * data_mask
                 data_loss = self.calculate_loss(syn_p, self.obs_p[shot_index], self.waveform_normalize, self.loss_fn, cutoff_freq, self.propagator.dt,shot_index)
-                
-                # regularization
-                if self.regularization_fn is not None:
-                    regularization_loss_vp  = self.calculate_regularization_loss(self.model.vp , self.regularization_weights_x[0], self.regularization_weights_z[0], self.regularization_fn)
-                    regularization_loss_rho = self.calculate_regularization_loss(self.model.rho, self.regularization_weights_x[1], self.regularization_weights_z[1], self.regularization_fn)
-                    regularization_loss = regularization_loss_vp+regularization_loss_rho
-                    loss_batch = loss_batch + data_loss.item() + regularization_loss.item()
-                    loss = data_loss + regularization_loss
-                else:
-                    loss_batch = loss_batch + data_loss.item()
-                    loss = data_loss
-                loss.backward()
+                loss_batch = loss_batch + data_loss.item()
+                data_loss.backward()
+
+                # 非叶物理参数（如 ScaledGrid 的 vp = vp_start + scale*u）在下一次 model.forward() 会重建张量，
+                # 必须逐微批手动累积物理梯度，防止前序微批的 vp.grad 被覆盖丢失。
+                if self.model.get_requires_grad("vp") and not self.model.vp.is_leaf and self.model.vp.grad is not None:
+                    g = self.model.vp.grad.detach()
+                    vp_grad_accum = g.clone() if vp_grad_accum is None else (vp_grad_accum + g)
+                if self.model.get_requires_grad("rho") and not self.model.rho.is_leaf and self.model.rho.grad is not None:
+                    g = self.model.rho.grad.detach()
+                    rho_grad_accum = g.clone() if rho_grad_accum is None else (rho_grad_accum + g)
+
                 if math.ceil(n_shots/batch_size) == 1:
                     pbar_batch.set_description(f"Shot:{begin_index} to {end_index}")
+
+            # regularization：移出微批循环，每轮仅计算并反传一次，避免按微批数重复倍增。
+            if self.regularization_fn is not None:
+                if (self.model.get_requires_grad("vp") and not self.model.vp.is_leaf) or (
+                    self.model.get_requires_grad("rho") and not self.model.rho.is_leaf
+                ):
+                    self.model.forward()
+                regularization_loss_vp  = self.calculate_regularization_loss(self.model.vp , self.regularization_weights_x[0], self.regularization_weights_z[0], self.regularization_fn)
+                regularization_loss_rho = self.calculate_regularization_loss(self.model.rho, self.regularization_weights_x[1], self.regularization_weights_z[1], self.regularization_fn)
+                regularization_loss = regularization_loss_vp + regularization_loss_rho
+                loss_batch = loss_batch + regularization_loss.item()
+                if regularization_loss.requires_grad:
+                    regularization_loss.backward()
+                    if self.model.get_requires_grad("vp") and not self.model.vp.is_leaf and self.model.vp.grad is not None:
+                        g = self.model.vp.grad.detach()
+                        vp_grad_accum = g.clone() if vp_grad_accum is None else (vp_grad_accum + g)
+                    if self.model.get_requires_grad("rho") and not self.model.rho.is_leaf and self.model.rho.grad is not None:
+                        g = self.model.rho.grad.detach()
+                        rho_grad_accum = g.clone() if rho_grad_accum is None else (rho_grad_accum + g)
+
+            if vp_grad_accum is not None:
+                self.model.vp.grad = vp_grad_accum
+            if rho_grad_accum is not None:
+                self.model.rho.grad = rho_grad_accum
             
             # gradient process
             if self.model.get_requires_grad("vp"):
@@ -373,6 +401,8 @@ class AcousticFWI(torch.nn.Module):
                 # batch (for the clouser we hold 1 batch)
                 self.optimizer.zero_grad()
                 loss_batch = 0
+                vp_grad_accum = None
+                rho_grad_accum = None
                 pbar_batch = tqdm(range(math.ceil(n_shots/batch_size)),position=1,leave=False,colour='red',ncols=80)
                 for batch in pbar_batch:
                     # forward simulation
@@ -400,20 +430,37 @@ class AcousticFWI(torch.nn.Module):
                         data_mask = self.data_masks[shot_index]
                         syn_p = syn_p * data_mask
                     data_loss = self.calculate_loss(syn_p, self.obs_p[shot_index], self.waveform_normalize, self.loss_fn, cutoff_freq, self.propagator.dt, shot_index)
-                    
-                    # regularization
-                    if self.regularization_fn is not None:
-                        regularization_loss_vp  = self.calculate_regularization_loss(self.model.vp , self.regularization_weights_x[0], self.regularization_weights_z[0], self.regularization_fn)
-                        regularization_loss_rho = self.calculate_regularization_loss(self.model.rho, self.regularization_weights_x[1], self.regularization_weights_z[1], self.regularization_fn)
-                        regularization_loss = regularization_loss_vp+regularization_loss_rho
-                        loss_batch = loss_batch + data_loss.item() + regularization_loss.item()
-                        loss = data_loss + regularization_loss
-                    else:
-                        loss_batch = loss_batch + data_loss.item()
-                        loss = data_loss
-                    loss.backward()
+                    loss_batch = loss_batch + data_loss.item()
+                    data_loss.backward()
+                    if self.model.get_requires_grad("vp") and not self.model.vp.is_leaf and self.model.vp.grad is not None:
+                        g = self.model.vp.grad.detach()
+                        vp_grad_accum = g.clone() if vp_grad_accum is None else (vp_grad_accum + g)
+                    if self.model.get_requires_grad("rho") and not self.model.rho.is_leaf and self.model.rho.grad is not None:
+                        g = self.model.rho.grad.detach()
+                        rho_grad_accum = g.clone() if rho_grad_accum is None else (rho_grad_accum + g)
                     if math.ceil(n_shots/batch_size) == 1:
                         pbar_batch.set_description(f"Shot:{begin_index} to {end_index}")
+                if self.regularization_fn is not None:
+                    if (self.model.get_requires_grad("vp") and not self.model.vp.is_leaf) or (
+                        self.model.get_requires_grad("rho") and not self.model.rho.is_leaf
+                    ):
+                        self.model.forward()
+                    regularization_loss_vp  = self.calculate_regularization_loss(self.model.vp , self.regularization_weights_x[0], self.regularization_weights_z[0], self.regularization_fn)
+                    regularization_loss_rho = self.calculate_regularization_loss(self.model.rho, self.regularization_weights_x[1], self.regularization_weights_z[1], self.regularization_fn)
+                    regularization_loss = regularization_loss_vp + regularization_loss_rho
+                    loss_batch = loss_batch + regularization_loss.item()
+                    if regularization_loss.requires_grad:
+                        regularization_loss.backward()
+                        if self.model.get_requires_grad("vp") and not self.model.vp.is_leaf and self.model.vp.grad is not None:
+                            g = self.model.vp.grad.detach()
+                            vp_grad_accum = g.clone() if vp_grad_accum is None else (vp_grad_accum + g)
+                        if self.model.get_requires_grad("rho") and not self.model.rho.is_leaf and self.model.rho.grad is not None:
+                            g = self.model.rho.grad.detach()
+                            rho_grad_accum = g.clone() if rho_grad_accum is None else (rho_grad_accum + g)
+                if vp_grad_accum is not None:
+                    self.model.vp.grad = vp_grad_accum
+                if rho_grad_accum is not None:
+                    self.model.rho.grad = rho_grad_accum
                 self.true_epoch = self.true_epoch + 1
                 # gradient process
                 if self.model.get_requires_grad("vp"):

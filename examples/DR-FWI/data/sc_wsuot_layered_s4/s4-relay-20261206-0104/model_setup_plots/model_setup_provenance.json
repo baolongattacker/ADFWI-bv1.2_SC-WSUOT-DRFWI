@@ -1,0 +1,93 @@
+{
+  "grid_source": "examples/DR-FWI/data/sc_wsuot_layered_s4/s4-relay-20261206-0104/code/run_sc_wsuot_layered_s4.py",
+  "grid_source_sha256": "f62b4346a458299bfdf4f5eebd0be42e71f16162b6c05b46b7c6dc9a4f522078",
+  "coarse_config": {
+    "nx": 384,
+    "nz": 64,
+    "dx_m": 12.5,
+    "dz_m": 12.5,
+    "dt_s": 0.0015,
+    "nt": 2801,
+    "nabc": 40,
+    "abc_type": "split_pml",
+    "source_f0_hz": 15.0,
+    "source_delay_s": 0.2,
+    "acquisition_z": 2,
+    "vp_bound_m_s": [
+      1300.0,
+      3300.0
+    ],
+    "z_start_m": 0.0,
+    "x_start_m": 0.0
+  },
+  "coordinate_convention": "Arrays [z,x]; x and z are physical sample coordinates in metres; velocities m/s",
+  "original_initial_formula": "1350 + 1000 * clip(z_m/787.5,0,1)",
+  "truth_layers_m_s": {
+    "0-175": 1950.0,
+    "175-425": 2450.0,
+    "425-650": 2900.0,
+    "650-800": 3250.0
+  },
+  "truth_anomaly": {
+    "center_x_z_m": [
+      2600,
+      300
+    ],
+    "semi_axes_x_z_m": [
+      125,
+      87.5
+    ],
+    "increment_m_s": 350
+  },
+  "sources": {
+    "vp_initial_ws_deep_a": {
+      "file": "examples/DR-FWI/data/sc_wsuot_layered_s4/s4-relay-20261206-0104/cnn_ws_duot/start.npz",
+      "array_key": "vp",
+      "vp_array_sha256": "da882b138d8c48a906f65f89a3c908d0b83f8a516ce5fda84efc614959e9148e",
+      "stage2a_final": "examples/DR-FWI/data/sc_wsuot_layered_s4/s4-formal-20261205-160313/stage2a/cnn_ws_duot/final.npz",
+      "matches_actual_deep_a_update0": true
+    },
+    "vp_initial_l2_deep_a": {
+      "file": "examples/DR-FWI/data/sc_wsuot_layered_s4/s4-relay-20261206-0104/cnn_l2/start.npz",
+      "array_key": "vp",
+      "vp_array_sha256": "0599dabd1ce18cf398c298ad7416767a4efabc80e3b12bd7311828d871808ac7",
+      "stage2a_final": "examples/DR-FWI/data/sc_wsuot_layered_s4/s4-formal-20261205-160313/stage2a/cnn_l2/final.npz",
+      "matches_actual_deep_a_update0": true
+    }
+  },
+  "statistics": {
+    "vp_true": {
+      "shape": [
+        64,
+        384
+      ],
+      "min_m_s": 1950.0,
+      "max_m_s": 3250.0
+    },
+    "vp_initial_original": {
+      "shape": [
+        64,
+        384
+      ],
+      "min_m_s": 1350.0,
+      "max_m_s": 2350.0
+    },
+    "vp_initial_ws_deep_a": {
+      "shape": [
+        64,
+        384
+      ],
+      "min_m_s": 1364.7703857421875,
+      "max_m_s": 3099.62744140625
+    },
+    "vp_initial_l2_deep_a": {
+      "shape": [
+        64,
+        384
+      ],
+      "min_m_s": 1300.0,
+      "max_m_s": 2517.304443359375
+    }
+  },
+  "arrays_sha256": "cab013b20701cbb9469d28eb05eaf13e5feb542e76c5335a22d9055a4c076676"
+}

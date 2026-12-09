@@ -1,0 +1,26 @@
+{
+  "pid": 1407905,
+  "sid": 1407905,
+  "submitted_utc": "2026-12-07T03:09:50.015061+00:00",
+  "gpus": [
+    {
+      "index": 1,
+      "uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+      "name": "NVIDIA A10",
+      "free_mib": 22588,
+      "util": 0,
+      "busy": false
+    }
+  ],
+  "case_devices": "cuda:0",
+  "cases": [
+    "cnn_ws_normmass",
+    "cnn_ws_normmass_damped",
+    "cnn_ws_duot",
+    "cnn_l2"
+  ],
+  "stage1_updates": 100,
+  "stage2a_updates": 50,
+  "root": "examples/DR-FWI/data/sc_wsuot_layered_s4/s4-clean-ablation-20261207",
+  "source_dir": "examples/DR-FWI/data/sc_wsuot_layered_s4/s4-formal-20261205-160313"
+}

@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "created_utc": "2026-12-06T14:35:22.350230+00:00",
+  "source_dir": "examples/DR-FWI/data/sc_wsuot_layered_s4/s4-formal-20261205-160313",
+  "device": "cuda:1",
+  "finite_difference": {
+    "autodiff": 3.6819148484461805e-06,
+    "finite_difference": 3.6820420064032078e-06,
+    "relative_error": 3.4535822326522184e-05
+  },
+  "batch_equivalence": {
+    "objective_relative_diff": 3.3424814909123265e-08,
+    "gradient_relative_l2": 7.999655633248998e-06,
+    "records": [
+      {
+        "batch": 2,
+        "cold_objective": 0.0007074642689985922,
+        "warm_objective": 0.0007074642689985922,
+        "cold_seconds": 27.520382485352457,
+        "warm_seconds": 25.93492592126131,
+        "peak_reserved_bytes": 564133888,
+        "sinkhorn": {
+          "max_residual_s2": 9.81288030743599e-06,
+          "max_iterations": 88
+        }
+      },
+      {
+        "batch": 8,
+        "cold_objective": 0.0007074642926454544,
+        "warm_objective": 0.0007074642926454544,
+        "cold_seconds": 9.838280951604247,
+        "warm_seconds": 8.232435821555555,
+        "peak_reserved_bytes": 1080033280,
+        "sinkhorn": {
+          "max_residual_s2": 9.968876838684082e-06,
+          "max_iterations": 88
+        },
+        "frozen_max_change_m_s": 0.0,
+        "actual_update_rms_m_s": 6.075025623787247,
+        "core_650_725_up_frac": 0.9401041666666666,
+        "core_650_725_mean_dv_m_s": 10.619091987609863
+      }
+    ]
+  },
+  "estimated_full_d3a_iter_seconds": 49.39461492933333
+}

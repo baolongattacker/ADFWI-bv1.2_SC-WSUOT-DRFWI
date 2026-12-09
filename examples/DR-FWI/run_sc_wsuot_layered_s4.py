@@ -493,9 +493,10 @@ class Inversion:
         if self.network is None:
             # ScaledGrid投影钩子使用总物理梯度，Adam参数梯度由链式反传已累计。
             self.model.vp.grad = gtotal
-            chain_error = float((self.model.u.grad-gtotal).norm()/gtotal.norm().clamp_min(1.e-30))
+            expected_u_grad = self.model.scale * gtotal
+            chain_error = float((self.model.u.grad-expected_u_grad).norm()/expected_u_grad.norm().clamp_min(1.e-30))
             if chain_error >= 1.e-5:
-                raise RuntimeError(f"单位尺度总物理梯度与参数梯度的相对差 {chain_error:.3g}")
+                raise RuntimeError(f"链式反传参数梯度与缩放物理梯度的相对差 {chain_error:.3g}")
         for p in self.model.parameters():
             if p.grad is not None and not torch.isfinite(p.grad).all():
                 raise RuntimeError("参数梯度非有限")
@@ -706,26 +707,53 @@ def stage2a(root,device,smoke=False):
 
 
 def stage2b(root,device,smoke=False):
-    """按即将进入的频带评估两组，门槛失败时从同一阶段停止。"""
-    models = [regrid(final_model(root/"stage2a"/case)) for case in CASES]
+    """按即将进入的频带独立评估各组，通过门控的分支继续升频，未通过的单独停止并记录状态。"""
+    models = {case: regrid(final_model(root/"stage2a"/case)) for case in CASES}
+    active_cases = list(CASES)
+    stopped_cases = {}
     for high,updates in SCHEDULE:
         folder = root/"stage2b"/str(high)
         folder.mkdir(parents=True,exist_ok=True)
         data,cfg,obs,source = band_inputs(root,True,high,smoke)
         records = {}
-        for case,vp in zip(CASES,models):
-            syn,_ = propagated(vp,data,cfg,source,device)
+        case_passed = {}
+        for case in active_cases:
+            syn,_ = propagated(models[case],data,cfg,source,device)
             arrivals,details = wave_qc(obs,syn,data,cfg,source,high)
             records[case] = arrivals
             small.save_npz(folder/f"{case}_gate_picks.npz",**details)
-        passed = all(stat["reference"] >= 20 and stat["unresolved_fraction"] <= .20
-                     for case in CASES for stat in (records[case]["first"]["3"], records[case]["basement"]["all"]))
-        small.save_json(folder/"gate.json", dict(passed=passed, smoke=smoke, arrivals=records))
-        if not passed and not smoke:
-            print(f"两组共同停在 {high} Hz 之前，见 {folder/'gate.json'}",flush=True)
+            case_passed[case] = all(
+                stat["reference"] >= 20 and stat["unresolved_fraction"] <= .20
+                for stat in (arrivals["first"]["3"], arrivals["basement"]["all"])
+            )
+        passed = any(case_passed.values())
+        for case in active_cases:
+            if not case_passed[case] and not smoke:
+                stopped_cases[case] = dict(stopped_before_hz=high, arrivals=records[case])
+                print(f"{case} 未通过 {high} Hz 门控，独立停止于此阶段，见 {folder/'gate.json'}",flush=True)
+        next_active = list(active_cases) if smoke else [c for c in active_cases if case_passed[c]]
+        small.save_json(folder/"gate.json", dict(
+            passed=passed,
+            case_passed=case_passed,
+            active_cases=active_cases,
+            continuing_cases=next_active,
+            stopped_cases=stopped_cases,
+            smoke=smoke,
+            arrivals=records,
+        ))
+        if not next_active:
+            print(f"所有分组均停在 {high} Hz 之前，见 {folder/'gate.json'}",flush=True)
             return False
-        coefficient = calibration(root,models,True,high,device,smoke,folder=folder)
-        models = train_pair(root,folder,models,True,high,1 if smoke else updates,device,coefficient=coefficient,smoke=smoke)
+        active_models = [models[c] for c in next_active]
+        coefficient = calibration(root,active_models,True,high,device,smoke,folder=folder)
+        if len(next_active) == len(CASES):
+            updated = train_pair(root,folder,active_models,True,high,1 if smoke else updates,device,coefficient=coefficient,smoke=smoke)
+            for case,vp in zip(next_active,updated):
+                models[case] = vp
+        else:
+            for case in next_active:
+                models[case] = train(root,folder/case,models[case],case,True,high,1 if smoke else updates,device,coefficient=coefficient,smoke=smoke)
+        active_cases = next_active
     return True
 
 

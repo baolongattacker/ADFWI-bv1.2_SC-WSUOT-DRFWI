@@ -1,0 +1,20 @@
+{
+  "pid": 820607,
+  "sid": 820607,
+  "submitted_utc": "2026-12-06T14:35:43.197176+00:00",
+  "physical_gpu": 1,
+  "gpu": {
+    "index": 1,
+    "uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+    "name": "NVIDIA A10",
+    "free_mib": 22588,
+    "util": 0,
+    "busy": false
+  },
+  "root": "examples/DR-FWI/data/sc_wsuot_layered_s4/s4-d3-relay-20261206-2235",
+  "source_dir": "examples/DR-FWI/data/sc_wsuot_layered_s4/s4-formal-20261205-160313",
+  "python": "python",
+  "batch": 8,
+  "d3a_max_updates": 80,
+  "d3b_updates": 40
+}

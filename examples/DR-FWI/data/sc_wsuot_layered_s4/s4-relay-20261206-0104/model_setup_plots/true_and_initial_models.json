@@ -1,0 +1,32 @@
+{
+  "arrays": "examples/DR-FWI/data/sc_wsuot_layered_s4/s4-relay-20261206-0104/model_setup_plots/model_setup_arrays.npz",
+  "array_shape_z_x": [
+    64,
+    384
+  ],
+  "sample_x_range_m": [
+    0.0,
+    4787.5
+  ],
+  "sample_z_range_m": [
+    0.0,
+    787.5
+  ],
+  "pixel_edge_extent_m": [
+    -6.25,
+    4793.75,
+    793.75,
+    -6.25
+  ],
+  "vp_limits_m_s": [
+    1300,
+    3300
+  ],
+  "cmap": "viridis",
+  "interpolation": "nearest",
+  "aspect": "equal",
+  "origin": "upper",
+  "dpi": 200,
+  "numpy_version": "1.24.4",
+  "matplotlib_version": "3.7.5"
+}

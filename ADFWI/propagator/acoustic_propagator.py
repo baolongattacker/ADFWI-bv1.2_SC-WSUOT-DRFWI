@@ -18,6 +18,7 @@ from ADFWI.utils import numpy2tensor
 from .boundary_condition import bc_pml,bc_gerjan,bc_sincos
 from .acoustic_kernels import forward_kernel
 from .acoustic_split_pml import forward_split_pml, split_pml_profiles
+from .acoustic_cpml import forward_cpml, cpml_profiles
 
 class AcousticPropagator(torch.nn.Module):
     """Defines the propagator for the isotropic acoustic wave
@@ -105,6 +106,14 @@ class AcousticPropagator(torch.nn.Module):
         
     def boundary_condition(self, vmax=None):
         """Set boundary conditions based on the specified ABC type."""
+        if self.abc_type.lower() == "cpml":
+            if self.free_surface:
+                raise ValueError("声学 CPML 当前要求 free_surface=False")
+            if vmax is None:
+                vmax = float(self.model.vp.detach().max())
+            profiles = cpml_profiles(self.nx, self.nz, self.dx, self.dz, self.dt, self.nabc, vmax)
+            self.cpml_profiles = tuple(torch.as_tensor(p, dtype=self.dtype, device=self.device) for p in profiles)
+            return
         if self.abc_type.lower() == "split_pml":
             if self.free_surface:
                 raise ValueError("split_pml 暂只用于无自由表面的声学正演")
@@ -156,6 +165,13 @@ class AcousticPropagator(torch.nn.Module):
         src_n = len(src_x)
         wavelet = self.wavelet[shot_index] if shot_index is not None else self.wavelet
 
+        if self.abc_type.lower() == "cpml":
+            return forward_cpml(
+                self.nx, self.nz, self.dx, self.dz, self.dt, self.nabc,
+                src_x, src_z, wavelet, self.rcv_x, self.rcv_z, self.cpml_profiles,
+                model.vp, model.rho, checkpoint_segments=checkpoint_segments,
+                device=self.device, dtype=self.dtype, record_velocity=self.record_velocity,
+            )
         if self.abc_type.lower() == "split_pml":
             return forward_split_pml(
                 self.nx, self.nz, self.dx, self.dz, self.dt, self.nabc,

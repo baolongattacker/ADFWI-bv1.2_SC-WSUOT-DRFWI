@@ -1,0 +1,19 @@
+{
+  "case": "cnn_ws_normmass",
+  "lr": 5.2721757541713047e-05,
+  "initial_objective": 0.024404454743489623,
+  "trials": [
+    {
+      "lr": 0.0001,
+      "core_rms_m_s": 15.174000968519424
+    },
+    {
+      "lr": 5.2721757541713047e-05,
+      "core_rms_m_s": 7.8905509704897
+    }
+  ],
+  "sinkhorn": {
+    "max_residual_s2": 9.82731580734253e-06,
+    "max_iterations": 88
+  }
+}

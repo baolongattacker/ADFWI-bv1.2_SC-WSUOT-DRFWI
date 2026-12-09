@@ -181,6 +181,8 @@ class DIP_AcousticFWI(torch.nn.Module):
             observed_waveform  = self._normalize(observed_waveform)
         
         if isinstance(loss_fn, Misfit):
+            if getattr(loss_fn, "_supports_shot_index", False):
+                return loss_fn.forward(synthetic_waveform, observed_waveform, shot_index=shot_index)
             return loss_fn.forward(synthetic_waveform, observed_waveform)
         elif isinstance(loss_fn,Misfit_NIM):
             return loss_fn.apply(synthetic_waveform,observed_waveform,loss_fn.p,loss_fn.trans_type,loss_fn.theta)
@@ -249,6 +251,19 @@ class DIP_AcousticFWI(torch.nn.Module):
         for i in pbar_epoch:
             for opt in self.optimizer:
                 opt.zero_grad()
+            def grad_post_process(grads, parameter, forw_field=None, idx=None):
+                grads = grads.cpu().detach().numpy()
+                with torch.no_grad():
+                    param = getattr(self.model, parameter).cpu().detach().numpy()
+                    vmax = np.max(param)
+                    # Apply gradient processor
+                    if isinstance(self.gradient_processor, GradProcessor):
+                        grads = self.gradient_processor.forward(nz=self.propagator.model.nz, nx=self.propagator.model.nx, vmax=vmax, grad=grads, forw=forw_field)
+                    else:
+                        grads = self.gradient_processor[idx].forward(nz=self.propagator.model.nz, nx=self.propagator.model.nx, vmax=vmax, grad=grads, forw=forw_field)
+                    grads = numpy2tensor(grads, dtype=self.propagator.dtype).to(self.propagator.device)
+                return grads
+
             # batch
             loss_batch = 0
             pbar_batch = tqdm(range(math.ceil(n_shots/batch_size)),position=1,leave=False,colour='red',ncols=80)
@@ -260,10 +275,11 @@ class DIP_AcousticFWI(torch.nn.Module):
                 record_waveform = self.propagator.forward(shot_index=shot_index,checkpoint_segments=checkpoint_segments)
                 rcv_p,rcv_u,rcv_w = record_waveform["p"],record_waveform["u"],record_waveform["w"]
                 forward_wavefield_p,forward_wavefield_u,forward_wavefield_w = record_waveform["forward_wavefield_p"],record_waveform["forward_wavefield_u"],record_waveform["forward_wavefield_w"]
+                forw_batch = forward_wavefield_p.cpu().detach().numpy()
                 if batch == 0:
-                    forw  = forward_wavefield_p.cpu().detach().numpy()
+                    forw  = forw_batch.copy()
                 else:
-                    forw += forward_wavefield_p.cpu().detach().numpy()
+                    forw += forw_batch
                 
                 # misfit
                 if rcv_p.shape == self.obs_p[shot_index].shape: # observed and synthetic data with the same shape (partial-data missing)
@@ -278,42 +294,59 @@ class DIP_AcousticFWI(torch.nn.Module):
                     data_mask = self.data_masks[shot_index]
                     syn_p = syn_p * data_mask
                 data_loss = self.calculate_loss(syn_p, self.obs_p[shot_index], self.waveform_normalize, self.loss_fn, cutoff_freq, self.propagator.dt,shot_index)
+                loss_batch = loss_batch + data_loss.item()
+                loss = data_loss
                 
-                # regularization
-                if self.regularization_fn is not None:
-                    regularization_loss_vp  = self.calculate_regularization_loss(self.model.vp , self.regularization_weights_x[0], self.regularization_weights_z[0], self.regularization_fn)
-                    regularization_loss_rho = self.calculate_regularization_loss(self.model.rho, self.regularization_weights_x[1], self.regularization_weights_z[1], self.regularization_fn)
-                    regularization_loss = regularization_loss_vp+regularization_loss_rho
-                    loss_batch = loss_batch + data_loss.item() + regularization_loss.item()
-                    loss = data_loss + regularization_loss
-                else:
-                    loss_batch = loss_batch + data_loss.item()
-                    loss = data_loss
-                
-                loss.backward()
+                # Register hooks BEFORE backward() so processed gradients propagate into network weights.
+                hook_handles = []
+                if self.gradient_processor is not None:
+                    if self.propagator.model.get_requires_grad("vp") and self.propagator.model.vp.requires_grad:
+                        hook_handles.append(
+                            self.propagator.model.vp.register_hook(
+                                lambda grad, fb=forw_batch: grad_post_process(grad, "vp", forw_field=fb, idx=0)
+                            )
+                        )
+                    if self.propagator.model.get_requires_grad("rho") and self.propagator.model.rho.requires_grad:
+                        hook_handles.append(
+                            self.propagator.model.rho.register_hook(
+                                lambda grad, fb=forw_batch: grad_post_process(grad, "rho", forw_field=fb, idx=1)
+                            )
+                        )
+                try:
+                    loss.backward()
+                finally:
+                    for handle in hook_handles:
+                        handle.remove()
                 if math.ceil(n_shots/batch_size) == 1:
                     pbar_batch.set_description(f"Shot:{begin_index} to {end_index}")
-            
-            # gradient postprocess
-            def grad_post_process(grads, parameter, forw=None, idx=None):
-                grads = grads.cpu().detach().numpy()
-                with torch.no_grad():
-                    param = getattr(self.model, parameter).cpu().detach().numpy()
-                    vmax = np.max(param)
-                    # Apply gradient processor
-                    if isinstance(self.gradient_processor, GradProcessor):
-                        grads = self.gradient_processor.forward(nz=self.propagator.model.nz, nx=self.propagator.model.nx, vmax=vmax, grad=grads, forw=forw)
-                    else:
-                        grads = self.gradient_processor[idx].forward(nz=self.propagator.model.nz, nx=self.propagator.model.nx, vmax=vmax, grad=grads, forw=forw)
-                    grads = numpy2tensor(grads, dtype=self.propagator.dtype).to(self.propagator.device)
-                return grads
-            
-            # Register hooks for each model parameter
-            if self.propagator.model.get_requires_grad("vp"):
-                self.propagator.model.vp.register_hook(lambda grad: grad_post_process(grad, "vp", forw=forw, idx=0))
 
-            if self.propagator.model.get_requires_grad("rho"):
-                self.propagator.model.rho.register_hook(lambda grad: grad_post_process(grad, "rho", forw=forw, idx=1))
+            # regularization：移出微批循环，每轮仅计算并反传一次。
+            if self.regularization_fn is not None:
+                self.propagator.model.forward()
+                regularization_loss_vp  = self.calculate_regularization_loss(self.model.vp , self.regularization_weights_x[0], self.regularization_weights_z[0], self.regularization_fn)
+                regularization_loss_rho = self.calculate_regularization_loss(self.model.rho, self.regularization_weights_x[1], self.regularization_weights_z[1], self.regularization_fn)
+                regularization_loss = regularization_loss_vp + regularization_loss_rho
+                loss_batch = loss_batch + regularization_loss.item()
+                if regularization_loss.requires_grad:
+                    hook_handles = []
+                    if self.gradient_processor is not None:
+                        if self.propagator.model.get_requires_grad("vp") and self.propagator.model.vp.requires_grad:
+                            hook_handles.append(
+                                self.propagator.model.vp.register_hook(
+                                    lambda grad, fb=forw: grad_post_process(grad, "vp", forw_field=fb, idx=0)
+                                )
+                            )
+                        if self.propagator.model.get_requires_grad("rho") and self.propagator.model.rho.requires_grad:
+                            hook_handles.append(
+                                self.propagator.model.rho.register_hook(
+                                    lambda grad, fb=forw: grad_post_process(grad, "rho", forw_field=fb, idx=1)
+                                )
+                            )
+                    try:
+                        regularization_loss.backward()
+                    finally:
+                        for handle in hook_handles:
+                            handle.remove()
 
             for opt in self.optimizer:
                 opt.step()
