@@ -1,0 +1,31 @@
+{
+  "dataset": "marmousi_25m",
+  "observations": "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/observations",
+  "band_hz": 5,
+  "pml": {
+    "type": "split_pml",
+    "cells": 112
+  },
+  "train_shots": 9,
+  "holdout_band_hz": 8,
+  "training": {
+    "loss_type": "l2_trace_norm",
+    "parameterization": "deep_cnn",
+    "center_sediment": false,
+    "updates": 20,
+    "batch_size": 1,
+    "checkpoint_segments": 128,
+    "lr": 5.9129262190861344e-05,
+    "adam_eps": 1e-08,
+    "decay_every": 50,
+    "decay": 0.75,
+    "depth_taper": {
+      "start_m": 2000.0,
+      "end_m": 3000.0,
+      "minimum_multiplier": 0.1
+    },
+    "first_step_rms_targets_m_s": [
+      7
+    ]
+  }
+}

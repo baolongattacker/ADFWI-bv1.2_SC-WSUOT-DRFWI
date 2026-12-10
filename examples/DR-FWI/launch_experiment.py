@@ -13,7 +13,8 @@ import subprocess
 import sys
 
 
-REPO = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
 
 
 def startup_manifest(command, seed, config, script):
@@ -60,8 +61,8 @@ def main():
     entrypoint = args.entrypoint[1:] if args.entrypoint[:1] == ["--"] else args.entrypoint
     if not entrypoint:
         parser.error("请在 -- 后指定 Python 入口及参数")
-    if not re.fullmatch(r"[a-z0-9]+(?:_[a-z0-9]+)*", out.name):
-        parser.error("实验目录名须使用小写 ASCII snake_case")
+    if not re.fullmatch(r"(?:[0-9]{8}_[0-9]{6}_)?[a-z0-9]+(?:_[a-z0-9]+)*", out.name):
+        parser.error("实验目录名须使用小写 ASCII snake_case，可带 YYYYMMDD_HHMMSS_ 前缀")
     script = (REPO / entrypoint[0]).resolve()
     if REPO not in script.parents or script.suffix != ".py" or not script.is_file():
         parser.error("请指定仓库内现有的 Python 入口")
@@ -72,12 +73,34 @@ def main():
     manifest = startup_manifest(command, args.seed, config, script)
     patch = b""
     if manifest["git_dirty"]:
-        # 已跟踪改动以启动时的提交为基准；未跟踪文件只出现在状态清单中。
+        # 已跟踪改动以启动时的提交为基准。
         patch = subprocess.check_output(
             ["git", "--no-optional-locks", "diff", "--binary", "--no-ext-diff",
              "--no-textconv", "--no-color", manifest["git_sha"], "--"],
             cwd=REPO,
         )
+    if script == HERE / "cli/run_stage.py":
+        # 新入口尚未提交时也归档其补丁，禁止通过复制 .py 保存实验源代码。
+        sources = [Path(__file__).resolve(), script, *sorted((HERE / "workflow").glob("*.py"))]
+        paths = [str(source.relative_to(REPO)) for source in sources]
+        untracked = subprocess.check_output(
+            ["git", "ls-files", "--others", "--exclude-standard", "-z", "--", *paths], cwd=REPO
+        ).decode().split("\0")
+        manifest["workflow_source_sha256"] = {path: hashlib.sha256((REPO / path).read_bytes()).hexdigest()
+                                               for path in paths}
+        tracked_python_patch = subprocess.check_output(
+            ["git", "diff", "--binary", "--no-ext-diff", "--no-textconv", "--no-color",
+             manifest["git_sha"], "--", ":(glob)**/*.py"], cwd=REPO,
+        )
+        manifest["tracked_python_patch_sha256"] = hashlib.sha256(tracked_python_patch).hexdigest()
+        for path in filter(None, untracked):
+            delta = subprocess.run(
+                ["git", "diff", "--no-index", "--binary", "--no-color", "--", "/dev/null", path],
+                cwd=REPO, capture_output=True,
+            )
+            if delta.returncode != 1:
+                raise RuntimeError(f"无法生成未跟踪源代码的补丁：{path}")
+            patch += delta.stdout
     if patch:
         manifest["git_diff_patch_sha256"] = hashlib.sha256(patch).hexdigest()
 

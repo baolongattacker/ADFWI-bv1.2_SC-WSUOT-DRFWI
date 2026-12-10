@@ -1,0 +1,13 @@
+{
+  "mode": "FULL_RELAY",
+  "full_gate": 0.1,
+  "diagnostic_ceiling": 0.16,
+  "first_far_10hz": {
+    "total": 845,
+    "matched": 845,
+    "unmatched": 0,
+    "risk": 62,
+    "failed": 62,
+    "failure_rate": 0.07337278106508875
+  }
+}
