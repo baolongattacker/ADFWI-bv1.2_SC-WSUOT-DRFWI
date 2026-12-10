@@ -52,7 +52,7 @@ def main():
             "nbstripout": f"{python} -m nbstripout --keep-id --extra-keys metadata.widgets",
         }
         for name, command in filters.items():
-            for option, value in (("clean", command), ("required", "true")):
+            for option, value in (("clean", command), ("smudge", "cat"), ("required", "true")):
                 subprocess.run(
                     ["git", "config", "--local", f"filter.{name}.{option}", value],
                     cwd=project_root,
