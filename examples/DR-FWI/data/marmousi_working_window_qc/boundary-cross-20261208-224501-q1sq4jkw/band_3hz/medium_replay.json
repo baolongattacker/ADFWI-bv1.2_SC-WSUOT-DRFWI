@@ -1,0 +1,67 @@
+{
+  "shot_x_m": [
+    100,
+    16900
+  ],
+  "bins": {
+    "0_8s_0_500m": {
+      "unaligned_relative_l2": 0.13565589599872524,
+      "aligned_relative_l2": 0.13751407316716213,
+      "same_medium_grid_relative_l2": 0.13453650508544274,
+      "fine_grid_medium_relative_l2": 0.014895440893256659,
+      "signed_energy_cross_term": 0.0005881749590137416
+    },
+    "0_8s_500_1000m": {
+      "unaligned_relative_l2": 0.028729426923529817,
+      "aligned_relative_l2": 0.02744207004001176,
+      "same_medium_grid_relative_l2": 0.0018702084805931898,
+      "fine_grid_medium_relative_l2": 0.02817112137962717,
+      "signed_energy_cross_term": -4.404255146565835e-05
+    },
+    "0_8s_1000_10000m": {
+      "unaligned_relative_l2": 0.10942012191969494,
+      "aligned_relative_l2": 0.1086434513578452,
+      "same_medium_grid_relative_l2": 0.004047351540304552,
+      "fine_grid_medium_relative_l2": 0.10877631667108348,
+      "signed_energy_cross_term": -4.526860007411827e-05
+    },
+    "0_8s_10000_12000m": {
+      "unaligned_relative_l2": 0.26619047180303906,
+      "aligned_relative_l2": 0.26448973817415417,
+      "same_medium_grid_relative_l2": 0.0065229779611529325,
+      "fine_grid_medium_relative_l2": 0.2633291958442012,
+      "signed_energy_cross_term": 0.000570006973997162
+    },
+    "0_10s_0_500m": {
+      "unaligned_relative_l2": 0.13565629824999825,
+      "aligned_relative_l2": 0.13751447002077516,
+      "same_medium_grid_relative_l2": 0.1345364901800049,
+      "fine_grid_medium_relative_l2": 0.014899221170729211,
+      "signed_energy_cross_term": 0.0005881754836457681
+    },
+    "0_10s_500_1000m": {
+      "unaligned_relative_l2": 0.028750592520865367,
+      "aligned_relative_l2": 0.027463942601149396,
+      "same_medium_grid_relative_l2": 0.0018705816813077304,
+      "fine_grid_medium_relative_l2": 0.02819194950226039,
+      "signed_energy_cross_term": -4.401694936521542e-05
+    },
+    "0_10s_1000_10000m": {
+      "unaligned_relative_l2": 0.10949731628181919,
+      "aligned_relative_l2": 0.10872076064545885,
+      "same_medium_grid_relative_l2": 0.004049589867196023,
+      "fine_grid_medium_relative_l2": 0.10885109938549666,
+      "signed_energy_cross_term": -4.4757220196534216e-05
+    },
+    "0_10s_10000_12000m": {
+      "unaligned_relative_l2": 0.311090353480072,
+      "aligned_relative_l2": 0.3090702702720412,
+      "same_medium_grid_relative_l2": 0.006403673092289697,
+      "fine_grid_medium_relative_l2": 0.307859016028509,
+      "signed_energy_cross_term": 0.0007062511869178262
+    }
+  },
+  "coarse_boundary_cells": 96,
+  "fine_boundary_cells": 224,
+  "interpretation": "网格项仍含边界及离散源误差；介质项包含粗介质的插值表示差异"
+}

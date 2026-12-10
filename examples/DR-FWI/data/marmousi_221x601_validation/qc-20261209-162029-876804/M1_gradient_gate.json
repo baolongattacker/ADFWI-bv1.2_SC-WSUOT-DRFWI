@@ -1,0 +1,837 @@
+{
+  "all_passed": true,
+  "comparisons": {
+    "6hz_128_start_l2": {
+      "sediment": {
+        "cosine": 0.999999999995142,
+        "relative_l2": 3.125411511078155e-06,
+        "norm_value": 7.914849672931233e-14,
+        "norm_reference": 7.91485148509936e-14,
+        "norm_ratio": 0.9999997710420556,
+        "passed": true,
+        "reference_rms": 2.380107772796475e-16,
+        "candidate_rms": 2.380107227851892e-16
+      },
+      "center": {
+        "cosine": 0.9999999999949403,
+        "relative_l2": 3.2065014201062457e-06,
+        "norm_value": 6.904373959099904e-14,
+        "norm_reference": 6.904376751175054e-14,
+        "norm_ratio": 0.9999995956079383,
+        "passed": true,
+        "reference_rms": 2.4237971767229605e-16,
+        "candidate_rms": 2.423796196558623e-16
+      },
+      "deep_center": {
+        "cosine": 0.9999999999980029,
+        "relative_l2": 2.9664080449698854e-06,
+        "norm_value": 5.735077617016774e-15,
+        "norm_reference": 5.7350650418864114e-15,
+        "norm_ratio": 1.000002192674411,
+        "passed": true,
+        "reference_rms": 3.1122443724137767e-17,
+        "candidate_rms": 3.112251196552372e-17
+      },
+      "deep_left": {
+        "cosine": 0.9999999999968654,
+        "relative_l2": 2.5223690482405105e-06,
+        "norm_value": 2.3706895579255944e-15,
+        "norm_reference": 2.37068883319957e-15,
+        "norm_ratio": 1.00000030570272,
+        "passed": true,
+        "reference_rms": 3.020537264031756e-17,
+        "candidate_rms": 3.020538187418213e-17
+      },
+      "deep_right": {
+        "cosine": 0.9999999999962305,
+        "relative_l2": 3.046727729268146e-06,
+        "norm_value": 1.6430822790340103e-15,
+        "norm_reference": 1.6430801092385747e-15,
+        "norm_ratio": 1.0000013205658222,
+        "passed": true,
+        "reference_rms": 2.0934779074511666e-17,
+        "candidate_rms": 2.093480672026541e-17
+      }
+    },
+    "6hz_128_start_ws_duot": {
+      "sediment": {
+        "cosine": 0.9999999963798771,
+        "relative_l2": 8.70851107190424e-05,
+        "norm_value": 0.0020431054936328424,
+        "norm_reference": 0.002043143372338244,
+        "norm_ratio": 0.9999814605739792,
+        "passed": true,
+        "reference_rms": 6.1440210604012485e-06,
+        "candidate_rms": 6.143907153777329e-06
+      },
+      "center": {
+        "cosine": 0.9999999988636072,
+        "relative_l2": 5.7128417355049364e-05,
+        "norm_value": 0.0017174670666762215,
+        "norm_reference": 0.0017175211330306903,
+        "norm_ratio": 0.9999685207049689,
+        "passed": true,
+        "reference_rms": 6.029397037890959e-06,
+        "candidate_rms": 6.029207236722744e-06
+      },
+      "deep_center": {
+        "cosine": 0.9999999995005742,
+        "relative_l2": 3.943960607160635e-05,
+        "norm_value": 0.000496446345081494,
+        "norm_reference": 0.0004964580582967466,
+        "norm_ratio": 0.9999764064354342,
+        "passed": true,
+        "reference_rms": 2.694126024358561e-06,
+        "candidate_rms": 2.694062460322257e-06
+      },
+      "deep_left": {
+        "cosine": 0.9999999992741588,
+        "relative_l2": 4.4967294371564706e-05,
+        "norm_value": 0.00024065872893024837,
+        "norm_reference": 0.00024065298170314288,
+        "norm_ratio": 1.0000238818030212,
+        "passed": true,
+        "reference_rms": 3.0662029059024266e-06,
+        "candidate_rms": 3.066276132356248e-06
+      },
+      "deep_right": {
+        "cosine": 0.9999999968541335,
+        "relative_l2": 8.199002679017565e-05,
+        "norm_value": 0.00020877364482573986,
+        "norm_reference": 0.0002087693131724956,
+        "norm_ratio": 1.000020748515088,
+        "passed": true,
+        "reference_rms": 2.659967352918112e-06,
+        "candidate_rms": 2.6600225432908674e-06
+      }
+    },
+    "6hz_64_start_l2": {
+      "sediment": {
+        "cosine": 0.9999999999796172,
+        "relative_l2": 6.497430558392622e-06,
+        "norm_value": 7.914841945915804e-14,
+        "norm_reference": 7.91485148509936e-14,
+        "norm_ratio": 0.9999987947741568,
+        "passed": true,
+        "reference_rms": 2.380107772796475e-16,
+        "candidate_rms": 2.3801049042290775e-16
+      },
+      "center": {
+        "cosine": 0.9999999999852534,
+        "relative_l2": 5.598622737862517e-06,
+        "norm_value": 6.904367351917585e-14,
+        "norm_reference": 6.904376751175054e-14,
+        "norm_ratio": 0.9999986386522914,
+        "passed": true,
+        "reference_rms": 2.4237971767229605e-16,
+        "candidate_rms": 2.423793877092228e-16
+      },
+      "deep_center": {
+        "cosine": 0.9999999998271384,
+        "relative_l2": 1.9367870266157057e-05,
+        "norm_value": 5.735096133809733e-15,
+        "norm_reference": 5.7350650418864114e-15,
+        "norm_ratio": 1.0000054213723986,
+        "passed": true,
+        "reference_rms": 3.1122443724137767e-17,
+        "candidate_rms": 3.1122612450495144e-17
+      },
+      "deep_left": {
+        "cosine": 0.9999999997211555,
+        "relative_l2": 2.362660789343962e-05,
+        "norm_value": 2.3706871100344736e-15,
+        "norm_reference": 2.37068883319957e-15,
+        "norm_ratio": 0.9999992731373801,
+        "passed": true,
+        "reference_rms": 3.020537264031756e-17,
+        "candidate_rms": 3.020535068516127e-17
+      },
+      "deep_right": {
+        "cosine": 0.9999999989266399,
+        "relative_l2": 4.6486304300829145e-05,
+        "norm_value": 1.6430863113808763e-15,
+        "norm_reference": 1.6430801092385747e-15,
+        "norm_ratio": 1.0000037747047552,
+        "passed": true,
+        "reference_rms": 2.0934779074511666e-17,
+        "candidate_rms": 2.0934858097121787e-17
+      }
+    },
+    "6hz_64_start_ws_duot": {
+      "sediment": {
+        "cosine": 0.9999998899797243,
+        "relative_l2": 0.0004754841039306472,
+        "norm_value": 0.0020429842992627525,
+        "norm_reference": 0.002043143372338244,
+        "norm_ratio": 0.9999221429696784,
+        "passed": true,
+        "reference_rms": 6.1440210604012485e-06,
+        "candidate_rms": 6.1435427051672525e-06
+      },
+      "center": {
+        "cosine": 0.9999999483287113,
+        "relative_l2": 0.0003277324904606736,
+        "norm_value": 0.001717411526019484,
+        "norm_reference": 0.0017175211330306903,
+        "norm_ratio": 0.9999361830203434,
+        "passed": true,
+        "reference_rms": 6.029397037890959e-06,
+        "candidate_rms": 6.02901225998285e-06
+      },
+      "deep_center": {
+        "cosine": 0.9999999144236097,
+        "relative_l2": 0.0004140024074753558,
+        "norm_value": 0.0004964502414962302,
+        "norm_reference": 0.0004964580582967466,
+        "norm_ratio": 0.9999842548622471,
+        "passed": true,
+        "reference_rms": 2.694126024358561e-06,
+        "candidate_rms": 2.6940836049731837e-06
+      },
+      "deep_left": {
+        "cosine": 0.9999999545234484,
+        "relative_l2": 0.00034397470889640695,
+        "norm_value": 0.00024061316068976112,
+        "norm_reference": 0.00024065298170314288,
+        "norm_ratio": 0.9998345293164459,
+        "passed": true,
+        "reference_rms": 3.0662029059024266e-06,
+        "candidate_rms": 3.065695539211671e-06
+      },
+      "deep_right": {
+        "cosine": 0.9999987367294859,
+        "relative_l2": 0.0016406750414657497,
+        "norm_value": 0.0002086841762642193,
+        "norm_reference": 0.0002087693131724956,
+        "norm_ratio": 0.9995921962524926,
+        "passed": true,
+        "reference_rms": 2.659967352918112e-06,
+        "candidate_rms": 2.6588826082633443e-06
+      }
+    },
+    "6hz_128_probe_l2": {
+      "sediment": {
+        "cosine": 0.9999999999952541,
+        "relative_l2": 3.088714131969255e-06,
+        "norm_value": 7.901710366582478e-14,
+        "norm_reference": 7.901712136719928e-14,
+        "norm_ratio": 0.9999997759805191,
+        "passed": true,
+        "reference_rms": 2.376156584923116e-16,
+        "candidate_rms": 2.376156052617751e-16
+      },
+      "center": {
+        "cosine": 0.999999999995087,
+        "relative_l2": 3.1577896726649656e-06,
+        "norm_value": 6.905227435061096e-14,
+        "norm_reference": 6.905230090560828e-14,
+        "norm_ratio": 0.9999996154364594,
+        "passed": true,
+        "reference_rms": 2.424096743457014e-16,
+        "candidate_rms": 2.4240958112377876e-16
+      },
+      "deep_center": {
+        "cosine": 0.9999999999979357,
+        "relative_l2": 3.00793686889363e-06,
+        "norm_value": 5.610209537800143e-15,
+        "norm_reference": 5.610197093258437e-15,
+        "norm_ratio": 1.000002218200448,
+        "passed": true,
+        "reference_rms": 3.0444823561900797e-17,
+        "candidate_rms": 3.044489109462206e-17
+      },
+      "deep_left": {
+        "cosine": 0.9999999999968997,
+        "relative_l2": 2.5166994907495386e-06,
+        "norm_value": 2.3567934403726535e-15,
+        "norm_reference": 2.3567925778952104e-15,
+        "norm_ratio": 1.0000003659539034,
+        "passed": true,
+        "reference_rms": 3.002831795313338e-17,
+        "candidate_rms": 3.002832894211355e-17
+      },
+      "deep_right": {
+        "cosine": 0.999999999996231,
+        "relative_l2": 3.0018515830777066e-06,
+        "norm_value": 1.6325420349673738e-15,
+        "norm_reference": 1.6325400532906146e-15,
+        "norm_ratio": 1.0000012138610352,
+        "passed": true,
+        "reference_rms": 2.0800486326724833e-17,
+        "candidate_rms": 2.08005115756247e-17
+      }
+    },
+    "6hz_128_probe_ws_duot": {
+      "sediment": {
+        "cosine": 0.9999999968670351,
+        "relative_l2": 7.917677278117808e-05,
+        "norm_value": 0.002057931968664363,
+        "norm_reference": 0.0020579355599534338,
+        "norm_ratio": 0.9999982549069365,
+        "passed": true,
+        "reference_rms": 6.188503260460035e-06,
+        "candidate_rms": 6.188492460945922e-06
+      },
+      "center": {
+        "cosine": 0.9999999993178255,
+        "relative_l2": 3.805860367169611e-05,
+        "norm_value": 0.0017275735601283574,
+        "norm_reference": 0.0017275894053089703,
+        "norm_ratio": 0.9999908281559471,
+        "passed": true,
+        "reference_rms": 6.064741936934048e-06,
+        "candidate_rms": 6.064686312066781e-06
+      },
+      "deep_center": {
+        "cosine": 0.9999999998162735,
+        "relative_l2": 1.917504894923283e-05,
+        "norm_value": 0.0004891241419274396,
+        "norm_reference": 0.0004891243775719464,
+        "norm_ratio": 0.9999995182319311,
+        "passed": true,
+        "reference_rms": 2.6543283823124103e-06,
+        "candidate_rms": 2.6543271035417516e-06
+      },
+      "deep_left": {
+        "cosine": 0.999999999221056,
+        "relative_l2": 4.663218944828957e-05,
+        "norm_value": 0.00023651899918166152,
+        "norm_reference": 0.00023651312605799406,
+        "norm_ratio": 1.000024832125664,
+        "passed": true,
+        "reference_rms": 3.013456260839744e-06,
+        "candidate_rms": 3.0135310913642964e-06
+      },
+      "deep_right": {
+        "cosine": 0.9999999962573741,
+        "relative_l2": 9.894053325784833e-05,
+        "norm_value": 0.00020954869202658878,
+        "norm_reference": 0.00020953863500671407,
+        "norm_ratio": 1.0000479960169368,
+        "passed": true,
+        "reference_rms": 2.6697694207211387e-06,
+        "candidate_rms": 2.6698975590194735e-06
+      }
+    },
+    "6hz_64_probe_l2": {
+      "sediment": {
+        "cosine": 0.9999999999797564,
+        "relative_l2": 6.474106903026177e-06,
+        "norm_value": 7.901702696352433e-14,
+        "norm_reference": 7.901712136719928e-14,
+        "norm_ratio": 0.9999988052757007,
+        "passed": true,
+        "reference_rms": 2.376156584923116e-16,
+        "candidate_rms": 2.376153746071105e-16
+      },
+      "center": {
+        "cosine": 0.9999999999854349,
+        "relative_l2": 5.55908471887614e-06,
+        "norm_value": 6.905220894201955e-14,
+        "norm_reference": 6.905230090560828e-14,
+        "norm_ratio": 0.9999986682038466,
+        "passed": true,
+        "reference_rms": 2.424096743457014e-16,
+        "candidate_rms": 2.4240935150542956e-16
+      },
+      "deep_center": {
+        "cosine": 0.9999999998233059,
+        "relative_l2": 1.952906565784925e-05,
+        "norm_value": 5.6102267774048885e-15,
+        "norm_reference": 5.610197093258437e-15,
+        "norm_ratio": 1.0000052911058128,
+        "passed": true,
+        "reference_rms": 3.0444823561900797e-17,
+        "candidate_rms": 3.0444984648683715e-17
+      },
+      "deep_left": {
+        "cosine": 0.9999999997109869,
+        "relative_l2": 2.405796095548533e-05,
+        "norm_value": 2.3567905225063555e-15,
+        "norm_reference": 2.3567925778952104e-15,
+        "norm_ratio": 0.9999991278872506,
+        "passed": true,
+        "reference_rms": 3.002831795313338e-17,
+        "candidate_rms": 3.0028291765054456e-17
+      },
+      "deep_right": {
+        "cosine": 0.9999999990127214,
+        "relative_l2": 4.4593577689896345e-05,
+        "norm_value": 1.6325461666465174e-15,
+        "norm_reference": 1.6325400532906146e-15,
+        "norm_ratio": 1.000003744689688,
+        "passed": true,
+        "reference_rms": 2.0800486326724833e-17,
+        "candidate_rms": 2.0800564218091486e-17
+      }
+    },
+    "6hz_64_probe_ws_duot": {
+      "sediment": {
+        "cosine": 0.9999998922663974,
+        "relative_l2": 0.00046865655125724224,
+        "norm_value": 0.0020578024177211004,
+        "norm_reference": 0.0020579355599534338,
+        "norm_ratio": 0.9999353030119483,
+        "passed": true,
+        "reference_rms": 6.188503260460035e-06,
+        "candidate_rms": 6.1881028829385355e-06
+      },
+      "center": {
+        "cosine": 0.9999999511406473,
+        "relative_l2": 0.00031604887279164926,
+        "norm_value": 0.00172750887772904,
+        "norm_reference": 0.0017275894053089703,
+        "norm_ratio": 0.9999533873154798,
+        "passed": true,
+        "reference_rms": 6.064741936934048e-06,
+        "candidate_rms": 6.064459243031445e-06
+      },
+      "deep_center": {
+        "cosine": 0.9999999150609218,
+        "relative_l2": 0.0004126293171329252,
+        "norm_value": 0.0004891339309208534,
+        "norm_reference": 0.0004891243775719464,
+        "norm_ratio": 1.00001953153297,
+        "passed": true,
+        "reference_rms": 2.6543283823124103e-06,
+        "candidate_rms": 2.6543802254147227e-06
+      },
+      "deep_left": {
+        "cosine": 0.9999999540311965,
+        "relative_l2": 0.0003319746842273008,
+        "norm_value": 0.0002364811468812351,
+        "norm_reference": 0.00023651312605799406,
+        "norm_ratio": 0.9998647889980063,
+        "passed": true,
+        "reference_rms": 3.013456260839744e-06,
+        "candidate_rms": 3.0130488083992517e-06
+      },
+      "deep_right": {
+        "cosine": 0.9999987769343315,
+        "relative_l2": 0.0015893103822116215,
+        "norm_value": 0.0002094791946704981,
+        "norm_reference": 0.00020953863500671407,
+        "norm_ratio": 0.9997163275583328,
+        "passed": true,
+        "reference_rms": 2.6697694207211387e-06,
+        "candidate_rms": 2.6690120807108745e-06
+      }
+    },
+    "10hz_128_start_l2": {
+      "sediment": {
+        "cosine": 0.9999999999987292,
+        "relative_l2": 1.6939323838119794e-06,
+        "norm_value": 1.1155540985368098e-12,
+        "norm_reference": 1.1155534575848607e-12,
+        "norm_ratio": 1.0000005745596006,
+        "passed": true,
+        "reference_rms": 3.3546270076783106e-15,
+        "candidate_rms": 3.354628935111464e-15
+      },
+      "center": {
+        "cosine": 0.9999999999987621,
+        "relative_l2": 1.6601249191249825e-06,
+        "norm_value": 9.925877795234302e-13,
+        "norm_reference": 9.925872516435095e-13,
+        "norm_ratio": 1.0000005318221847,
+        "passed": true,
+        "reference_rms": 3.4845001437317184e-15,
+        "candidate_rms": 3.4845019968661974e-15
+      },
+      "deep_center": {
+        "cosine": 0.9999999999991865,
+        "relative_l2": 1.2785134568369175e-06,
+        "norm_value": 5.6461517459043094e-14,
+        "norm_reference": 5.646151184246769e-14,
+        "norm_ratio": 1.000000099476178,
+        "passed": true,
+        "reference_rms": 3.063993541595377e-16,
+        "candidate_rms": 3.0639938463897443e-16
+      },
+      "deep_left": {
+        "cosine": 0.9999999999982189,
+        "relative_l2": 1.9381104341893263e-06,
+        "norm_value": 2.0288523250578087e-14,
+        "norm_reference": 2.0288532175265607e-14,
+        "norm_ratio": 0.9999995601117201,
+        "passed": true,
+        "reference_rms": 2.5849983603790044e-16,
+        "candidate_rms": 2.584997223268522e-16
+      },
+      "deep_right": {
+        "cosine": 0.9999999999969177,
+        "relative_l2": 2.4829450576673e-06,
+        "norm_value": 1.1582848993411936e-14,
+        "norm_reference": 1.1582848690858293e-14,
+        "norm_ratio": 1.000000026120832,
+        "passed": true,
+        "reference_rms": 1.4757915760357268e-16,
+        "candidate_rms": 1.4757916145846305e-16
+      }
+    },
+    "10hz_128_start_ws_duot": {
+      "sediment": {
+        "cosine": 0.9999999993285189,
+        "relative_l2": 3.669240251633343e-05,
+        "norm_value": 0.0017957042245735023,
+        "norm_reference": 0.001795707524083315,
+        "norm_ratio": 0.999998162557227,
+        "passed": true,
+        "reference_rms": 5.399946472509405e-06,
+        "candidate_rms": 5.399936550416784e-06
+      },
+      "center": {
+        "cosine": 0.999999999513925,
+        "relative_l2": 3.1251183533956034e-05,
+        "norm_value": 0.001601604590872196,
+        "norm_reference": 0.0016016079849884275,
+        "norm_ratio": 0.9999978808071243,
+        "passed": true,
+        "reference_rms": 5.622481292857069e-06,
+        "candidate_rms": 5.622469377734768e-06
+      },
+      "deep_center": {
+        "cosine": 0.9999999994321028,
+        "relative_l2": 3.3715670280471173e-05,
+        "norm_value": 0.00031020982743787097,
+        "norm_reference": 0.00031020952472485746,
+        "norm_ratio": 1.0000009758340391,
+        "passed": true,
+        "reference_rms": 1.6834122029007173e-06,
+        "candidate_rms": 1.683413845631647e-06
+      },
+      "deep_left": {
+        "cosine": 0.9999999997698733,
+        "relative_l2": 2.1692244895883783e-05,
+        "norm_value": 0.00016040461079387642,
+        "norm_reference": 0.000160405125637883,
+        "norm_ratio": 0.9999967903519009,
+        "passed": true,
+        "reference_rms": 2.0437505443386637e-06,
+        "candidate_rms": 2.043743984618614e-06
+      },
+      "deep_right": {
+        "cosine": 0.9999999897784555,
+        "relative_l2": 0.00014516994522796201,
+        "norm_value": 6.0125339130152655e-05,
+        "norm_reference": 6.012382918278135e-05,
+        "norm_ratio": 1.0000251139588385,
+        "passed": true,
+        "reference_rms": 7.660485170370017e-07,
+        "candidate_rms": 7.660677555479268e-07
+      }
+    },
+    "10hz_64_start_l2": {
+      "sediment": {
+        "cosine": 0.999999999976817,
+        "relative_l2": 6.8199290838516055e-06,
+        "norm_value": 1.1155530311081567e-12,
+        "norm_reference": 1.1155534575848607e-12,
+        "norm_ratio": 0.9999996176994467,
+        "passed": true,
+        "reference_rms": 3.3546270076783106e-15,
+        "candidate_rms": 3.3546257252025493e-15
+      },
+      "center": {
+        "cosine": 0.9999999999823079,
+        "relative_l2": 6.103063503362921e-06,
+        "norm_value": 9.925858965932982e-13,
+        "norm_reference": 9.925872516435095e-13,
+        "norm_ratio": 0.9999986348301281,
+        "passed": true,
+        "reference_rms": 3.4845001437317184e-15,
+        "candidate_rms": 3.4844953867971034e-15
+      },
+      "deep_center": {
+        "cosine": 0.9999999998652737,
+        "relative_l2": 1.6591181915282616e-05,
+        "norm_value": 5.6461648008956607e-14,
+        "norm_reference": 5.646151184246769e-14,
+        "norm_ratio": 1.0000024116691968,
+        "passed": true,
+        "reference_rms": 3.063993541595377e-16,
+        "candidate_rms": 3.064000930934221e-16
+      },
+      "deep_left": {
+        "cosine": 0.9999999997336378,
+        "relative_l2": 2.3279873800713838e-05,
+        "norm_value": 2.0288593801935643e-14,
+        "norm_reference": 2.0288532175265607e-14,
+        "norm_ratio": 1.0000030375124973,
+        "passed": true,
+        "reference_rms": 2.5849983603790044e-16,
+        "candidate_rms": 2.5850062123438297e-16
+      },
+      "deep_right": {
+        "cosine": 0.9999999994075075,
+        "relative_l2": 3.4439090380646327e-05,
+        "norm_value": 1.1582860642850426e-14,
+        "norm_reference": 1.1582848690858293e-14,
+        "norm_ratio": 1.000001031869832,
+        "passed": true,
+        "reference_rms": 1.4757915760357268e-16,
+        "candidate_rms": 1.4757930988605326e-16
+      }
+    },
+    "10hz_64_start_ws_duot": {
+      "sediment": {
+        "cosine": 0.9999998904154039,
+        "relative_l2": 0.0004765604329659268,
+        "norm_value": 0.001795547311005312,
+        "norm_reference": 0.001795707524083315,
+        "norm_ratio": 0.9999107799706498,
+        "passed": true,
+        "reference_rms": 5.399946472509405e-06,
+        "candidate_rms": 5.399464689126638e-06
+      },
+      "center": {
+        "cosine": 0.9999999342263788,
+        "relative_l2": 0.00038083267117355993,
+        "norm_value": 0.00160142188413681,
+        "norm_reference": 0.0016016079849884275,
+        "norm_ratio": 0.9998838037438863,
+        "passed": true,
+        "reference_rms": 5.622481292857069e-06,
+        "candidate_rms": 5.621827981580769e-06
+      },
+      "deep_center": {
+        "cosine": 0.9999999539814934,
+        "relative_l2": 0.00030863468211192517,
+        "norm_value": 0.0003102271088142849,
+        "norm_reference": 0.00031020952472485746,
+        "norm_ratio": 1.0000566845568104,
+        "passed": true,
+        "reference_rms": 1.6834122029007173e-06,
+        "candidate_rms": 1.6835076263753681e-06
+      },
+      "deep_left": {
+        "cosine": 0.9999995483752848,
+        "relative_l2": 0.0010598357814157408,
+        "norm_value": 0.00016048029032226087,
+        "norm_reference": 0.000160405125637883,
+        "norm_ratio": 1.000468592783921,
+        "passed": true,
+        "reference_rms": 2.0437505443386637e-06,
+        "candidate_rms": 2.0447082310958752e-06
+      },
+      "deep_right": {
+        "cosine": 0.9999939121643476,
+        "relative_l2": 0.00367371688023352,
+        "norm_value": 6.019255486913783e-05,
+        "norm_reference": 6.012382918278135e-05,
+        "norm_ratio": 1.0011430690175696,
+        "passed": true,
+        "reference_rms": 7.660485170370017e-07,
+        "candidate_rms": 7.669241633627817e-07
+      }
+    },
+    "10hz_128_probe_l2": {
+      "sediment": {
+        "cosine": 0.9999999999987895,
+        "relative_l2": 1.6449723575223473e-06,
+        "norm_value": 1.115394132640908e-12,
+        "norm_reference": 1.1153935362203233e-12,
+        "norm_ratio": 1.0000005347176268,
+        "passed": true,
+        "reference_rms": 3.354146101519189e-15,
+        "candidate_rms": 3.354147895040232e-15
+      },
+      "center": {
+        "cosine": 0.9999999999988243,
+        "relative_l2": 1.6060327424716304e-06,
+        "norm_value": 9.926959276752898e-13,
+        "norm_reference": 9.926954511577043e-13,
+        "norm_ratio": 1.000000480023944,
+        "passed": true,
+        "reference_rms": 3.484879980589525e-15,
+        "candidate_rms": 3.4848816534153575e-15
+      },
+      "deep_center": {
+        "cosine": 0.9999999999991975,
+        "relative_l2": 1.2731118191696606e-06,
+        "norm_value": 5.6011255201277854e-14,
+        "norm_reference": 5.601124776552568e-14,
+        "norm_ratio": 1.0000001327546246,
+        "passed": true,
+        "reference_rms": 3.0395590874204356e-16,
+        "candidate_rms": 3.039559490935961e-16
+      },
+      "deep_left": {
+        "cosine": 0.999999999998261,
+        "relative_l2": 1.9050994843547749e-06,
+        "norm_value": 2.021759167391659e-14,
+        "norm_reference": 2.0217599554606382e-14,
+        "norm_ratio": 0.9999996102064556,
+        "passed": true,
+        "reference_rms": 2.5759607076539333e-16,
+        "candidate_rms": 2.5759597035610786e-16
+      },
+      "deep_right": {
+        "cosine": 0.9999999999972916,
+        "relative_l2": 2.3284259041079056e-06,
+        "norm_value": 1.1959139879974658e-14,
+        "norm_reference": 1.1959139063970644e-14,
+        "norm_ratio": 1.000000068232672,
+        "passed": true,
+        "reference_rms": 1.5237354089911583e-16,
+        "candidate_rms": 1.5237355129596966e-16
+      }
+    },
+    "10hz_128_probe_ws_duot": {
+      "sediment": {
+        "cosine": 0.9999999992838838,
+        "relative_l2": 3.78457446645576e-05,
+        "norm_value": 0.001805171854921643,
+        "norm_reference": 0.0018051713697664364,
+        "norm_ratio": 1.0000002687585317,
+        "passed": true,
+        "reference_rms": 5.428405594848402e-06,
+        "candidate_rms": 5.4284070537787185e-06
+      },
+      "center": {
+        "cosine": 0.9999999994786629,
+        "relative_l2": 3.229542358501102e-05,
+        "norm_value": 0.0016222323946816256,
+        "norm_reference": 0.0016222314726585113,
+        "norm_ratio": 1.000000568367172,
+        "passed": true,
+        "reference_rms": 5.69488051582882e-06,
+        "candidate_rms": 5.694883752611953e-06
+      },
+      "deep_center": {
+        "cosine": 0.9999999995724664,
+        "relative_l2": 2.9242519415892244e-05,
+        "norm_value": 0.0003133889404241169,
+        "norm_reference": 0.0003133888641332421,
+        "norm_ratio": 1.0000002434383717,
+        "passed": true,
+        "reference_rms": 1.7006655053645441e-06,
+        "candidate_rms": 1.7006659193717854e-06
+      },
+      "deep_left": {
+        "cosine": 0.9999999997648892,
+        "relative_l2": 2.2518456436892155e-05,
+        "norm_value": 0.00016248915378205497,
+        "norm_reference": 0.00016249014032845702,
+        "norm_ratio": 0.9999939285768351,
+        "passed": true,
+        "reference_rms": 2.0703160913675944e-06,
+        "candidate_rms": 2.070303521602519e-06
+      },
+      "deep_right": {
+        "cosine": 0.9999999889971958,
+        "relative_l2": 0.00014954421645704835,
+        "norm_value": 5.998743253652834e-05,
+        "norm_reference": 5.9986298417343175e-05,
+        "norm_ratio": 1.0000189063038576,
+        "passed": true,
+        "reference_rms": 7.642962128284558e-07,
+        "candidate_rms": 7.643106628448928e-07
+      }
+    },
+    "10hz_64_probe_l2": {
+      "sediment": {
+        "cosine": 0.9999999999767788,
+        "relative_l2": 6.82601033078135e-06,
+        "norm_value": 1.1153930985340915e-12,
+        "norm_reference": 1.1153935362203233e-12,
+        "norm_ratio": 0.9999996075947927,
+        "passed": true,
+        "reference_rms": 3.354146101519189e-15,
+        "candidate_rms": 3.3541447853347926e-15
+      },
+      "center": {
+        "cosine": 0.999999999982355,
+        "relative_l2": 6.103630443177409e-06,
+        "norm_value": 9.926940591645483e-13,
+        "norm_reference": 9.926954511577043e-13,
+        "norm_ratio": 0.9999985977641437,
+        "passed": true,
+        "reference_rms": 3.484879980589525e-15,
+        "candidate_rms": 3.4848750939658618e-15
+      },
+      "deep_center": {
+        "cosine": 0.9999999998503528,
+        "relative_l2": 1.7449502419202265e-05,
+        "norm_value": 5.601137539544235e-14,
+        "norm_reference": 5.601124776552568e-14,
+        "norm_ratio": 1.0000022786479816,
+        "passed": true,
+        "reference_rms": 3.0395590874204356e-16,
+        "candidate_rms": 3.039566013505615e-16
+      },
+      "deep_left": {
+        "cosine": 0.9999999997248997,
+        "relative_l2": 2.3679494517703752e-05,
+        "norm_value": 2.0217665117813595e-14,
+        "norm_reference": 2.0217599554606382e-14,
+        "norm_ratio": 1.000003242877921,
+        "passed": true,
+        "reference_rms": 2.5759607076539333e-16,
+        "candidate_rms": 2.5759690611800375e-16
+      },
+      "deep_right": {
+        "cosine": 0.9999999993475328,
+        "relative_l2": 3.614047903968907e-05,
+        "norm_value": 1.1959152156383546e-14,
+        "norm_reference": 1.1959139063970644e-14,
+        "norm_ratio": 1.0000010947621591,
+        "passed": true,
+        "reference_rms": 1.5237354089911583e-16,
+        "candidate_rms": 1.5237370771190243e-16
+      }
+    },
+    "10hz_64_probe_ws_duot": {
+      "sediment": {
+        "cosine": 0.9999998933221853,
+        "relative_l2": 0.00046953775862278,
+        "norm_value": 0.0018050189626787317,
+        "norm_reference": 0.0018051713697664364,
+        "norm_ratio": 0.9999155719560717,
+        "passed": true,
+        "reference_rms": 5.428405594848402e-06,
+        "candidate_rms": 5.427947285182379e-06
+      },
+      "center": {
+        "cosine": 0.9999999395267009,
+        "relative_l2": 0.00036378076639257437,
+        "norm_value": 0.0016220582447108005,
+        "norm_reference": 0.0016222314726585113,
+        "norm_ratio": 0.9998932162575869,
+        "passed": true,
+        "reference_rms": 5.69488051582882e-06,
+        "candidate_rms": 5.6942723951747435e-06
+      },
+      "deep_center": {
+        "cosine": 0.9999999581227147,
+        "relative_l2": 0.00029615993691737744,
+        "norm_value": 0.000313408562498614,
+        "norm_reference": 0.0003133888641332421,
+        "norm_ratio": 1.0000628559838154,
+        "passed": true,
+        "reference_rms": 1.7006655053645441e-06,
+        "candidate_rms": 1.7007724023680245e-06
+      },
+      "deep_left": {
+        "cosine": 0.9999995871411484,
+        "relative_l2": 0.001018552758953359,
+        "norm_value": 0.00016256484205134122,
+        "norm_reference": 0.00016249014032845702,
+        "norm_ratio": 1.000459730804178,
+        "passed": true,
+        "reference_rms": 2.0703160913675944e-06,
+        "candidate_rms": 2.0712678794491816e-06
+      },
+      "deep_right": {
+        "cosine": 0.9999933889019731,
+        "relative_l2": 0.0038973150117247745,
+        "norm_value": 6.0070030608968735e-05,
+        "norm_reference": 5.9986298417343175e-05,
+        "norm_ratio": 1.001395855284202,
+        "passed": true,
+        "reference_rms": 7.642962128284558e-07,
+        "candidate_rms": 7.65363059735828e-07
+      }
+    }
+  }
+}

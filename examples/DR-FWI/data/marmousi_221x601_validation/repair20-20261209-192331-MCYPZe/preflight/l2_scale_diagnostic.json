@@ -1,0 +1,45 @@
+{
+  "raw_vp_gradient_rms": 1.5668059516123369e-15,
+  "pressure_rms": 2.4412675135038987e-06,
+  "l2_loss_scale": 167791229424.2892,
+  "raw": {
+    "network.backbone.FNN_in.0.weight": {
+      "rms": 8.409050363002364e-14,
+      "below_eps_fraction": 0.9988996982574463,
+      "below_original_eps_fraction": 1.0
+    },
+    "network.backbone.CNN_Blocks.0.1.weight": {
+      "rms": 3.4610751383390825e-11,
+      "below_eps_fraction": 0.0500640869140625,
+      "below_original_eps_fraction": 1.0
+    },
+    "network.backbone.CNN_Blocks.1.1.weight": {
+      "rms": 7.635838875122282e-11,
+      "below_eps_fraction": 0.134979248046875,
+      "below_original_eps_fraction": 1.0
+    },
+    "network.backbone.CNN_out.0.weight": {
+      "rms": 5.41501711667777e-10,
+      "below_eps_fraction": 0.005859375,
+      "below_original_eps_fraction": 1.0
+    }
+  },
+  "scaled": {
+    "network.backbone.FNN_in.0.weight": {
+      "rms": 0.014109648920082542,
+      "below_eps_fraction": 0.12500029802322388
+    },
+    "network.backbone.CNN_Blocks.0.1.weight": {
+      "rms": 5.807380250023321,
+      "below_eps_fraction": 0.0
+    },
+    "network.backbone.CNN_Blocks.1.1.weight": {
+      "rms": 12.812260586563122,
+      "below_eps_fraction": 0.0
+    },
+    "network.backbone.CNN_out.0.weight": {
+      "rms": 90.85917913881019,
+      "below_eps_fraction": 0.0
+    }
+  }
+}

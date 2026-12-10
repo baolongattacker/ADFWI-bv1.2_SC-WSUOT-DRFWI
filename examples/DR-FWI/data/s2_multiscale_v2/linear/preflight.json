@@ -1,0 +1,98 @@
+{
+  "created_utc": "2026-12-08T07:25:22.518561+00:00",
+  "device": "cuda:0",
+  "batch": 60,
+  "checkpoint_segments": 4,
+  "estimated_dual_gpu_total_minutes": 86.68162317868943,
+  "passed": true,
+  "checks": {
+    "stage1_ws_duot": {
+      "shots": 30,
+      "step_seconds": 9.239207148551941,
+      "peak_allocated_gb": 3.1941494941711426,
+      "peak_reserved_gb": 3.423828125,
+      "sinkhorn": {
+        "max_residual_s2": 9.88692045211792e-06,
+        "max_iterations": 80
+      },
+      "passed": true
+    },
+    "stage1_l2": {
+      "shots": 30,
+      "step_seconds": 4.95188822131604,
+      "peak_allocated_gb": 3.1817049980163574,
+      "peak_reserved_gb": 3.451171875,
+      "sinkhorn": {
+        "max_residual_s2": 0.0,
+        "max_iterations": 0
+      },
+      "passed": true
+    },
+    "stage2_ws_duot": {
+      "shots": 30,
+      "step_seconds": 10.616877653636038,
+      "peak_allocated_gb": 3.208216667175293,
+      "peak_reserved_gb": 3.4140625,
+      "sinkhorn": {
+        "max_residual_s2": 7.643044227734208e-06,
+        "max_iterations": 88
+      },
+      "passed": true
+    },
+    "stage2_l2": {
+      "shots": 30,
+      "step_seconds": 4.930200240574777,
+      "peak_allocated_gb": 3.1817049980163574,
+      "peak_reserved_gb": 3.451171875,
+      "sinkhorn": {
+        "max_residual_s2": 0.0,
+        "max_iterations": 0
+      },
+      "passed": true
+    },
+    "stage3_ws_duot": {
+      "shots": 60,
+      "step_seconds": 38.836094175465405,
+      "peak_allocated_gb": 8.217488765716553,
+      "peak_reserved_gb": 8.513671875,
+      "sinkhorn": {
+        "max_residual_s2": 9.875744581222534e-06,
+        "max_iterations": 104
+      },
+      "passed": true
+    },
+    "stage3_l2": {
+      "shots": 60,
+      "step_seconds": 11.156340981833637,
+      "peak_allocated_gb": 6.293647766113281,
+      "peak_reserved_gb": 8.41015625,
+      "sinkhorn": {
+        "max_residual_s2": 0.0,
+        "max_iterations": 0
+      },
+      "passed": true
+    },
+    "stage4_ws_duot": {
+      "shots": 60,
+      "step_seconds": 57.06420463230461,
+      "peak_allocated_gb": 12.897159099578857,
+      "peak_reserved_gb": 13.61328125,
+      "sinkhorn": {
+        "max_residual_s2": 9.898096323013306e-06,
+        "max_iterations": 112
+      },
+      "passed": true
+    },
+    "stage4_l2": {
+      "shots": 60,
+      "step_seconds": 10.581823368556798,
+      "peak_allocated_gb": 6.293647766113281,
+      "peak_reserved_gb": 8.41015625,
+      "sinkhorn": {
+        "max_residual_s2": 0.0,
+        "max_iterations": 0
+      },
+      "passed": true
+    }
+  }
+}

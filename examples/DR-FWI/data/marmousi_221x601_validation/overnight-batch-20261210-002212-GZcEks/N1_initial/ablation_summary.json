@@ -1,0 +1,900 @@
+{
+  "model": "initial",
+  "band_hz": 6,
+  "experiments": {
+    "l2_odd": {
+      "state": "completed",
+      "loss": 511.8653869628906,
+      "l2_scale": 167791229424.2892,
+      "sinkhorn": [],
+      "batch_size": 5,
+      "training_shots": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "shot_gap_m": [
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0
+      ],
+      "kept_traces": 2250,
+      "elapsed_s": 79.52123187668622,
+      "cuda_peak_allocated_bytes": 3384325632,
+      "cuda_peak_reserved_bytes": 3420454912,
+      "gradient_stats": {
+        "rms_by_region": {
+          "sediment": 0.00016324237455114235,
+          "center_shallow": 0.0003793565922897241,
+          "center_middle": 6.251197843847466e-05,
+          "center_deep": 1.6418761975058294e-05,
+          "left_deep": 8.00225340443843e-06,
+          "right_deep": 5.311434907622166e-06
+        },
+        "max_abs": 0.001702035078778863,
+        "energy_deep_to_center_shallow": 0.0035625704864077753,
+        "band_200_400_energy_fraction": 0.18319011258101042,
+        "band_200_400_rms": 4.424492527615073e-05
+      },
+      "projection": {
+        "center_deep": {
+          "remaining": {
+            "cosine": 0.0935084413280343,
+            "coefficient_gradient_on_target": 3.2533225415194694e-09
+          },
+          "total": {
+            "cosine": 0.0935084413280343,
+            "coefficient_gradient_on_target": 3.2533225415194694e-09
+          }
+        },
+        "left_deep": {
+          "remaining": {
+            "cosine": 0.10379698114568581,
+            "coefficient_gradient_on_target": 1.8589156290181143e-09
+          },
+          "total": {
+            "cosine": 0.10379698114568581,
+            "coefficient_gradient_on_target": 1.8589156290181143e-09
+          }
+        },
+        "right_deep": {
+          "remaining": {
+            "cosine": 0.4182354777287033,
+            "coefficient_gradient_on_target": 4.631977961826563e-09
+          },
+          "total": {
+            "cosine": 0.4182354777287033,
+            "coefficient_gradient_on_target": 4.631977961826563e-09
+          }
+        }
+      },
+      "pre_trace_normalize": false,
+      "ws": null
+    },
+    "tn_l2_odd": {
+      "state": "completed",
+      "loss": 5196390989824.0,
+      "l2_scale": 167791229424.2892,
+      "sinkhorn": [],
+      "batch_size": 5,
+      "training_shots": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "shot_gap_m": [
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0
+      ],
+      "kept_traces": 2250,
+      "elapsed_s": 76.79734338633716,
+      "cuda_peak_allocated_bytes": 3384325632,
+      "cuda_peak_reserved_bytes": 3420454912,
+      "gradient_stats": {
+        "rms_by_region": {
+          "sediment": 2380907.897060867,
+          "center_shallow": 5607899.809361595,
+          "center_middle": 711710.9902251496,
+          "center_deep": 155085.91793715273,
+          "left_deep": 45709.497085579234,
+          "right_deep": 28109.203108831975
+        },
+        "max_abs": 27048176.0,
+        "energy_deep_to_center_shallow": 0.001399257324120184,
+        "band_200_400_energy_fraction": 0.1655247267594305,
+        "band_200_400_rms": 515269.72862798953
+      },
+      "projection": {
+        "center_deep": {
+          "remaining": {
+            "cosine": 0.1303218900677739,
+            "coefficient_gradient_on_target": 42.82778683625131
+          },
+          "total": {
+            "cosine": 0.1303218900677739,
+            "coefficient_gradient_on_target": 42.82778683625131
+          }
+        },
+        "left_deep": {
+          "remaining": {
+            "cosine": 0.027648994963742346,
+            "coefficient_gradient_on_target": 2.8284496278539897
+          },
+          "total": {
+            "cosine": 0.027648994963742346,
+            "coefficient_gradient_on_target": 2.8284496278539897
+          }
+        },
+        "right_deep": {
+          "remaining": {
+            "cosine": 0.28603312349457266,
+            "coefficient_gradient_on_target": 16.764809125207638
+          },
+          "total": {
+            "cosine": 0.28603312349457266,
+            "coefficient_gradient_on_target": 16.764809125207638
+          }
+        }
+      },
+      "pre_trace_normalize": true,
+      "ws": null
+    },
+    "ws75_odd": {
+      "state": "completed",
+      "loss": 59.92460250854492,
+      "l2_scale": null,
+      "sinkhorn": [
+        [
+          112,
+          9.566545486450195e-06
+        ],
+        [
+          112,
+          9.879469871520996e-06
+        ],
+        [
+          112,
+          9.998679161071777e-06
+        ]
+      ],
+      "batch_size": 5,
+      "training_shots": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "shot_gap_m": [
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0
+      ],
+      "kept_traces": 2250,
+      "elapsed_s": 82.13485018070787,
+      "cuda_peak_allocated_bytes": 3495584256,
+      "cuda_peak_reserved_bytes": 3701473280,
+      "gradient_stats": {
+        "rms_by_region": {
+          "sediment": 2.3584686757717243e-05,
+          "center_shallow": 4.177555115289787e-05,
+          "center_middle": 1.533221047819786e-05,
+          "center_deep": 1.2769112861985341e-05,
+          "left_deep": 2.223463349221958e-05,
+          "right_deep": 1.9067181805612153e-05
+        },
+        "max_abs": 0.0006761453696526587,
+        "energy_deep_to_center_shallow": 0.3269937516581812,
+        "band_200_400_energy_fraction": 0.2712378314788747,
+        "band_200_400_rms": 1.2570720971239044e-05
+      },
+      "projection": {
+        "center_deep": {
+          "remaining": {
+            "cosine": 0.2578803153585826,
+            "coefficient_gradient_on_target": 6.977740525850198e-09
+          },
+          "total": {
+            "cosine": 0.2578803153585826,
+            "coefficient_gradient_on_target": 6.977740525850198e-09
+          }
+        },
+        "left_deep": {
+          "remaining": {
+            "cosine": 0.10863751174063191,
+            "coefficient_gradient_on_target": 5.405955187126522e-09
+          },
+          "total": {
+            "cosine": 0.10863751174063191,
+            "coefficient_gradient_on_target": 5.405955187126522e-09
+          }
+        },
+        "right_deep": {
+          "remaining": {
+            "cosine": 0.051167088383444255,
+            "coefficient_gradient_on_target": 2.0342810945703667e-09
+          },
+          "total": {
+            "cosine": 0.051167088383444255,
+            "coefficient_gradient_on_target": 2.0342810945703667e-09
+          }
+        }
+      },
+      "pre_trace_normalize": true,
+      "ws": {
+        "frequencies": [
+          3.3000000000000003,
+          4.800000000000001,
+          6.0
+        ],
+        "J": 8,
+        "epsilon": 0.02346763241285649,
+        "rho": 0.5866908103214122,
+        "time_bin": 75,
+        "pre_trace_normalize": true,
+        "trace_normalize": false,
+        "amplitude_floor": 0.001,
+        "mass_floor": 1e-06,
+        "max_iter": 512,
+        "tolerance": 1e-05
+      }
+    },
+    "ws75_raw_odd": {
+      "state": "completed",
+      "loss": 0.0,
+      "l2_scale": null,
+      "sinkhorn": [
+        [
+          96,
+          7.763504981994629e-06
+        ],
+        [
+          96,
+          7.763504981994629e-06
+        ],
+        [
+          96,
+          7.763504981994629e-06
+        ]
+      ],
+      "batch_size": 5,
+      "training_shots": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "shot_gap_m": [
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0
+      ],
+      "kept_traces": 2250,
+      "elapsed_s": 81.66742639895529,
+      "cuda_peak_allocated_bytes": 3476692480,
+      "cuda_peak_reserved_bytes": 3701473280,
+      "degenerate_zero_gradient": true,
+      "gradient_stats": {
+        "rms_by_region": {
+          "sediment": 0.0,
+          "center_shallow": 0.0,
+          "center_middle": 0.0,
+          "center_deep": 0.0,
+          "left_deep": 0.0,
+          "right_deep": 0.0
+        }
+      },
+      "projection": null,
+      "pre_trace_normalize": false,
+      "ws": {
+        "frequencies": [
+          3.3000000000000003,
+          4.800000000000001,
+          6.0
+        ],
+        "J": 8,
+        "epsilon": 0.02346763241285649,
+        "rho": 0.5866908103214122,
+        "time_bin": 75,
+        "pre_trace_normalize": false,
+        "trace_normalize": false,
+        "amplitude_floor": 0.001,
+        "mass_floor": 1e-06,
+        "max_iter": 512,
+        "tolerance": 1e-05
+      }
+    },
+    "ws35_odd": {
+      "state": "completed",
+      "loss": 59.97737693786621,
+      "l2_scale": null,
+      "sinkhorn": [
+        [
+          112,
+          9.581446647644043e-06
+        ],
+        [
+          112,
+          9.909272193908691e-06
+        ],
+        [
+          112,
+          9.894371032714844e-06
+        ]
+      ],
+      "batch_size": 5,
+      "training_shots": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29
+      ],
+      "shot_gap_m": [
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0
+      ],
+      "kept_traces": 2250,
+      "elapsed_s": 86.39944316353649,
+      "cuda_peak_allocated_bytes": 3772762624,
+      "cuda_peak_reserved_bytes": 3984588800,
+      "gradient_stats": {
+        "rms_by_region": {
+          "sediment": 2.3599338394488628e-05,
+          "center_shallow": 4.1800307307954765e-05,
+          "center_middle": 1.534404518043051e-05,
+          "center_deep": 1.2777251145987548e-05,
+          "left_deep": 2.2246044258331846e-05,
+          "right_deep": 1.907764705861495e-05
+        },
+        "max_abs": 0.0006765517173334956,
+        "energy_deep_to_center_shallow": 0.32698819416887787,
+        "band_200_400_energy_fraction": 0.27128993916059624,
+        "band_200_400_rms": 1.257971608389415e-05
+      },
+      "projection": {
+        "center_deep": {
+          "remaining": {
+            "cosine": 0.2579304929916889,
+            "coefficient_gradient_on_target": 6.983546303250823e-09
+          },
+          "total": {
+            "cosine": 0.2579304929916889,
+            "coefficient_gradient_on_target": 6.983546303250823e-09
+          }
+        },
+        "left_deep": {
+          "remaining": {
+            "cosine": 0.10863290863274544,
+            "coefficient_gradient_on_target": 5.408500337041799e-09
+          },
+          "total": {
+            "cosine": 0.10863290863274544,
+            "coefficient_gradient_on_target": 5.408500337041799e-09
+          }
+        },
+        "right_deep": {
+          "remaining": {
+            "cosine": 0.05118509221368886,
+            "coefficient_gradient_on_target": 2.036113816429813e-09
+          },
+          "total": {
+            "cosine": 0.05118509221368886,
+            "coefficient_gradient_on_target": 2.036113816429813e-09
+          }
+        }
+      },
+      "pre_trace_normalize": true,
+      "ws": {
+        "frequencies": [
+          3.3000000000000003,
+          4.800000000000001,
+          6.0
+        ],
+        "J": 8,
+        "epsilon": 0.02346763241285649,
+        "rho": 0.5866908103214122,
+        "time_bin": 35,
+        "pre_trace_normalize": true,
+        "trace_normalize": false,
+        "amplitude_floor": 0.001,
+        "mass_floor": 1e-06,
+        "max_iter": 512,
+        "tolerance": 1e-05
+      }
+    },
+    "ws75_spaced": {
+      "state": "completed",
+      "loss": 59.80784797668457,
+      "l2_scale": null,
+      "sinkhorn": [
+        [
+          112,
+          9.566545486450195e-06
+        ],
+        [
+          112,
+          9.775161743164062e-06
+        ],
+        [
+          120,
+          9.998679161071777e-06
+        ]
+      ],
+      "batch_size": 5,
+      "training_shots": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        12,
+        13,
+        15,
+        18,
+        19,
+        21,
+        24,
+        26,
+        27,
+        30
+      ],
+      "shot_gap_m": [
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        750.0,
+        250.0,
+        500.0,
+        750.0,
+        250.0,
+        500.0,
+        750.0,
+        500.0,
+        250.0,
+        750.0
+      ],
+      "kept_traces": 2250,
+      "elapsed_s": 81.99203575029969,
+      "cuda_peak_allocated_bytes": 3495584256,
+      "cuda_peak_reserved_bytes": 3701473280,
+      "gradient_stats": {
+        "rms_by_region": {
+          "sediment": 2.3645817848952913e-05,
+          "center_shallow": 4.219702761862743e-05,
+          "center_middle": 1.552997259850347e-05,
+          "center_deep": 1.2181545002297482e-05,
+          "left_deep": 2.0743146015477447e-05,
+          "right_deep": 1.8426303223112437e-05
+        },
+        "max_abs": 0.0006180862546898425,
+        "energy_deep_to_center_shallow": 0.2896727329733521,
+        "band_200_400_energy_fraction": 0.28179908958543914,
+        "band_200_400_rms": 1.2786487809571372e-05
+      },
+      "projection": {
+        "center_deep": {
+          "remaining": {
+            "cosine": 0.2722997718393307,
+            "coefficient_gradient_on_target": 7.0288706133901166e-09
+          },
+          "total": {
+            "cosine": 0.2722997718393307,
+            "coefficient_gradient_on_target": 7.0288706133901166e-09
+          }
+        },
+        "left_deep": {
+          "remaining": {
+            "cosine": 0.11228224077196382,
+            "coefficient_gradient_on_target": 5.212527411746263e-09
+          },
+          "total": {
+            "cosine": 0.11228224077196382,
+            "coefficient_gradient_on_target": 5.212527411746263e-09
+          }
+        },
+        "right_deep": {
+          "remaining": {
+            "cosine": 0.05802905937126589,
+            "coefficient_gradient_on_target": 2.229551432861942e-09
+          },
+          "total": {
+            "cosine": 0.05802905937126589,
+            "coefficient_gradient_on_target": 2.229551432861942e-09
+          }
+        }
+      },
+      "pre_trace_normalize": true,
+      "ws": {
+        "frequencies": [
+          3.3000000000000003,
+          4.800000000000001,
+          6.0
+        ],
+        "J": 8,
+        "epsilon": 0.02346763241285649,
+        "rho": 0.5866908103214122,
+        "time_bin": 75,
+        "pre_trace_normalize": true,
+        "trace_normalize": false,
+        "amplitude_floor": 0.001,
+        "mass_floor": 1e-06,
+        "max_iter": 512,
+        "tolerance": 1e-05
+      }
+    },
+    "l2_spaced": {
+      "state": "completed",
+      "loss": 521.7184753417969,
+      "l2_scale": 167791229424.2892,
+      "sinkhorn": [],
+      "batch_size": 5,
+      "training_shots": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        12,
+        13,
+        15,
+        18,
+        19,
+        21,
+        24,
+        26,
+        27,
+        30
+      ],
+      "shot_gap_m": [
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        750.0,
+        250.0,
+        500.0,
+        750.0,
+        250.0,
+        500.0,
+        750.0,
+        500.0,
+        250.0,
+        750.0
+      ],
+      "kept_traces": 2250,
+      "elapsed_s": 76.84211742505431,
+      "cuda_peak_allocated_bytes": 3384325632,
+      "cuda_peak_reserved_bytes": 3420454912,
+      "gradient_stats": {
+        "rms_by_region": {
+          "sediment": 0.0001577544886815106,
+          "center_shallow": 0.0003624767853278805,
+          "center_middle": 6.520150003852029e-05,
+          "center_deep": 1.4908962606072794e-05,
+          "left_deep": 8.01083407284499e-06,
+          "right_deep": 6.998030333622897e-06
+        },
+        "max_abs": 0.0013798086438328028,
+        "energy_deep_to_center_shallow": 0.0033091391096188557,
+        "band_200_400_energy_fraction": 0.1737915903367685,
+        "band_200_400_rms": 4.6037351049723694e-05
+      },
+      "projection": {
+        "center_deep": {
+          "remaining": {
+            "cosine": 0.12572213863936707,
+            "coefficient_gradient_on_target": 3.9718705269048774e-09
+          },
+          "total": {
+            "cosine": 0.12572213863936707,
+            "coefficient_gradient_on_target": 3.9718705269048774e-09
+          }
+        },
+        "left_deep": {
+          "remaining": {
+            "cosine": 0.1089024760948916,
+            "coefficient_gradient_on_target": 1.952442025160168e-09
+          },
+          "total": {
+            "cosine": 0.1089024760948916,
+            "coefficient_gradient_on_target": 1.952442025160168e-09
+          }
+        },
+        "right_deep": {
+          "remaining": {
+            "cosine": 0.3313445079417006,
+            "coefficient_gradient_on_target": 4.834920618499835e-09
+          },
+          "total": {
+            "cosine": 0.3313445079417006,
+            "coefficient_gradient_on_target": 4.834920618499835e-09
+          }
+        }
+      },
+      "pre_trace_normalize": false,
+      "ws": null
+    }
+  },
+  "cost_matrix": "0.5*(t_i-t_j)^2 in s², using actual sample midpoints incl. partial tail; internal C/epsilon",
+  "input_fingerprints": {
+    "training_mask.npz": "4ae3ea7a424160fbf3386df6eb9d042fa22c67533ebd051d1e1dfa65f85c4bb0",
+    "training_pressure_6hz.npz": "ee82c2f2694ce5822e01ce6a73b789e35507c4c738ebc90d4cd17d073b489f0e",
+    "manifest.json": "bd8b9fdf91bc1e8f5df56a18c5293877c25ad3d13f26aeb1fe1a0989e0b7842c"
+  },
+  "paired_comparisons": {
+    "l2_normalization": {
+      "sediment": {
+        "cosine": 0.9429983884935587,
+        "ratio_norm": 14585109433.794416,
+        "relative_delta": 14585109432.85138
+      },
+      "center_shallow": {
+        "cosine": 0.9506297834566522,
+        "ratio_norm": 14782660755.974695,
+        "relative_delta": 14782660755.024052
+      },
+      "center_middle": {
+        "cosine": 0.8865443097430341,
+        "ratio_norm": 11385193814.10439,
+        "relative_delta": 11385193813.217836
+      },
+      "center_deep": {
+        "cosine": 0.8474303820900034,
+        "ratio_norm": 9445652368.475977,
+        "relative_delta": 9445652367.628544
+      },
+      "left_deep": {
+        "cosine": 0.6286388857221761,
+        "ratio_norm": 5712078182.906152,
+        "relative_delta": 5712078182.2775135
+      },
+      "right_deep": {
+        "cosine": 0.7743096513600227,
+        "ratio_norm": 5292205138.105694,
+        "relative_delta": 5292205137.331386
+      }
+    },
+    "ws_normalization": {
+      "sediment": {
+        "cosine": null,
+        "ratio_norm": null,
+        "relative_delta": null
+      },
+      "center_shallow": {
+        "cosine": null,
+        "ratio_norm": null,
+        "relative_delta": null
+      },
+      "center_middle": {
+        "cosine": null,
+        "ratio_norm": null,
+        "relative_delta": null
+      },
+      "center_deep": {
+        "cosine": null,
+        "ratio_norm": null,
+        "relative_delta": null
+      },
+      "left_deep": {
+        "cosine": null,
+        "ratio_norm": null,
+        "relative_delta": null
+      },
+      "right_deep": {
+        "cosine": null,
+        "ratio_norm": null,
+        "relative_delta": null
+      }
+    },
+    "ws_bin_75_to_35": {
+      "sediment": {
+        "cosine": 0.9999999112395791,
+        "ratio_norm": 1.0006212351650845,
+        "relative_delta": 0.0007507091612193738
+      },
+      "center_shallow": {
+        "cosine": 0.9999999175412835,
+        "ratio_norm": 1.0005925991249356,
+        "relative_delta": 0.0007184628619336904
+      },
+      "center_middle": {
+        "cosine": 0.9999998672248216,
+        "ratio_norm": 1.0007718849313658,
+        "relative_delta": 0.0009282034662980182
+      },
+      "center_deep": {
+        "cosine": 0.9999999348078895,
+        "ratio_norm": 1.000637341379168,
+        "relative_delta": 0.0007325785642330294
+      },
+      "left_deep": {
+        "cosine": 0.9999999733308406,
+        "ratio_norm": 1.0005131978503834,
+        "relative_delta": 0.0005627945680090751
+      },
+      "right_deep": {
+        "cosine": 0.9999999798117453,
+        "ratio_norm": 1.0005488620767078,
+        "relative_delta": 0.0005845068437966026
+      }
+    },
+    "ws_shot_spacing": {
+      "sediment": {
+        "cosine": 0.9650521866427518,
+        "ratio_norm": 1.0025919823258063,
+        "relative_delta": 0.26473290939352473
+      },
+      "center_shallow": {
+        "cosine": 0.9557253907004228,
+        "ratio_norm": 1.010089070140259,
+        "relative_delta": 0.2992396818818635
+      },
+      "center_middle": {
+        "cosine": 0.9679201289842772,
+        "ratio_norm": 1.0128984741363174,
+        "relative_delta": 0.25525218008798894
+      },
+      "center_deep": {
+        "cosine": 0.9890581437567655,
+        "ratio_norm": 0.9539852246558885,
+        "relative_delta": 0.15163804905985084
+      },
+      "left_deep": {
+        "cosine": 0.9990164786759231,
+        "ratio_norm": 0.932920527911376,
+        "relative_delta": 0.07959114298355335
+      },
+      "right_deep": {
+        "cosine": 0.9980847432066454,
+        "ratio_norm": 0.9663883950426756,
+        "relative_delta": 0.06950902002658804
+      }
+    },
+    "l2_shot_spacing": {
+      "sediment": {
+        "cosine": 0.9276136606719881,
+        "ratio_norm": 0.9663819771997225,
+        "relative_delta": 0.3755474389489352
+      },
+      "center_shallow": {
+        "cosine": 0.9278846655305563,
+        "ratio_norm": 0.9555041159032971,
+        "relative_delta": 0.37388886251417
+      },
+      "center_middle": {
+        "cosine": 0.9541119377529071,
+        "ratio_norm": 1.0430240998162084,
+        "relative_delta": 0.31237122594784056
+      },
+      "center_deep": {
+        "cosine": 0.9551325022987462,
+        "ratio_norm": 0.9080442623336021,
+        "relative_delta": 0.29989865854242564
+      },
+      "left_deep": {
+        "cosine": 0.9960967344571388,
+        "ratio_norm": 1.001072281515329,
+        "relative_delta": 0.08840843665823403
+      },
+      "right_deep": {
+        "cosine": 0.8831522214290883,
+        "ratio_norm": 1.3175404491129854,
+        "relative_delta": 0.639324085370811
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case": "cnn_l2",
+  "lr": 5.725804711372645e-05,
+  "initial_objective": 1215.474853515625,
+  "trials": [
+    {
+      "lr": 0.0001,
+      "core_rms_m_s": 17.464794040456724
+    },
+    {
+      "lr": 5.725804711372645e-05,
+      "core_rms_m_s": 10.03171506975123
+    }
+  ],
+  "sinkhorn": {
+    "max_residual_s2": 0.0,
+    "max_iterations": 0
+  }
+}

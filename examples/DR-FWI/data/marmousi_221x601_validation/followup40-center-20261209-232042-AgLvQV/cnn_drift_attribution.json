@@ -1,0 +1,1691 @@
+{
+  "baseline": "examples/DR-FWI/data/marmousi_221x601_validation/p0-stop1-20261209-220224-s5fhftyo",
+  "layer_norms_are_unsigned": true,
+  "attribution_is_endpoint_and_order_dependent": true,
+  "arms": {
+    "l2": {
+      "steps": [
+        {
+          "update": 1,
+          "sediment_bias_m_s": -25.792403672544033,
+          "incremental_mean_drift_m_s": -4.8337588908745985,
+          "step_rms_m_s": 5.03585889504263,
+          "lr": [
+            0.0009621514838268044
+          ],
+          "retry": 0,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 25.998178741032746,
+              "update_l2": 1.7753605668415477
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 99.76963681638797,
+              "update_l2": 0.2463107294288503
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 115.3359469295166,
+              "update_l2": 0.21331134837551066
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 108.82994876837601,
+              "update_l2": 0.15083393548073254
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 107.37991076042003,
+              "update_l2": 0.08708403994652161
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 99.68036269675927,
+              "update_l2": 0.01539443544971401
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 5.03585889504263,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 344.29800649260136,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -25.792403672544033
+            },
+            "center_shallow": {
+              "update_rms_m_s": 5.461191326985901,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 134.31442528679528,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -12.580895094229552
+            },
+            "center_middle": {
+              "update_rms_m_s": 4.975550293018711,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 269.2673172101772,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -7.460731497697549
+            },
+            "center_deep": {
+              "update_rms_m_s": 4.730105237190816,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 472.24055671784976,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -46.987006760733244
+            },
+            "left_deep": {
+              "update_rms_m_s": 5.118218825461298,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 447.1766237943737,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -75.36207287280591
+            },
+            "right_deep": {
+              "update_rms_m_s": 4.425692607177422,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 480.1800555309417,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -76.13264401918882
+            }
+          }
+        },
+        {
+          "update": 2,
+          "sediment_bias_m_s": -32.61542247216695,
+          "incremental_mean_drift_m_s": -6.823018799622915,
+          "step_rms_m_s": 7.189244006292245,
+          "lr": [
+            0.0004810757419134022
+          ],
+          "retry": 1,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 37.35043938860501,
+              "update_l2": 0.656727625202926
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 161.39264218853208,
+              "update_l2": 0.08704668597642193
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 225.41096488497777,
+              "update_l2": 0.07725853914581192
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 231.47469177866824,
+              "update_l2": 0.05407684063882059
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 166.96672020048106,
+              "update_l2": 0.030626259618483625
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 186.5172441449091,
+              "update_l2": 0.005584754267429395
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 12.11233320495958,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 344.6295311375642,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -32.61542247216695
+            },
+            "center_shallow": {
+              "update_rms_m_s": 12.236756012701832,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 133.54906413581995,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -18.78902993375463
+            },
+            "center_middle": {
+              "update_rms_m_s": 12.396455285300128,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 269.4163864717346,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -14.849801835559663
+            },
+            "center_deep": {
+              "update_rms_m_s": 11.897010256730466,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 472.81965306721236,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -53.84384424258069
+            },
+            "left_deep": {
+              "update_rms_m_s": 11.500580604032129,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 447.9932417695385,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -81.46833702186485
+            },
+            "right_deep": {
+              "update_rms_m_s": 9.940796701769003,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 480.98534441904593,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -81.44232494800121
+            }
+          }
+        },
+        {
+          "update": 3,
+          "sediment_bias_m_s": -32.866811143397285,
+          "incremental_mean_drift_m_s": -0.2513886712303375,
+          "step_rms_m_s": 3.655633455122971,
+          "lr": [
+            0.0004810757419134022
+          ],
+          "retry": 0,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 80.17232512885246,
+              "update_l2": 0.6453785700372385
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 394.5423760278721,
+              "update_l2": 0.07645900065190922
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 399.4034509840541,
+              "update_l2": 0.06629690337588341
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 305.64536138314327,
+              "update_l2": 0.04707119506291432
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 236.75602799797815,
+              "update_l2": 0.028864285878385132
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 279.2370925800198,
+              "update_l2": 0.0056938108281506606
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 13.402194152417128,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 344.603839656793,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -32.866811143397285
+            },
+            "center_shallow": {
+              "update_rms_m_s": 13.626849163552674,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 131.9784734509394,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -17.803226338379343
+            },
+            "center_middle": {
+              "update_rms_m_s": 13.853161644308994,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 269.05972773660557,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -15.64629219556882
+            },
+            "center_deep": {
+              "update_rms_m_s": 13.420298269557913,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 473.12863238116233,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -54.68031040118293
+            },
+            "left_deep": {
+              "update_rms_m_s": 11.363373825313086,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 447.9826222457989,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -80.38448910403561
+            },
+            "right_deep": {
+              "update_rms_m_s": 8.5535970519214,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 481.065072722051,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -79.3181305724305
+            }
+          }
+        },
+        {
+          "update": 4,
+          "sediment_bias_m_s": -45.84515027621113,
+          "incremental_mean_drift_m_s": -12.978339132813844,
+          "step_rms_m_s": 14.991086821034823,
+          "lr": [
+            0.0004810757419134022
+          ],
+          "retry": 0,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 67.90726445830195,
+              "update_l2": 0.6411866943529421
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 547.6030246912969,
+              "update_l2": 0.06440346989355207
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 678.8284158703951,
+              "update_l2": 0.059968542690545294
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 651.5069160787299,
+              "update_l2": 0.04459112681031469
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 713.4815013911533,
+              "update_l2": 0.028219120693225748
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 927.661742427186,
+              "update_l2": 0.0054742827212038
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 28.239059407371784,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 345.8191498689563,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -45.84515027621113
+            },
+            "center_shallow": {
+              "update_rms_m_s": 26.96273573037952,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 130.041020624631,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -26.874563538926957
+            },
+            "center_middle": {
+              "update_rms_m_s": 30.190855601432396,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 269.81216976677115,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -31.058469785314028
+            },
+            "center_deep": {
+              "update_rms_m_s": 29.021410451294017,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 475.16621703996196,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -69.03193846405242
+            },
+            "left_deep": {
+              "update_rms_m_s": 23.1081203870766,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 449.8847680221887,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -90.68083737856382
+            },
+            "right_deep": {
+              "update_rms_m_s": 15.976863321583673,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 482.5738530049778,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -85.04363280457336
+            }
+          }
+        },
+        {
+          "update": 5,
+          "sediment_bias_m_s": -40.83346868356471,
+          "incremental_mean_drift_m_s": 5.011681592646418,
+          "step_rms_m_s": 9.448273371802639,
+          "lr": [
+            0.0004810757419134022
+          ],
+          "retry": 0,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 121.69781608074706,
+              "update_l2": 0.6245369025764933
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 833.0424205694572,
+              "update_l2": 0.06217303354035484
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 888.8332801212742,
+              "update_l2": 0.05544007078670294
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 736.1029726032091,
+              "update_l2": 0.04161361278267299
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 623.1155454424825,
+              "update_l2": 0.026513903924144665
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 1144.5213897133435,
+              "update_l2": 0.0050694116034145555
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 27.926136947086118,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 345.2095675201449,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -40.83346868356471
+            },
+            "center_shallow": {
+              "update_rms_m_s": 27.612590647665172,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 127.86000272040728,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -19.792646486434933
+            },
+            "center_middle": {
+              "update_rms_m_s": 30.26290620267311,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 267.66547884745216,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -27.01430780060437
+            },
+            "center_deep": {
+              "update_rms_m_s": 29.317683551611808,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 475.36504509807685,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -66.23497062346313
+            },
+            "left_deep": {
+              "update_rms_m_s": 15.685137803440902,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 448.05850786944364,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -80.03282082297585
+            },
+            "right_deep": {
+              "update_rms_m_s": 10.943087468842268,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 481.7696831031388,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -74.82766529430043
+            }
+          }
+        },
+        {
+          "update": 6,
+          "sediment_bias_m_s": -49.388124520169974,
+          "incremental_mean_drift_m_s": -8.554655836605264,
+          "step_rms_m_s": 11.880197580967229,
+          "lr": [
+            0.0002405378709567011
+          ],
+          "retry": 1,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 128.90791374007514,
+              "update_l2": 0.3116412540705549
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 964.9872806928248,
+              "update_l2": 0.02875843026020625
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 1120.4779424539006,
+              "update_l2": 0.02741849272024041
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 1108.9444256487645,
+              "update_l2": 0.020648478580442563
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 1067.8356381857557,
+              "update_l2": 0.013601022396697958
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 1742.7456395510271,
+              "update_l2": 0.0026892306984365776
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 39.59706622584278,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 346.3174567812103,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -49.388124520169974
+            },
+            "center_shallow": {
+              "update_rms_m_s": 37.38171352152668,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 126.37773934410193,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -23.929601040770596
+            },
+            "center_middle": {
+              "update_rms_m_s": 43.48657647124112,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 268.0610998374787,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -38.03705880214838
+            },
+            "center_deep": {
+              "update_rms_m_s": 42.41832138692184,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 477.4396711229718,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -77.3826393432779
+            },
+            "left_deep": {
+              "update_rms_m_s": 20.580885822119896,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 448.5384473172579,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -83.10332273012632
+            },
+            "right_deep": {
+              "update_rms_m_s": 15.299814985755548,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 482.51223728072216,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -75.50080942921824
+            }
+          }
+        },
+        {
+          "update": 7,
+          "sediment_bias_m_s": -47.77740249573076,
+          "incremental_mean_drift_m_s": 1.6107220244392124,
+          "step_rms_m_s": 6.354213738516778,
+          "lr": [
+            0.0002405378709567011
+          ],
+          "retry": 0,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 144.9271290463676,
+              "update_l2": 0.30037942285703145
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 855.6141889470063,
+              "update_l2": 0.02911682962778336
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 977.4776221596137,
+              "update_l2": 0.026475111277529325
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 917.3439028132926,
+              "update_l2": 0.019564713167620505
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 877.493549557017,
+              "update_l2": 0.012889073273441003
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 2005.6424395845313,
+              "update_l2": 0.0026777028605836253
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 42.4082003832121,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 346.01801664461817,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -47.77740249573076
+            },
+            "center_shallow": {
+              "update_rms_m_s": 41.116082504936024,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 124.51806863277643,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -20.283095532150604
+            },
+            "center_middle": {
+              "update_rms_m_s": 46.498009751378426,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 266.63532620293347,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -37.34435555940313
+            },
+            "center_deep": {
+              "update_rms_m_s": 46.002837635760685,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 477.8273963736595,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -78.25869150546785
+            },
+            "left_deep": {
+              "update_rms_m_s": 17.234959091530477,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 447.5026039389774,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -76.01263023475548
+            },
+            "right_deep": {
+              "update_rms_m_s": 16.94546903083048,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 481.7968305260822,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -70.42150561840504
+            }
+          }
+        },
+        {
+          "update": 8,
+          "sediment_bias_m_s": -42.31758289548273,
+          "incremental_mean_drift_m_s": 5.459819600248032,
+          "step_rms_m_s": 8.377955974129211,
+          "lr": [
+            0.0002405378709567011
+          ],
+          "retry": 0,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 159.95549692596848,
+              "update_l2": 0.3034620132453969
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 506.41271607029336,
+              "update_l2": 0.03136547009402901
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 565.0483402311216,
+              "update_l2": 0.028071794737277243
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 626.5613796502241,
+              "update_l2": 0.02010565922569337
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 698.7212667994429,
+              "update_l2": 0.013328392008795651
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 1710.3420128814237,
+              "update_l2": 0.0027918558844098693
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 43.28067323587739,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 345.14837940215057,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -42.31758289548273
+            },
+            "center_shallow": {
+              "update_rms_m_s": 44.9694282145571,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 122.13334842843085,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -13.597359935147145
+            },
+            "center_middle": {
+              "update_rms_m_s": 46.858875573991604,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 264.5873948509058,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -32.24605929662311
+            },
+            "center_deep": {
+              "update_rms_m_s": 47.01328320241403,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 477.45084014696226,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -75.57816509695397
+            },
+            "left_deep": {
+              "update_rms_m_s": 15.996351405553098,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 446.2511821365971,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -65.55604477919542
+            },
+            "right_deep": {
+              "update_rms_m_s": 20.887316021235552,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 480.70569127628517,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -62.82895099590351
+            }
+          }
+        },
+        {
+          "update": 9,
+          "sediment_bias_m_s": -50.22387898755662,
+          "incremental_mean_drift_m_s": -7.906296092073887,
+          "step_rms_m_s": 10.953084218373984,
+          "lr": [
+            0.00012026893547835055
+          ],
+          "retry": 1,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 277.8949502978852,
+              "update_l2": 0.15010397517425464
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 1930.0469606124766,
+              "update_l2": 0.013477479070145761
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 2120.8219233164914,
+              "update_l2": 0.013148179803299131
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 1851.7191222066253,
+              "update_l2": 0.009756630505173652
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 1266.1897441090514,
+              "update_l2": 0.006434135854031818
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 1429.920864779041,
+              "update_l2": 0.0013712665293404466
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 53.43181649982081,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 346.34315678890596,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -50.22387898755662
+            },
+            "center_shallow": {
+              "update_rms_m_s": 53.720745194591984,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 121.39363723031099,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -18.668201728365766
+            },
+            "center_middle": {
+              "update_rms_m_s": 58.20585413189189,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 265.33902121442435,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -41.98335848265494
+            },
+            "center_deep": {
+              "update_rms_m_s": 59.36716858664108,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 479.55719085054113,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -86.57448246817667
+            },
+            "left_deep": {
+              "update_rms_m_s": 18.084629307850722,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 446.39915335640944,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -67.4004891531808
+            },
+            "right_deep": {
+              "update_rms_m_s": 24.481904234016902,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 481.43097852835996,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -63.79593375069754
+            }
+          }
+        },
+        {
+          "update": 10,
+          "sediment_bias_m_s": -50.869910166697025,
+          "incremental_mean_drift_m_s": -0.6460311791404081,
+          "step_rms_m_s": 4.473830094545097,
+          "lr": [
+            0.00012026893547835055
+          ],
+          "retry": 0,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 226.97851726095712,
+              "update_l2": 0.14602166098896632
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 1165.0975893758741,
+              "update_l2": 0.012520246836468846
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 1249.4824113442317,
+              "update_l2": 0.012217164575863726
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 1045.1705922200902,
+              "update_l2": 0.008368788315761816
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 815.1145997342336,
+              "update_l2": 0.00563823167641275
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 1441.1768810687133,
+              "update_l2": 0.0012246252170752762
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 56.91097842599012,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 346.38536787128027,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -50.869910166697025
+            },
+            "center_shallow": {
+              "update_rms_m_s": 58.23784261821135,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 120.23990453921631,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -18.73647590584502
+            },
+            "center_middle": {
+              "update_rms_m_s": 61.69241266732822,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 264.97293973292926,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -43.02364104999707
+            },
+            "center_deep": {
+              "update_rms_m_s": 63.60593358346465,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 479.974635023652,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -89.22058889505477
+            },
+            "left_deep": {
+              "update_rms_m_s": 19.121481121358205,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 446.05716759211816,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -64.64795068517908
+            },
+            "right_deep": {
+              "update_rms_m_s": 27.441468620454906,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 481.3794946788874,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -61.64851315981382
+            }
+          }
+        }
+      ],
+      "terminal_layer_attribution": {
+        "method": "average_of_two_parameter_replacement_orders",
+        "units": "m/s",
+        "weight_reconstruction_max_abs_m_s": 0.0,
+        "mean_drift_m_s": -29.911265385027587,
+        "by_layer_m_s": {
+          "FNN_in": -19.651624566832652,
+          "CNN_Blocks.0": 3.648387179553538,
+          "CNN_Blocks.1": 2.340123980536873,
+          "CNN_Blocks.2": -5.137895279024633,
+          "CNN_Blocks.3": -6.720964842539843,
+          "CNN_out": -4.389291856720774
+        },
+        "order_specific_m_s": {
+          "input_to_output": {
+            "FNN_in": -0.9481964597030128,
+            "CNN_Blocks.0": -1.9521737094901255,
+            "CNN_Blocks.1": -0.3245849211980385,
+            "CNN_Blocks.2": -7.595634338471882,
+            "CNN_Blocks.3": -10.98167122382256,
+            "CNN_out": -8.109004732341873
+          },
+          "output_to_input": {
+            "CNN_out": -0.6695789810996757,
+            "CNN_Blocks.3": -2.4602584612571263,
+            "CNN_Blocks.2": -2.680156219577384,
+            "CNN_Blocks.1": 5.004832882271785,
+            "CNN_Blocks.0": 9.248948068597201,
+            "FNN_in": -38.35505267396229
+          }
+        },
+        "learned_bias_parameters": []
+      },
+      "fingerprints": {
+        "cnn_step_diagnostics.jsonl": "2781852ae9018b7ab5ff5a53c23806c767d0ccdf1ac3a986197b1fc30548cd08",
+        "checkpoint.pt": "ba87cbd82993c729bde702a1a75a8327a67be868bbd1a88a927b69b5b6c9ad52",
+        "history.npz": "8339be37d80c370b6c5db5574e70bdeebd1e114eec8828d38d406730f50bca36"
+      }
+    },
+    "ws_duot": {
+      "steps": [
+        {
+          "update": 1,
+          "sediment_bias_m_s": -25.759617254995,
+          "incremental_mean_drift_m_s": -4.800972473325565,
+          "step_rms_m_s": 4.9855645482181865,
+          "lr": [
+            0.0009015054605758156
+          ],
+          "retry": 0,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 1.0637451335612538,
+              "update_l2": 1.6633602783174208
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 5.283359839713218,
+              "update_l2": 0.23078537048809275
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 6.259257781593025,
+              "update_l2": 0.19986598475748185
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 5.714820624500214,
+              "update_l2": 0.14132660128728897
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 5.914605341072847,
+              "update_l2": 0.08159495115688732
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 5.097364715054312,
+              "update_l2": 0.014424085620703408
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 4.9855645482181865,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 344.29053623108933,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -25.759617254995
+            },
+            "center_shallow": {
+              "update_rms_m_s": 5.003072210051586,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 134.55046649362296,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -12.217670627556377
+            },
+            "center_middle": {
+              "update_rms_m_s": 5.243727902182452,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 269.27675899722294,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -7.754902028713096
+            },
+            "center_deep": {
+              "update_rms_m_s": 4.652560964892424,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 472.1636021240944,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -46.888968335068064
+            },
+            "left_deep": {
+              "update_rms_m_s": 5.201565538646986,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 447.30489731736117,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -75.50220535080155
+            },
+            "right_deep": {
+              "update_rms_m_s": 4.217666556600543,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 480.14747871625707,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -75.88718860180347
+            }
+          }
+        },
+        {
+          "update": 2,
+          "sediment_bias_m_s": -33.2511801182564,
+          "incremental_mean_drift_m_s": -7.4915628632614,
+          "step_rms_m_s": 7.7513807706304405,
+          "lr": [
+            0.0004507527302879078
+          ],
+          "retry": 1,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 1.5696969044694957,
+              "update_l2": 0.613268652446516
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 7.6258772138738715,
+              "update_l2": 0.08240888794430608
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 10.603951133617258,
+              "update_l2": 0.07283535149696355
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 10.571260643238244,
+              "update_l2": 0.05158190779346088
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 10.587705078475048,
+              "update_l2": 0.028601383159389954
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 13.198053913866401,
+              "update_l2": 0.005595991878839136
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 12.6638449851645,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 344.63189070988017,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -33.2511801182564
+            },
+            "center_shallow": {
+              "update_rms_m_s": 12.529971837360348,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 134.71616472217295,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -19.528623766306424
+            },
+            "center_middle": {
+              "update_rms_m_s": 13.809587041164955,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 269.3712975099042,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -16.273705540871134
+            },
+            "center_deep": {
+              "update_rms_m_s": 11.893949595499576,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 472.57351574913685,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -53.885256350747824
+            },
+            "left_deep": {
+              "update_rms_m_s": 12.416926306260722,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 448.17733422418104,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -82.46524194494471
+            },
+            "right_deep": {
+              "update_rms_m_s": 10.65223736734246,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 481.18692076721214,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -82.05676927442674
+            }
+          }
+        },
+        {
+          "update": 3,
+          "sediment_bias_m_s": -41.38568328060428,
+          "incremental_mean_drift_m_s": -8.134503162347883,
+          "step_rms_m_s": 8.709637807657272,
+          "lr": [
+            0.0004507527302879078
+          ],
+          "retry": 0,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 2.733302576595216,
+              "update_l2": 0.5906170238142143
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 9.416880424660109,
+              "update_l2": 0.07210623480525524
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 10.68362825426955,
+              "update_l2": 0.06502956439239033
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 10.11690409077567,
+              "update_l2": 0.04505622846968072
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 12.391961857187962,
+              "update_l2": 0.02730925938146068
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 16.659922900241693,
+              "update_l2": 0.005791002557155851
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 21.25028651453146,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 345.02956285383567,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -41.38568328060428
+            },
+            "center_shallow": {
+              "update_rms_m_s": 20.662800912875632,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 134.3305868806134,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -26.698453337018552
+            },
+            "center_middle": {
+              "update_rms_m_s": 23.883878206963153,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 269.6364175173273,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -26.1596752564653
+            },
+            "center_deep": {
+              "update_rms_m_s": 20.007139771866616,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 472.9408952823972,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -61.64280790779515
+            },
+            "left_deep": {
+              "update_rms_m_s": 19.887213021980244,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 449.2613011405982,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -89.59450239701705
+            },
+            "right_deep": {
+              "update_rms_m_s": 17.26344477806096,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 482.5169046327837,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -88.30861653910054
+            }
+          }
+        },
+        {
+          "update": 4,
+          "sediment_bias_m_s": -38.740021444079346,
+          "incremental_mean_drift_m_s": 2.645661836524937,
+          "step_rms_m_s": 4.109509248354925,
+          "lr": [
+            0.0004507527302879078
+          ],
+          "retry": 0,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 4.859447186548351,
+              "update_l2": 0.5889294764464141
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 23.92432265270994,
+              "update_l2": 0.06654946450777406
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 20.291513046805765,
+              "update_l2": 0.06000553630794428
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 16.534583587401023,
+              "update_l2": 0.03838390009078469
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 13.905551319549456,
+              "update_l2": 0.023368444619977773
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 18.092562242975614,
+              "update_l2": 0.004828408865889463
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 19.48502694458927,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 344.3428944856615,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -38.740021444079346
+            },
+            "center_shallow": {
+              "update_rms_m_s": 19.11644682226855,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 132.48814986818755,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -22.949438055563796
+            },
+            "center_middle": {
+              "update_rms_m_s": 23.151650546424634,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 268.68053329461327,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -24.8735272630272
+            },
+            "center_deep": {
+              "update_rms_m_s": 17.583059418882943,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 472.0732233497946,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -58.89897693596175
+            },
+            "left_deep": {
+              "update_rms_m_s": 17.309526495814506,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 448.87247734085133,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -86.59636278028611
+            },
+            "right_deep": {
+              "update_rms_m_s": 14.354775342712294,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 482.3385318511352,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -84.99137715921773
+            }
+          }
+        },
+        {
+          "update": 5,
+          "sediment_bias_m_s": -44.877703676828816,
+          "incremental_mean_drift_m_s": -6.137682232749469,
+          "step_rms_m_s": 8.55707799215774,
+          "lr": [
+            0.0004507527302879078
+          ],
+          "retry": 0,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 4.026547282587236,
+              "update_l2": 0.5929426756182175
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 18.923933284642125,
+              "update_l2": 0.059621743733080906
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 27.96460535901837,
+              "update_l2": 0.056696261517602514
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 35.380542770530155,
+              "update_l2": 0.037127005514781417
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 41.18163263412557,
+              "update_l2": 0.023715218079092708
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 45.979452767223265,
+              "update_l2": 0.0049794176409737965
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 27.51500893655271,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 344.2466848653426,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -44.877703676828816
+            },
+            "center_shallow": {
+              "update_rms_m_s": 26.644716404270923,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 131.16398066525858,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -26.555744135938653
+            },
+            "center_middle": {
+              "update_rms_m_s": 33.72705304108176,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 268.1890122092565,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -34.38008791086625
+            },
+            "center_deep": {
+              "update_rms_m_s": 24.557247771181768,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 471.6363167302066,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -64.83995896493406
+            },
+            "left_deep": {
+              "update_rms_m_s": 22.687500119058523,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 449.5905291704686,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -90.90565019087357
+            },
+            "right_deep": {
+              "update_rms_m_s": 19.140069363697766,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 483.64896315378326,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -88.36206458946327
+            }
+          }
+        },
+        {
+          "update": 6,
+          "sediment_bias_m_s": -52.50766558489509,
+          "incremental_mean_drift_m_s": -7.629961908066278,
+          "step_rms_m_s": 12.162891720189071,
+          "lr": [
+            0.0004507527302879078
+          ],
+          "retry": 0,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 5.899399900363654,
+              "update_l2": 0.5892738975850926
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 17.27528023446909,
+              "update_l2": 0.06241908629265023
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 20.556122901634545,
+              "update_l2": 0.057976668752415556
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 27.01418986803562,
+              "update_l2": 0.04021962895875422
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 35.497692937842125,
+              "update_l2": 0.025921778296787164
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 48.742323034840396,
+              "update_l2": 0.005129212084994268
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 38.79208973561282,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 344.1355271670824,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -52.50766558489509
+            },
+            "center_shallow": {
+              "update_rms_m_s": 35.53494060557347,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 129.94607338672284,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -29.211492117513792
+            },
+            "center_middle": {
+              "update_rms_m_s": 49.049418908956774,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 267.583225178022,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -47.365786398889796
+            },
+            "center_deep": {
+              "update_rms_m_s": 34.603220590149945,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 470.74527811806263,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -72.78918448763096
+            },
+            "left_deep": {
+              "update_rms_m_s": 28.946550056609603,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 450.1860309231953,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -94.98574301979758
+            },
+            "right_deep": {
+              "update_rms_m_s": 25.669222133017016,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 485.6050639042285,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -91.63611573058289
+            }
+          }
+        },
+        {
+          "update": 7,
+          "sediment_bias_m_s": -44.77365014943391,
+          "incremental_mean_drift_m_s": 7.734015435461181,
+          "step_rms_m_s": 12.05607105350933,
+          "lr": [
+            0.0004507527302879078
+          ],
+          "retry": 0,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 10.542893503339247,
+              "update_l2": 0.5821371302818039
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 39.14326127291492,
+              "update_l2": 0.06319111259820996
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 36.5323364077023,
+              "update_l2": 0.05790143127180925
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 30.29719236479107,
+              "update_l2": 0.04161603148167705
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 33.91152054289442,
+              "update_l2": 0.027180411347502594
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 53.32555867905812,
+              "update_l2": 0.005201707611465184
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 37.67541590325861,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 342.25034567407,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -44.77365014943391
+            },
+            "center_shallow": {
+              "update_rms_m_s": 33.390114892936154,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 128.64004638895682,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -18.858927820840666
+            },
+            "center_middle": {
+              "update_rms_m_s": 49.62308077433102,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 263.7203110190229,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -42.401620073383356
+            },
+            "center_deep": {
+              "update_rms_m_s": 31.456251765983577,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 468.37638518402554,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -64.76342429769865
+            },
+            "left_deep": {
+              "update_rms_m_s": 21.753013241865368,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 447.4019834656604,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -83.14337114606585
+            },
+            "right_deep": {
+              "update_rms_m_s": 23.531046586721,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 484.7993835652607,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -83.05168151855469
+            }
+          }
+        },
+        {
+          "update": 8,
+          "sediment_bias_m_s": -51.10815747712323,
+          "incremental_mean_drift_m_s": -6.334507327689316,
+          "step_rms_m_s": 8.326233539669673,
+          "lr": [
+            0.00011268818257197695
+          ],
+          "retry": 2,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 9.408980953761526,
+              "update_l2": 0.13902069397911357
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 88.04576511624725,
+              "update_l2": 0.013320684390318466
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 82.26614563434092,
+              "update_l2": 0.013097611521699132
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 81.12649358981459,
+              "update_l2": 0.010157412403338176
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 82.25148865544054,
+              "update_l2": 0.006867956710363506
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 115.83819639090541,
+              "update_l2": 0.00128539383459471
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 45.612281923154576,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 342.5323220382292,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -51.10815747712323
+            },
+            "center_shallow": {
+              "update_rms_m_s": 38.88735427866755,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 128.39916968682556,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -21.2151746459697
+            },
+            "center_middle": {
+              "update_rms_m_s": 59.902246446364,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 264.17673189215253,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -51.820915594122575
+            },
+            "center_deep": {
+              "update_rms_m_s": 39.40757350709417,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 468.0836384369683,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -71.9085332328616
+            },
+            "left_deep": {
+              "update_rms_m_s": 27.18301574154247,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 447.91735993917285,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -87.48475631119369
+            },
+            "right_deep": {
+              "update_rms_m_s": 28.66515933825964,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 486.17752967957574,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -86.69580684513241
+            }
+          }
+        },
+        {
+          "update": 9,
+          "sediment_bias_m_s": -60.9416389964833,
+          "incremental_mean_drift_m_s": -9.83348151936007,
+          "step_rms_m_s": 12.09082941444381,
+          "lr": [
+            0.00011268818257197695
+          ],
+          "retry": 0,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 10.40244284116945,
+              "update_l2": 0.1446327165747195
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 50.24792911522275,
+              "update_l2": 0.015245434818666026
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 46.589562845000145,
+              "update_l2": 0.014399253103543851
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 57.44904340338279,
+              "update_l2": 0.011173405608441047
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 68.47475730554329,
+              "update_l2": 0.00752317864598328
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 107.0524460294323,
+              "update_l2": 0.0014115719321803738
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 57.01542404208556,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 343.51493748140314,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -60.9416389964833
+            },
+            "center_shallow": {
+              "update_rms_m_s": 46.46930767947315,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 128.45567484763504,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -25.16089244412639
+            },
+            "center_middle": {
+              "update_rms_m_s": 74.3675760640173,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 265.9776009476982,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -65.6076859584471
+            },
+            "center_deep": {
+              "update_rms_m_s": 51.3317079827159,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 468.31571213183645,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -83.2369228138022
+            },
+            "left_deep": {
+              "update_rms_m_s": 35.7920214998842,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 449.1206386816799,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -95.08761846368964
+            },
+            "right_deep": {
+              "update_rms_m_s": 36.15582376264426,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 488.2417950457989,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -92.88437710056057
+            }
+          }
+        },
+        {
+          "update": 10,
+          "sediment_bias_m_s": -68.21679323885364,
+          "incremental_mean_drift_m_s": -7.275154242370341,
+          "step_rms_m_s": 9.573901219924048,
+          "lr": [
+            0.00011268818257197695
+          ],
+          "retry": 0,
+          "modules": {
+            "network.backbone.FNN_in.0.weight": {
+              "gradient_l2": 14.941281792274443,
+              "update_l2": 0.1491108117291936
+            },
+            "network.backbone.CNN_Blocks.0.1.weight": {
+              "gradient_l2": 49.454287943318775,
+              "update_l2": 0.014895129658724613
+            },
+            "network.backbone.CNN_Blocks.1.1.weight": {
+              "gradient_l2": 45.948435733073104,
+              "update_l2": 0.014409752666067257
+            },
+            "network.backbone.CNN_Blocks.2.1.weight": {
+              "gradient_l2": 40.882047844642976,
+              "update_l2": 0.01130030128399655
+            },
+            "network.backbone.CNN_Blocks.3.1.weight": {
+              "gradient_l2": 49.612382872459186,
+              "update_l2": 0.007802538495612722
+            },
+            "network.backbone.CNN_out.0.weight": {
+              "gradient_l2": 89.66876243396482,
+              "update_l2": 0.0014850719763546286
+            }
+          },
+          "regional_model": {
+            "sediment": {
+              "update_rms_m_s": 66.25273869613805,
+              "initial_rmse_m_s": 344.13498367632764,
+              "updated_rmse_m_s": 344.4315465439967,
+              "initial_bias_m_s": -20.958644781669435,
+              "updated_bias_m_s": -68.21679323885364
+            },
+            "center_shallow": {
+              "update_rms_m_s": 52.0030261271071,
+              "initial_rmse_m_s": 134.37217522073578,
+              "updated_rmse_m_s": 128.57328690170664,
+              "initial_bias_m_s": -7.343584085311693,
+              "updated_bias_m_s": -26.69402708924534
+            },
+            "center_middle": {
+              "update_rms_m_s": 85.95217911872524,
+              "initial_rmse_m_s": 269.32693672190436,
+              "updated_rmse_m_s": 267.59312751922096,
+              "initial_bias_m_s": -2.6483702454166886,
+              "updated_bias_m_s": -76.02708118897176
+            },
+            "center_deep": {
+              "update_rms_m_s": 61.225331898416755,
+              "initial_rmse_m_s": 471.91534845685464,
+              "updated_rmse_m_s": 468.60286492310917,
+              "initial_bias_m_s": -42.46682108271813,
+              "updated_bias_m_s": -92.11585543561986
+            },
+            "left_deep": {
+              "update_rms_m_s": 42.67887519057115,
+              "initial_rmse_m_s": 446.8248761683858,
+              "updated_rmse_m_s": 450.04105564799715,
+              "initial_bias_m_s": -70.5471990808264,
+              "updated_bias_m_s": -100.56149589241325
+            },
+            "right_deep": {
+              "update_rms_m_s": 42.299497464572944,
+              "initial_rmse_m_s": 479.5857265128855,
+              "updated_rmse_m_s": 489.82720245440936,
+              "initial_bias_m_s": -71.90493711000913,
+              "updated_bias_m_s": -97.40882096724077
+            }
+          }
+        }
+      ],
+      "terminal_layer_attribution": {
+        "method": "average_of_two_parameter_replacement_orders",
+        "units": "m/s",
+        "weight_reconstruction_max_abs_m_s": 0.0,
+        "mean_drift_m_s": -47.258148457184205,
+        "by_layer_m_s": {
+          "FNN_in": -11.909231168113138,
+          "CNN_Blocks.0": -7.702187900837316,
+          "CNN_Blocks.1": -2.1293788568539185,
+          "CNN_Blocks.2": -8.950515842003142,
+          "CNN_Blocks.3": -9.319127939772216,
+          "CNN_out": -7.247706749604504
+        },
+        "order_specific_m_s": {
+          "input_to_output": {
+            "FNN_in": -0.4345938447913795,
+            "CNN_Blocks.0": -1.9975194008611652,
+            "CNN_Blocks.1": -2.1995188976552527,
+            "CNN_Blocks.2": -12.499036286541923,
+            "CNN_Blocks.3": -16.367654099043648,
+            "CNN_out": -13.759825928290866
+          },
+          "output_to_input": {
+            "CNN_out": -0.7355875709181419,
+            "CNN_Blocks.3": -2.270601780500783,
+            "CNN_Blocks.2": -5.401995397464361,
+            "CNN_Blocks.1": -2.0592388160525843,
+            "CNN_Blocks.0": -13.406856400813467,
+            "FNN_in": -23.383868491434896
+          }
+        },
+        "learned_bias_parameters": []
+      },
+      "fingerprints": {
+        "cnn_step_diagnostics.jsonl": "70326cc11eef6d79be66449f74733985b037478e374b26458a579695939ce8cf",
+        "checkpoint.pt": "39511a614da966fc7b7d4401750b6730169c1ad329cb220e33854228d551bfa3",
+        "history.npz": "e34c001aeb7dd9ffd7221c10e41c26c1948ffc76b18492aee12ca2ae9392b3f7"
+      }
+    }
+  }
+}

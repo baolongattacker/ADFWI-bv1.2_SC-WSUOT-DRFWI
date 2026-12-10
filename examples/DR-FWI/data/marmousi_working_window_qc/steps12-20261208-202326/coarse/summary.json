@@ -1,0 +1,34 @@
+{
+  "stage": "steps_1_2",
+  "preferred_scope": "lt12",
+  "bands": {
+    "3": {
+      "32": {
+        "thick_reference_passed": true,
+        "waveform_passed": false,
+        "gradient_and_duration_passed": false,
+        "passed": false
+      },
+      "48": {
+        "thick_reference_passed": true,
+        "waveform_passed": false,
+        "gradient_and_duration_passed": false,
+        "passed": false
+      }
+    },
+    "5": {
+      "32": {
+        "thick_reference_passed": false,
+        "waveform_passed": false,
+        "gradient_and_duration_passed": false,
+        "passed": false
+      },
+      "48": {
+        "thick_reference_passed": false,
+        "waveform_passed": false,
+        "gradient_and_duration_passed": false,
+        "passed": false
+      }
+    }
+  }
+}

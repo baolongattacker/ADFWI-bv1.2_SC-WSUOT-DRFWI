@@ -1,0 +1,12 @@
+{
+  "gates": {
+    "all_shots_have_active_traces": true,
+    "zero_offset_excluded": true,
+    "nonzero_near_offsets_kept": true,
+    "tail_passed": true,
+    "pilot_mask_reproduced": true,
+    "water_density_and_bounds": true,
+    "step_size_matched": true
+  },
+  "update_rms_ratio": 1.0064054145608183
+}

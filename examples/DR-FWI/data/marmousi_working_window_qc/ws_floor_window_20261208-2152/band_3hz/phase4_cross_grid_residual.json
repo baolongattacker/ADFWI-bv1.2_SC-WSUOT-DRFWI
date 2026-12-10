@@ -1,0 +1,105 @@
+{
+  "window": "10s_8p5",
+  "candidate_cells": 48,
+  "selected_floor_key": "decoupled_3e-3",
+  "results": {
+    "l2": {
+      "cross_loss": 0.00017137237591668963,
+      "start_loss": 0.0014892823528498411,
+      "loss_ratio_cross_over_start": 0.11507044019474022,
+      "regions": {
+        "full": {
+          "norm_cross": 6.687035588586055e-07,
+          "norm_start": 5.916905473037643e-07,
+          "norm_ratio_cross_over_start": 1.1301575830571853,
+          "cosine_with_start_grad": 0.6400629422025801,
+          "signed_projection_on_start": 0.7233719877641388
+        },
+        "shallow_lt1500": {
+          "norm_cross": 6.686941534427532e-07,
+          "norm_start": 5.916025594151219e-07,
+          "norm_ratio_cross_over_start": 1.1303097709784196,
+          "cosine_with_start_grad": 0.6401598696247837,
+          "signed_projection_on_start": 0.723578955625164
+        },
+        "mid_1500_3000": {
+          "norm_cross": 3.529656782495323e-09,
+          "norm_start": 9.996924252568437e-09,
+          "norm_ratio_cross_over_start": 0.3530742749789741,
+          "cosine_with_start_grad": 0.07563433285500631,
+          "signed_projection_on_start": 0.026704537236299754
+        },
+        "bottom500": {
+          "norm_cross": 3.4684959536696777e-10,
+          "norm_start": 2.043763096283149e-09,
+          "norm_ratio_cross_over_start": 0.1697112527365619,
+          "cosine_with_start_grad": 0.29338344493593715,
+          "signed_projection_on_start": 0.04979047197224602
+        },
+        "left100": {
+          "norm_cross": 1.7730324518529322e-08,
+          "norm_start": 1.7452505922236508e-08,
+          "norm_ratio_cross_over_start": 1.0159185504666606,
+          "cosine_with_start_grad": 0.966214450821869,
+          "signed_projection_on_start": 0.9815951843188936
+        },
+        "right100": {
+          "norm_cross": 7.664689786394437e-09,
+          "norm_start": 1.1024640330831879e-08,
+          "norm_ratio_cross_over_start": 0.6952326385613786,
+          "cosine_with_start_grad": 0.173353305571402,
+          "signed_projection_on_start": 0.12052087603574273
+        }
+      }
+    },
+    "decoupled_3e-3": {
+      "cross_loss": 7.786166667938232,
+      "start_loss": 135.7500762939453,
+      "loss_ratio_cross_over_start": 0.05735662830183992,
+      "regions": {
+        "full": {
+          "norm_cross": 0.06410332292133028,
+          "norm_start": 0.19077362016586755,
+          "norm_ratio_cross_over_start": 0.33601775164509556,
+          "cosine_with_start_grad": 0.624198702517135,
+          "signed_projection_on_start": 0.20974184459959358
+        },
+        "shallow_lt1500": {
+          "norm_cross": 0.06409456372726358,
+          "norm_start": 0.19069764119587596,
+          "norm_ratio_cross_over_start": 0.3361056976128433,
+          "cosine_with_start_grad": 0.6245705744702891,
+          "signed_projection_on_start": 0.2099217286407908
+        },
+        "mid_1500_3000": {
+          "norm_cross": 0.000989175439861224,
+          "norm_start": 0.005148640122880447,
+          "norm_ratio_cross_over_start": 0.1921236319208541,
+          "cosine_with_start_grad": -0.14082193830187034,
+          "signed_projection_on_start": -0.027055222240689764
+        },
+        "bottom500": {
+          "norm_cross": 0.00038005541341236025,
+          "norm_start": 0.0015733081086423475,
+          "norm_ratio_cross_over_start": 0.24156451703558618,
+          "cosine_with_start_grad": 0.42598985278181034,
+          "signed_projection_on_start": 0.10290403304929847
+        },
+        "left100": {
+          "norm_cross": 0.0017388982904758146,
+          "norm_start": 0.006576038405040943,
+          "norm_ratio_cross_over_start": 0.26442946092632924,
+          "cosine_with_start_grad": 0.8980475265449871,
+          "signed_projection_on_start": 0.23747022333051435
+        },
+        "right100": {
+          "norm_cross": 0.0005119150835731315,
+          "norm_start": 0.0010449371417713697,
+          "norm_ratio_cross_over_start": 0.4899003615713543,
+          "cosine_with_start_grad": -0.707453652473856,
+          "signed_projection_on_start": -0.3465818001419173
+        }
+      }
+    }
+  }
+}

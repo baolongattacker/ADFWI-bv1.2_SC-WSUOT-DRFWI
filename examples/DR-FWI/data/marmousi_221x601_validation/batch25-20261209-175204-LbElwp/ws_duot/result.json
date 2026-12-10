@@ -1,0 +1,35 @@
+{
+  "arm": "ws_duot",
+  "batch_size": 25,
+  "checks": {
+    "water": true,
+    "density": true,
+    "bounds": true,
+    "objective": true,
+    "update": true,
+    "sinkhorn": true
+  },
+  "comparison": {
+    "batch_size": 16,
+    "elapsed_s": 132.1657715337351,
+    "speedup": 1.0577330685953013,
+    "relative_update_l2_error": 0.0001664245175489873,
+    "peak_reserved_mib": 11786.0
+  },
+  "objective": 99.73223114013672,
+  "relative_objective_error": 2.390586981524057e-08,
+  "relative_update_l2_error": 0.00017236523723045924,
+  "update_rms_m_s": 5.008469567860487,
+  "elapsed_s": 124.95191410556436,
+  "baseline_elapsed_s": 390.25650536827743,
+  "speedup": 3.1232535184580943,
+  "peak_allocated_mib": 16619.1640625,
+  "peak_reserved_mib": 18736.0,
+  "sinkhorn_stats": [
+    [
+      120,
+      9.998679161071777e-06
+    ]
+  ],
+  "speedup_with_matching_update": true
+}

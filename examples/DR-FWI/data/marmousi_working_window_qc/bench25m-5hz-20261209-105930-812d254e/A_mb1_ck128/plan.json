@@ -1,0 +1,37 @@
+{
+  "source": "examples/DR-FWI/data/marmousi_working_window_qc/pilot9-depth-taper-20261209-092928-99bacf2d",
+  "previous_pilot": "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g",
+  "data_manifest_sha256": "4ee3c963ebb03cf108831e95491d09ed62b561c679f7a9de0bb531fca13eb321",
+  "gpu": [
+    "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+    "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb"
+  ],
+  "limits": {
+    "loss_rel": 1e-05,
+    "grad_rel_l2": 0.0005,
+    "update_rel_l2": 0.001,
+    "sinkhorn_residual_s2": 1e-05,
+    "rank_velocity_diff_m_s": 0.0001
+  },
+  "benchmark_sha256": "4ab1f6fa3ee97ceaf51b27b396d561e3ef5aa17ae5884277c4fc78cdb1d29c1a",
+  "source_entry_sha256": "d2ca059369c469bef17f98168666cbf72d19f54a365bd096937adb01dd3b35e9",
+  "wall_time_objective": "lowest passing full-update wall_s",
+  "batch_candidates": [
+    1,
+    2,
+    4,
+    5
+  ],
+  "checkpoint_candidates": [
+    64,
+    32,
+    16,
+    8
+  ],
+  "max_reserved_fraction": 0.9,
+  "arm": "A",
+  "batch": 1,
+  "segments": 128,
+  "out": "examples/DR-FWI/data/marmousi_working_window_qc/bench25m-5hz-20261209-105930-812d254e/A_mb1_ck128",
+  "reference": "examples/DR-FWI/data/marmousi_working_window_qc/bench25m-5hz-20261209-105930-812d254e/A_mb1_ck128"
+}

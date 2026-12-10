@@ -1,0 +1,8 @@
+{
+  "data": "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/observations",
+  "data_manifest_sha256": "4ee3c963ebb03cf108831e95491d09ed62b561c679f7a9de0bb531fca13eb321",
+  "action": "holdout",
+  "band": 8,
+  "start": "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/observations/fine.npz",
+  "output": "examples/DR-FWI/data/marmousi_working_window_qc/formal78-20261209-002931-734e234e/baseline_8hz"
+}

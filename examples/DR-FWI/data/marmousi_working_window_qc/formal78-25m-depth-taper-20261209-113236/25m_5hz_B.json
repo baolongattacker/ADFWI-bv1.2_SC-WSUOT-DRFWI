@@ -1,0 +1,23 @@
+{
+  "data": "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/observations",
+  "data_manifest_sha256": "4ee3c963ebb03cf108831e95491d09ed62b561c679f7a9de0bb531fca13eb321",
+  "band": 5,
+  "action": "train",
+  "arm": "B",
+  "start": "examples/DR-FWI/data/marmousi_working_window_qc/formal78-25m-depth-taper-20261209-113236/25m/B/band_3hz/final.npz",
+  "spec": {
+    "lr": 7.039131136512774e-05,
+    "updates": 20,
+    "micro_batch": 13,
+    "checkpoint_segments": 32,
+    "decay_every": 50,
+    "decay": 0.75,
+    "depth_taper": {
+      "start_m": 2000.0,
+      "end_m": 3000.0,
+      "minimum_multiplier": 0.1
+    }
+  },
+  "start_sha256": "d5fbf6584c739b87e9b031b77b5e2e2e7e3e06b7827c45038c3999b5b8710443",
+  "output": "examples/DR-FWI/data/marmousi_working_window_qc/formal78-25m-depth-taper-20261209-113236/25m/B/band_5hz"
+}

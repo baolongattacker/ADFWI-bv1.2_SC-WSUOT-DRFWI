@@ -1,0 +1,64 @@
+{
+  "passed": false,
+  "continuity_max_abs_m_s": 0.0,
+  "update": 1,
+  "objective_before_update": 196.97410583496094,
+  "elapsed_s": 125.68020531442016,
+  "rms_step_m_s": 10.00002913324828,
+  "shallow_bias_m_s": -11.248002006141956,
+  "deep_bias_m_s": -45.56128043641246,
+  "peak_allocated_bytes": 16144211968,
+  "peak_reserved_bytes": 17370710016,
+  "cumulative_update": {
+    "mean_m_s": 5.166109586377776e-07,
+    "std_m_s": 173.21079020171976,
+    "centered_truth_correlation": 0.6150081265297599,
+    "bound_hit_fraction": 0.0
+  },
+  "model_after_update": {
+    "sediment": {
+      "update_rms_m_s": 173.21079020171976,
+      "initial_rmse_m_s": 344.13498367632764,
+      "updated_rmse_m_s": 274.3142136496984,
+      "initial_bias_m_s": -20.958644781669435,
+      "updated_bias_m_s": -20.958644265058478
+    },
+    "center_shallow": {
+      "update_rms_m_s": 114.80900688991197,
+      "initial_rmse_m_s": 134.37217522073578,
+      "updated_rmse_m_s": 71.4027348688336,
+      "initial_bias_m_s": -7.343584085311693,
+      "updated_bias_m_s": -3.4555220468910677
+    },
+    "center_middle": {
+      "update_rms_m_s": 173.36391520929172,
+      "initial_rmse_m_s": 269.32693672190436,
+      "updated_rmse_m_s": 170.2562787830818,
+      "initial_bias_m_s": -2.6483702454166886,
+      "updated_bias_m_s": -5.948397603975672
+    },
+    "center_deep": {
+      "update_rms_m_s": 225.29651522590834,
+      "initial_rmse_m_s": 471.91534845685464,
+      "updated_rmse_m_s": 386.55300998825084,
+      "initial_bias_m_s": -42.46682108271813,
+      "updated_bias_m_s": -49.46194319516226
+    },
+    "left_deep": {
+      "update_rms_m_s": 134.436764527888,
+      "initial_rmse_m_s": 446.8248761683858,
+      "updated_rmse_m_s": 391.2882485569383,
+      "initial_bias_m_s": -70.5471990808264,
+      "updated_bias_m_s": -58.79397087592583
+    },
+    "right_deep": {
+      "update_rms_m_s": 189.89838919501946,
+      "initial_rmse_m_s": 479.5857265128855,
+      "updated_rmse_m_s": 421.6035664102374,
+      "initial_bias_m_s": -71.90493711000913,
+      "updated_bias_m_s": -10.826186539290788
+    }
+  },
+  "objective_after_update": 235.60751342773438,
+  "sinkhorn_stats": []
+}

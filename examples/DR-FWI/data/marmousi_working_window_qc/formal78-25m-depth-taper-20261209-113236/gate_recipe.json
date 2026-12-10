@@ -1,0 +1,7 @@
+{
+  "min_half_cycle_pass_fraction": 0.8,
+  "max_bottom500_rmse_m_s": 404.60859238415134,
+  "max_pressure_relative_rms": 0.721433076394678,
+  "max_structure_rmse_m_s": 396.09331501588747,
+  "max_low_wavenumber_slowness_rmse_us_m": 16.691837524019316
+}

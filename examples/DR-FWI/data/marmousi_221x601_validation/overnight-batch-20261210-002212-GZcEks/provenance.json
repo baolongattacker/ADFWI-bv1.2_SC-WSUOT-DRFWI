@@ -1,0 +1,109 @@
+{
+  "commit": "5420440f3daa5e7eac286f78e7af7466a59ac664",
+  "torch": "2.1.0+cu121",
+  "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+  "device": {
+    "GPU-a73531db-f258-696a-7e8f-042e6a0da27f": {
+      "index": 0,
+      "used_mib": 0,
+      "free_mib": 22588,
+      "compute_pids": []
+    },
+    "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb": {
+      "index": 1,
+      "used_mib": 18547,
+      "free_mib": 4042,
+      "compute_pids": [
+        1312466
+      ]
+    }
+  },
+  "seed": 1234,
+  "training_shots": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    24,
+    25,
+    26,
+    27,
+    29,
+    30
+  ],
+  "holdout_shots": [
+    4,
+    10,
+    16,
+    22,
+    28
+  ],
+  "source_study": "examples/DR-FWI/data/marmousi_221x601_validation/followup40-center-20261209-232042-AgLvQV",
+  "source_checkpoints": {
+    "examples/DR-FWI/data/marmousi_221x601_validation/followup40-center-20261209-232042-AgLvQV/grid_l2/checkpoint.pt": {
+      "sha256": "7d4ea164cbc2e0f78b1aa4b3acb748c148c36c00f9e064290af4cbc488ddd9b6",
+      "cpu_rebuild_max_abs_m_s": 0.0
+    },
+    "examples/DR-FWI/data/marmousi_221x601_validation/followup40-center-20261209-232042-AgLvQV/grid_ws_duot/checkpoint.pt": {
+      "sha256": "362c9c019af698c7554846b1d7586fcf2ed9bc11b4e7e9fba5e4b3820fe2ff96",
+      "cpu_rebuild_max_abs_m_s": 0.0
+    }
+  },
+  "source_sha256": {
+    "examples/DR-FWI/data/marmousi_221x601_validation/overnight-batch-20261210-002212-GZcEks/cpu_preflight.py": "dff593822b97402b28adcc1ebaa86e8758030520fd9873f31cf97bf5d8915b53",
+    "examples/DR-FWI/data/marmousi_221x601_validation/overnight-batch-20261210-002212-GZcEks/inversion.py": "d461e854491d74776f36744211fd5fb2f3592d09ed4b8956de2ed1a66be786b4",
+    "examples/DR-FWI/data/marmousi_221x601_validation/overnight-batch-20261210-002212-GZcEks/mechanism.py": "66c86ce1e14c0b69638d7043a36d919dd4314dd335f6097026911825072efd05",
+    "examples/DR-FWI/data/marmousi_221x601_validation/overnight-batch-20261210-002212-GZcEks/overnight_common.py": "b9712013013f36d6309a6aab1da458644989d3cf0399f94ad1be2e18e47fb4f5",
+    "examples/DR-FWI/data/marmousi_221x601_validation/overnight-batch-20261210-002212-GZcEks/supervisor.py": "8604295ccfa7327bdbb45170cd373d2b0f91aa61ddc458f72b9804892c0151a8",
+    "examples/DR-FWI/validation_next/continue_smoothgrid.py": "3bcda67b5b2ac1fbb066b7e649a80ad84d7e79475b6100a6a5b44c6f67f21429",
+    "examples/DR-FWI/validation_next/diagnose_10hz_relay_readiness.py": "39847b2680cb4da4cfbef432449d9fb8ef713198655f0c2e640dcebbf2b3429c",
+    "examples/DR-FWI/validation_next/diagnose_cnn_drift.py": "2e11444460b74f443bacfcb4343afb69ee10268f9856360970f9f9a647c29589",
+    "examples/DR-FWI/validation_next/p0_common.py": "be68e5c31f4427f2f5be6aaa80ef3d0b66688bb68824fe9743f77200a37c493a",
+    "examples/DR-FWI/validation_next/run_cnn_stability_check.py": "0513b97cc1f2eaec969748b0e10f8342d182d45d18d25e5b5b284c3486505c4d",
+    "examples/DR-FWI/validation_next/run_p0.py": "520f04159598e77039e3266889410e6b35b2eca4ba4d2dda92674bff3ebf9a86",
+    "examples/DR-FWI/validation_next/run_stop1_followup.py": "d33c9b37e7249871a721d7fcc2eea11e2046156c6eae6adc4071a249b0c78392",
+    "examples/DR-FWI/validation_next/step_guard.py": "f9615b23c0781f54698b07a7821e4f053099149510a7291e425026c6ac752906"
+  },
+  "training_inputs": {
+    "6hz": {
+      "training_mask.npz": "4ae3ea7a424160fbf3386df6eb9d042fa22c67533ebd051d1e1dfa65f85c4bb0",
+      "training_pressure_6hz.npz": "ee82c2f2694ce5822e01ce6a73b789e35507c4c738ebc90d4cd17d073b489f0e",
+      "manifest.json": "bd8b9fdf91bc1e8f5df56a18c5293877c25ad3d13f26aeb1fe1a0989e0b7842c"
+    },
+    "10hz": {
+      "training_mask.npz": "4ae3ea7a424160fbf3386df6eb9d042fa22c67533ebd051d1e1dfa65f85c4bb0",
+      "training_pressure_10hz.npz": "2bfc269eadb1c7053d58871264a0446f75f031026eb5df9f4d7a5bb8c10327d1",
+      "manifest.json": "bd8b9fdf91bc1e8f5df56a18c5293877c25ad3d13f26aeb1fe1a0989e0b7842c"
+    }
+  },
+  "pressure_rms": {
+    "6hz": 2.4412675135038987e-06,
+    "10hz": 6.859094556365445e-06
+  },
+  "design": {
+    "n1_gradient_band_hz": 6,
+    "n1_shot_spacing": "even index in frozen 25-shot sequence",
+    "n1_trace_gate": "zero strict minimum, absolute Sinkhorn residual <=1e-5 s², all FD errors <=1e-3",
+    "b2": "all A/B/C completed plus 35 ms numerical gate plus full 25-shot 10 Hz peak reserved <18 decimal GB",
+    "n3_adam": "fresh at new band, restored in full after one accepted update",
+    "red_centering": "subtract only the fixed step-40 sediment mean to preserve the same starting Vp",
+    "n4_diagnostic_arm": "6 Hz CNN L2, fresh from shared initial model",
+    "n5_lr": "exact numerical LR from archived SmoothGrid L2, with original first-step std gate",
+    "cutoff": "Asia/Shanghai 06:45 for new >=20-update stages; N5 admission cutoff 05:00"
+  }
+}

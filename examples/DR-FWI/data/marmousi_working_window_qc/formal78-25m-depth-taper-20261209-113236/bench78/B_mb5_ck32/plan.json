@@ -1,0 +1,15 @@
+{
+  "data": "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/observations",
+  "data_manifest_sha256": "4ee3c963ebb03cf108831e95491d09ed62b561c679f7a9de0bb531fca13eb321",
+  "arm": "B",
+  "batch": 5,
+  "segments": 32,
+  "depth_taper": {
+    "start_m": 2000.0,
+    "end_m": 3000.0,
+    "minimum_multiplier": 0.1
+  },
+  "lr": 0.00011309991328327882,
+  "out": "examples/DR-FWI/data/marmousi_working_window_qc/formal78-25m-depth-taper-20261209-113236/bench78/B_mb5_ck32",
+  "reference": "examples/DR-FWI/data/marmousi_working_window_qc/formal78-25m-depth-taper-20261209-113236/bench78/B_mb5_ck32"
+}

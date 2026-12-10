@@ -1,0 +1,57 @@
+{
+  "status": "completed",
+  "passed": true,
+  "memory_headroom_ok": true,
+  "arm": "B",
+  "band_hz": 5,
+  "shots": 78,
+  "micro_batch": 5,
+  "checkpoint_segments": 32,
+  "depth_taper": {
+    "start_m": 2000.0,
+    "end_m": 3000.0,
+    "minimum_multiplier": 0.1
+  },
+  "lr": 0.00011309991328327882,
+  "ranks": [
+    {
+      "rank": 0,
+      "shots_local": 39,
+      "seconds": 243.89916355907917,
+      "peak_reserved_gib": 5.33203125,
+      "peak_allocated_gib": 3.7813096046447754,
+      "capacity_gib": 22.0582275390625
+    },
+    {
+      "rank": 1,
+      "shots_local": 39,
+      "seconds": 243.89931460283697,
+      "peak_reserved_gib": 4.72265625,
+      "peak_allocated_gib": 3.7808146476745605,
+      "capacity_gib": 22.0582275390625
+    }
+  ],
+  "wall_s": 243.89931460283697,
+  "gpu_activity": {
+    "0": {
+      "samples": 242,
+      "sm_median_pct": 100.0,
+      "sm_max_pct": 100
+    },
+    "1": {
+      "samples": 242,
+      "sm_median_pct": 100.0,
+      "sm_max_pct": 100
+    }
+  },
+  "loss": 1817.8374328613281,
+  "consistency": {
+    "loss_rel": 0.0,
+    "grad_rel_l2": 0.0,
+    "update_rel_l2": 0.0,
+    "sinkhorn_residual_s2": 9.998679161071777e-06,
+    "rank_velocity_diff_m_s": 0.0
+  },
+  "update_rms_m_s": 4.454556466531028,
+  "start_sha256": "0673aefb347bcd2c51fe51a37ff4c43a4c982b0d0d7c0cf3da83f80365825b5f"
+}

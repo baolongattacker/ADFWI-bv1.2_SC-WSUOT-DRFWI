@@ -1,0 +1,354 @@
+{
+  "passed": false,
+  "failures": [
+    "A 臂细网格 bottom500 RMSE 未较平滑初模下降",
+    "A 臂细网格 left RMSE 未较平滑初模下降",
+    "B 臂细网格 bottom500 RMSE 未较平滑初模下降",
+    "B 臂细网格 left RMSE 未较平滑初模下降",
+    "B 臂细网格 right RMSE 未较平滑初模下降"
+  ],
+  "coarse_updates": {
+    "3": 20,
+    "5": 15
+  },
+  "tracks": {
+    "A_3": {
+      "first_update_rms_m_s": 10.005517204810394,
+      "first5_loss_median": 0.002354153912165202,
+      "last5_loss_median": 0.0016483199069625698,
+      "max_sinkhorn_residual_s2": 0.0,
+      "late_model_error_increased": false,
+      "late_loss_decreased": true
+    },
+    "A_5": {
+      "first_update_rms_m_s": 7.985844117822592,
+      "first5_loss_median": 0.00725153461098671,
+      "last5_loss_median": 0.0050071441946784034,
+      "max_sinkhorn_residual_s2": 0.0,
+      "late_model_error_increased": false,
+      "late_loss_decreased": true
+    },
+    "B_3": {
+      "first_update_rms_m_s": 9.888921700757596,
+      "first5_loss_median": 200.44101428985596,
+      "last5_loss_median": 26.51382565498352,
+      "max_sinkhorn_residual_s2": 9.953975677490234e-06,
+      "late_model_error_increased": false,
+      "late_loss_decreased": true
+    },
+    "B_5": {
+      "first_update_rms_m_s": 20.678466972035416,
+      "first5_loss_median": 54.95978140830994,
+      "last5_loss_median": 18.813880562782288,
+      "max_sinkhorn_residual_s2": 9.998679161071777e-06,
+      "late_model_error_increased": true,
+      "late_loss_decreased": true
+    }
+  },
+  "baseline": {
+    "half_period_ms": 84.62809917355372,
+    "spectrum_peak_hz": 5.908203125,
+    "counts_and_lags_active": {
+      "half_cycle_ms": 84.62809917355372,
+      "traces": 1965,
+      "matched_traces": 1720,
+      "beyond_half_cycle_traces": 427,
+      "beyond_half_cycle_fraction_matched": 0.24825581395348836,
+      "unresolved_fraction": 0.3419847328244275,
+      "median_lag_ms": -35.625,
+      "median_abs_lag_ms": 35.625
+    },
+    "pass_fraction": 0.6580152671755726,
+    "bins": {
+      "0_5km": {
+        "eligible": 1181,
+        "weak": 0,
+        "matched": 1163,
+        "pass_fraction": 0.9703640982218459
+      },
+      "5_8km": {
+        "eligible": 522,
+        "weak": 0,
+        "matched": 412,
+        "pass_fraction": 0.22413793103448276
+      },
+      "8_10km": {
+        "eligible": 262,
+        "weak": 0,
+        "matched": 145,
+        "pass_fraction": 0.11450381679389313
+      }
+    },
+    "pressure_relative_rms": 0.721433076394678,
+    "model_error": {
+      "full": {
+        "rmse_m_s": 396.131738617751,
+        "bias_m_s": -5.517258381399514
+      },
+      "bottom500": {
+        "rmse_m_s": 394.60859238415134,
+        "bias_m_s": -62.9905048849651
+      },
+      "left": {
+        "rmse_m_s": 424.07839949185677,
+        "bias_m_s": -8.883756453011541
+      },
+      "right": {
+        "rmse_m_s": 387.25317002678645,
+        "bias_m_s": -7.261524341397059
+      },
+      "bottom500_left": {
+        "rmse_m_s": 446.49563141991695,
+        "bias_m_s": -136.74321302460461
+      },
+      "bottom500_right": {
+        "rmse_m_s": 337.4857544970226,
+        "bias_m_s": -5.265377414291064
+      }
+    }
+  },
+  "transfers": {
+    "A": {
+      "half_period_ms": 84.62809917355372,
+      "spectrum_peak_hz": 5.908203125,
+      "counts_and_lags_active": {
+        "half_cycle_ms": 84.62809917355372,
+        "traces": 1965,
+        "matched_traces": 1741,
+        "beyond_half_cycle_traces": 134,
+        "beyond_half_cycle_fraction_matched": 0.07696726019529006,
+        "unresolved_fraction": 0.1821882951653944,
+        "median_lag_ms": -0.9375,
+        "median_abs_lag_ms": 11.25
+      },
+      "pass_fraction": 0.8178117048346056,
+      "bins": {
+        "0_5km": {
+          "eligible": 1181,
+          "weak": 0,
+          "matched": 1169,
+          "pass_fraction": 0.9872988992379339
+        },
+        "5_8km": {
+          "eligible": 522,
+          "weak": 0,
+          "matched": 399,
+          "pass_fraction": 0.6628352490421456
+        },
+        "8_10km": {
+          "eligible": 262,
+          "weak": 0,
+          "matched": 173,
+          "pass_fraction": 0.36259541984732824
+        }
+      },
+      "pressure_relative_rms": 0.39735846660230084,
+      "model_error": {
+        "full": {
+          "rmse_m_s": 398.8678334345197,
+          "bias_m_s": -80.1448395796889
+        },
+        "bottom500": {
+          "rmse_m_s": 408.1299482233958,
+          "bias_m_s": -125.64236991353062
+        },
+        "left": {
+          "rmse_m_s": 428.836343458399,
+          "bias_m_s": -79.04597732987146
+        },
+        "right": {
+          "rmse_m_s": 386.428297647829,
+          "bias_m_s": -79.83718190705484
+        },
+        "bottom500_left": {
+          "rmse_m_s": 470.14671621772624,
+          "bias_m_s": -199.0790855147199
+        },
+        "bottom500_right": {
+          "rmse_m_s": 343.5259808293036,
+          "bias_m_s": -61.87696980098819
+        }
+      },
+      "arm": "A",
+      "source_sha256": "59172fc892219efa5c4ebd6bd85dec6867ffc4cc06c6c5084bd95be2f1f57f51",
+      "training_shot_indices": [
+        0,
+        11,
+        21,
+        31,
+        41,
+        52,
+        63,
+        73,
+        84
+      ],
+      "data_manifest_sha256": "4ee3c963ebb03cf108831e95491d09ed62b561c679f7a9de0bb531fca13eb321",
+      "handoff_sha256": "c3b0282ab13148a235b303b39b9583538c57e23c7f0e36dbfcba90cf41933e7a",
+      "limits": null,
+      "start_model_error": {
+        "full": {
+          "rmse_m_s": 396.131738617751,
+          "bias_m_s": -5.517258381399514
+        },
+        "bottom500": {
+          "rmse_m_s": 394.60859238415134,
+          "bias_m_s": -62.9905048849651
+        },
+        "left": {
+          "rmse_m_s": 424.07839949185677,
+          "bias_m_s": -8.883756453011541
+        },
+        "right": {
+          "rmse_m_s": 387.25317002678645,
+          "bias_m_s": -7.261524341397059
+        },
+        "bottom500_left": {
+          "rmse_m_s": 446.49563141991695,
+          "bias_m_s": -136.74321302460461
+        },
+        "bottom500_right": {
+          "rmse_m_s": 337.4857544970226,
+          "bias_m_s": -5.265377414291064
+        }
+      }
+    },
+    "B": {
+      "half_period_ms": 84.62809917355372,
+      "spectrum_peak_hz": 5.908203125,
+      "counts_and_lags_active": {
+        "half_cycle_ms": 84.62809917355372,
+        "traces": 1965,
+        "matched_traces": 1796,
+        "beyond_half_cycle_traces": 58,
+        "beyond_half_cycle_fraction_matched": 0.03229398663697105,
+        "unresolved_fraction": 0.11552162849872774,
+        "median_lag_ms": 21.5625,
+        "median_abs_lag_ms": 23.4375
+      },
+      "pass_fraction": 0.8844783715012723,
+      "bins": {
+        "0_5km": {
+          "eligible": 1181,
+          "weak": 0,
+          "matched": 1178,
+          "pass_fraction": 0.9949195596951735
+        },
+        "5_8km": {
+          "eligible": 522,
+          "weak": 0,
+          "matched": 443,
+          "pass_fraction": 0.8026819923371648
+        },
+        "8_10km": {
+          "eligible": 262,
+          "weak": 0,
+          "matched": 175,
+          "pass_fraction": 0.549618320610687
+        }
+      },
+      "pressure_relative_rms": 0.4608993869249881,
+      "model_error": {
+        "full": {
+          "rmse_m_s": 400.3962571820843,
+          "bias_m_s": -114.04178245682809
+        },
+        "bottom500": {
+          "rmse_m_s": 432.1266935789308,
+          "bias_m_s": -171.39300185452547
+        },
+        "left": {
+          "rmse_m_s": 436.4040457744406,
+          "bias_m_s": -118.86035640605752
+        },
+        "right": {
+          "rmse_m_s": 389.2716984263395,
+          "bias_m_s": -120.90952881837039
+        },
+        "bottom500_left": {
+          "rmse_m_s": 511.6837520738542,
+          "bias_m_s": -230.89194879299257
+        },
+        "bottom500_right": {
+          "rmse_m_s": 364.03827684366695,
+          "bias_m_s": -125.36213895223355
+        }
+      },
+      "arm": "B",
+      "source_sha256": "af02fd38bd9eae165664a6a49661631481457160979194145904991c72bfa92b",
+      "training_shot_indices": [
+        0,
+        11,
+        21,
+        31,
+        41,
+        52,
+        63,
+        73,
+        84
+      ],
+      "data_manifest_sha256": "4ee3c963ebb03cf108831e95491d09ed62b561c679f7a9de0bb531fca13eb321",
+      "handoff_sha256": "fac9f70d669d2bb86ecc8342c0e399ffe85efbdcca19818cd5e6f3c82ec80ce5",
+      "limits": null,
+      "start_model_error": {
+        "full": {
+          "rmse_m_s": 396.131738617751,
+          "bias_m_s": -5.517258381399514
+        },
+        "bottom500": {
+          "rmse_m_s": 394.60859238415134,
+          "bias_m_s": -62.9905048849651
+        },
+        "left": {
+          "rmse_m_s": 424.07839949185677,
+          "bias_m_s": -8.883756453011541
+        },
+        "right": {
+          "rmse_m_s": 387.25317002678645,
+          "bias_m_s": -7.261524341397059
+        },
+        "bottom500_left": {
+          "rmse_m_s": 446.49563141991695,
+          "bias_m_s": -136.74321302460461
+        },
+        "bottom500_right": {
+          "rmse_m_s": 337.4857544970226,
+          "bias_m_s": -5.265377414291064
+        }
+      }
+    }
+  },
+  "benchmark": {
+    "band_hz": 8,
+    "pml_cells": 64,
+    "shots": 85,
+    "shots_per_rank": [
+      43,
+      42
+    ],
+    "micro_batch": 8,
+    "checkpoint_segments": 48,
+    "wall_seconds_max": 794.32064993307,
+    "ranks": [
+      {
+        "rank": 0,
+        "device": "NVIDIA A10",
+        "wall_s": 794.3206098675728,
+        "allocated_gib": 12.30898141860962,
+        "reserved_gib": 13.248046875,
+        "capacity_gib": 22.0582275390625
+      },
+      {
+        "rank": 1,
+        "device": "NVIDIA A10",
+        "wall_s": 794.32064993307,
+        "allocated_gib": 12.281337261199951,
+        "reserved_gib": 13.22265625,
+        "capacity_gib": 22.0582275390625
+      }
+    ],
+    "update_rms_m_s": 14.912406827378303,
+    "max_rank_vp_difference_m_s": 0.0,
+    "passed": true
+  },
+  "data_manifest_sha256": "4ee3c963ebb03cf108831e95491d09ed62b561c679f7a9de0bb531fca13eb321"
+}

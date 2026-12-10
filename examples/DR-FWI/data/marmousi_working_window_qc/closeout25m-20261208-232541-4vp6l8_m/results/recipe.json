@@ -1,0 +1,57 @@
+{
+  "previous": "examples/DR-FWI/data/marmousi_working_window_qc/ws_floor_window_20261208-2152",
+  "fingerprints": {
+    "examples/DR-FWI/data/marmousi_working_window_qc/steps12-20261208-202326/coarse_inputs.npz": "2cd0b4fc2235e6fa932cd82cccb2a85ecd141d0ce8a1b8b2cb770655565b148e",
+    "ADFWI/fwi/misfit/ws_duot.py": "24f8647fa9e53a8b3c8e4b37f049c860577db7dd07b00145e3fc1856e84a7f2b",
+    "examples/DR-FWI/marmousi_working_window_common.py": "b3c9a2edf232ea34f9d8c46e94aed69eb5c6641900eef83415ebb0af25c7b4d3",
+    "examples/DR-FWI/verify_ws_duot_floor_and_window.py": "eaedf7f1cd9d11ecb93666aa2f7875ba05b84f3c55a100d475f82d7736e9b253",
+    "examples/DR-FWI/data/marmousi_working_window_qc/ws_floor_window_20261208-2152/band_5hz/summary.json": "cd2551aadd813d28207b9f6d07094adee12a22359697b4687073a63de7f16216",
+    "examples/DR-FWI/data/marmousi_working_window_qc/ws_floor_window_20261208-2152/band_5hz/phase3_window_and_duration.json": "4946946a120229748e3b4eddc6310f9df7c9c6fe9b7d15af3625bdb88add6485",
+    "examples/DR-FWI/data/marmousi_working_window_qc/steps12-20261208-202326/coarse/reference_5.npz": "7ab1ff7abb3d8ed23c3dd8da8d02dca660a29dc99bc216090924e5809d1c427a",
+    "examples/DR-FWI/data/marmousi_working_window_qc/ws_floor_window_20261208-2152/band_3hz/summary.json": "6a7034bcb7e7de4b26946cad8b51a91cd84837edb69143097bdf24e999bc65a1",
+    "examples/DR-FWI/data/marmousi_working_window_qc/ws_floor_window_20261208-2152/band_3hz/phase3_window_and_duration.json": "3ab91eb0065b6e311bb93fd8d8c4690b79191e360c09a8dc56df7dc20de26fd6",
+    "examples/DR-FWI/data/marmousi_working_window_qc/steps12-20261208-202326/coarse/reference_3.npz": "b0993b776b61a25b42c1ebc2a8af7078fd8ce4251e4a8cf7207e59a14740777f",
+    "examples/DR-FWI/data/marmousi_working_window_qc/ws_floor_window_20261208-2152/band_5hz/reference_5_start_288.npz": "6b8c7d09cdcccee6d0ce33b6314ec81ed0f6d4540dc0f876b9762615a5f5eaaf"
+  },
+  "code_sha256": "d15ae7f8a50ee744af6e430e401c5bc68be3727534a9954af6f537fb4ae0d929",
+  "bands_hz_and_cells": [
+    [
+      5,
+      112
+    ],
+    [
+      3,
+      96
+    ]
+  ],
+  "cfg": {
+    "nx": 681,
+    "nz": 121,
+    "dx_m": 25.0,
+    "dz_m": 25.0,
+    "dt_s": 0.001875,
+    "acquisition_z": 3,
+    "source_f0_hz": 6.0,
+    "free_surface": false,
+    "abc_type": "split_pml",
+    "vp_bound_m_s": [
+      1000.0,
+      4800.0
+    ]
+  },
+  "offset_m": [
+    500,
+    12000
+  ],
+  "offset_upper_exclusive": true,
+  "taper_s": [
+    8.5,
+    10.0
+  ],
+  "support_nt": 6401,
+  "source_shift_s": 0.0,
+  "amplitude_floor": 0.001,
+  "mass_floor": 1e-06,
+  "torch": "2.1.0+cu121",
+  "cuda": "12.1"
+}

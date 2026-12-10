@@ -1,0 +1,110 @@
+{
+  "model": "l2_tnl2_step40",
+  "fixed_event_keys_verified": true,
+  "input_fingerprints": {
+    "training_mask.npz": "4ae3ea7a424160fbf3386df6eb9d042fa22c67533ebd051d1e1dfa65f85c4bb0",
+    "training_pressure_10hz.npz": "2bfc269eadb1c7053d58871264a0446f75f031026eb5df9f4d7a5bb8c10327d1",
+    "manifest.json": "bd8b9fdf91bc1e8f5df56a18c5293877c25ad3d13f26aeb1fe1a0989e0b7842c"
+  },
+  "events": {
+    "first_far": {
+      "total": 845,
+      "matched": 844,
+      "unmatched": 1,
+      "risk": 138,
+      "failed": 139,
+      "failure_rate": 0.16449704142011834
+    },
+    "first_all": {
+      "total": 3750,
+      "matched": 3749,
+      "unmatched": 1,
+      "risk": 139,
+      "failed": 140,
+      "failure_rate": 0.037333333333333336
+    },
+    "late_all": {
+      "total": 3750,
+      "matched": 3739,
+      "unmatched": 11,
+      "risk": 267,
+      "failed": 278,
+      "failure_rate": 0.07413333333333333
+    }
+  },
+  "pressure_relative_l2": 0.16569127383325857,
+  "gates": {
+    "pressure": true,
+    "first_far": false,
+    "late_all": true
+  },
+  "ready": false,
+  "signed_failed_first_arrivals": {
+    "5_to_6_km": {
+      "total": 287,
+      "failures": 64,
+      "unmatched": 0,
+      "matched_failures": {
+        "count": 64,
+        "mean_ms": 163.875,
+        "median_ms": 190.0,
+        "p10_p90_ms": [
+          102.00000000000001,
+          238.70000000000005
+        ]
+      },
+      "positive": {
+        "count": 60,
+        "mean_ms": 186.75,
+        "median_ms": 196.5,
+        "p10_p90_ms": [
+          103.90000000000002,
+          239.00000000000003
+        ]
+      },
+      "negative": {
+        "count": 4,
+        "mean_ms": -179.25,
+        "median_ms": -183.0,
+        "p10_p90_ms": [
+          -186.1,
+          -169.4
+        ]
+      },
+      "zero": 0
+    },
+    "over_6_km": {
+      "total": 150,
+      "failures": 37,
+      "unmatched": 0,
+      "matched_failures": {
+        "count": 37,
+        "mean_ms": -86.70270270270271,
+        "median_ms": -177.0,
+        "p10_p90_ms": [
+          -200.4,
+          206.8
+        ]
+      },
+      "positive": {
+        "count": 10,
+        "mean_ms": 184.0,
+        "median_ms": 204.00000000000003,
+        "p10_p90_ms": [
+          100.8,
+          222.4
+        ]
+      },
+      "negative": {
+        "count": 27,
+        "mean_ms": -186.96296296296296,
+        "median_ms": -182.0,
+        "p10_p90_ms": [
+          -205.4,
+          -171.2
+        ]
+      },
+      "zero": 0
+    }
+  }
+}

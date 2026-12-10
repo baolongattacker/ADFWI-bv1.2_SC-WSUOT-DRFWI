@@ -1,0 +1,11 @@
+{
+  "state": "cancelled_by_user",
+  "signal": "SIGTERM",
+  "process_group": 868241,
+  "saved_updates": {
+    "deep_cnn_ws_duot": 3,
+    "deep_cnn_l2": 3
+  },
+  "superseded_by": "repair20-batch25-20261209-192808-sqQHi4",
+  "requested": "2026-12-09T19:30:21+08:00"
+}

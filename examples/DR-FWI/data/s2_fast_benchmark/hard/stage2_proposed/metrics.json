@@ -1,0 +1,25 @@
+{
+  "full_rmse": 414.1178272244646,
+  "core_rmse": 420.2050863257946,
+  "upper_0_250_rmse": 13.405886052155145,
+  "lower_250_600_rmse": 550.0609298698002,
+  "lower_250_600_bias": -413.9142150878906,
+  "anomaly_rmse": 265.15607274938515,
+  "anomaly_contrast": 219.635986328125,
+  "true_anomaly_contrast": 244.071044921875,
+  "jump250": 689.0357666015625,
+  "true_jump250": 622.22216796875,
+  "arrival_qc": {
+    "count": 1242,
+    "median_abs_lag_ms": 0.0,
+    "p90_abs_lag_ms": 1.5,
+    "unresolved_pct": 0.0,
+    "half_cycle_ms": 45.85074626865672
+  },
+  "wall_seconds": 1192.7999212490395,
+  "updates": 120,
+  "shots": 60,
+  "use_illumination": true,
+  "use_depth_scale": true,
+  "device": "cuda:0"
+}

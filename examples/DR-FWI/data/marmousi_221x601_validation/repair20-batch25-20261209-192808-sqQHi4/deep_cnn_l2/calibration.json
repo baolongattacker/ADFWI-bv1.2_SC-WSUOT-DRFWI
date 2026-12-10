@@ -1,0 +1,88 @@
+{
+  "lr": 0.002468366158037559,
+  "calibrated_std_m_s": 15.101284851404138,
+  "parameters": {
+    "network.backbone.FNN_in.0.weight": {
+      "rms": 0.013865775403342766,
+      "below_eps_fraction": 1.174812041426776e-06
+    },
+    "network.backbone.CNN_Blocks.0.1.weight": {
+      "rms": 0.27081003910120693,
+      "below_eps_fraction": 0.0
+    },
+    "network.backbone.CNN_Blocks.1.1.weight": {
+      "rms": 0.3378500085261239,
+      "below_eps_fraction": 0.0
+    },
+    "network.backbone.CNN_Blocks.2.1.weight": {
+      "rms": 0.37931911553522824,
+      "below_eps_fraction": 0.0
+    },
+    "network.backbone.CNN_Blocks.3.1.weight": {
+      "rms": 0.45190316889059323,
+      "below_eps_fraction": 0.0
+    },
+    "network.backbone.CNN_out.0.weight": {
+      "rms": 1.9095490780624496,
+      "below_eps_fraction": 0.0
+    }
+  },
+  "trials": [
+    {
+      "lr": 0.001,
+      "mean_m_s": -2.3181260964515664e-08,
+      "std_m_s": 2.874367583799322,
+      "centered_truth_correlation": -0.004274865080095605,
+      "bound_hit_fraction": 0.0
+    },
+    {
+      "lr": 0.005218539230870774,
+      "mean_m_s": 0.0055431009140958455,
+      "std_m_s": 105.96192122045136,
+      "centered_truth_correlation": 0.005763132935289701,
+      "bound_hit_fraction": 0.000524488171887434
+    },
+    {
+      "lr": 0.0022844122287518018,
+      "mean_m_s": 2.370007966229292e-06,
+      "std_m_s": 12.773075706072888,
+      "centered_truth_correlation": -0.004587004490123549,
+      "bound_hit_fraction": 0.0
+    },
+    {
+      "lr": 0.003452722814710474,
+      "mean_m_s": 5.431038283115098e-06,
+      "std_m_s": 33.57919811143529,
+      "centered_truth_correlation": 0.002480431696575947,
+      "bound_hit_fraction": 0.0
+    },
+    {
+      "lr": 0.002808459047309565,
+      "mean_m_s": 1.4957432669961296e-06,
+      "std_m_s": 20.2383563835696,
+      "centered_truth_correlation": -0.0011125035013210996,
+      "bound_hit_fraction": 0.0
+    },
+    {
+      "lr": 0.0025329189074312277,
+      "mean_m_s": -1.3919795274406786e-06,
+      "std_m_s": 15.988284573550757,
+      "centered_truth_correlation": -0.0030468958034998036,
+      "bound_hit_fraction": 0.0
+    },
+    {
+      "lr": 0.0024054585688746645,
+      "mean_m_s": 2.980447838294871e-08,
+      "std_m_s": 14.27199691914533,
+      "centered_truth_correlation": -0.0038423065081584495,
+      "bound_hit_fraction": 0.0
+    },
+    {
+      "lr": 0.002468366158037559,
+      "mean_m_s": 2.8557105769143817e-06,
+      "std_m_s": 15.101284851404138,
+      "centered_truth_correlation": -0.003448144790688404,
+      "bound_hit_fraction": 0.0
+    }
+  ]
+}

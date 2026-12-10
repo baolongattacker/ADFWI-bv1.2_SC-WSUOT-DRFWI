@@ -1,0 +1,145 @@
+{
+  "data_manifest_sha256": "4ee3c963ebb03cf108831e95491d09ed62b561c679f7a9de0bb531fca13eb321",
+  "shot_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    81,
+    82,
+    83,
+    84
+  ],
+  "target_rms_by_band": {
+    "3": 10.0,
+    "5": 7.0
+  },
+  "stages": {
+    "A": {
+      "3": {
+        "lr": 7.289002660527316e-05,
+        "updates": 20,
+        "micro_batch": 13,
+        "checkpoint_segments": 32,
+        "decay_every": 50,
+        "decay": 0.75,
+        "depth_taper": {
+          "start_m": 2000.0,
+          "end_m": 3000.0,
+          "minimum_multiplier": 0.1
+        }
+      },
+      "5": {
+        "lr": 5.9129262190861344e-05,
+        "updates": 20,
+        "micro_batch": 13,
+        "checkpoint_segments": 32,
+        "decay_every": 50,
+        "decay": 0.75,
+        "depth_taper": {
+          "start_m": 2000.0,
+          "end_m": 3000.0,
+          "minimum_multiplier": 0.1
+        }
+      }
+    },
+    "B": {
+      "3": {
+        "lr": 0.00040666434815944273,
+        "updates": 20,
+        "micro_batch": 13,
+        "checkpoint_segments": 32,
+        "decay_every": 50,
+        "decay": 0.75,
+        "depth_taper": {
+          "start_m": 2000.0,
+          "end_m": 3000.0,
+          "minimum_multiplier": 0.1
+        }
+      },
+      "5": {
+        "lr": 7.039131136512774e-05,
+        "updates": 20,
+        "micro_batch": 13,
+        "checkpoint_segments": 32,
+        "decay_every": 50,
+        "decay": 0.75,
+        "depth_taper": {
+          "start_m": 2000.0,
+          "end_m": 3000.0,
+          "minimum_multiplier": 0.1
+        }
+      }
+    }
+  }
+}

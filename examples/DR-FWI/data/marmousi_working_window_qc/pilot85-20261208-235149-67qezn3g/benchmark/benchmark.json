@@ -1,0 +1,33 @@
+{
+  "band_hz": 8,
+  "pml_cells": 64,
+  "shots": 85,
+  "shots_per_rank": [
+    43,
+    42
+  ],
+  "micro_batch": 8,
+  "checkpoint_segments": 48,
+  "wall_seconds_max": 794.32064993307,
+  "ranks": [
+    {
+      "rank": 0,
+      "device": "NVIDIA A10",
+      "wall_s": 794.3206098675728,
+      "allocated_gib": 12.30898141860962,
+      "reserved_gib": 13.248046875,
+      "capacity_gib": 22.0582275390625
+    },
+    {
+      "rank": 1,
+      "device": "NVIDIA A10",
+      "wall_s": 794.32064993307,
+      "allocated_gib": 12.281337261199951,
+      "reserved_gib": 13.22265625,
+      "capacity_gib": 22.0582275390625
+    }
+  ],
+  "update_rms_m_s": 14.912406827378303,
+  "max_rank_vp_difference_m_s": 0.0,
+  "passed": true
+}

@@ -1,0 +1,64 @@
+{
+  "device": "cuda:0",
+  "results": [
+    {
+      "status": "ok",
+      "abc_type": "split_pml",
+      "nabc": 32,
+      "batch_size": 40,
+      "checkpoint_segments": 12,
+      "device": "cuda:0",
+      "gpu_name": "NVIDIA A10",
+      "seconds_per_iteration": 53.86500567663461,
+      "measured_durations": [
+        53.42600816488266,
+        54.30400318838656
+      ],
+      "peak_allocated_bytes": 12268078080,
+      "peak_allocated_gib": 11.426,
+      "peak_reserved_gib": 12.293
+    },
+    {
+      "status": "ok",
+      "abc_type": "split_pml",
+      "nabc": 40,
+      "batch_size": 40,
+      "checkpoint_segments": 12,
+      "device": "cuda:0",
+      "gpu_name": "NVIDIA A10",
+      "seconds_per_iteration": 58.92169391224161,
+      "measured_durations": [
+        58.52306910324842,
+        59.3203187212348
+      ],
+      "peak_allocated_bytes": 13513929728,
+      "peak_allocated_gib": 12.586,
+      "peak_reserved_gib": 13.742
+    },
+    {
+      "status": "OOM",
+      "abc_type": "PML",
+      "nabc": 160,
+      "batch_size": 40,
+      "checkpoint_segments": 12,
+      "error_tail": "ent call last):\nRuntimeError: CUDA out of memory. Tried to allocate 52.00 MiB. GPU 0 has a total capacty of 22.06 GiB of which 19.44 MiB is free. Including non-PyTorch memory, this process has 22.03 GiB memory in use. Of the allocated memory 21.27 GiB is allocated by PyTorch, and 514.11 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF"
+    },
+    {
+      "status": "ok",
+      "abc_type": "PML",
+      "nabc": 160,
+      "batch_size": 40,
+      "checkpoint_segments": 16,
+      "device": "cuda:0",
+      "gpu_name": "NVIDIA A10",
+      "seconds_per_iteration": 183.9362614103593,
+      "measured_durations": [
+        183.58986328914762,
+        184.28265953157097
+      ],
+      "peak_allocated_bytes": 18917831168,
+      "peak_allocated_gib": 17.619,
+      "peak_reserved_gib": 18.076
+    }
+  ]
+}

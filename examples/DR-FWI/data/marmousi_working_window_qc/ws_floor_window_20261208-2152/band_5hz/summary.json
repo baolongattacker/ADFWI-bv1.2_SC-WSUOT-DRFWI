@@ -1,0 +1,153 @@
+{
+  "high_hz": 5,
+  "grid": "25 m (681x121)",
+  "candidate_cells": 48,
+  "ref_truth_cells": 224,
+  "ref_start_cells": 288,
+  "selected_config": {
+    "key": "decoupled_1e-3",
+    "amplitude_floor": 0.001,
+    "mass_floor": 1e-06,
+    "taper": "10s_8p5 (8.5->10.0 s cosine to zero, unified across offsets)",
+    "support_nt": 6401,
+    "record_s": 10.0,
+    "max_offset_m": 12000.0
+  },
+  "gates": {
+    "thick_reference_passed": true,
+    "waveform_48_guarded_passed": false,
+    "waveform_48_raw_passed": false,
+    "l2_gradient_boundary_passed": true,
+    "l2_gradient_duration_fixed_passed": true,
+    "ws_duot_gradient_boundary_passed": true,
+    "ws_duot_gradient_duration_fixed_passed": true,
+    "cycle_skipping_10s_passed": true,
+    "formal_25m_passed": false
+  },
+  "key_numbers": {
+    "ws_boundary_10s": {
+      "full": {
+        "cosine": 0.9999237694889455,
+        "relative_l2": 0.014013561191510863,
+        "norm_value": 0.0709255448796705,
+        "norm_reference": 0.07046391185995159,
+        "norm_ratio": 1.0065513396508048,
+        "passed": true
+      },
+      "bottom500": {
+        "cosine": 0.9993443045760781,
+        "relative_l2": 0.048489630849651605,
+        "norm_value": 0.0018975240815531076,
+        "norm_reference": 0.001962094897741681,
+        "norm_ratio": 0.9670908801287376,
+        "passed": true
+      },
+      "left100": {
+        "cosine": 0.9999594438576072,
+        "relative_l2": 0.00932449280793868,
+        "norm_value": 0.0023242307778749737,
+        "norm_reference": 0.0023187235145246377,
+        "norm_ratio": 1.0023751272266133,
+        "passed": true
+      },
+      "right100": {
+        "cosine": 0.9999453425107904,
+        "relative_l2": 0.013130153782182062,
+        "norm_value": 0.000969392196267676,
+        "norm_reference": 0.0009772074249649629,
+        "norm_ratio": 0.9920024873966066,
+        "passed": true
+      }
+    },
+    "ws_duration_fixed_10s_vs_12s": {
+      "full": {
+        "cosine": 0.9999999999999909,
+        "relative_l2": 1.3922325608245543e-07,
+        "norm_value": 0.0709255448796705,
+        "norm_reference": 0.07092554454915267,
+        "norm_ratio": 1.0000000046600674,
+        "passed": true
+      },
+      "bottom500": {
+        "cosine": 0.9999999999999879,
+        "relative_l2": 1.5679232878934052e-07,
+        "norm_value": 0.0018975240815531076,
+        "norm_reference": 0.001897524110866356,
+        "norm_ratio": 0.999999984551844,
+        "passed": true
+      },
+      "left100": {
+        "cosine": 0.9999999999998547,
+        "relative_l2": 5.68829787772878e-07,
+        "norm_value": 0.0023242307778749737,
+        "norm_reference": 0.002324231199161085,
+        "norm_ratio": 0.9999998187417364,
+        "passed": true
+      },
+      "right100": {
+        "cosine": 0.9999999999999333,
+        "relative_l2": 3.82650063974127e-07,
+        "norm_value": 0.000969392196267676,
+        "norm_reference": 0.0009693923089740858,
+        "norm_ratio": 0.9999998837349865,
+        "passed": true
+      }
+    },
+    "ws_physical_window_diff_10s_vs_orig12s": {
+      "full": {
+        "cosine": 0.9987703007385174,
+        "relative_l2": 0.05119979709534816,
+        "norm_value": 0.07046391185995159,
+        "norm_reference": 0.07146569626271454,
+        "norm_ratio": 0.985982304026252,
+        "passed": false
+      },
+      "bottom500": {
+        "cosine": 0.9997315303978175,
+        "relative_l2": 0.030189563106882422,
+        "norm_value": 0.001962094897741681,
+        "norm_reference": 0.0020013648227290817,
+        "norm_ratio": 0.9803784274903704,
+        "passed": true
+      },
+      "left100": {
+        "cosine": 0.9998336270582489,
+        "relative_l2": 0.02002698709976231,
+        "norm_value": 0.0023187235145246377,
+        "norm_reference": 0.0023384471589221797,
+        "norm_ratio": 0.9915654949386871,
+        "passed": true
+      },
+      "right100": {
+        "cosine": 0.998289263490523,
+        "relative_l2": 0.06168978666723474,
+        "norm_value": 0.0009772074249649629,
+        "norm_reference": 0.0009599629404593302,
+        "norm_ratio": 1.01796369815837,
+        "passed": false
+      }
+    },
+    "cross_grid_residual_ws_bottom500": {
+      "norm_cross": 8.042129494851804e-05,
+      "norm_start": 0.0018975240815531076,
+      "norm_ratio_cross_over_start": 0.042382226254906806,
+      "cosine_with_start_grad": -0.1744128002861974,
+      "signed_projection_on_start": -0.0073920027634814915
+    },
+    "cross_grid_residual_l2_bottom500": {
+      "norm_cross": 1.2819463744469235e-09,
+      "norm_start": 7.493725216383031e-09,
+      "norm_ratio_cross_over_start": 0.1710693063103368,
+      "cosine_with_start_grad": 0.07085840225660697,
+      "signed_projection_on_start": 0.012121697720296557
+    }
+  },
+  "elapsed_s": 2125.839863780886,
+  "git_head": "d54faedc01dd76f2126586f2332c10492111cc0c",
+  "file_sha256": {
+    "examples/DR-FWI/data/marmousi_working_window_qc/steps12-20261208-202326/coarse_inputs.npz": "2cd0b4fc2235e6fa932cd82cccb2a85ecd141d0ce8a1b8b2cb770655565b148e",
+    "ADFWI/fwi/misfit/ws_duot.py": "24f8647fa9e53a8b3c8e4b37f049c860577db7dd07b00145e3fc1856e84a7f2b",
+    "examples/DR-FWI/marmousi_working_window_common.py": "b3c9a2edf232ea34f9d8c46e94aed69eb5c6641900eef83415ebb0af25c7b4d3",
+    "examples/DR-FWI/verify_ws_duot_floor_and_window.py": "eaedf7f1cd9d11ecb93666aa2f7875ba05b84f3c55a100d475f82d7736e9b253"
+  }
+}

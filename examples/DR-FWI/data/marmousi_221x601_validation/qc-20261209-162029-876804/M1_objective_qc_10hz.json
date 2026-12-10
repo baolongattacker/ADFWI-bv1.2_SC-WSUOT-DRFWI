@@ -1,0 +1,16 @@
+{
+  "l2": {
+    "loss_relative": 1.5205382754152193e-08,
+    "adjoint_relative": 0.0
+  },
+  "ws_duot": {
+    "loss_relative": 6.257212219234194e-08,
+    "adjoint_relative": 1.2639933592853131e-05
+  },
+  "ws_cache": {
+    "loss_relative": 0.0,
+    "adjoint_relative": 0.0,
+    "repeated": true,
+    "enabled_in_smoke": false
+  }
+}

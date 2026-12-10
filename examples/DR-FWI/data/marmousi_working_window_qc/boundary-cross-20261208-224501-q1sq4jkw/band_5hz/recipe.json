@@ -1,0 +1,80 @@
+{
+  "archive": "examples/DR-FWI/data/marmousi_working_window_qc/steps12-20261208-202326",
+  "previous": "examples/DR-FWI/data/marmousi_working_window_qc/ws_floor_window_20261208-2152/band_5hz",
+  "repo": ".",
+  "fingerprints": {
+    "examples/DR-FWI/data/marmousi_working_window_qc/steps12-20261208-202326/coarse_inputs.npz": "2cd0b4fc2235e6fa932cd82cccb2a85ecd141d0ce8a1b8b2cb770655565b148e",
+    "ADFWI/fwi/misfit/ws_duot.py": "24f8647fa9e53a8b3c8e4b37f049c860577db7dd07b00145e3fc1856e84a7f2b",
+    "examples/DR-FWI/marmousi_working_window_common.py": "b3c9a2edf232ea34f9d8c46e94aed69eb5c6641900eef83415ebb0af25c7b4d3",
+    "examples/DR-FWI/verify_ws_duot_floor_and_window.py": "eaedf7f1cd9d11ecb93666aa2f7875ba05b84f3c55a100d475f82d7736e9b253",
+    "examples/DR-FWI/data/marmousi_working_window_qc/steps12-20261208-202326/fine_inputs.npz": "890109308380060857aac68940f03fac0b4765c9dddc36d2ebe3e93543eb6d39",
+    "examples/DR-FWI/data/marmousi_working_window_qc/steps12-20261208-202326/coarse/reference_5.npz": "7ab1ff7abb3d8ed23c3dd8da8d02dca660a29dc99bc216090924e5809d1c427a",
+    "examples/DR-FWI/data/marmousi_working_window_qc/ws_floor_window_20261208-2152/band_5hz/phase3_gradients_10s.npz": "c86a8e93246e7ea602526bb09bde57c45306d0cc69a3600bb65c6d1042438fb4",
+    "examples/DR-FWI/data/marmousi_working_window_qc/ws_floor_window_20261208-2152/band_5hz/phase4_cross_grid_gradients.npz": "ca1e23f5cdb17081d13ab1408ce8e4d700380a5c6534288dc9f975f5db8c15f9",
+    "examples/DR-FWI/data/marmousi_working_window_qc/ws_floor_window_20261208-2152/band_5hz/cand_48_5hz.npz": "de78d8e48a0760217224fba0e616410be5912a9adde9d8ca62ffeb7f49384037",
+    "examples/DR-FWI/data/marmousi_working_window_qc/ws_floor_window_20261208-2152/band_5hz/summary.json": "cd2551aadd813d28207b9f6d07094adee12a22359697b4687073a63de7f16216",
+    "examples/DR-FWI/data/marmousi_working_window_qc/ws_floor_window_20261208-2152/band_5hz/reference_5_start_288.npz": "6b8c7d09cdcccee6d0ce33b6314ec81ed0f6d4540dc0f876b9762615a5f5eaaf"
+  },
+  "previous_git_head": "d54faedc01dd76f2126586f2332c10492111cc0c",
+  "entry_sha256": "51f9efdd4d0d25728e2e3ab96f1fd42a17dbc8258449ca93bd080d2ca7efacd0",
+  "cfg": {
+    "nx": 681,
+    "nz": 121,
+    "dx_m": 25.0,
+    "dz_m": 25.0,
+    "dt_s": 0.001875,
+    "acquisition_z": 3,
+    "source_f0_hz": 6.0,
+    "free_surface": false,
+    "abc_type": "split_pml",
+    "vp_bound_m_s": [
+      1000.0,
+      4800.0
+    ]
+  },
+  "high_hz": 5,
+  "shot_x_m": [
+    100,
+    4300,
+    8500,
+    12700,
+    16900
+  ],
+  "boundary_cells": [
+    64,
+    80,
+    96
+  ],
+  "reference_truth_cells": 224,
+  "reference_start_cells": 288,
+  "offset_min_m": [
+    0,
+    500,
+    1000
+  ],
+  "floors": [
+    [
+      "decoupled_1e-3",
+      0.001,
+      1e-06
+    ],
+    [
+      "decoupled_3e-3",
+      0.003,
+      1e-06
+    ]
+  ],
+  "cross_grid_floor": [
+    "decoupled_1e-3",
+    0.001,
+    1e-06
+  ],
+  "record_s": 10.0,
+  "taper_s": [
+    8.5,
+    10.0
+  ],
+  "support_nt": 6401,
+  "torch": "2.1.0+cu121",
+  "cuda": "12.1"
+}

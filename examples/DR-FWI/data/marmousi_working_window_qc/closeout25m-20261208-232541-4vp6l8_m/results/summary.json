@@ -1,0 +1,27 @@
+{
+  "bands": {
+    "5": {
+      "cells": 112,
+      "gates": {
+        "thick_reference_passed": true,
+        "waveform_passed": true,
+        "boundary_gradient_passed": true,
+        "duration_gradient_passed": true,
+        "archived_trace_scan_passed": true
+      },
+      "verification_passed": true
+    },
+    "3": {
+      "cells": 96,
+      "gates": {
+        "thick_reference_passed": true,
+        "waveform_passed": true,
+        "boundary_gradient_passed": true,
+        "duration_gradient_passed": true,
+        "archived_trace_scan_passed": true
+      },
+      "verification_passed": true
+    }
+  },
+  "verification_passed": true
+}

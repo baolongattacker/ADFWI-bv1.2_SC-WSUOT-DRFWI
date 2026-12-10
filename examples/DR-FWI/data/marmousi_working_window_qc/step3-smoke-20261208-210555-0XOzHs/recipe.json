@@ -1,0 +1,68 @@
+{
+  "smoke": true,
+  "parent": "examples/DR-FWI/data/marmousi_working_window_qc/steps12-20261208-202326",
+  "input_sha256": "2cd0b4fc2235e6fa932cd82cccb2a85ecd141d0ce8a1b8b2cb770655565b148e",
+  "script_sha256": "9f031fc3bacbcf09ba92b289d24bee6a2834d916671ac6e3f7157aa56da830f1",
+  "grid": {
+    "nx": 681,
+    "nz": 121,
+    "dx_m": 25.0,
+    "dz_m": 25.0,
+    "dt_s": 0.001875,
+    "nt": 5334,
+    "acquisition_z": 3,
+    "source_f0_hz": 6.0,
+    "nabc": 224,
+    "free_surface": false,
+    "abc_type": "split_pml",
+    "vp_bound_m_s": [
+      1000.0,
+      4800.0
+    ]
+  },
+  "band_hz": 3,
+  "shot_m": [
+    100,
+    8500
+  ],
+  "receivers": 341,
+  "record_limit_s": 10.0,
+  "offset_lt_m": 12000.0,
+  "active_traces_per_shot": [
+    242,
+    341
+  ],
+  "edge_weights": [
+    0.5,
+    1.0
+  ],
+  "checkpoint_segments": 128,
+  "batch_size": 1,
+  "adam_lr": 0.0001,
+  "seed": 1234,
+  "ws_params": {
+    "frequencies": [
+      1.6500000000000001,
+      2.4000000000000004,
+      3.0
+    ],
+    "J": 8,
+    "epsilon": 0.09387053,
+    "rho": 2.34676324,
+    "time_bin": 80
+  },
+  "illumination": false,
+  "tv": false,
+  "torch": "2.1.0+cu121",
+  "cuda": "12.1",
+  "git_head": "d54faedc01dd76f2126586f2332c10492111cc0c",
+  "source_sha256": {
+    "ADFWI/dip/dip_acoustic_fwi.py": "574d077ff991752c7199a5e39485c0f226687ebb564a8fec01b88c579ebe7b03",
+    "ADFWI/fwi/misfit/ws_duot.py": "e7e419996ec6839c61c46de3aa96023b15206a776866074beab4f4fe5716868c",
+    "ADFWI/propagator/acoustic_propagator.py": "d921be7b33e1a0245d74b9774cee79c4ea83a2974b7b5358cf915dd9e2b0eceb",
+    "ADFWI/propagator/acoustic_split_pml.py": "77974f47db8fde470f97a3feff5c88779bbac29cd0e6370d88a161a7f6cfe009",
+    "examples/DR-FWI/run_sc_wsuot_imaging.py": "aae7ecb3f5726c81b6c278b963e6863dd8f4ce2f7e95bcf04b12dfb3ea2db23f",
+    "examples/DR-FWI/run_sc_wsuot_wide.py": "957830957669f74b884c4ac19b8b10adb96f075ed8dad302e23aa400e5dbb24b",
+    "examples/DR-FWI/run_sc_wsuot_small.py": "f7e89fb2115c7e3515ada898e5742c37578b57e3d1b0cfac506ce20391c948cd"
+  }
+}

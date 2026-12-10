@@ -1,0 +1,48 @@
+{
+  "band": 5,
+  "shots": 78,
+  "passed": true,
+  "arms": {
+    "A": {
+      "native_loss": 0.06593407224863768,
+      "max_sinkhorn_residual_s2": 0.0,
+      "selected": {
+        "lr": 5.9129262190861344e-05,
+        "update_rms_m_s": 6.978678897047208
+      },
+      "trials": [
+        {
+          "lr": 5.9129262190861344e-05,
+          "update_rms_m_s": 6.978678897047208
+        }
+      ]
+    },
+    "B": {
+      "native_loss": 599.886116027832,
+      "max_sinkhorn_residual_s2": 9.998679161071777e-06,
+      "selected": {
+        "lr": 7.039131136512774e-05,
+        "update_rms_m_s": 6.969208976125073
+      },
+      "trials": [
+        {
+          "lr": 0.00011309991328327882,
+          "update_rms_m_s": 11.247118112011252
+        },
+        {
+          "lr": 7.039131136512774e-05,
+          "update_rms_m_s": 6.969208976125073
+        }
+      ]
+    }
+  },
+  "first_step_ratio_A_over_B": 1.0013588229244632,
+  "first_step_ratio_max_over_min": 1.0013588229244632,
+  "tv_coefficient": null,
+  "target_rms_m_s": 7.0,
+  "start_sha256": {
+    "A": "9dcfe44cd18d56af3905ea50bcb96aed19acdc7bee104c97b63a3f1d55787a06",
+    "B": "d5fbf6584c739b87e9b031b77b5e2e2e7e3e06b7827c45038c3999b5b8710443"
+  },
+  "data_manifest_sha256": "4ee3c963ebb03cf108831e95491d09ed62b561c679f7a9de0bb531fca13eb321"
+}

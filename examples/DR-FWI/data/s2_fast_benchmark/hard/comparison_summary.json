@@ -1,0 +1,136 @@
+{
+  "updated_utc": "2026-12-07T15:05:27.286170+00:00",
+  "initial": {
+    "full_rmse": 545.5032786456505,
+    "core_rmse": 548.410550876581,
+    "upper_0_250_rmse": 208.17928265475933,
+    "lower_250_600_rmse": 696.1482312512607,
+    "lower_250_600_bias": -690.8831787109375,
+    "anomaly_rmse": 941.0172843958995,
+    "anomaly_contrast": -5.6768798828125,
+    "true_anomaly_contrast": 244.071044921875,
+    "jump250": 42.55322265625,
+    "true_jump250": 622.22216796875
+  },
+  "cases": {
+    "grid_l2": {
+      "full_rmse": 591.9349677797702,
+      "core_rmse": 599.2004537046136,
+      "upper_0_250_rmse": 223.39198451174718,
+      "lower_250_600_rmse": 761.4811048136288,
+      "lower_250_600_bias": -726.4067993164062,
+      "anomaly_rmse": 736.3424715147171,
+      "anomaly_contrast": 80.68115234375,
+      "true_anomaly_contrast": 244.071044921875,
+      "jump250": 51.6793212890625,
+      "true_jump250": 622.22216796875,
+      "arrival_qc": {
+        "count": 1239,
+        "median_abs_lag_ms": 91.5,
+        "p90_abs_lag_ms": 97.5,
+        "unresolved_pct": 85.87570621468926,
+        "half_cycle_ms": 45.85074626865672
+      },
+      "wall_seconds": 391.9309765584767,
+      "updates": 80,
+      "lr": 10.0,
+      "device": "cuda:1"
+    },
+    "cnn_l2": {
+      "full_rmse": 488.5830958009397,
+      "core_rmse": 484.2640139954058,
+      "upper_0_250_rmse": 227.2230224892104,
+      "lower_250_600_rmse": 604.2691114379006,
+      "lower_250_600_bias": -596.9244384765625,
+      "anomaly_rmse": 778.6595779774102,
+      "anomaly_contrast": 24.3870849609375,
+      "true_anomaly_contrast": 244.071044921875,
+      "jump250": 79.101806640625,
+      "true_jump250": 622.22216796875,
+      "arrival_qc": {
+        "count": 1239,
+        "median_abs_lag_ms": 96.0,
+        "p90_abs_lag_ms": 97.5,
+        "unresolved_pct": 85.31073446327684,
+        "half_cycle_ms": 45.85074626865672
+      },
+      "wall_seconds": 385.0905392486602,
+      "updates": 80,
+      "lr": 5.725804711372645e-05,
+      "device": "cuda:1"
+    },
+    "cnn_ws_duot": {
+      "full_rmse": 383.90675248527026,
+      "core_rmse": 381.63725465933277,
+      "upper_0_250_rmse": 47.71066065875414,
+      "lower_250_600_rmse": 498.05082844804315,
+      "lower_250_600_bias": -466.5099792480469,
+      "anomaly_rmse": 578.645727602194,
+      "anomaly_contrast": 58.856201171875,
+      "true_anomaly_contrast": 244.071044921875,
+      "jump250": 223.7625732421875,
+      "true_jump250": 622.22216796875,
+      "arrival_qc": {
+        "count": 1242,
+        "median_abs_lag_ms": 1.5,
+        "p90_abs_lag_ms": 3.0,
+        "unresolved_pct": 2.0128824476650564,
+        "half_cycle_ms": 45.85074626865672
+      },
+      "wall_seconds": 588.6080874055624,
+      "updates": 80,
+      "lr": 6.551134693079513e-05,
+      "device": "cuda:0"
+    },
+    "stage2_baseline": {
+      "full_rmse": 399.5419536826041,
+      "core_rmse": 402.1395788270909,
+      "upper_0_250_rmse": 16.594494669382243,
+      "lower_250_600_rmse": 526.3374805529921,
+      "lower_250_600_bias": -414.3682861328125,
+      "anomaly_rmse": 359.2124308545727,
+      "anomaly_contrast": 196.219970703125,
+      "true_anomaly_contrast": 244.071044921875,
+      "jump250": 664.5721435546875,
+      "true_jump250": 622.22216796875,
+      "arrival_qc": {
+        "count": 1242,
+        "median_abs_lag_ms": 0.0,
+        "p90_abs_lag_ms": 1.5,
+        "unresolved_pct": 0.8856682769726247,
+        "half_cycle_ms": 45.85074626865672
+      },
+      "wall_seconds": 594.5015063993633,
+      "updates": 120,
+      "shots": 30,
+      "use_illumination": false,
+      "use_depth_scale": false,
+      "device": "cuda:1"
+    },
+    "stage2_proposed": {
+      "full_rmse": 414.1178272244646,
+      "core_rmse": 420.2050863257946,
+      "upper_0_250_rmse": 13.405886052155145,
+      "lower_250_600_rmse": 550.0609298698002,
+      "lower_250_600_bias": -413.9142150878906,
+      "anomaly_rmse": 265.15607274938515,
+      "anomaly_contrast": 219.635986328125,
+      "true_anomaly_contrast": 244.071044921875,
+      "jump250": 689.0357666015625,
+      "true_jump250": 622.22216796875,
+      "arrival_qc": {
+        "count": 1242,
+        "median_abs_lag_ms": 0.0,
+        "p90_abs_lag_ms": 1.5,
+        "unresolved_pct": 0.0,
+        "half_cycle_ms": 45.85074626865672
+      },
+      "wall_seconds": 1192.7999212490395,
+      "updates": 120,
+      "shots": 60,
+      "use_illumination": true,
+      "use_depth_scale": true,
+      "device": "cuda:0"
+    }
+  }
+}

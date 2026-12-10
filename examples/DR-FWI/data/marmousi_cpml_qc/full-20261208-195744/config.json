@@ -1,0 +1,40 @@
+{
+  "input_sha256": {
+    "examples/DR-FWI/data/marmousi_full_step2/step2-20261208-182557/pilot.npz": "4443d46f59b26d01dbdae4f7ef61f41aa288c8da03356ba9cea4ef9fec1d0874",
+    "examples/DR-FWI/verify_marmousi_cpml.py": "9dc682c88db587e418147802cc91ca2e6a73542dbc60e5c939344d9d1f8d9c77",
+    "ADFWI/propagator/acoustic_cpml.py": "a6cfbeae4682f78dabe7f1cee542d092cdfd576b79f03595b41f0cca2055bc2c",
+    "ADFWI/propagator/acoustic_propagator.py": "d921be7b33e1a0245d74b9774cee79c4ea83a2974b7b5358cf915dd9e2b0eceb",
+    "ADFWI/propagator/acoustic_split_pml.py": "77974f47db8fde470f97a3feff5c88779bbac29cd0e6370d88a161a7f6cfe009"
+  },
+  "git_head": "d54faedc01dd76f2126586f2332c10492111cc0c",
+  "software": {
+    "torch": "2.1.0+cu121",
+    "cuda": "12.1",
+    "numpy": "1.24.4"
+  },
+  "dx_m": 12.5,
+  "dt_s": 0.0009375,
+  "nt": 12801,
+  "shot_m": [
+    100,
+    4300,
+    8500,
+    12700,
+    16900
+  ],
+  "acquisition_depth_m": 75.0,
+  "vp_reference_m_s": 4800.0,
+  "bands_hz": [
+    11,
+    8,
+    3
+  ],
+  "alpha_max_s_inv": 18.84955592153876,
+  "kappa": 1.0,
+  "damping_power": 2,
+  "profile_reflection": 1e-06,
+  "start": "Gaussian sigma=300 m",
+  "reference_threshold": 0.0025,
+  "waveform_threshold": 0.01,
+  "weak_definition": "RMS < 1% of the same shot and offset group's 0–10 s RMS"
+}

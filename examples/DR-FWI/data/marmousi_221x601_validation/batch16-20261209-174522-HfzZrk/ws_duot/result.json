@@ -1,0 +1,31 @@
+{
+  "arm": "ws_duot",
+  "checks": {
+    "water": true,
+    "density": true,
+    "bounds": true,
+    "objective": true,
+    "update": true,
+    "sinkhorn": true
+  },
+  "objective": 99.73223495483398,
+  "relative_objective_error": 1.434352188914434e-08,
+  "relative_update_l2_error": 0.00015578414612676733,
+  "update_rms_m_s": 5.00846807264762,
+  "elapsed_s": 132.1657715337351,
+  "baseline_elapsed_s": 390.25650536827743,
+  "speedup": 2.9527804426175885,
+  "peak_allocated_mib": 11058.9453125,
+  "peak_reserved_mib": 11786.0,
+  "sinkhorn_stats": [
+    [
+      112,
+      9.98377799987793e-06
+    ],
+    [
+      120,
+      9.998679161071777e-06
+    ]
+  ],
+  "speedup_with_matching_update": true
+}

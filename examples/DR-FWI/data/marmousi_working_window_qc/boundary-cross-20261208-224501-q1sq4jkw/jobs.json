@@ -1,0 +1,16 @@
+{
+  "3": {
+    "pid": 3355866,
+    "physical_gpu": 0,
+    "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+    "log": "examples/DR-FWI/data/marmousi_working_window_qc/boundary-cross-20261208-224501-q1sq4jkw/band_3hz.log",
+    "result_dir": "examples/DR-FWI/data/marmousi_working_window_qc/boundary-cross-20261208-224501-q1sq4jkw/band_3hz"
+  },
+  "5": {
+    "pid": 3355867,
+    "physical_gpu": 1,
+    "uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+    "log": "examples/DR-FWI/data/marmousi_working_window_qc/boundary-cross-20261208-224501-q1sq4jkw/band_5hz.log",
+    "result_dir": "examples/DR-FWI/data/marmousi_working_window_qc/boundary-cross-20261208-224501-q1sq4jkw/band_5hz"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "stage": "steps_1_2",
+  "preferred_scope": "lt10",
+  "bands": {
+    "8": {
+      "64": {
+        "thick_reference_passed": true,
+        "waveform_passed": true,
+        "gradient_and_duration_passed": false,
+        "passed": false
+      }
+    },
+    "11": {
+      "64": {
+        "thick_reference_passed": true,
+        "waveform_passed": true,
+        "gradient_and_duration_passed": false,
+        "passed": false
+      }
+    }
+  }
+}

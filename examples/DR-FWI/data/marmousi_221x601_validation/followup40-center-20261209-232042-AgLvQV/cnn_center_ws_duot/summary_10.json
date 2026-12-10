@@ -1,0 +1,75 @@
+{
+  "updates": 10,
+  "finite_and_objective_passed": true,
+  "activity_qualified": true,
+  "maximum_objective_ratio": 1.0,
+  "final_objective_ratio": 0.6920566644861963,
+  "objective_by_model": [
+    1.0,
+    0.9760651365736638,
+    0.9384270457477271,
+    0.8897995984272767,
+    0.8654804816026924,
+    0.8413803043014578,
+    0.8168286311697514,
+    0.7906847123221107,
+    0.7636251030151767,
+    0.7310187197882391,
+    0.6920566644861963
+  ],
+  "minimum_step_2_to_end_rms_m_s": 6.908531935042356,
+  "median_step_2_to_end_rms_m_s": 8.17702319633557,
+  "maximum_step_rms_m_s": 11.586898255287478,
+  "maximum_clip_ratio": 0.0,
+  "lr_halvings": 3,
+  "first_accepted_lr": 0.0016177929731678168,
+  "last_accepted_lr": 0.0002022241216459771,
+  "net_vp_rms_m_s": 69.75151257146415,
+  "cumulative_step_rms_m_s": 83.31458949193254,
+  "final_regions": {
+    "sediment": {
+      "update_rms_m_s": 69.75151257146415,
+      "initial_rmse_m_s": 344.13498367632764,
+      "updated_rmse_m_s": 341.8889488304923,
+      "initial_bias_m_s": -20.958644781669435,
+      "updated_bias_m_s": -20.958643340015776
+    },
+    "center_shallow": {
+      "update_rms_m_s": 88.87681433943152,
+      "initial_rmse_m_s": 134.37217522073578,
+      "updated_rmse_m_s": 112.67148475830975,
+      "initial_bias_m_s": -7.343584085311693,
+      "updated_bias_m_s": -9.482142908641169
+    },
+    "center_middle": {
+      "update_rms_m_s": 59.4607761410408,
+      "initial_rmse_m_s": 269.32693672190436,
+      "updated_rmse_m_s": 269.9300917084212,
+      "initial_bias_m_s": -2.6483702454166886,
+      "updated_bias_m_s": -36.38339546964823
+    },
+    "center_deep": {
+      "update_rms_m_s": 54.63644629820997,
+      "initial_rmse_m_s": 471.91534845685464,
+      "updated_rmse_m_s": 461.28242832281506,
+      "initial_bias_m_s": -42.46682108271813,
+      "updated_bias_m_s": -40.85168979362917
+    },
+    "left_deep": {
+      "update_rms_m_s": 99.6819215250498,
+      "initial_rmse_m_s": 446.8248761683858,
+      "updated_rmse_m_s": 451.45400113438455,
+      "initial_bias_m_s": -70.5471990808264,
+      "updated_bias_m_s": -11.168872347745028
+    },
+    "right_deep": {
+      "update_rms_m_s": 65.117648986818,
+      "initial_rmse_m_s": 479.5857265128855,
+      "updated_rmse_m_s": 489.751295523219,
+      "initial_bias_m_s": -71.90493711000913,
+      "updated_bias_m_s": -40.95563762714337
+    }
+  },
+  "terminal_objective": 69.02035522460938,
+  "stage_passed": true
+}

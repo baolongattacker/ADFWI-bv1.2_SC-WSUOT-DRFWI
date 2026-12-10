@@ -1,0 +1,307 @@
+{
+  "arm": "ws_duot",
+  "fixed_event_keys_verified": true,
+  "train_diagnostics": {
+    "initial": {
+      "pressure_relative_l2": 0.3414247887241196,
+      "events": {
+        "first_far": {
+          "total": 845,
+          "matched": 840,
+          "unmatched": 5,
+          "risk": 445,
+          "failed": 450,
+          "failure_rate": 0.5325443786982249
+        },
+        "first_all": {
+          "total": 3750,
+          "matched": 3744,
+          "unmatched": 6,
+          "risk": 633,
+          "failed": 639,
+          "failure_rate": 0.1704
+        },
+        "late_all": {
+          "total": 3750,
+          "matched": 3673,
+          "unmatched": 77,
+          "risk": 846,
+          "failed": 923,
+          "failure_rate": 0.24613333333333334
+        }
+      }
+    },
+    "step20": {
+      "pressure_relative_l2": 0.22380528309286496,
+      "events": {
+        "first_far": {
+          "total": 845,
+          "matched": 839,
+          "unmatched": 6,
+          "risk": 251,
+          "failed": 257,
+          "failure_rate": 0.30414201183431955
+        },
+        "first_all": {
+          "total": 3750,
+          "matched": 3744,
+          "unmatched": 6,
+          "risk": 269,
+          "failed": 275,
+          "failure_rate": 0.07333333333333333
+        },
+        "late_all": {
+          "total": 3750,
+          "matched": 3725,
+          "unmatched": 25,
+          "risk": 566,
+          "failed": 591,
+          "failure_rate": 0.1576
+        }
+      }
+    },
+    "step40": {
+      "pressure_relative_l2": 0.17706604535210269,
+      "events": {
+        "first_far": {
+          "total": 845,
+          "matched": 843,
+          "unmatched": 2,
+          "risk": 151,
+          "failed": 153,
+          "failure_rate": 0.18106508875739644
+        },
+        "first_all": {
+          "total": 3750,
+          "matched": 3748,
+          "unmatched": 2,
+          "risk": 152,
+          "failed": 154,
+          "failure_rate": 0.04106666666666667
+        },
+        "late_all": {
+          "total": 3750,
+          "matched": 3736,
+          "unmatched": 14,
+          "risk": 361,
+          "failed": 375,
+          "failure_rate": 0.1
+        }
+      }
+    }
+  },
+  "gates": {
+    "pressure": true,
+    "first_far": false,
+    "late_all": true
+  },
+  "ready": false,
+  "lag_sign": "synthetic_minus_reference; positive means synthetic arrives later",
+  "signed_failed_first_arrivals": {
+    "initial": {
+      "5_to_6_km": {
+        "total": 287,
+        "failures": 147,
+        "unmatched": 2,
+        "matched_failures": {
+          "count": 145,
+          "mean_ms": 16.848275862068967,
+          "median_ms": -85.0,
+          "p10_p90_ms": [
+            -161.6,
+            227.2
+          ]
+        },
+        "positive": {
+          "count": 61,
+          "mean_ms": 208.78688524590163,
+          "median_ms": 216.0,
+          "p10_p90_ms": [
+            169.0,
+            238.00000000000003
+          ]
+        },
+        "negative": {
+          "count": 84,
+          "mean_ms": -122.53571428571429,
+          "median_ms": -112.5,
+          "p10_p90_ms": [
+            -170.4,
+            -84.3
+          ]
+        },
+        "zero": 0
+      },
+      "over_6_km": {
+        "total": 150,
+        "failures": 88,
+        "unmatched": 0,
+        "matched_failures": {
+          "count": 88,
+          "mean_ms": -125.20454545454545,
+          "median_ms": -164.5,
+          "p10_p90_ms": [
+            -231.0,
+            222.0
+          ]
+        },
+        "positive": {
+          "count": 11,
+          "mean_ms": 231.63636363636363,
+          "median_ms": 227.0,
+          "p10_p90_ms": [
+            222.0,
+            244.0
+          ]
+        },
+        "negative": {
+          "count": 77,
+          "mean_ms": -176.1818181818182,
+          "median_ms": -206.00000000000003,
+          "p10_p90_ms": [
+            -231.4,
+            -107.6
+          ]
+        },
+        "zero": 0
+      }
+    },
+    "step20": {
+      "5_to_6_km": {
+        "total": 287,
+        "failures": 105,
+        "unmatched": 3,
+        "matched_failures": {
+          "count": 102,
+          "mean_ms": 82.50980392156863,
+          "median_ms": 158.5,
+          "p10_p90_ms": [
+            -162.8,
+            223.0
+          ]
+        },
+        "positive": {
+          "count": 74,
+          "mean_ms": 172.71621621621622,
+          "median_ms": 176.0,
+          "p10_p90_ms": [
+            80.5,
+            233.0
+          ]
+        },
+        "negative": {
+          "count": 28,
+          "mean_ms": -155.89285714285714,
+          "median_ms": -149.5,
+          "p10_p90_ms": [
+            -202.3,
+            -123.7
+          ]
+        },
+        "zero": 0
+      },
+      "over_6_km": {
+        "total": 150,
+        "failures": 78,
+        "unmatched": 0,
+        "matched_failures": {
+          "count": 78,
+          "mean_ms": -59.73076923076923,
+          "median_ms": -186.0,
+          "p10_p90_ms": [
+            -214.6,
+            207.5
+          ]
+        },
+        "positive": {
+          "count": 29,
+          "mean_ms": 169.13793103448276,
+          "median_ms": 189.0,
+          "p10_p90_ms": [
+            72.00000000000001,
+            247.0
+          ]
+        },
+        "negative": {
+          "count": 49,
+          "mean_ms": -195.18367346938774,
+          "median_ms": -202.0,
+          "p10_p90_ms": [
+            -217.8,
+            -142.00000000000003
+          ]
+        },
+        "zero": 0
+      }
+    },
+    "step40": {
+      "5_to_6_km": {
+        "total": 287,
+        "failures": 70,
+        "unmatched": 2,
+        "matched_failures": {
+          "count": 68,
+          "mean_ms": 122.38235294117646,
+          "median_ms": 188.5,
+          "p10_p90_ms": [
+            -181.5,
+            233.60000000000002
+          ]
+        },
+        "positive": {
+          "count": 54,
+          "mean_ms": 197.05555555555554,
+          "median_ms": 207.00000000000003,
+          "p10_p90_ms": [
+            163.6,
+            236.40000000000003
+          ]
+        },
+        "negative": {
+          "count": 14,
+          "mean_ms": -165.64285714285714,
+          "median_ms": -182.5,
+          "p10_p90_ms": [
+            -192.0,
+            -133.39999999999998
+          ]
+        },
+        "zero": 0
+      },
+      "over_6_km": {
+        "total": 150,
+        "failures": 39,
+        "unmatched": 0,
+        "matched_failures": {
+          "count": 39,
+          "mean_ms": -81.92307692307692,
+          "median_ms": -184.0,
+          "p10_p90_ms": [
+            -200.2,
+            194.40000000000006
+          ]
+        },
+        "positive": {
+          "count": 11,
+          "mean_ms": 176.0909090909091,
+          "median_ms": 185.0,
+          "p10_p90_ms": [
+            106.0,
+            224.0
+          ]
+        },
+        "negative": {
+          "count": 28,
+          "mean_ms": -183.28571428571428,
+          "median_ms": -186.5,
+          "p10_p90_ms": [
+            -201.0,
+            -177.0
+          ]
+        },
+        "zero": 0
+      }
+    }
+  },
+  "bias_does_not_identify_centering_causality": true
+}

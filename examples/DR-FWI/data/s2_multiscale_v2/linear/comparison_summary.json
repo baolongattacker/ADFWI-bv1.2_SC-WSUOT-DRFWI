@@ -1,0 +1,67 @@
+{
+  "updated_utc": "2026-12-08T08:09:55.057628+00:00",
+  "initial": {
+    "full_rmse": 195.85401412927007,
+    "core_rmse": 199.27880646879055,
+    "illum_0_425_rmse": 214.34689443328958,
+    "upper_0_250_rmse": 185.21759616501822,
+    "mid_250_425_rmse": 247.91793424154116,
+    "deep_425_600_rmse": 151.43349888626662,
+    "deep_425_600_bias": -150.00001525878906,
+    "anomaly_rmse": 472.4161230431471,
+    "anomaly_contrast": -8.89404296875,
+    "true_anomaly_contrast": 244.071044921875,
+    "jump250": 66.666748046875,
+    "true_jump250": 622.22216796875
+  },
+  "cases": {
+    "ms_l2": {
+      "full_rmse": 173.88137245747055,
+      "core_rmse": 136.00421231856012,
+      "illum_0_425_rmse": 43.92517645368237,
+      "upper_0_250_rmse": 16.66168365711866,
+      "mid_250_425_rmse": 64.2793410987033,
+      "deep_425_600_rmse": 251.20222583772644,
+      "deep_425_600_bias": -219.8558349609375,
+      "anomaly_rmse": 130.91235588209523,
+      "anomaly_contrast": 133.970703125,
+      "true_anomaly_contrast": 244.071044921875,
+      "jump250": 656.893798828125,
+      "true_jump250": 622.22216796875,
+      "arrival_qc_10hz": {
+        "count": 1242,
+        "median_abs_lag_ms": 0.0,
+        "p90_abs_lag_ms": 0.0,
+        "unresolved_pct": 1.6908212560386473,
+        "half_cycle_ms": 60.23529411764706
+      },
+      "wall_seconds": 1379.2581377280876,
+      "updates": 170,
+      "device": "cuda:1"
+    },
+    "ms_ws_duot_hybrid": {
+      "full_rmse": 161.81554004699314,
+      "core_rmse": 146.7786757299382,
+      "illum_0_425_rmse": 47.253017940967794,
+      "upper_0_250_rmse": 17.28181209690518,
+      "mid_250_425_rmse": 69.36687445338497,
+      "deep_425_600_rmse": 271.1742774128729,
+      "deep_425_600_bias": -239.29281616210938,
+      "anomaly_rmse": 137.57667673058393,
+      "anomaly_contrast": 131.122314453125,
+      "true_anomaly_contrast": 244.071044921875,
+      "jump250": 611.5040283203125,
+      "true_jump250": 622.22216796875,
+      "arrival_qc_10hz": {
+        "count": 1242,
+        "median_abs_lag_ms": 0.0,
+        "p90_abs_lag_ms": 0.0,
+        "unresolved_pct": 1.932367149758454,
+        "half_cycle_ms": 60.23529411764706
+      },
+      "wall_seconds": 969.9032712420449,
+      "updates": 170,
+      "device": "cuda:1"
+    }
+  }
+}

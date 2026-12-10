@@ -1,0 +1,98 @@
+{
+  "nx": 240,
+  "nz": 48,
+  "dx_m": 12.5,
+  "dz_m": 12.5,
+  "dt_s": 0.0015,
+  "nt": 1601,
+  "nabc": 32,
+  "abc_type": "split_pml",
+  "source_f0_hz": 15.0,
+  "source_delay_s": 0.2,
+  "acquisition_z": 2,
+  "vp_bound_m_s": [
+    1400.0,
+    3200.0
+  ],
+  "z_start_m": 0.0,
+  "x_start_m": 0.0,
+  "interface_z_m": 250.0,
+  "interface_row": 20,
+  "center_x_m": [
+    500.0,
+    2500.0
+  ],
+  "stage1_offset_min_m": 600.0,
+  "hard_init": true,
+  "shots_sparse": 30,
+  "shots_dense": 60,
+  "receivers": 120,
+  "bands": [
+    12,
+    18,
+    24
+  ],
+  "stage2_schedule": [
+    [
+      12,
+      30
+    ],
+    [
+      18,
+      40
+    ],
+    [
+      24,
+      50
+    ]
+  ],
+  "created_utc": "2026-12-07T14:23:46.698386+00:00",
+  "gain": 43759.48395587967,
+  "bands_qc": {
+    "12": {
+      "replay_relative_error": 4.071517772537999e-07,
+      "f99_hz": 14.322916666666666,
+      "source_peak_hz": 10.904947916666666,
+      "min_ppw": 10.612363636363638
+    },
+    "18": {
+      "replay_relative_error": 3.8250381560901935e-07,
+      "f99_hz": 20.833333333333332,
+      "source_peak_hz": 14.485677083333332,
+      "min_ppw": 7.296000000000001
+    },
+    "24": {
+      "replay_relative_error": 3.8440698950056605e-07,
+      "f99_hz": 25.065104166666664,
+      "source_peak_hz": 14.973958333333332,
+      "min_ppw": 6.064207792207792
+    }
+  },
+  "pml_qc": {
+    "early_rms": 0.5549185923426363,
+    "late_rms": 6.441854423092298e-07,
+    "tail_ratio": 1.160864766829574e-06,
+    "cfl_axial": 0.384
+  },
+  "initial_arrival_qc": {
+    "count": 1220,
+    "median_abs_lag_ms": 118.50000000000001,
+    "p90_abs_lag_ms": 136.5,
+    "unresolved_pct": 90.49180327868852,
+    "half_cycle_ms": 45.85074626865672
+  },
+  "initial_model_metrics": {
+    "full_rmse": 545.5032786456505,
+    "core_rmse": 548.410550876581,
+    "upper_0_250_rmse": 208.17928265475933,
+    "lower_250_600_rmse": 696.1482312512607,
+    "lower_250_600_bias": -690.8831787109375,
+    "anomaly_rmse": 941.0172843958995,
+    "anomaly_contrast": -5.6768798828125,
+    "true_anomaly_contrast": 244.071044921875,
+    "jump250": 42.55322265625,
+    "true_jump250": 622.22216796875
+  },
+  "data_sha256": "c4b9f45fcd36a59a30489d8cac5db28305c9194df17dddf4879b9600b5ba812d",
+  "prepare_seconds": 5.655251731164753
+}

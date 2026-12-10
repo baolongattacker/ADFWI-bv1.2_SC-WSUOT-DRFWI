@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "mean_m_s": -1.887065029468549e-05,
+  "std_m_s": 14.446194292386759,
+  "centered_truth_correlation": 0.1472918296589859,
+  "bound_hit_fraction": 0.0
+}

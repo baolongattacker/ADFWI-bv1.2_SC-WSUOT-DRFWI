@@ -1,0 +1,4 @@
+{
+  "state": "FAILED_SAFE",
+  "error": "RuntimeError: 接力首步 RMS 或目标下降预检未通过"
+}

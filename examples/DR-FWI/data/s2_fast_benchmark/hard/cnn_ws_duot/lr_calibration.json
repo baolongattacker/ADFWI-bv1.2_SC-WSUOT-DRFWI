@@ -1,0 +1,19 @@
+{
+  "case": "cnn_ws_duot",
+  "lr": 6.551134693079513e-05,
+  "initial_objective": 3.745880603790283,
+  "trials": [
+    {
+      "lr": 0.0001,
+      "core_rms_m_s": 15.264531212529944
+    },
+    {
+      "lr": 6.551134693079513e-05,
+      "core_rms_m_s": 9.938237371762515
+    }
+  ],
+  "sinkhorn": {
+    "max_residual_s2": 9.780749678611755e-06,
+    "max_iterations": 80
+  }
+}

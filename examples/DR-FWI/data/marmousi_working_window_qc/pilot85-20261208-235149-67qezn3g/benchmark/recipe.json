@@ -1,0 +1,64 @@
+{
+  "recipe": {
+    "lr": 8.0,
+    "updates": 1,
+    "micro_batch": 8,
+    "checkpoint_segments": 48,
+    "decay_every": 1,
+    "decay": 1.0,
+    "tv_coefficient": 0.05,
+    "illumination_smoothing_m": 1600.0
+  },
+  "model_config": {
+    "nx": 1361,
+    "nz": 241,
+    "dx_m": 12.5,
+    "dz_m": 12.5,
+    "dt_s": 0.0009375,
+    "nt": 10667,
+    "acquisition_z": 6,
+    "x_start_m": 0.0,
+    "z_start_m": 500.0,
+    "source_f0_hz": 6.0,
+    "free_surface": false,
+    "abc_type": "split_pml",
+    "nabc": 64,
+    "vp_bound_m_s": [
+      1000.0,
+      4800.0
+    ]
+  },
+  "band": 8,
+  "shots_per_rank": [
+    43,
+    42
+  ],
+  "seed": 1234,
+  "surrogate_obs": "zero pressure",
+  "code": {
+    "files": {
+      "examples/DR-FWI/run_marmousi_working_inversion.py": "b4e7c003da0b6b960ff5d86a2f25b95891150c8c8a2cf736ed015c268f05d3cb",
+      "examples/DR-FWI/prepare_marmousi_observations.py": "8c84989dcb45ee3ae426ed57c063e3912a30e5342e1f60537ce718fe8d088128",
+      "examples/DR-FWI/marmousi_working_window_common.py": "b3c9a2edf232ea34f9d8c46e94aed69eb5c6641900eef83415ebb0af25c7b4d3",
+      "examples/DR-FWI/run_sc_wsuot_wide.py": "957830957669f74b884c4ac19b8b10adb96f075ed8dad302e23aa400e5dbb24b",
+      "examples/DR-FWI/run_sc_wsuot_marmousi.py": "f5b864737b5894e07f6c9e9f3325429e5ae5b245cd03cb254b395c94834fcfda",
+      "examples/DR-FWI/run_sc_wsuot_marmousi_incremental.py": "7547bd47ab8dc42c85936336072b7ee3b4d2237752c6bfa879b2a8e90fdc7235",
+      "examples/DR-FWI/run_sc_wsuot_imaging.py": "aae7ecb3f5726c81b6c278b963e6863dd8f4ce2f7e95bcf04b12dfb3ea2db23f",
+      "examples/DR-FWI/run_sc_wsuot_small.py": "f7e89fb2115c7e3515ada898e5742c37578b57e3d1b0cfac506ce20391c948cd",
+      "examples/DR-FWI/run_sc_wsuot_ablation.py": "0cfea494c3466d9e6cfa611311b6bb3fb2d6c2030eb093754a2dfbe2bcc6e3c7",
+      "ADFWI/dip/dip_acoustic_fwi.py": "574d077ff991752c7199a5e39485c0f226687ebb564a8fec01b88c579ebe7b03",
+      "ADFWI/dip/dip_acoustic_model.py": "3213eac7505368b5bd037d269a0d7f0857ffe1b87ca4e77195cd3dfaedf1f15e",
+      "ADFWI/dip/model/CNN.py": "a059e44085391dcb618b86419bb48b0dd0276816c4b31b4c8a6a9580458508d0",
+      "ADFWI/fwi/acoustic_fwi.py": "727c6691b734e8f5b55d6baf005d964954fcd912d8c4873522ae6d42ad3e4a99",
+      "ADFWI/fwi/misfit/ws_duot.py": "24f8647fa9e53a8b3c8e4b37f049c860577db7dd07b00145e3fc1856e84a7f2b",
+      "ADFWI/propagator/acoustic_propagator.py": "d921be7b33e1a0245d74b9774cee79c4ea83a2974b7b5358cf915dd9e2b0eceb",
+      "ADFWI/propagator/acoustic_split_pml.py": "77974f47db8fde470f97a3feff5c88779bbac29cd0e6370d88a161a7f6cfe009",
+      "ADFWI/propagator/gradient_process.py": "e19697ee4e83f35a6349dc54b13b416f93eb60493062aa5b6a2161e3525014bd"
+    },
+    "git_head": "d54faedc01dd76f2126586f2332c10492111cc0c",
+    "torch": "2.1.0+cu121",
+    "cuda": "12.1",
+    "numpy": "1.24.4"
+  },
+  "data_manifest_sha256": "4ee3c963ebb03cf108831e95491d09ed62b561c679f7a9de0bb531fca13eb321"
+}

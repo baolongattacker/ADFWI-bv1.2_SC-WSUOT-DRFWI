@@ -1,0 +1,56 @@
+{
+  "stages": {
+    "A": {
+      "3": {
+        "lr": 6.0868766419702965e-05,
+        "updates": 20,
+        "micro_batch": 1,
+        "checkpoint_segments": 128,
+        "decay_every": 50,
+        "decay": 0.75
+      },
+      "5": {
+        "lr": 6.254221886398462e-05,
+        "updates": 20,
+        "micro_batch": 1,
+        "checkpoint_segments": 128,
+        "decay_every": 50,
+        "decay": 0.75
+      }
+    },
+    "B": {
+      "3": {
+        "lr": 0.0002683319173730898,
+        "updates": 20,
+        "micro_batch": 1,
+        "checkpoint_segments": 128,
+        "decay_every": 50,
+        "decay": 0.75
+      },
+      "5": {
+        "lr": 0.00021539607737511686,
+        "updates": 20,
+        "micro_batch": 1,
+        "checkpoint_segments": 128,
+        "decay_every": 50,
+        "decay": 0.75
+      }
+    }
+  },
+  "shot_indices": [
+    0,
+    11,
+    21,
+    31,
+    41,
+    52,
+    63,
+    73,
+    84
+  ],
+  "data_manifest_sha256": "4ee3c963ebb03cf108831e95491d09ed62b561c679f7a9de0bb531fca13eb321",
+  "first_step_update_rms_ratios_A_over_B": [
+    1.011790176058041,
+    1.01102349836017
+  ]
+}

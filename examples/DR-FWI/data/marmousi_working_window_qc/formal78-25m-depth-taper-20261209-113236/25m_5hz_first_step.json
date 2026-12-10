@@ -1,0 +1,40 @@
+{
+  "data": "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/observations",
+  "data_manifest_sha256": "4ee3c963ebb03cf108831e95491d09ed62b561c679f7a9de0bb531fca13eb321",
+  "band": 5,
+  "action": "measure",
+  "start": {
+    "A": "examples/DR-FWI/data/marmousi_working_window_qc/formal78-25m-depth-taper-20261209-113236/25m/A/band_3hz/final.npz",
+    "B": "examples/DR-FWI/data/marmousi_working_window_qc/formal78-25m-depth-taper-20261209-113236/25m/B/band_3hz/final.npz"
+  },
+  "spec": {
+    "A": {
+      "lr": 5.9129262190861344e-05,
+      "updates": 20,
+      "micro_batch": 13,
+      "checkpoint_segments": 32,
+      "decay_every": 50,
+      "decay": 0.75,
+      "depth_taper": {
+        "start_m": 2000.0,
+        "end_m": 3000.0,
+        "minimum_multiplier": 0.1
+      }
+    },
+    "B": {
+      "lr": 0.00011309991328327882,
+      "updates": 20,
+      "micro_batch": 13,
+      "checkpoint_segments": 32,
+      "decay_every": 50,
+      "decay": 0.75,
+      "depth_taper": {
+        "start_m": 2000.0,
+        "end_m": 3000.0,
+        "minimum_multiplier": 0.1
+      }
+    }
+  },
+  "target_rms_m_s": 7.0,
+  "result": "examples/DR-FWI/data/marmousi_working_window_qc/formal78-25m-depth-taper-20261209-113236/25m_5hz_first_step_result.json"
+}

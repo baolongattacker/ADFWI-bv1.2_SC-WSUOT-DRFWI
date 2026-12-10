@@ -1,0 +1,22 @@
+{
+  "arm": "l2",
+  "checks": {
+    "water": true,
+    "density": true,
+    "bounds": true,
+    "objective": true,
+    "update": true,
+    "sinkhorn": true
+  },
+  "objective": 5.080142084779027e-09,
+  "relative_objective_error": 4.6440114831324596e-08,
+  "relative_update_l2_error": 3.3236795119868857e-05,
+  "update_rms_m_s": 5.040613789582018,
+  "elapsed_s": 123.71218876261264,
+  "baseline_elapsed_s": 380.065744722262,
+  "speedup": 3.0721770306041387,
+  "peak_allocated_mib": 10703.294921875,
+  "peak_reserved_mib": 11640.0,
+  "sinkhorn_stats": [],
+  "speedup_with_matching_update": true
+}

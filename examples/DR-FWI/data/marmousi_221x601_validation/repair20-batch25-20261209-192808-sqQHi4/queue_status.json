@@ -1,0 +1,11 @@
+{
+  "state": "dispatched",
+  "pid": 876601,
+  "predecessor_pid": 868241,
+  "gpu_uuids": [
+    "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+    "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb"
+  ],
+  "batch_size": 25,
+  "updated": "2026-12-09T19:30:44+08:00"
+}

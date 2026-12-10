@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "tolerance": 1e-05,
+  "shots": [
+    {
+      "shot_id": 1,
+      "raw_relative_l2": 7.853910398946109e-07,
+      "masked_tapered_relative_l2": 1.079538554671122e-06,
+      "maximum_absolute_difference": 2.3283064365386963e-10,
+      "passed": true
+    },
+    {
+      "shot_id": 15,
+      "raw_relative_l2": 9.127736959829259e-07,
+      "masked_tapered_relative_l2": 1.1418608512604264e-06,
+      "maximum_absolute_difference": 4.656612873077393e-10,
+      "passed": true
+    }
+  ],
+  "nt": 6001,
+  "dt_s": 0.001,
+  "pml_cells": 64,
+  "reference_fingerprints": {
+    "training_mask.npz": "4ae3ea7a424160fbf3386df6eb9d042fa22c67533ebd051d1e1dfa65f85c4bb0",
+    "training_pressure_10hz.npz": "2bfc269eadb1c7053d58871264a0446f75f031026eb5df9f4d7a5bb8c10327d1",
+    "manifest.json": "bd8b9fdf91bc1e8f5df56a18c5293877c25ad3d13f26aeb1fe1a0989e0b7842c"
+  }
+}

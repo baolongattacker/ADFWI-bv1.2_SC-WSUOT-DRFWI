@@ -1,0 +1,59 @@
+{
+  "status": "completed",
+  "passed": true,
+  "arm": "B",
+  "band_hz": 5,
+  "micro_batch": 4,
+  "checkpoint_segments": 128,
+  "ranks": [
+    {
+      "rank": 0,
+      "seconds": 39.250975471921265,
+      "peak_reserved_gib": 4.46484375,
+      "peak_allocated_gib": 3.9863247871398926,
+      "capacity_gib": 22.0582275390625
+    },
+    {
+      "rank": 1,
+      "seconds": 39.25114444922656,
+      "peak_reserved_gib": 4.45703125,
+      "peak_allocated_gib": 3.9818129539489746,
+      "capacity_gib": 22.0582275390625
+    }
+  ],
+  "wall_s": 39.25114444922656,
+  "gpu_activity": {
+    "0": {
+      "samples": 39,
+      "sm_median_pct": 100,
+      "sm_max_pct": 100
+    },
+    "1": {
+      "samples": 39,
+      "sm_median_pct": 100,
+      "sm_max_pct": 100
+    }
+  },
+  "loss": 67.50343084335327,
+  "consistency": {
+    "loss_rel": 4.23833727372727e-08,
+    "grad_rel_l2": 8.136669611891943e-05,
+    "update_rel_l2": 0.00027482136808233324,
+    "sinkhorn_residual_s2": 9.98377799987793e-06,
+    "rank_velocity_diff_m_s": 0.0
+  },
+  "update_rms_m_s": 7.003294789273662,
+  "start_sha256": "b136a4afa9fd61b85df86105b7428572ce72ff2dbc280a65d8fc7dc62b137508",
+  "source_recipe_sha256": "af7de985c78012e9e2166c644ec66bf9aa4c7a4d9ea78a557b352a6ee040b89b",
+  "train_shot_indices": [
+    0,
+    11,
+    21,
+    31,
+    41,
+    52,
+    63,
+    73,
+    84
+  ]
+}

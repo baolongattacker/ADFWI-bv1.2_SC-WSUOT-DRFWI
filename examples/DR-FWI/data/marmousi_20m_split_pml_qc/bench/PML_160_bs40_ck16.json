@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "abc_type": "PML",
+  "nabc": 160,
+  "batch_size": 40,
+  "checkpoint_segments": 16,
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA A10",
+  "seconds_per_iteration": 183.9362614103593,
+  "measured_durations": [
+    183.58986328914762,
+    184.28265953157097
+  ],
+  "peak_allocated_bytes": 18917831168,
+  "peak_allocated_gib": 17.619,
+  "peak_reserved_gib": 18.076
+}

@@ -1,0 +1,173 @@
+{
+  "vp_m_s": 2500.0,
+  "rho_kg_m3": 2000.0,
+  "shot_x_m": 8500.0,
+  "calibration_offsets_m": [
+    500.0,
+    1000.0,
+    2000.0
+  ],
+  "applied_source_advance_ms": -0.4224259288169025,
+  "before": [
+    {
+      "offset_m": 8000.0,
+      "delay_ms": -0.5732552688071049,
+      "peak_amplitude_ratio": 1.0000701540277344,
+      "correlation": 0.9998409615907025
+    },
+    {
+      "offset_m": 5000.0,
+      "delay_ms": -0.5111339876421667,
+      "peak_amplitude_ratio": 1.0000068244143263,
+      "correlation": 0.9998740874843709
+    },
+    {
+      "offset_m": 2000.0,
+      "delay_ms": -0.4504589679442952,
+      "peak_amplitude_ratio": 0.9999203657111824,
+      "correlation": 0.9999022909895438
+    },
+    {
+      "offset_m": 1000.0,
+      "delay_ms": -0.4224259288169025,
+      "peak_amplitude_ratio": 1.00031348800448,
+      "correlation": 0.999911066035927
+    },
+    {
+      "offset_m": 500.0,
+      "delay_ms": -0.41683977613947787,
+      "peak_amplitude_ratio": 1.0000754142110417,
+      "correlation": 0.9999150800915099
+    },
+    {
+      "offset_m": 250.0,
+      "delay_ms": -0.40183746655667624,
+      "peak_amplitude_ratio": 0.999828425172907,
+      "correlation": 0.99991689114126
+    },
+    {
+      "offset_m": 0.0,
+      "delay_ms": 2.4295057980563657,
+      "peak_amplitude_ratio": 0.8375160261293294,
+      "correlation": 0.9990715889938817
+    },
+    {
+      "offset_m": 250.0,
+      "delay_ms": -0.40183746655667624,
+      "peak_amplitude_ratio": 0.999828425172907,
+      "correlation": 0.99991689114126
+    },
+    {
+      "offset_m": 500.0,
+      "delay_ms": -0.41683977613947787,
+      "peak_amplitude_ratio": 1.0000754142110417,
+      "correlation": 0.9999150800915099
+    },
+    {
+      "offset_m": 1000.0,
+      "delay_ms": -0.4224259288169025,
+      "peak_amplitude_ratio": 1.00031348800448,
+      "correlation": 0.999911066035927
+    },
+    {
+      "offset_m": 2000.0,
+      "delay_ms": -0.4504589679442952,
+      "peak_amplitude_ratio": 0.9999203657111824,
+      "correlation": 0.9999022909895438
+    },
+    {
+      "offset_m": 5000.0,
+      "delay_ms": -0.5111339876421667,
+      "peak_amplitude_ratio": 1.0000068244143263,
+      "correlation": 0.9998740874843709
+    },
+    {
+      "offset_m": 8000.0,
+      "delay_ms": -0.5732552688071049,
+      "peak_amplitude_ratio": 1.0000701540277344,
+      "correlation": 0.9998409615907025
+    }
+  ],
+  "after": [
+    {
+      "offset_m": 8000.0,
+      "delay_ms": -0.20529873344897592,
+      "peak_amplitude_ratio": 1.0000145526953097,
+      "correlation": 0.9999795249633071
+    },
+    {
+      "offset_m": 5000.0,
+      "delay_ms": -0.142305496993994,
+      "peak_amplitude_ratio": 0.9999233443693106,
+      "correlation": 0.9999902366448696
+    },
+    {
+      "offset_m": 2000.0,
+      "delay_ms": -0.08125185200514616,
+      "peak_amplitude_ratio": 0.9998390242560219,
+      "correlation": 0.9999968369842859
+    },
+    {
+      "offset_m": 1000.0,
+      "delay_ms": -0.05973544259858227,
+      "peak_amplitude_ratio": 0.999870879061888,
+      "correlation": 0.9999982367818867
+    },
+    {
+      "offset_m": 500.0,
+      "delay_ms": -0.05017303868531539,
+      "peak_amplitude_ratio": 0.9997607514401039,
+      "correlation": 0.9999987814316813
+    },
+    {
+      "offset_m": 250.0,
+      "delay_ms": -0.0446389424434708,
+      "peak_amplitude_ratio": 0.9997358508940779,
+      "correlation": 0.9999989850591108
+    },
+    {
+      "offset_m": 0.0,
+      "delay_ms": 2.852752352132647,
+      "peak_amplitude_ratio": 0.837495400178602,
+      "correlation": 0.9987735290286596
+    },
+    {
+      "offset_m": 250.0,
+      "delay_ms": -0.0446389424434708,
+      "peak_amplitude_ratio": 0.9997358508940779,
+      "correlation": 0.9999989850591108
+    },
+    {
+      "offset_m": 500.0,
+      "delay_ms": -0.05017303868531539,
+      "peak_amplitude_ratio": 0.9997607514401039,
+      "correlation": 0.9999987814316813
+    },
+    {
+      "offset_m": 1000.0,
+      "delay_ms": -0.05973544259858227,
+      "peak_amplitude_ratio": 0.999870879061888,
+      "correlation": 0.9999982367818867
+    },
+    {
+      "offset_m": 2000.0,
+      "delay_ms": -0.08125185200514616,
+      "peak_amplitude_ratio": 0.9998390242560219,
+      "correlation": 0.9999968369842859
+    },
+    {
+      "offset_m": 5000.0,
+      "delay_ms": -0.142305496993994,
+      "peak_amplitude_ratio": 0.9999233443693106,
+      "correlation": 0.9999902366448696
+    },
+    {
+      "offset_m": 8000.0,
+      "delay_ms": -0.20529873344897592,
+      "peak_amplitude_ratio": 1.0000145526953097,
+      "correlation": 0.9999795249633071
+    }
+  ],
+  "resample_impulse_expected_index": 16,
+  "resample_impulse_peak_index": 16
+}

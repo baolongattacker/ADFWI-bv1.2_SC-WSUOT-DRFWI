@@ -1,0 +1,1314 @@
+{
+  "5_to_6_km": {
+    "by_shot": {
+      "1": {
+        "total": 21,
+        "failed": 3
+      },
+      "2": {
+        "total": 21,
+        "failed": 4
+      },
+      "3": {
+        "total": 21,
+        "failed": 0
+      },
+      "5": {
+        "total": 21,
+        "failed": 0
+      },
+      "6": {
+        "total": 21,
+        "failed": 1
+      },
+      "7": {
+        "total": 21,
+        "failed": 3
+      },
+      "8": {
+        "total": 16,
+        "failed": 5
+      },
+      "9": {
+        "total": 11,
+        "failed": 1
+      },
+      "11": {
+        "total": 1,
+        "failed": 0
+      },
+      "21": {
+        "total": 1,
+        "failed": 0
+      },
+      "23": {
+        "total": 11,
+        "failed": 0
+      },
+      "24": {
+        "total": 16,
+        "failed": 0
+      },
+      "25": {
+        "total": 21,
+        "failed": 7
+      },
+      "26": {
+        "total": 21,
+        "failed": 0
+      },
+      "27": {
+        "total": 21,
+        "failed": 0
+      },
+      "29": {
+        "total": 21,
+        "failed": 2
+      },
+      "30": {
+        "total": 21,
+        "failed": 4
+      }
+    },
+    "by_receiver_m": {
+      "5000.0": {
+        "total": 1,
+        "failed": 0
+      },
+      "5050.0": {
+        "total": 1,
+        "failed": 0
+      },
+      "5100.0": {
+        "total": 1,
+        "failed": 0
+      },
+      "5150.0": {
+        "total": 1,
+        "failed": 0
+      },
+      "5200.0": {
+        "total": 1,
+        "failed": 0
+      },
+      "5250.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "5300.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "5350.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "5400.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "5450.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "5500.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "5550.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "5600.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "5650.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "5700.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "5750.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "5800.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "5850.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "5900.0": {
+        "total": 3,
+        "failed": 2
+      },
+      "5950.0": {
+        "total": 3,
+        "failed": 2
+      },
+      "6000.0": {
+        "total": 4,
+        "failed": 2
+      },
+      "6050.0": {
+        "total": 3,
+        "failed": 1
+      },
+      "6100.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "6150.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "6200.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "6250.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "6300.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "6350.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "6400.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "6450.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "6500.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "6550.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "6600.0": {
+        "total": 3,
+        "failed": 1
+      },
+      "6650.0": {
+        "total": 3,
+        "failed": 1
+      },
+      "6700.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "6750.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "6800.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "6850.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "6900.0": {
+        "total": 4,
+        "failed": 1
+      },
+      "6950.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "7000.0": {
+        "total": 5,
+        "failed": 0
+      },
+      "7050.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "7100.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "7150.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "7200.0": {
+        "total": 4,
+        "failed": 1
+      },
+      "7250.0": {
+        "total": 4,
+        "failed": 1
+      },
+      "7300.0": {
+        "total": 3,
+        "failed": 1
+      },
+      "7350.0": {
+        "total": 3,
+        "failed": 1
+      },
+      "7400.0": {
+        "total": 3,
+        "failed": 1
+      },
+      "7450.0": {
+        "total": 3,
+        "failed": 1
+      },
+      "7500.0": {
+        "total": 4,
+        "failed": 1
+      },
+      "0.0": {
+        "total": 4,
+        "failed": 1
+      },
+      "50.0": {
+        "total": 3,
+        "failed": 1
+      },
+      "100.0": {
+        "total": 3,
+        "failed": 1
+      },
+      "150.0": {
+        "total": 3,
+        "failed": 1
+      },
+      "200.0": {
+        "total": 3,
+        "failed": 1
+      },
+      "250.0": {
+        "total": 4,
+        "failed": 1
+      },
+      "300.0": {
+        "total": 4,
+        "failed": 1
+      },
+      "350.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "400.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "450.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "500.0": {
+        "total": 5,
+        "failed": 0
+      },
+      "550.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "600.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "650.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "700.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "750.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "800.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "850.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "900.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "950.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "1000.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "1050.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "1100.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "1150.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "1200.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "1250.0": {
+        "total": 4,
+        "failed": 1
+      },
+      "1300.0": {
+        "total": 3,
+        "failed": 1
+      },
+      "1350.0": {
+        "total": 3,
+        "failed": 1
+      },
+      "1400.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "1450.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "1500.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "1550.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "1600.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "1650.0": {
+        "total": 2,
+        "failed": 2
+      },
+      "1700.0": {
+        "total": 2,
+        "failed": 1
+      },
+      "1750.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "1800.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "1850.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "1900.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "1950.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "2000.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "2050.0": {
+        "total": 1,
+        "failed": 0
+      },
+      "2100.0": {
+        "total": 1,
+        "failed": 0
+      },
+      "2150.0": {
+        "total": 1,
+        "failed": 0
+      },
+      "2200.0": {
+        "total": 1,
+        "failed": 0
+      },
+      "2250.0": {
+        "total": 1,
+        "failed": 0
+      }
+    },
+    "rows": [
+      {
+        "shot_id": 1,
+        "receiver_m": 5900.0,
+        "offset_m": 5900.0,
+        "event": "first",
+        "center_s": 3.793,
+        "matched": true,
+        "lag_s": 0.177,
+        "score": 0.9322881776579646,
+        "f_eff_hz": 5.126953125,
+        "chi": 1.81494140625
+      },
+      {
+        "shot_id": 1,
+        "receiver_m": 5950.0,
+        "offset_m": 5950.0,
+        "event": "first",
+        "center_s": 3.821,
+        "matched": true,
+        "lag_s": 0.17300000000000001,
+        "score": 0.9633384941301278,
+        "f_eff_hz": 5.126953125,
+        "chi": 1.77392578125
+      },
+      {
+        "shot_id": 1,
+        "receiver_m": 6000.0,
+        "offset_m": 6000.0,
+        "event": "first",
+        "center_s": 3.848,
+        "matched": true,
+        "lag_s": 0.168,
+        "score": 0.9725132933495536,
+        "f_eff_hz": 5.37109375,
+        "chi": 1.8046875
+      },
+      {
+        "shot_id": 2,
+        "receiver_m": 5900.0,
+        "offset_m": 5650.0,
+        "event": "first",
+        "center_s": 3.672,
+        "matched": true,
+        "lag_s": 0.203,
+        "score": 0.9810234070273872,
+        "f_eff_hz": 6.591796875,
+        "chi": 2.67626953125
+      },
+      {
+        "shot_id": 2,
+        "receiver_m": 5950.0,
+        "offset_m": 5700.0,
+        "event": "first",
+        "center_s": 3.701,
+        "matched": true,
+        "lag_s": 0.194,
+        "score": 0.9881709132200273,
+        "f_eff_hz": 6.34765625,
+        "chi": 2.462890625
+      },
+      {
+        "shot_id": 2,
+        "receiver_m": 6000.0,
+        "offset_m": 5750.0,
+        "event": "first",
+        "center_s": 3.728,
+        "matched": true,
+        "lag_s": 0.186,
+        "score": 0.9866519142323321,
+        "f_eff_hz": 6.103515625,
+        "chi": 2.2705078125
+      },
+      {
+        "shot_id": 2,
+        "receiver_m": 6050.0,
+        "offset_m": 5800.0,
+        "event": "first",
+        "center_s": 3.754,
+        "matched": true,
+        "lag_s": 0.177,
+        "score": 0.983638565913948,
+        "f_eff_hz": 5.615234375,
+        "chi": 1.98779296875
+      },
+      {
+        "shot_id": 6,
+        "receiver_m": 7250.0,
+        "offset_m": 6000.0,
+        "event": "first",
+        "center_s": 3.813,
+        "matched": true,
+        "lag_s": 0.107,
+        "score": 0.9614228574019009,
+        "f_eff_hz": 7.8125,
+        "chi": 1.671875
+      },
+      {
+        "shot_id": 7,
+        "receiver_m": 6600.0,
+        "offset_m": 5100.0,
+        "event": "first",
+        "center_s": 3.5180000000000002,
+        "matched": true,
+        "lag_s": 0.232,
+        "score": 0.9861991900257343,
+        "f_eff_hz": 5.859375,
+        "chi": 2.71875
+      },
+      {
+        "shot_id": 7,
+        "receiver_m": 6650.0,
+        "offset_m": 5150.0,
+        "event": "first",
+        "center_s": 3.548,
+        "matched": true,
+        "lag_s": 0.23500000000000001,
+        "score": 0.9930848364479138,
+        "f_eff_hz": 6.591796875,
+        "chi": 3.09814453125
+      },
+      {
+        "shot_id": 7,
+        "receiver_m": 6900.0,
+        "offset_m": 5400.0,
+        "event": "first",
+        "center_s": 3.634,
+        "matched": false
+      },
+      {
+        "shot_id": 8,
+        "receiver_m": 7200.0,
+        "offset_m": 5450.0,
+        "event": "first",
+        "center_s": 3.684,
+        "matched": true,
+        "lag_s": -0.166,
+        "score": 0.9867355892873674,
+        "f_eff_hz": 6.103515625,
+        "chi": 2.0263671875
+      },
+      {
+        "shot_id": 8,
+        "receiver_m": 7350.0,
+        "offset_m": 5600.0,
+        "event": "first",
+        "center_s": 3.63,
+        "matched": true,
+        "lag_s": 0.215,
+        "score": 0.9918280656524061,
+        "f_eff_hz": 7.080078125,
+        "chi": 3.04443359375
+      },
+      {
+        "shot_id": 8,
+        "receiver_m": 7400.0,
+        "offset_m": 5650.0,
+        "event": "first",
+        "center_s": 3.648,
+        "matched": true,
+        "lag_s": 0.225,
+        "score": 0.9960736237963397,
+        "f_eff_hz": 7.080078125,
+        "chi": 3.18603515625
+      },
+      {
+        "shot_id": 8,
+        "receiver_m": 7450.0,
+        "offset_m": 5700.0,
+        "event": "first",
+        "center_s": 3.664,
+        "matched": true,
+        "lag_s": 0.234,
+        "score": 0.9966569884639972,
+        "f_eff_hz": 7.080078125,
+        "chi": 3.3134765625
+      },
+      {
+        "shot_id": 8,
+        "receiver_m": 7500.0,
+        "offset_m": 5750.0,
+        "event": "first",
+        "center_s": 3.681,
+        "matched": true,
+        "lag_s": 0.244,
+        "score": 0.9895692626409075,
+        "f_eff_hz": 7.080078125,
+        "chi": 3.455078125
+      },
+      {
+        "shot_id": 9,
+        "receiver_m": 7300.0,
+        "offset_m": 5300.0,
+        "event": "first",
+        "center_s": 3.66,
+        "matched": true,
+        "lag_s": 0.20800000000000002,
+        "score": 0.9986949531989465,
+        "f_eff_hz": 7.32421875,
+        "chi": 3.046875
+      },
+      {
+        "shot_id": 25,
+        "receiver_m": 0.0,
+        "offset_m": 6000.0,
+        "event": "first",
+        "center_s": 3.848,
+        "matched": true,
+        "lag_s": 0.168,
+        "score": 0.9725132414762184,
+        "f_eff_hz": 5.37109375,
+        "chi": 1.8046875
+      },
+      {
+        "shot_id": 25,
+        "receiver_m": 50.0,
+        "offset_m": 5950.0,
+        "event": "first",
+        "center_s": 3.8240000000000003,
+        "matched": true,
+        "lag_s": 0.171,
+        "score": 0.968289586412221,
+        "f_eff_hz": 5.37109375,
+        "chi": 1.8369140625
+      },
+      {
+        "shot_id": 25,
+        "receiver_m": 100.0,
+        "offset_m": 5900.0,
+        "event": "first",
+        "center_s": 3.8000000000000003,
+        "matched": true,
+        "lag_s": 0.17400000000000002,
+        "score": 0.96283700517539,
+        "f_eff_hz": 5.37109375,
+        "chi": 1.869140625
+      },
+      {
+        "shot_id": 25,
+        "receiver_m": 150.0,
+        "offset_m": 5850.0,
+        "event": "first",
+        "center_s": 3.7760000000000002,
+        "matched": true,
+        "lag_s": 0.178,
+        "score": 0.9634445460667987,
+        "f_eff_hz": 5.615234375,
+        "chi": 1.9990234375
+      },
+      {
+        "shot_id": 25,
+        "receiver_m": 200.0,
+        "offset_m": 5800.0,
+        "event": "first",
+        "center_s": 3.7520000000000002,
+        "matched": true,
+        "lag_s": 0.182,
+        "score": 0.9724959742295344,
+        "f_eff_hz": 5.615234375,
+        "chi": 2.0439453125
+      },
+      {
+        "shot_id": 25,
+        "receiver_m": 250.0,
+        "offset_m": 5750.0,
+        "event": "first",
+        "center_s": 3.728,
+        "matched": true,
+        "lag_s": 0.186,
+        "score": 0.986651942122198,
+        "f_eff_hz": 6.103515625,
+        "chi": 2.2705078125
+      },
+      {
+        "shot_id": 25,
+        "receiver_m": 300.0,
+        "offset_m": 5700.0,
+        "event": "first",
+        "center_s": 3.704,
+        "matched": true,
+        "lag_s": 0.191,
+        "score": 0.9921719011016417,
+        "f_eff_hz": 6.34765625,
+        "chi": 2.4248046875
+      },
+      {
+        "shot_id": 29,
+        "receiver_m": 1650.0,
+        "offset_m": 5350.0,
+        "event": "first",
+        "center_s": 3.672,
+        "matched": true,
+        "lag_s": 0.234,
+        "score": 0.9919444089997993,
+        "f_eff_hz": 6.103515625,
+        "chi": 2.8564453125
+      },
+      {
+        "shot_id": 29,
+        "receiver_m": 1700.0,
+        "offset_m": 5300.0,
+        "event": "first",
+        "center_s": 3.646,
+        "matched": true,
+        "lag_s": 0.226,
+        "score": 0.9931392341428115,
+        "f_eff_hz": 6.34765625,
+        "chi": 2.869140625
+      },
+      {
+        "shot_id": 30,
+        "receiver_m": 1250.0,
+        "offset_m": 6000.0,
+        "event": "first",
+        "center_s": 3.813,
+        "matched": true,
+        "lag_s": 0.107,
+        "score": 0.9614228917088259,
+        "f_eff_hz": 7.8125,
+        "chi": 1.671875
+      },
+      {
+        "shot_id": 30,
+        "receiver_m": 1300.0,
+        "offset_m": 5950.0,
+        "event": "first",
+        "center_s": 3.793,
+        "matched": true,
+        "lag_s": 0.108,
+        "score": 0.9903807870121243,
+        "f_eff_hz": 7.8125,
+        "chi": 1.6875
+      },
+      {
+        "shot_id": 30,
+        "receiver_m": 1350.0,
+        "offset_m": 5900.0,
+        "event": "first",
+        "center_s": 3.773,
+        "matched": true,
+        "lag_s": 0.108,
+        "score": 0.9887266244275283,
+        "f_eff_hz": 8.056640625,
+        "chi": 1.740234375
+      },
+      {
+        "shot_id": 30,
+        "receiver_m": 1650.0,
+        "offset_m": 5600.0,
+        "event": "first",
+        "center_s": 3.641,
+        "matched": true,
+        "lag_s": 0.203,
+        "score": 0.9879694539345257,
+        "f_eff_hz": 7.568359375,
+        "chi": 3.07275390625
+      }
+    ]
+  },
+  "over_6_km": {
+    "by_shot": {
+      "1": {
+        "total": 30,
+        "failed": 0
+      },
+      "2": {
+        "total": 25,
+        "failed": 6
+      },
+      "3": {
+        "total": 20,
+        "failed": 0
+      },
+      "5": {
+        "total": 10,
+        "failed": 3
+      },
+      "6": {
+        "total": 5,
+        "failed": 1
+      },
+      "26": {
+        "total": 5,
+        "failed": 0
+      },
+      "27": {
+        "total": 10,
+        "failed": 0
+      },
+      "29": {
+        "total": 20,
+        "failed": 2
+      },
+      "30": {
+        "total": 25,
+        "failed": 7
+      }
+    },
+    "by_receiver_m": {
+      "6050.0": {
+        "total": 1,
+        "failed": 0
+      },
+      "6100.0": {
+        "total": 1,
+        "failed": 0
+      },
+      "6150.0": {
+        "total": 1,
+        "failed": 0
+      },
+      "6200.0": {
+        "total": 1,
+        "failed": 0
+      },
+      "6250.0": {
+        "total": 1,
+        "failed": 0
+      },
+      "6300.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "6350.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "6400.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "6450.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "6500.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "6550.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "6600.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "6650.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "6700.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "6750.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "6800.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "6850.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "6900.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "6950.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "7000.0": {
+        "total": 3,
+        "failed": 1
+      },
+      "7050.0": {
+        "total": 4,
+        "failed": 1
+      },
+      "7100.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "7150.0": {
+        "total": 4,
+        "failed": 1
+      },
+      "7200.0": {
+        "total": 4,
+        "failed": 2
+      },
+      "7250.0": {
+        "total": 4,
+        "failed": 1
+      },
+      "7300.0": {
+        "total": 5,
+        "failed": 1
+      },
+      "7350.0": {
+        "total": 5,
+        "failed": 1
+      },
+      "7400.0": {
+        "total": 5,
+        "failed": 1
+      },
+      "7450.0": {
+        "total": 5,
+        "failed": 0
+      },
+      "7500.0": {
+        "total": 5,
+        "failed": 1
+      },
+      "0.0": {
+        "total": 4,
+        "failed": 0
+      },
+      "50.0": {
+        "total": 4,
+        "failed": 1
+      },
+      "100.0": {
+        "total": 4,
+        "failed": 1
+      },
+      "150.0": {
+        "total": 4,
+        "failed": 1
+      },
+      "200.0": {
+        "total": 4,
+        "failed": 1
+      },
+      "250.0": {
+        "total": 3,
+        "failed": 2
+      },
+      "300.0": {
+        "total": 3,
+        "failed": 2
+      },
+      "350.0": {
+        "total": 3,
+        "failed": 1
+      },
+      "400.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "450.0": {
+        "total": 3,
+        "failed": 0
+      },
+      "500.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "550.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "600.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "650.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "700.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "750.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "800.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "850.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "900.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "950.0": {
+        "total": 2,
+        "failed": 0
+      },
+      "1000.0": {
+        "total": 1,
+        "failed": 0
+      },
+      "1050.0": {
+        "total": 1,
+        "failed": 0
+      },
+      "1100.0": {
+        "total": 1,
+        "failed": 0
+      },
+      "1150.0": {
+        "total": 1,
+        "failed": 0
+      },
+      "1200.0": {
+        "total": 1,
+        "failed": 0
+      }
+    },
+    "rows": [
+      {
+        "shot_id": 2,
+        "receiver_m": 7000.0,
+        "offset_m": 6750.0,
+        "event": "first",
+        "center_s": 4.106,
+        "matched": true,
+        "lag_s": 0.179,
+        "score": 0.9782515242289007,
+        "f_eff_hz": 5.37109375,
+        "chi": 1.9228515625
+      },
+      {
+        "shot_id": 2,
+        "receiver_m": 7200.0,
+        "offset_m": 6950.0,
+        "event": "first",
+        "center_s": 4.284,
+        "matched": true,
+        "lag_s": -0.18,
+        "score": 0.8778367324323745,
+        "f_eff_hz": 4.638671875,
+        "chi": 1.669921875
+      },
+      {
+        "shot_id": 2,
+        "receiver_m": 7250.0,
+        "offset_m": 7000.0,
+        "event": "first",
+        "center_s": 4.297,
+        "matched": true,
+        "lag_s": -0.181,
+        "score": 0.8953552144261873,
+        "f_eff_hz": 4.638671875,
+        "chi": 1.67919921875
+      },
+      {
+        "shot_id": 2,
+        "receiver_m": 7300.0,
+        "offset_m": 7050.0,
+        "event": "first",
+        "center_s": 4.382,
+        "matched": true,
+        "lag_s": -0.179,
+        "score": 0.9489949974030298,
+        "f_eff_hz": 5.615234375,
+        "chi": 2.01025390625
+      },
+      {
+        "shot_id": 2,
+        "receiver_m": 7350.0,
+        "offset_m": 7100.0,
+        "event": "first",
+        "center_s": 4.396,
+        "matched": true,
+        "lag_s": -0.179,
+        "score": 0.9536187490388899,
+        "f_eff_hz": 5.615234375,
+        "chi": 2.01025390625
+      },
+      {
+        "shot_id": 2,
+        "receiver_m": 7400.0,
+        "offset_m": 7150.0,
+        "event": "first",
+        "center_s": 4.41,
+        "matched": true,
+        "lag_s": -0.179,
+        "score": 0.950025943167457,
+        "f_eff_hz": 5.37109375,
+        "chi": 1.9228515625
+      },
+      {
+        "shot_id": 5,
+        "receiver_m": 7050.0,
+        "offset_m": 6050.0,
+        "event": "first",
+        "center_s": 3.976,
+        "matched": true,
+        "lag_s": 0.1,
+        "score": 0.9983877501643729,
+        "f_eff_hz": 9.27734375,
+        "chi": 1.85546875
+      },
+      {
+        "shot_id": 5,
+        "receiver_m": 7150.0,
+        "offset_m": 6150.0,
+        "event": "first",
+        "center_s": 3.951,
+        "matched": true,
+        "lag_s": 0.221,
+        "score": 0.9716010763256041,
+        "f_eff_hz": 7.32421875,
+        "chi": 3.2373046875
+      },
+      {
+        "shot_id": 5,
+        "receiver_m": 7200.0,
+        "offset_m": 6200.0,
+        "event": "first",
+        "center_s": 3.967,
+        "matched": true,
+        "lag_s": 0.229,
+        "score": 0.9568592961367498,
+        "f_eff_hz": 7.080078125,
+        "chi": 3.24267578125
+      },
+      {
+        "shot_id": 6,
+        "receiver_m": 7500.0,
+        "offset_m": 6250.0,
+        "event": "first",
+        "center_s": 3.894,
+        "matched": true,
+        "lag_s": 0.10300000000000001,
+        "score": 0.9892330552613765,
+        "f_eff_hz": 8.30078125,
+        "chi": 1.7099609375
+      },
+      {
+        "shot_id": 29,
+        "receiver_m": 250.0,
+        "offset_m": 6750.0,
+        "event": "first",
+        "center_s": 4.106,
+        "matched": true,
+        "lag_s": 0.179,
+        "score": 0.9782514074838973,
+        "f_eff_hz": 5.37109375,
+        "chi": 1.9228515625
+      },
+      {
+        "shot_id": 29,
+        "receiver_m": 300.0,
+        "offset_m": 6700.0,
+        "event": "first",
+        "center_s": 4.086,
+        "matched": true,
+        "lag_s": 0.178,
+        "score": 0.9706129241637336,
+        "f_eff_hz": 5.126953125,
+        "chi": 1.8251953125
+      },
+      {
+        "shot_id": 30,
+        "receiver_m": 50.0,
+        "offset_m": 7200.0,
+        "event": "first",
+        "center_s": 4.354,
+        "matched": true,
+        "lag_s": 0.223,
+        "score": 0.9528924750252775,
+        "f_eff_hz": 4.39453125,
+        "chi": 1.9599609375
+      },
+      {
+        "shot_id": 30,
+        "receiver_m": 100.0,
+        "offset_m": 7150.0,
+        "event": "first",
+        "center_s": 4.339,
+        "matched": true,
+        "lag_s": 0.22,
+        "score": 0.9315871173525014,
+        "f_eff_hz": 4.150390625,
+        "chi": 1.826171875
+      },
+      {
+        "shot_id": 30,
+        "receiver_m": 150.0,
+        "offset_m": 7100.0,
+        "event": "first",
+        "center_s": 4.3260000000000005,
+        "matched": true,
+        "lag_s": 0.215,
+        "score": 0.8992536788290834,
+        "f_eff_hz": 4.150390625,
+        "chi": 1.78466796875
+      },
+      {
+        "shot_id": 30,
+        "receiver_m": 200.0,
+        "offset_m": 7050.0,
+        "event": "first",
+        "center_s": 4.313,
+        "matched": true,
+        "lag_s": 0.209,
+        "score": 0.8745087781058465,
+        "f_eff_hz": 4.39453125,
+        "chi": 1.8369140625
+      },
+      {
+        "shot_id": 30,
+        "receiver_m": 250.0,
+        "offset_m": 7000.0,
+        "event": "first",
+        "center_s": 4.297,
+        "matched": true,
+        "lag_s": -0.181,
+        "score": 0.8953552342583612,
+        "f_eff_hz": 4.638671875,
+        "chi": 1.67919921875
+      },
+      {
+        "shot_id": 30,
+        "receiver_m": 300.0,
+        "offset_m": 6950.0,
+        "event": "first",
+        "center_s": 4.28,
+        "matched": true,
+        "lag_s": -0.183,
+        "score": 0.9072155258772571,
+        "f_eff_hz": 4.8828125,
+        "chi": 1.787109375
+      },
+      {
+        "shot_id": 30,
+        "receiver_m": 350.0,
+        "offset_m": 6900.0,
+        "event": "first",
+        "center_s": 4.261,
+        "matched": true,
+        "lag_s": -0.185,
+        "score": 0.9109839775699388,
+        "f_eff_hz": 4.8828125,
+        "chi": 1.806640625
+      }
+    ]
+  }
+}

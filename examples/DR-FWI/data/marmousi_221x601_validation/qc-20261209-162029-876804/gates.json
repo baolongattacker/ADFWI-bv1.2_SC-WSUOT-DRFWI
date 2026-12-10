@@ -1,0 +1,10 @@
+{
+  "waveform": true,
+  "gradient": true,
+  "low_band_closure": true,
+  "microbatch": true,
+  "finite_difference": true,
+  "trace": true,
+  "tail": true,
+  "smoke": true
+}
