@@ -1,0 +1,20 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=2048, --enforce-all]
+        # Notebook 大小由下方检查暂存内容，磁盘上的输出允许保留。
+        exclude_types: [jupyter]
+      - id: detect-private-key
+      - id: check-yaml
+      - id: check-json
+      - id: end-of-file-fixer
+        # 原始实验文本可能被指纹校验，Notebook 由 clean 过滤器处理。
+        exclude: '^examples/DR-FWI/data/|\.ipynb$'
+  - repo: local
+    hooks:
+      - id: check-archive-index
+        name: check staged archive assets and notebook outputs
+        entry: python examples/DR-FWI/check_archive_index.py
+        language: python

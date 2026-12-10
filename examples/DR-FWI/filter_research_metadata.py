@@ -43,20 +43,22 @@ def main():
     args = parser.parse_args()
     project_root = Path(__file__).resolve().parents[2]
     if args.install:
-        command = shlex.quote(sys.executable) + " " + shlex.quote(
-            "examples/DR-FWI/filter_research_metadata.py"
-        )
         subprocess.run(
-            ["git", "config", "--local", "filter.research-metadata.clean", command],
-            cwd=project_root,
-            check=True,
+            [sys.executable, "-m", "nbstripout", "--version"], check=True,
         )
-        subprocess.run(
-            ["git", "config", "--local", "filter.research-metadata.required", "true"],
-            cwd=project_root,
-            check=True,
-        )
-        print("当前仓库已启用科研元数据入库脱敏")
+        python = shlex.quote(Path(sys.executable).as_posix())
+        filters = {
+            "research-metadata": f"{python} examples/DR-FWI/filter_research_metadata.py",
+            "nbstripout": f"{python} -m nbstripout --keep-id --extra-keys metadata.widgets",
+        }
+        for name, command in filters.items():
+            for option, value in (("clean", command), ("required", "true")):
+                subprocess.run(
+                    ["git", "config", "--local", f"filter.{name}.{option}", value],
+                    cwd=project_root,
+                    check=True,
+                )
+        print("当前仓库已启用科研元数据脱敏和 Notebook 暂存清理")
         return
     try:
         portable = sanitize_metadata(sys.stdin.buffer.read().decode("utf-8"), project_root)

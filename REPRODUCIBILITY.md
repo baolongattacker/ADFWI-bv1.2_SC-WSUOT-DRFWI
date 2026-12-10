@@ -4,9 +4,9 @@
 
 ## 开发与版本记录
 
-在 VS Code 源代码管理面板检查差异，暂存具有科研价值的文件，填写实验目的或修改原因后提交，再推送或同步。每次提交保留独立历史记录，工作目录继续使用当前文件布局。提交前核对暂存文件，尤其是 Notebook 输出、参数配置与新增文件。
+保持 `main` 可拉取和运行。新方法和大型消融在独立分支验证，例如 `feat/ws-duot-calibration` 和 `exp/marmousi-tv-ablation`。提交用 `type(scope): summary`，例如 `fix(wavelet): guard dead trace division` 或 `exp(marmousi): archive 11hz tv results`。论文定稿和关键基线用带注释的标签标识经验证的提交，例如 `v1.2-marmousi-s3`。已发布标签作为固定引用使用。
 
-各实验目录的配置、配方、指标、QC、说明和代表性 PNG 图纳入版本管理。炮集、权重、运行日志、锁文件和大量逐轮数组继续由 .gitignore 排除。Git 历史不备份这些被忽略的输出，重要实验应另行保留完整数值成果及所用 commit ID。
+新文件和实验目录使用小写 ASCII `snake_case`，长期实验可加 `YYYYMMDD_` 前缀，批量序号统一补零，例如 `stage_01`、`iter_0001.png`。分支、标签及 CLI 的多词部分使用 `kebab-case`。延续项目既有文件名 `RUN_MEMO.md`。历史路径照旧用于复现，本机草稿放在 `scratch/` 或列入 `.git/info/exclude`。
 
 ## 已验证的实验归档
 
@@ -14,25 +14,56 @@
 
 ## 元数据暂存与本地运行文件
 
-当前仓库已注册 `research-metadata` Git clean 过滤器，由 `.gitattributes` 选择各实验目录的文本元数据。在 VS Code 暂存时，服务器项目绝对路径转换为项目相对路径，服务器 Conda Python 路径转换为 `python`，凭据特征或未识别的服务器路径会阻止该文件暂存。本地运行文件的字节、数值、SHA256 和路径保持原样，日常提交沿用 VS Code 的暂存流程。
+在 VS Code 暂存时，`research-metadata` 将实验元数据内的服务器项目路径转换为项目相对路径，已识别的服务器 Conda Python 路径转换为 `python`。凭据特征或未识别的服务器路径会阻止该文件暂存。`nbstripout` 过滤器从暂存版本清除 Notebook 执行输出、执行计数和 widget 状态，保留服务器磁盘上的 Notebook。文本统一使用 LF 入库。
 
-Git 的过滤器配置属于本机配置。新克隆仓库在暂存实验结果前执行一次安装命令。
+每个克隆仓库使用 Python 3.9 或更新版本的独立工具环境安装 Git 过滤器和提交钩子。科学计算环境仍使用 Python 3.8.20。安装程序将工具解释器的绝对路径写入本机 Git 配置，VS Code 暂存时无需先激活工具环境。已安装的提交钩子也会直接审查暂存的实验元数据，即使尚未配置 clean 过滤器，仍会拒绝含服务器路径或凭据特征的暂存文件。
 
 ```bash
+python -m pip install pre-commit==4.2.0 nbstripout==0.8.1
 python examples/DR-FWI/filter_research_metadata.py --install
+pre-commit install --install-hooks
 ```
 
-Git 中保存的配置属于可移植实验记录，内含的 SHA256 值仍指向原实验文件。原运行配置和炮集须配套使用。检出其他版本或恢复配置会写入 Git 保存的内容，因此应在重建配套输入后进行相应复现实验。安装过滤器只修改本地 Git 配置，Python 环境和科研算法沿用现有设置。
+钩子检查变更的暂存对象，核心代码和元数据单文件小于 1 MB，代表图和 `report/` 中的其他轻量文件小于 2 MB（十进制字节）。通用钩子另设 2048 KiB 上限，并检查私钥、YAML、JSON 和文件末尾换行。主仓库以 300 MB 以内为体积目标。合并前仍须审阅内容。Git 中配置的 SHA256 指向原实验文件，原运行配置和炮集须配套使用。检出另一版本或恢复配置会写入 Git 保存的内容。
+
+## 新实验的目录与启动清单
+
+实验目录根部保留 `manifest.json`、冻结的 `config.yaml` 和人工撰写的 `RUN_MEMO.md`。指标表和代表图放入 `report/`，炮集、权重和全量模型放入 `artifacts/`，逐轮图件放入 `frames/`，日志和监控记录放入 `logs/`。基准数据与大模型在服务器或外部存储归档，仓库收录校验清单。已有两个代表模型属于旧版归档。
+
+新入口从 `ADFWI_EXPERIMENT_DIR` 获取输出根目录，从 `ADFWI_EXPERIMENT_CONFIG` 读取完整冻结配置，并应用 `ADFWI_EXPERIMENT_SEED`。通过 `launch_experiment.py` 启动这类入口，命令形式如下。
+
+```bash
+python examples/DR-FWI/launch_experiment.py \
+  --out examples/DR-FWI/data/20261210_marmousi_sc_wsuot_tv_adapt_g01 \
+  --config path/to/config.yaml --seed 42 -- path/to/new_entrypoint.py
+```
+
+启动器使用当前 Python 运行入口，启动前写入完整 `git_sha`、`git_dirty`、porcelain 状态、命令、环境版本、种子及入口和配置 SHA256。暂存、未暂存和未跟踪改动都会置 `git_dirty` 为真，Git 忽略项除外。正式基准优先在已提交的代码上运行。若启动时存在相对 HEAD 的已跟踪改动，启动器将二进制补丁写入本地 `artifacts/git_diff.patch`，并记录补丁 SHA256。补丁受 Git 的 clean 过滤规则约束，未跟踪源码、忽略文件及原始运行输入仍需另行留存。历史入口及其配套结果沿用原布局。
+
+## 提交与推送前核查
+
+1. 用 `git status --short -uall` 检查候选文件，逐项暂存。
+2. 按暂存对象字节数检查体积。以下命令在 Bash 中运行。
+
+   ```bash
+   git diff --cached --name-only --diff-filter=ACMR -z |
+     while IFS= read -r -d '' path; do
+       printf '%s\t%s\n' "$(git cat-file -s ":$path")" "$path"
+     done | sort -nr
+   ```
+
+3. 用 `git diff --cached --stat` 和 `git diff --cached` 核对范围、绝对路径及敏感信息。
+4. 提交通过钩子后再推送。发现大文件进入历史时先确认提交是否已发布，另行协调历史修复。
 
 完整环境、原始模型校验值和正式入口说明见下方复现参考。当前目录可能包含正在使用的实验成果，执行 prepare 或反演阶段前，应检查入口的输出目录和已有实验配方。
 
 ## 复现参考
 
-# SC-WSUOT-DRFWI 科研归档
+### SC-WSUOT-DRFWI 科研归档
 
 本归档基于 Liu Feng 等作者的 ADFWI 与 DR-FWI，研究一阶 Morlet 散射、KL 去偏非平衡最优传输失配与深度重参数化在跳周和速度成像中的作用。原作者声明、MIT 许可证、历史方法说明及源码头部署名均予保留。下方保留原版 README，作为框架来源与方法参考。
 
-## 核心方法与研究范围
+#### 核心方法与研究范围
 
 - `ADFWI/fwi/misfit/ws_duot.py` 实现逐道 WS-dUOT。输入压力数组为 `[炮, 时间, 道]`，`dt` 单位为 s，Morlet 中心频率单位为 Hz，`epsilon` 与 `rho` 单位为 s²。
 - `run_sc_wsuot_small.py` 提供层状异常体跳周基准、失配与参数化对照、时移梯度检查、CNN/U-Net 与多尺度细化实验。
@@ -42,7 +73,7 @@ Git 中保存的配置属于可移植实验记录，内含的 SHA256 值仍指�
 
 归档中的“新增实现”表示相对本地旧 checkout 的差异。学术原创性及与已有文献的优先权需要独立文献审查。Oracle 使用真值构造诊断初模，解释其结果时应保留这一前提。
 
-## 目录与保留原则
+#### 目录与保留原则
 
 | 路径 | 内容 |
 |---|---|
@@ -60,7 +91,7 @@ Git 中保存的配置属于可移植实验记录，内含的 SHA256 值仍指�
 
 不同网络宽度、深度、初模、正则化及物理参数的历史脚本保留独立入口，便于追踪原始实验定义。相同的空 `__init__.py` 属于包结构的一部分。运行日志中的源码副本、整个旧 checkout、压缩分发包、原始模型、炮集、网络权重、缓存和逐轮大数组在本次清单中排除。
 
-## 环境与安装
+#### 环境与安装
 
 2026-12-03 检查的运行环境为 Python 3.8.20、PyTorch 2.1.0、NumPy 1.24.4、SciPy 1.10.1、ObsPy 1.4.1、GeomLoss 0.2.6，精确版本见环境快照。Marmousi 重采样使用原实现的 `scipy.interpolate.interp2d`，应沿用所列 SciPy 版本。
 
@@ -72,7 +103,7 @@ python -m pip install -r requirements-reproduction.txt
 
 有 GPU 时需按环境快照选择匹配的 PyTorch CUDA 构建，并检查 `torch.cuda.is_available()`。安装清单记录已有环境，归档审查未执行全新环境安装。历史入口中的 GPU 编号须与实际可用设备对应。
 
-## 从空输出目录复现实验
+#### 从空输出目录复现实验
 
 仓库中的 `data/` 是实验结果证据。大体积 `data.npz`、完整历史与 checkpoint 保留在原服务器，因此直接对该目录执行读取阶段会遇到缺失输入。严格的数据/配置指纹校验要求由 `prepare` 重建本次运行配套文件。
 
@@ -89,7 +120,7 @@ export PYTHONPATH="$PWD"
 
 以下命令均在这一新运行目录中执行。固定随机种子与阶段配方已写在各入口和输出 JSON 中。GPU、CUDA、并行归约及依赖差异可能影响数值复现，比较时应同时检查输入 SHA256、网格、采集、频段、迭代数与指标定义。
 
-### 小规模基准
+##### 小规模基准
 
 ```bash
 python examples/DR-FWI/run_sc_wsuot_small.py --help
@@ -102,7 +133,7 @@ python examples/DR-FWI/run_sc_wsuot_small.py --stage report --device cuda:0
 
 后续学习率与细尺度对照通过 `--stage phase3-qc`、`--stage phase3 --case ...`、`--stage phase3-report` 运行，合法组名见 `--help` 和 `PHASE3_CASES`。硬基准需增加 `--hard` 并指定独立的 `--out examples/DR-FWI/data/sc_wsuot_hard`。
 
-### Marmousi-2 原始模型
+##### Marmousi-2 原始模型
 
 40 m 和 20 m 实验需要公开 Marmousi-II 模型的三个压缩 SEG-Y 文件，放入 `examples/datasets/marmousi2_source/`。
 
@@ -112,7 +143,7 @@ python examples/DR-FWI/run_sc_wsuot_small.py --stage report --device cuda:0
 
 原下载逻辑和来源地址见 `ADFWI/utils/velocityDemo.py` 的 `download_marmousi_model`。本次保存了原服务器文件的 SHA256 到 `examples/datasets/marmousi2_source/checksums.sha256`，取得文件后在该目录执行 `sha256sum -c checksums.sha256`。下载可用性在本次审查中尚未验证。正式 Marmousi 入口会先检查三个文件是否存在。
 
-### 40 m 正式对照与细化
+##### 40 m 正式对照与细化
 
 ```bash
 python examples/DR-FWI/run_sc_wsuot_marmousi.py prepare --device cuda:0
@@ -126,7 +157,7 @@ python examples/DR-FWI/run_sc_wsuot_marmousi.py report --device cuda:0
 
 `prepare` 和 `fast-qc` 均应先成功。`stage2` 读取 `dip_ws_duot` 的第一阶段终模。`--smoke` 可用于 40 m 自身的独立冒烟流程，正式高清衔接读取默认目录中的正式 40 m 成果。
 
-### 20 m 高清续接
+##### 20 m 高清续接
 
 完成上面的正式 40 m 流程后执行。
 
@@ -141,7 +172,7 @@ python examples/DR-FWI/run_sc_wsuot_marmousi_hd.py report --device cuda:0
 
 高清输出的 `validation.json` 记录迭代完整性、配方一致性、梯度、频谱采样与吸收边界检查。可通过原有 `torchrun --standalone --nproc_per_node=2` 入口及 `--check-ddp` 检查双卡一致性。正式大算例需要根据炮数、网格、吸收层厚度及 checkpoint 设置评估显存，当前服务器的历史实验使用 A100 80 GB。
 
-## 代表性结果及解释边界
+#### 代表性结果及解释边界
 
 以下数值读取自服务器已有结果，并在归档审查时从终模重新计算速度 RMSE 核对。审查未重新运行完整反演。
 
@@ -161,7 +192,7 @@ python examples/DR-FWI/run_sc_wsuot_marmousi_hd.py report --device cuda:0
 
 本次完成了全部归档 Python 文件的 AST 语法检查、七个正式入口的 `--help` 导入检查、密钥/Token/凭据 URL 扫描及代表性终模 RMSE 核验。历史参数扫描、全新环境安装、全部 Notebook 与完整 GPU 反演尚未逐项重跑。原 README 中部分图和结果链接指向本次排除的大文件，复现以本节列出的入口为准。
 
-## 来源与许可证
+#### 来源与许可证
 
 框架来源为 https://github.com/liufeng2317/ADFWI 。原项目使用 MIT 许可证，版权为 Copyright (c) 2024 Liu Feng。原论文、DR-FWI 论文和作者联系方式见下方原始说明。正式论文写作应保留相应引用。
 

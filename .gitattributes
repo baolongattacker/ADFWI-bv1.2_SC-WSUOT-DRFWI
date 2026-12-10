@@ -1,9 +1,28 @@
-# 元数据入库时转换服务器路径，本地运行原文及指纹保持原样。
-# 新克隆仓库先执行 python examples/DR-FWI/filter_research_metadata.py --install
-examples/DR-FWI/data/sc_wsuot_*/**/*.json filter=research-metadata
-examples/DR-FWI/data/sc_wsuot_*/**/*.yaml filter=research-metadata
-examples/DR-FWI/data/sc_wsuot_*/**/*.yml filter=research-metadata
-examples/DR-FWI/data/sc_wsuot_*/**/*.toml filter=research-metadata
-examples/DR-FWI/data/sc_wsuot_*/**/*.md filter=research-metadata
-examples/DR-FWI/data/sc_wsuot_*/**/*.csv filter=research-metadata
-examples/DR-FWI/data/sc_wsuot_*/**/*.tsv filter=research-metadata
+# 文本统一为 LF，二进制资产保持原始字节。
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.ipynb text eol=lf filter=nbstripout
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.npz binary
+*.npy binary
+*.pt binary
+*.pth binary
+*.ckpt binary
+
+# 入库元数据转换服务器路径，工作区保留实验原始字节。
+examples/DR-FWI/data/**/*.json filter=research-metadata
+examples/DR-FWI/data/**/*.yaml filter=research-metadata
+examples/DR-FWI/data/**/*.yml filter=research-metadata
+examples/DR-FWI/data/**/*.toml filter=research-metadata
+examples/DR-FWI/data/**/*.md filter=research-metadata
+examples/DR-FWI/data/**/*.csv filter=research-metadata
+examples/DR-FWI/data/**/*.tsv filter=research-metadata
