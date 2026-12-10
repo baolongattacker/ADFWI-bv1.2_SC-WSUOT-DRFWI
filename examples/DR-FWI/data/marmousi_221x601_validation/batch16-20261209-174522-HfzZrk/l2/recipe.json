@@ -1,0 +1,20 @@
+{
+  "arm": "l2",
+  "baseline": "examples/DR-FWI/data/marmousi_221x601_validation/training25-20261209-170700-rP5kH0",
+  "batch_size": 16,
+  "microbatch_shots": [
+    16,
+    9
+  ],
+  "checkpoints": 128,
+  "band_hz": 6,
+  "lr": 0.0022109755295600365,
+  "gpu": "NVIDIA A10",
+  "gpu_uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "initial_free_mib": 22351.4375,
+  "total_mib": 22587.625,
+  "torch": "2.1.0+cu121",
+  "source_sha256": "637437a0834f5b64c38c820f75787c224641e4148a137900ea1bdfb11b6c91cb",
+  "seed": 1234,
+  "per_process_cuda_memory_fraction": 1.0
+}

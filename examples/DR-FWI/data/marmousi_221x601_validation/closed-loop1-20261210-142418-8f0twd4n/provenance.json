@@ -1,0 +1,29 @@
+{
+  "git_head": "3fe6c702fd81bba97a6f24167fe0f71c1583b830",
+  "code_sha256": {
+    "examples/DR-FWI/validation_next/run_closed_loop1.py": "f434aeaaed8bc6f3c21a0067a555ec3a2cf4c7f17076806389485f1a008eea89",
+    "examples/DR-FWI/data/marmousi_221x601_validation/overnight-batch-20261210-002212-GZcEks/inversion.py": "d461e854491d74776f36744211fd5fb2f3592d09ed4b8956de2ed1a66be786b4",
+    "examples/DR-FWI/data/marmousi_221x601_validation/overnight-batch-20261210-002212-GZcEks/overnight_common.py": "b9712013013f36d6309a6aab1da458644989d3cf0399f94ad1be2e18e47fb4f5",
+    "examples/DR-FWI/validation_next/diagnose_10hz_relay_readiness.py": "39847b2680cb4da4cfbef432449d9fb8ef713198655f0c2e640dcebbf2b3429c",
+    "ADFWI/fwi/misfit/ws_duot.py": "24f8647fa9e53a8b3c8e4b37f049c860577db7dd07b00145e3fc1856e84a7f2b"
+  },
+  "python": "python",
+  "torch": "2.1.0+cu121",
+  "seed": 1234,
+  "gpu_uuids": [
+    "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+    "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb"
+  ],
+  "first_step_rms_targets_m_s": {
+    "6": [
+      6.0,
+      3.0,
+      1.5
+    ],
+    "10": [
+      4.0,
+      2.0,
+      1.0
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "ddp_consistency": {
+    "shots_total": 15,
+    "shots_per_rank": [
+      8,
+      7
+    ],
+    "micro_batch": 3,
+    "loss_rel_diff": 2.8337963185035512e-08,
+    "processed_grad_rel_l2": 4.100415651464573e-07,
+    "adam_update_rel_l2": 2.8630920496652834e-05,
+    "max_abs_vp_diff_m_s": 0.122314453125,
+    "passed": true
+  },
+  "full_12p5m_iter": {
+    "grid": "1361x241",
+    "nabc": 40,
+    "nt": 10668,
+    "record_s": 10.0,
+    "total_shots": 85,
+    "shots_per_rank": [
+      43,
+      42
+    ],
+    "micro_batch": 11,
+    "ckpt": 48,
+    "illumination_span": 128,
+    "wall_seconds_max": 657.3,
+    "per_rank": [
+      {
+        "rank": 0,
+        "wall_s": 657.3,
+        "alloc_gib": 14.618,
+        "res_gib": 14.75
+      },
+      {
+        "rank": 1,
+        "wall_s": 657.3,
+        "alloc_gib": 14.59,
+        "res_gib": 14.723
+      }
+    ],
+    "max_rank_vp_divergence_m_s": 0.0,
+    "ranks_identical": true
+  }
+}

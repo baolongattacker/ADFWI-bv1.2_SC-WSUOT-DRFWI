@@ -1,0 +1,7 @@
+{
+  "state": "not_submitted",
+  "host": "mars",
+  "physical_gpu": 1,
+  "reason": "物理 GPU 1 已有计算进程 '536792'",
+  "time": "2026-12-09T23:55:34+08:00"
+}

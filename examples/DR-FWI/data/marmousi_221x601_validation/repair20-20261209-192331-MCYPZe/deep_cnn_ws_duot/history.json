@@ -1,0 +1,200 @@
+[
+  {
+    "update": 1,
+    "objective_before_update": 99.73223495483398,
+    "elapsed_s": 132.1428573038429,
+    "cumulative_update": {
+      "mean_m_s": 1.686712702560949e-06,
+      "std_m_s": 14.758334444225573,
+      "centered_truth_correlation": 0.015031352630317536,
+      "bound_hit_fraction": 0.0
+    },
+    "model_after_update": {
+      "sediment": {
+        "update_rms_m_s": 14.75833444422567,
+        "initial_rmse_m_s": 344.13498367632764,
+        "updated_rmse_m_s": 344.2300023702899,
+        "initial_bias_m_s": -20.958644781669435,
+        "updated_bias_m_s": -20.95864309495673
+      },
+      "center_shallow": {
+        "update_rms_m_s": 19.070105539528203,
+        "initial_rmse_m_s": 134.37217522073578,
+        "updated_rmse_m_s": 128.81463250981875,
+        "initial_bias_m_s": -7.343584085311693,
+        "updated_bias_m_s": -5.981818398462219
+      },
+      "center_middle": {
+        "update_rms_m_s": 10.608293015550467,
+        "initial_rmse_m_s": 269.32693672190436,
+        "updated_rmse_m_s": 267.99755898421057,
+        "initial_bias_m_s": -2.6483702454166886,
+        "updated_bias_m_s": -4.364948186204006
+      },
+      "center_deep": {
+        "update_rms_m_s": 15.645782419008135,
+        "initial_rmse_m_s": 471.91534845685464,
+        "updated_rmse_m_s": 472.430850030893,
+        "initial_bias_m_s": -42.46682108271813,
+        "updated_bias_m_s": -43.43786087977534
+      },
+      "left_deep": {
+        "update_rms_m_s": 16.962839275829968,
+        "initial_rmse_m_s": 446.8248761683858,
+        "updated_rmse_m_s": 449.58490068535406,
+        "initial_bias_m_s": -70.5471990808264,
+        "updated_bias_m_s": -69.19832898424818
+      },
+      "right_deep": {
+        "update_rms_m_s": 13.757432218629088,
+        "initial_rmse_m_s": 479.5857265128855,
+        "updated_rmse_m_s": 482.1942079590911,
+        "initial_bias_m_s": -71.90493711000913,
+        "updated_bias_m_s": -79.08802517977628
+      }
+    },
+    "peak_reserved_mib": 11572.0,
+    "sinkhorn_stats": [
+      [
+        112,
+        9.98377799987793e-06
+      ],
+      [
+        120,
+        9.998679161071777e-06
+      ]
+    ]
+  },
+  {
+    "update": 2,
+    "objective_before_update": 93.80621719360352,
+    "elapsed_s": 129.4060196885839,
+    "cumulative_update": {
+      "mean_m_s": 13.272089650970218,
+      "std_m_s": 302.7566307150368,
+      "centered_truth_correlation": 0.0497975008236935,
+      "bound_hit_fraction": 0.07754286334370253
+    },
+    "model_after_update": {
+      "sediment": {
+        "update_rms_m_s": 303.0473986122048,
+        "initial_rmse_m_s": 344.13498367632764,
+        "updated_rmse_m_s": 446.4894471506642,
+        "initial_bias_m_s": -20.958644781669435,
+        "updated_bias_m_s": -7.686555130699217
+      },
+      "center_shallow": {
+        "update_rms_m_s": 370.26158929055725,
+        "initial_rmse_m_s": 134.37217522073578,
+        "updated_rmse_m_s": 331.9968561588066,
+        "initial_bias_m_s": -7.343584085311693,
+        "updated_bias_m_s": 9.279130580511637
+      },
+      "center_middle": {
+        "update_rms_m_s": 317.85655252361033,
+        "initial_rmse_m_s": 269.32693672190436,
+        "updated_rmse_m_s": 406.52835963749396,
+        "initial_bias_m_s": -2.6483702454166886,
+        "updated_bias_m_s": -164.37387669708184
+      },
+      "center_deep": {
+        "update_rms_m_s": 232.1081298113116,
+        "initial_rmse_m_s": 471.91534845685464,
+        "updated_rmse_m_s": 505.92342207478964,
+        "initial_bias_m_s": -42.46682108271813,
+        "updated_bias_m_s": 2.6581086451592273
+      },
+      "left_deep": {
+        "update_rms_m_s": 387.03655226970756,
+        "initial_rmse_m_s": 446.8248761683858,
+        "updated_rmse_m_s": 586.902131516159,
+        "initial_bias_m_s": -70.5471990808264,
+        "updated_bias_m_s": 160.93226143973214
+      },
+      "right_deep": {
+        "update_rms_m_s": 253.79271480295162,
+        "initial_rmse_m_s": 479.5857265128855,
+        "updated_rmse_m_s": 576.1427678957801,
+        "initial_bias_m_s": -71.90493711000913,
+        "updated_bias_m_s": -6.370047750101461
+      }
+    },
+    "peak_reserved_mib": 11572.0,
+    "sinkhorn_stats": [
+      [
+        112,
+        9.98377799987793e-06
+      ],
+      [
+        120,
+        9.998679161071777e-06
+      ]
+    ]
+  },
+  {
+    "update": 3,
+    "objective_before_update": 110.74356460571289,
+    "elapsed_s": 129.50463473051786,
+    "cumulative_update": {
+      "mean_m_s": 3.0301219689331187e-06,
+      "std_m_s": 14.884233075704506,
+      "centered_truth_correlation": 0.06304940997978845,
+      "bound_hit_fraction": 0.0
+    },
+    "model_after_update": {
+      "sediment": {
+        "update_rms_m_s": 14.884233075704817,
+        "initial_rmse_m_s": 344.13498367632764,
+        "updated_rmse_m_s": 343.51961327472185,
+        "initial_bias_m_s": -20.958644781669435,
+        "updated_bias_m_s": -20.958641751547468
+      },
+      "center_shallow": {
+        "update_rms_m_s": 21.09489530028958,
+        "initial_rmse_m_s": 134.37217522073578,
+        "updated_rmse_m_s": 128.1961140625688,
+        "initial_bias_m_s": -7.343584085311693,
+        "updated_bias_m_s": -0.19496828527922797
+      },
+      "center_middle": {
+        "update_rms_m_s": 11.213070653376457,
+        "initial_rmse_m_s": 269.32693672190436,
+        "updated_rmse_m_s": 269.4826936286454,
+        "initial_bias_m_s": -2.6483702454166886,
+        "updated_bias_m_s": -6.177295446936506
+      },
+      "center_deep": {
+        "update_rms_m_s": 14.386608683508939,
+        "initial_rmse_m_s": 471.91534845685464,
+        "updated_rmse_m_s": 470.33125566535955,
+        "initial_bias_m_s": -42.46682108271813,
+        "updated_bias_m_s": -45.488117698716394
+      },
+      "left_deep": {
+        "update_rms_m_s": 16.19439577984166,
+        "initial_rmse_m_s": 446.8248761683858,
+        "updated_rmse_m_s": 448.87776582053,
+        "initial_bias_m_s": -70.5471990808264,
+        "updated_bias_m_s": -68.80330830363484
+      },
+      "right_deep": {
+        "update_rms_m_s": 11.871429540080696,
+        "initial_rmse_m_s": 479.5857265128855,
+        "updated_rmse_m_s": 479.4726662652281,
+        "initial_bias_m_s": -71.90493711000913,
+        "updated_bias_m_s": -73.30331135539265
+      }
+    },
+    "peak_reserved_mib": 11572.0,
+    "sinkhorn_stats": [
+      [
+        120,
+        9.98377799987793e-06
+      ],
+      [
+        112,
+        9.998679161071777e-06
+      ]
+    ]
+  }
+]

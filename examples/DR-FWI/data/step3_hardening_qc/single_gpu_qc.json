@@ -1,0 +1,67 @@
+{
+  "smooth2d": {
+    "span40_20m_old_s": 1.3716,
+    "span40_20m_new_s": 0.0032,
+    "span40_speedup": 428.5,
+    "span40_max_abs_diff": 8.79296635503124e-14,
+    "span40_rel_l2_diff": 6.2290079530036425e-15,
+    "span128_12p5m_new_s": 0.06386,
+    "span128_finite": true,
+    "passed": true
+  },
+  "scaled_fwi_microbatch": {
+    "shots": 10,
+    "full_bs": 10,
+    "micro_bs": 3,
+    "loss_rel_diff": 8.716738760851691e-09,
+    "processed_grad_rel_l2": 4.808577500625688e-07,
+    "adam_update_rel_l2": 7.171861216193065e-05,
+    "max_abs_vp_diff_m_s": 0.270263671875,
+    "passed": true
+  },
+  "dip_ws_duot_microbatch": {
+    "calibrated_25m_3hz": {
+      "frequencies": [
+        2.0,
+        3.0,
+        4.0
+      ],
+      "J": 8,
+      "epsilon": 0.0576,
+      "rho": 1.44,
+      "time_bin": 67
+    },
+    "calibrated_12p5m_8hz": {
+      "frequencies": [
+        4.0,
+        6.0,
+        8.0
+      ],
+      "J": 8,
+      "epsilon": 0.0144,
+      "rho": 0.36,
+      "time_bin": 133
+    },
+    "calibrated_20m_8hz": {
+      "frequencies": [
+        4.0,
+        6.0,
+        8.0
+      ],
+      "J": 7,
+      "epsilon": 0.0144,
+      "rho": 0.36,
+      "time_bin": 50
+    },
+    "trace_normalize_microbatch_guard": true,
+    "shots": 10,
+    "full_bs": 10,
+    "micro_bs": 3,
+    "loss_rel_diff": 1.2260099281303172e-07,
+    "cnn_param_grad_rel_l2": 0.000219406538594464,
+    "adam_update_rel_l2": 0.00036299446946941316,
+    "passed": true
+  },
+  "seconds": 128.64,
+  "all_passed": true
+}

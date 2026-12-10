@@ -1,0 +1,17 @@
+{
+  "state": "completed",
+  "relay_pid": 3448560,
+  "host": "titan",
+  "run_id": "pilot85-20261208-235149-67qezn3g",
+  "at": "2026-12-09T01:56:43.962941+08:00",
+  "completed": [
+    "observations",
+    "calibration",
+    "benchmark",
+    "coarse_A",
+    "coarse_B",
+    "handoff_A",
+    "handoff_B",
+    "comparison"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "pid": 2628094,
+  "gpu_index": 1,
+  "gpu_uuid": "GPU-7c07fa17-9c5f-fed3-2ecb-38e1991d3157",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "initial_free_mib": 76355,
+  "initial_utilization_pct": 0,
+  "submitted": "2026-12-09T16:20:29+08:00",
+  "command": [
+    "python",
+    "-u",
+    "examples/DR-FWI/data/marmousi_221x601_validation/validate.py",
+    "--out",
+    "examples/DR-FWI/data/marmousi_221x601_validation/qc-20261209-162029-876804"
+  ]
+}

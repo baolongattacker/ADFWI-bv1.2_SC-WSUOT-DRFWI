@@ -1,0 +1,29 @@
+{
+  "pid": 1228979,
+  "host": "titan",
+  "gpu_uuids": {
+    "grid_l2": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+    "grid_ws_duot": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+    "cnn": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb"
+  },
+  "source_sha256": {
+    "examples/DR-FWI/validation_next/continue_smoothgrid.py": "3bcda67b5b2ac1fbb066b7e649a80ad84d7e79475b6100a6a5b44c6f67f21429",
+    "examples/DR-FWI/validation_next/diagnose_10hz_relay_readiness.py": "39847b2680cb4da4cfbef432449d9fb8ef713198655f0c2e640dcebbf2b3429c",
+    "examples/DR-FWI/validation_next/diagnose_cnn_drift.py": "2e11444460b74f443bacfcb4343afb69ee10268f9856360970f9f9a647c29589",
+    "examples/DR-FWI/validation_next/p0_common.py": "be68e5c31f4427f2f5be6aaa80ef3d0b66688bb68824fe9743f77200a37c493a",
+    "examples/DR-FWI/validation_next/run_cnn_stability_check.py": "0513b97cc1f2eaec969748b0e10f8342d182d45d18d25e5b5b284c3486505c4d",
+    "examples/DR-FWI/validation_next/run_p0.py": "520f04159598e77039e3266889410e6b35b2eca4ba4d2dda92674bff3ebf9a86",
+    "examples/DR-FWI/validation_next/run_stop1_followup.py": "d33c9b37e7249871a721d7fcc2eea11e2046156c6eae6adc4071a249b0c78392",
+    "examples/DR-FWI/validation_next/step_guard.py": "f9615b23c0781f54698b07a7821e4f053099149510a7291e425026c6ac752906"
+  },
+  "command": [
+    "python",
+    "examples/DR-FWI/validation_next/run_stop1_followup.py",
+    "--out",
+    "examples/DR-FWI/data/marmousi_221x601_validation/followup40-center-20261209-232042-AgLvQV",
+    "--gpu-l2",
+    "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+    "--gpu-ws",
+    "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb"
+  ]
+}

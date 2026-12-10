@@ -1,0 +1,20 @@
+{
+  "arm": "ws_duot",
+  "baseline": "examples/DR-FWI/data/marmousi_221x601_validation/training25-20261209-170700-rP5kH0",
+  "batch_size": 25,
+  "comparison": "examples/DR-FWI/data/marmousi_221x601_validation/batch16-20261209-174522-HfzZrk/ws_duot",
+  "microbatch_shots": [
+    25
+  ],
+  "checkpoints": 128,
+  "band_hz": 6,
+  "lr": 3.061715743271872e-05,
+  "gpu": "NVIDIA A10",
+  "gpu_uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+  "initial_free_mib": 22351.4375,
+  "total_mib": 22587.625,
+  "torch": "2.1.0+cu121",
+  "source_sha256": "b1e35efb07b235a75b379e9f291c352de6d790b1bd18576ec902bacb6a8ea039",
+  "seed": 1234,
+  "per_process_cuda_memory_fraction": 1.0
+}

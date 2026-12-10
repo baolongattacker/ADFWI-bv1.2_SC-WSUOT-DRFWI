@@ -1,0 +1,35 @@
+{
+  "pid": 1110403,
+  "host": "titan",
+  "started": "2026-12-09T22:02:31.748141+08:00",
+  "command": [
+    "python",
+    "examples/DR-FWI/validation_next/run_p0.py",
+    "--out",
+    "examples/DR-FWI/data/marmousi_221x601_validation/p0-stop1-20261209-220224-s5fhftyo",
+    "--gpu-a",
+    "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+    "--gpu-b",
+    "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+    "--cpu-test-log",
+    "examples/DR-FWI/data/marmousi_221x601_validation/p0-stop1-20261209-220224-s5fhftyo/cpu_tests.log"
+  ],
+  "gpu_uuids": {
+    "p0_a": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+    "p0_b": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb"
+  },
+  "training_baseline": "examples/DR-FWI/data/marmousi_221x601_validation/training25-20261209-170700-rP5kH0",
+  "historical_repair": "examples/DR-FWI/data/marmousi_221x601_validation/repair20-batch25-20261209-192808-sqQHi4",
+  "cpu_test_log": "examples/DR-FWI/data/marmousi_221x601_validation/p0-stop1-20261209-220224-s5fhftyo/cpu_tests.log",
+  "source_sha256": {
+    "examples/DR-FWI/validation_next/diagnose_10hz_relay_readiness.py": "39847b2680cb4da4cfbef432449d9fb8ef713198655f0c2e640dcebbf2b3429c",
+    "examples/DR-FWI/validation_next/p0_common.py": "be68e5c31f4427f2f5be6aaa80ef3d0b66688bb68824fe9743f77200a37c493a",
+    "examples/DR-FWI/validation_next/run_cnn_stability_check.py": "0513b97cc1f2eaec969748b0e10f8342d182d45d18d25e5b5b284c3486505c4d",
+    "examples/DR-FWI/validation_next/run_p0.py": "520f04159598e77039e3266889410e6b35b2eca4ba4d2dda92674bff3ebf9a86",
+    "examples/DR-FWI/validation_next/step_guard.py": "f9615b23c0781f54698b07a7821e4f053099149510a7291e425026c6ac752906",
+    "tests/test_marmousi_step_guard.py": "712969c3aa1f5fe450fb9eb47f8104e232e783dde5c9d17cd7771bdbe44e8ead"
+  },
+  "git_status": "?? examples/DR-FWI/validation_next/diagnose_10hz_relay_readiness.py\n?? examples/DR-FWI/validation_next/p0_common.py\n?? examples/DR-FWI/validation_next/run_cnn_stability_check.py\n?? examples/DR-FWI/validation_next/run_p0.py\n?? examples/DR-FWI/validation_next/step_guard.py\n?? tests/test_marmousi_step_guard.py\n",
+  "git_diff_stat": "",
+  "git_commit": "5420440f3daa5e7eac286f78e7af7466a59ac664"
+}

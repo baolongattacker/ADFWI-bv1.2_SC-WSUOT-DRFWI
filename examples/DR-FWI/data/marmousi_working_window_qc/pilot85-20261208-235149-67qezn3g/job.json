@@ -1,0 +1,205 @@
+{
+  "host": "titan",
+  "repo": ".",
+  "run_id": "pilot85-20261208-235149-67qezn3g",
+  "gpu": [
+    [
+      "0",
+      "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+      "NVIDIA A10",
+      "23028"
+    ],
+    [
+      "1",
+      "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+      "NVIDIA A10",
+      "23028"
+    ]
+  ],
+  "stages": [
+    {
+      "name": "observations",
+      "cards": [
+        0
+      ],
+      "argv": [
+        "python",
+        "-u",
+        "examples/DR-FWI/prepare_marmousi_observations.py",
+        "--out",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/observations",
+        "--batch-size",
+        "2"
+      ]
+    },
+    {
+      "name": "calibration",
+      "cards": [
+        0
+      ],
+      "argv": [
+        "python",
+        "-u",
+        "examples/DR-FWI/run_marmousi_working_inversion.py",
+        "calibrate",
+        "--data",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/observations",
+        "--out",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/calibration",
+        "--shots",
+        "9",
+        "--pilot-updates",
+        "20",
+        "--target-rms",
+        "10",
+        "--micro-batch",
+        "1",
+        "--checkpoint-segments",
+        "128"
+      ]
+    },
+    {
+      "name": "benchmark",
+      "cards": [
+        0,
+        1
+      ],
+      "argv": [
+        "python",
+        "-u",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc_per_node=2",
+        "examples/DR-FWI/run_marmousi_working_inversion.py",
+        "benchmark",
+        "--data",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/observations",
+        "--out",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/benchmark",
+        "--micro-batch",
+        "8",
+        "--checkpoint-segments",
+        "48"
+      ]
+    },
+    {
+      "name": "coarse_A",
+      "cards": [
+        0,
+        1
+      ],
+      "argv": [
+        "python",
+        "-u",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc_per_node=2",
+        "examples/DR-FWI/run_marmousi_working_inversion.py",
+        "coarse",
+        "--data",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/observations",
+        "--out",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/coarse/A",
+        "--arm",
+        "A",
+        "--recipe",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/calibration/pilot_recipe.json"
+      ]
+    },
+    {
+      "name": "coarse_B",
+      "cards": [
+        0,
+        1
+      ],
+      "argv": [
+        "python",
+        "-u",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc_per_node=2",
+        "examples/DR-FWI/run_marmousi_working_inversion.py",
+        "coarse",
+        "--data",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/observations",
+        "--out",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/coarse/B",
+        "--arm",
+        "B",
+        "--recipe",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/calibration/pilot_recipe.json"
+      ]
+    },
+    {
+      "name": "handoff_A",
+      "cards": [
+        0
+      ],
+      "argv": [
+        "python",
+        "-u",
+        "examples/DR-FWI/run_marmousi_working_inversion.py",
+        "handoff",
+        "--data",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/observations",
+        "--out",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/handoff/A",
+        "--arm",
+        "A",
+        "--input",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/coarse"
+      ]
+    },
+    {
+      "name": "handoff_B",
+      "cards": [
+        0
+      ],
+      "argv": [
+        "python",
+        "-u",
+        "examples/DR-FWI/run_marmousi_working_inversion.py",
+        "handoff",
+        "--data",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/observations",
+        "--out",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/handoff/B",
+        "--arm",
+        "B",
+        "--input",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/coarse"
+      ]
+    },
+    {
+      "name": "comparison",
+      "cards": [],
+      "argv": [
+        "python",
+        "-u",
+        "examples/DR-FWI/run_marmousi_working_inversion.py",
+        "compare",
+        "--data",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/observations",
+        "--out",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g/comparison",
+        "--input",
+        "examples/DR-FWI/data/marmousi_working_window_qc/pilot85-20261208-235149-67qezn3g"
+      ]
+    }
+  ],
+  "closeout": {
+    "summary": "examples/DR-FWI/data/marmousi_working_window_qc/closeout25m-20261208-232541-4vp6l8_m/results/summary.json",
+    "sha256": "5b923486d6810f7b91c75be3c39ea33982b5dd58535075c1de6a51aa0a124d94"
+  },
+  "validation": {
+    "cuda_smoke": "/tmp/marmousi-working-smoke.DCodbl/smoke.log",
+    "checked_frequencies_hz": [
+      3,
+      5
+    ],
+    "checked_dual_gpu": true
+  }
+}

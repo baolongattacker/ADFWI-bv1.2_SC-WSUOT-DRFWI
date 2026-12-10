@@ -1,0 +1,76 @@
+{
+  "model_shape": [
+    221,
+    601
+  ],
+  "dx_m": 12.5,
+  "dz_m": 12.5,
+  "dt_s": 0.001,
+  "nt": 6001,
+  "spectra": {
+    "6": {
+      "peak_hz": 5.462646484375,
+      "f99_hz": 7.720947265625,
+      "ppw": 14.50599209486166
+    },
+    "10": {
+      "peak_hz": 8.697509765625,
+      "f99_hz": 11.29150390625,
+      "ppw": 9.918962162162162
+    }
+  },
+  "seed": 1234,
+  "pilot_shot_ids": [
+    1,
+    15,
+    30
+  ],
+  "holdout_shot_ids": [
+    4,
+    10,
+    16,
+    22,
+    28
+  ],
+  "receiver_spacing_m": 50,
+  "pml_cells": [
+    160,
+    128,
+    64
+  ],
+  "free_surface": false,
+  "reference_pml_cells": 160,
+  "vp_bound_m_s": [
+    1400.0,
+    4800.0
+  ],
+  "ws_configuration": {
+    "amplitude_floor": 0.001,
+    "mass_floor": 1e-06,
+    "max_iter": 512,
+    "tolerance": 1e-05
+  },
+  "checkpoints": 128,
+  "backward_shot_batch": 1,
+  "input_sha256": {
+    "ADFWI/model/model_geometry/vp_00221_00601_12.5m.bin": "d39a8c5b044598104da7dd45e9e7be32f927e63a98b809b88b3e47e335e0eaf6",
+    "ADFWI/model/model_geometry/vp_smooth_00221_00601_12.5m.bin": "728753b79ab399ef1103350220b9c6e3926116ef973b8235973af9c60d26c76f",
+    "ADFWI/model/model_geometry/rho_00221_00601_12.5m.bin": "8a8e936aaf7935ae2cdc61341a676a51066d475fef531b689866170de6fcce0e",
+    "ADFWI/model/model_geometry/acquisition.json": "d8149ee385de787213e80a38055a9823e4c97bb9b8b6f8c820dcbaf9c7c4d7b1",
+    "ADFWI/model/model_geometry/ricker_6001_1ms_10Hz_delay0.15ms.bin": "450bd9d14f704b7d7e4058f8a2a399506c1ef9e554c47211f13156154be6eb02"
+  },
+  "source_sha256": {
+    "examples/DR-FWI/data/marmousi_221x601_validation/validate.py": "704789d8dda1a86d05f6c1701c743dd9939b91ecbce5ee8baf140d80b13528c4",
+    "ADFWI/propagator/acoustic_split_pml.py": "77974f47db8fde470f97a3feff5c88779bbac29cd0e6370d88a161a7f6cfe009",
+    "ADFWI/propagator/acoustic_propagator.py": "d921be7b33e1a0245d74b9774cee79c4ea83a2974b7b5358cf915dd9e2b0eceb",
+    "ADFWI/fwi/misfit/ws_duot.py": "24f8647fa9e53a8b3c8e4b37f049c860577db7dd07b00145e3fc1856e84a7f2b",
+    "ADFWI/dip/dip_acoustic_fwi.py": "574d077ff991752c7199a5e39485c0f226687ebb564a8fec01b88c579ebe7b03",
+    "ADFWI/dip/dip_acoustic_model.py": "3213eac7505368b5bd037d269a0d7f0857ffe1b87ca4e77195cd3dfaedf1f15e"
+  },
+  "git_head": "d54faedc01dd76f2126586f2332c10492111cc0c",
+  "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+  "torch": "2.1.0+cu121",
+  "cuda": "12.1",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "visible_gpu": "GPU-7c07fa17-9c5f-fed3-2ecb-38e1991d3157"
+}

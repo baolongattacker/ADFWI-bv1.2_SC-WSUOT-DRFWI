@@ -1,0 +1,199 @@
+{
+  "arm": "ws_duot",
+  "baseline": "examples/DR-FWI/data/marmousi_221x601_validation/training25-20261209-170700-rP5kH0",
+  "batch16_benchmark": "examples/DR-FWI/data/marmousi_221x601_validation/batch16-20261209-174522-HfzZrk/ws_duot",
+  "batch_size": 16,
+  "updates": 20,
+  "checkpoints": 128,
+  "band_hz": 6,
+  "pml_cells": 64,
+  "reference_pml_cells": 160,
+  "adam_lr": 3.061715743271872e-05,
+  "seed": 1234,
+  "training_shots": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    24,
+    25,
+    26,
+    27,
+    29,
+    30
+  ],
+  "holdout_shots": [
+    4,
+    10,
+    16,
+    22,
+    28
+  ],
+  "visible_gpu": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+  "gpu": "NVIDIA A10",
+  "torch": "2.1.0+cu121",
+  "source_sha256": "c53b070267172301fc09b5b6c44122931e639f11baa3fcaff74a0642d1691e3a",
+  "baseline_manifest": {
+    "pilot_manifest": {
+      "model_shape": [
+        221,
+        601
+      ],
+      "dx_m": 12.5,
+      "dz_m": 12.5,
+      "dt_s": 0.001,
+      "nt": 6001,
+      "spectra": {
+        "6": {
+          "peak_hz": 5.462646484375,
+          "f99_hz": 7.720947265625,
+          "ppw": 14.50599209486166
+        },
+        "10": {
+          "peak_hz": 8.697509765625,
+          "f99_hz": 11.29150390625,
+          "ppw": 9.918962162162162
+        }
+      },
+      "seed": 1234,
+      "pilot_shot_ids": [
+        1,
+        15,
+        30
+      ],
+      "holdout_shot_ids": [
+        4,
+        10,
+        16,
+        22,
+        28
+      ],
+      "receiver_spacing_m": 50,
+      "pml_cells": [
+        160,
+        128,
+        64
+      ],
+      "free_surface": false,
+      "reference_pml_cells": 160,
+      "vp_bound_m_s": [
+        1400.0,
+        4800.0
+      ],
+      "ws_configuration": {
+        "amplitude_floor": 0.001,
+        "mass_floor": 1e-06,
+        "max_iter": 512,
+        "tolerance": 1e-05
+      },
+      "checkpoints": 128,
+      "backward_shot_batch": 1,
+      "input_sha256": {
+        "ADFWI/model/model_geometry/vp_00221_00601_12.5m.bin": "d39a8c5b044598104da7dd45e9e7be32f927e63a98b809b88b3e47e335e0eaf6",
+        "ADFWI/model/model_geometry/vp_smooth_00221_00601_12.5m.bin": "728753b79ab399ef1103350220b9c6e3926116ef973b8235973af9c60d26c76f",
+        "ADFWI/model/model_geometry/rho_00221_00601_12.5m.bin": "8a8e936aaf7935ae2cdc61341a676a51066d475fef531b689866170de6fcce0e",
+        "ADFWI/model/model_geometry/acquisition.json": "d8149ee385de787213e80a38055a9823e4c97bb9b8b6f8c820dcbaf9c7c4d7b1",
+        "ADFWI/model/model_geometry/ricker_6001_1ms_10Hz_delay0.15ms.bin": "450bd9d14f704b7d7e4058f8a2a399506c1ef9e554c47211f13156154be6eb02"
+      },
+      "source_sha256": {
+        "examples/DR-FWI/data/marmousi_221x601_validation/validate.py": "704789d8dda1a86d05f6c1701c743dd9939b91ecbce5ee8baf140d80b13528c4",
+        "ADFWI/propagator/acoustic_split_pml.py": "77974f47db8fde470f97a3feff5c88779bbac29cd0e6370d88a161a7f6cfe009",
+        "ADFWI/propagator/acoustic_propagator.py": "d921be7b33e1a0245d74b9774cee79c4ea83a2974b7b5358cf915dd9e2b0eceb",
+        "ADFWI/fwi/misfit/ws_duot.py": "24f8647fa9e53a8b3c8e4b37f049c860577db7dd07b00145e3fc1856e84a7f2b",
+        "ADFWI/dip/dip_acoustic_fwi.py": "574d077ff991752c7199a5e39485c0f226687ebb564a8fec01b88c579ebe7b03",
+        "ADFWI/dip/dip_acoustic_model.py": "3213eac7505368b5bd037d269a0d7f0857ffe1b87ca4e77195cd3dfaedf1f15e"
+      },
+      "git_head": "d54faedc01dd76f2126586f2332c10492111cc0c",
+      "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+      "torch": "2.1.0+cu121",
+      "cuda": "12.1",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "visible_gpu": "GPU-7c07fa17-9c5f-fed3-2ecb-38e1991d3157"
+    },
+    "pilot_directory": "examples/DR-FWI/data/marmousi_221x601_validation/qc-20261209-162029-876804",
+    "training_shot_ids": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24,
+      25,
+      26,
+      27,
+      29,
+      30
+    ],
+    "holdout_shot_ids": [
+      4,
+      10,
+      16,
+      22,
+      28
+    ],
+    "bands_hz": [
+      6,
+      10
+    ],
+    "calibration_band_hz": 6,
+    "reference_pml_cells": 160,
+    "prediction_pml_cells": 64,
+    "forward_batch": 3,
+    "backward_batch": 1,
+    "updates_per_arm": 1,
+    "target_sediment_update_rms_m_s": 5.0,
+    "taper_s": [
+      5.75,
+      6.0
+    ],
+    "tail_limit": 0.05,
+    "source_sha256": {
+      "examples/DR-FWI/data/marmousi_221x601_validation/validate.py": "704789d8dda1a86d05f6c1701c743dd9939b91ecbce5ee8baf140d80b13528c4",
+      "ADFWI/propagator/acoustic_split_pml.py": "77974f47db8fde470f97a3feff5c88779bbac29cd0e6370d88a161a7f6cfe009",
+      "ADFWI/propagator/acoustic_propagator.py": "d921be7b33e1a0245d74b9774cee79c4ea83a2974b7b5358cf915dd9e2b0eceb",
+      "ADFWI/fwi/misfit/ws_duot.py": "24f8647fa9e53a8b3c8e4b37f049c860577db7dd07b00145e3fc1856e84a7f2b",
+      "ADFWI/dip/dip_acoustic_fwi.py": "574d077ff991752c7199a5e39485c0f226687ebb564a8fec01b88c579ebe7b03",
+      "ADFWI/dip/dip_acoustic_model.py": "3213eac7505368b5bd037d269a0d7f0857ffe1b87ca4e77195cd3dfaedf1f15e",
+      "examples/DR-FWI/data/marmousi_221x601_validation/validate_training_shots.py": "d22abf0e50f11b879de7cf132736c5ad8d5cc00e888e7259be25cd0bee38a3b1",
+      "examples/DR-FWI/run_sc_wsuot_imaging.py": "aae7ecb3f5726c81b6c278b963e6863dd8f4ce2f7e95bcf04b12dfb3ea2db23f",
+      "examples/DR-FWI/run_sc_wsuot_wide.py": "957830957669f74b884c4ac19b8b10adb96f075ed8dad302e23aa400e5dbb24b",
+      "examples/DR-FWI/marmousi_working_window_common.py": "b3c9a2edf232ea34f9d8c46e94aed69eb5c6641900eef83415ebb0af25c7b4d3",
+      "examples/DR-FWI/run_sc_wsuot_small.py": "f7e89fb2115c7e3515ada898e5742c37578b57e3d1b0cfac506ce20391c948cd"
+    },
+    "git_head": "d54faedc01dd76f2126586f2332c10492111cc0c",
+    "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+    "torch": "2.1.0+cu121",
+    "cuda": "12.1",
+    "gpu": "NVIDIA A10",
+    "visible_gpu": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f"
+  }
+}

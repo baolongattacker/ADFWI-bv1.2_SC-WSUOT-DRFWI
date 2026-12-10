@@ -1,0 +1,18 @@
+{
+  "host": "titan",
+  "gpu_index": 0,
+  "gpu_uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "gpu": "NVIDIA A10",
+  "initial_free_mib": 22588,
+  "per_process_cuda_memory_fraction": 0.6,
+  "submitted": "2026-12-09T17:07:00+08:00",
+  "command": [
+    "python",
+    "-u",
+    "examples/DR-FWI/data/marmousi_221x601_validation/validate_training_shots.py",
+    "--pilot",
+    "examples/DR-FWI/data/marmousi_221x601_validation/qc-20261209-162029-876804",
+    "--out",
+    "examples/DR-FWI/data/marmousi_221x601_validation/training25-20261209-170700-rP5kH0"
+  ]
+}

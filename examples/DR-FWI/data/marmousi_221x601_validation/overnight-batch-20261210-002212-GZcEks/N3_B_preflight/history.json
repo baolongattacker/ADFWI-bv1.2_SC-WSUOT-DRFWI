@@ -1,0 +1,69 @@
+[
+  {
+    "update": 1,
+    "objective_before_update": 13.593332290649414,
+    "elapsed_s": 137.09775576461107,
+    "rms_step_m_s": 10.000140419913338,
+    "shallow_bias_m_s": -22.194161048620213,
+    "deep_bias_m_s": -40.47227097555042,
+    "peak_allocated_bytes": 16840802816,
+    "peak_reserved_bytes": 18964545536,
+    "cumulative_update": {
+      "mean_m_s": 0.0003106355201419283,
+      "std_m_s": 185.14955866359585,
+      "centered_truth_correlation": 0.5637756344758692,
+      "bound_hit_fraction": 1.8085799030601172e-05
+    },
+    "model_after_update": {
+      "sediment": {
+        "update_rms_m_s": 185.14955866385642,
+        "initial_rmse_m_s": 344.13498367632764,
+        "updated_rmse_m_s": 284.6033049282601,
+        "initial_bias_m_s": -20.958644781669435,
+        "updated_bias_m_s": -20.958334146149294
+      },
+      "center_shallow": {
+        "update_rms_m_s": 121.127402294797,
+        "initial_rmse_m_s": 134.37217522073578,
+        "updated_rmse_m_s": 77.35899043157784,
+        "initial_bias_m_s": -7.343584085311693,
+        "updated_bias_m_s": -13.216166406909178
+      },
+      "center_middle": {
+        "update_rms_m_s": 190.54398797861992,
+        "initial_rmse_m_s": 269.32693672190436,
+        "updated_rmse_m_s": 188.40799079406042,
+        "initial_bias_m_s": -2.6483702454166886,
+        "updated_bias_m_s": -14.504081501171433
+      },
+      "center_deep": {
+        "update_rms_m_s": 235.86183593279813,
+        "initial_rmse_m_s": 471.91534845685464,
+        "updated_rmse_m_s": 399.628842139548,
+        "initial_bias_m_s": -42.46682108271813,
+        "updated_bias_m_s": -38.10680211571574
+      },
+      "left_deep": {
+        "update_rms_m_s": 165.79507216922414,
+        "initial_rmse_m_s": 446.8248761683858,
+        "updated_rmse_m_s": 378.67048337208735,
+        "initial_bias_m_s": -70.5471990808264,
+        "updated_bias_m_s": -76.0906874223189
+      },
+      "right_deep": {
+        "update_rms_m_s": 179.66727402174953,
+        "initial_rmse_m_s": 479.5857265128855,
+        "updated_rmse_m_s": 437.51557222043544,
+        "initial_bias_m_s": -71.90493711000913,
+        "updated_bias_m_s": -17.893501618620636
+      }
+    },
+    "objective_after_update": 12.318346977233887,
+    "sinkhorn_stats": [
+      [
+        104,
+        9.950250387191772e-06
+      ]
+    ]
+  }
+]

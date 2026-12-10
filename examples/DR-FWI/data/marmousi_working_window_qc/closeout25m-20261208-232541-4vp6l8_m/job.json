@@ -1,0 +1,7 @@
+{
+  "pid": 3412064,
+  "gpu_index": 0,
+  "gpu_uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "log": "examples/DR-FWI/data/marmousi_working_window_qc/closeout25m-20261208-232541-4vp6l8_m/verify.log",
+  "results": "examples/DR-FWI/data/marmousi_working_window_qc/closeout25m-20261208-232541-4vp6l8_m/results"
+}

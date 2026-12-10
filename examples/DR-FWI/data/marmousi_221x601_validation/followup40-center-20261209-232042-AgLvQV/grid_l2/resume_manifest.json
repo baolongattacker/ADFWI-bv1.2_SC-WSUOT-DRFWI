@@ -1,0 +1,85 @@
+{
+  "archived_recipe": {
+    "arm": "l2",
+    "method": "smooth_grid",
+    "baseline": "examples/DR-FWI/data/marmousi_221x601_validation/training25-20261209-170700-rP5kH0",
+    "band_hz": 6,
+    "l2_scale": 167791229424.2892,
+    "reference_pressure_rms": 2.4412675135038987e-06,
+    "adam_eps": 1e-12,
+    "lr": 18.261088182004684,
+    "target_std_m_s": 15.0,
+    "grid_sigma_cells": 4.0,
+    "deep_cnn_channels": [
+      64,
+      64,
+      48,
+      32,
+      16
+    ],
+    "sediment_mean_centered_before_clipping": true,
+    "batch_size": 25,
+    "checkpoints": 128,
+    "updates": 20,
+    "training_shots": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24,
+      25,
+      26,
+      27,
+      29,
+      30
+    ],
+    "holdout_shots": [
+      4,
+      10,
+      16,
+      22,
+      28
+    ],
+    "pml_cells": 64,
+    "seed": 1234,
+    "torch": "2.1.0+cu121",
+    "gpu": "NVIDIA A10",
+    "visible_gpu": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+    "source_sha256": "169f7543d77cda7b17df969f8cef192f53377553256e35f7dd0c69d91f63d0bf"
+  },
+  "archived_sha256": {
+    "examples/DR-FWI/data/marmousi_221x601_validation/repair20-batch25-20261209-192808-sqQHi4/smooth_grid_l2/final_model.npz": "8003e75069a6d5d3e5012dc8f70ca0d300d788a82471c6ddc8778b61c625ddbf",
+    "examples/DR-FWI/data/marmousi_221x601_validation/repair20-batch25-20261209-192808-sqQHi4/smooth_grid_l2/history.npz": "0744d4496ca49e7893591b6597be0c7bf06f1b1e2a27a79a15ee4a6d760a7eea",
+    "examples/DR-FWI/data/marmousi_221x601_validation/repair20-batch25-20261209-192808-sqQHi4/smooth_grid_l2/checkpoint.pt": "c3d0007b9201fa4cf72d8191c0c7e8522a9d3c113ec2782da4ea8078ba6f9ebc",
+    "examples/DR-FWI/data/marmousi_221x601_validation/repair20-batch25-20261209-192808-sqQHi4/smooth_grid_l2/recipe.json": "43b54573632204b5b4905510ab8547a372978508e11485f58d7cd1aa5983d227"
+  },
+  "input_fingerprints": {
+    "training_mask.npz": "4ae3ea7a424160fbf3386df6eb9d042fa22c67533ebd051d1e1dfa65f85c4bb0",
+    "training_pressure_6hz.npz": "ee82c2f2694ce5822e01ce6a73b789e35507c4c738ebc90d4cd17d073b489f0e",
+    "manifest.json": "bd8b9fdf91bc1e8f5df56a18c5293877c25ad3d13f26aeb1fe1a0989e0b7842c"
+  },
+  "update": 20,
+  "adam_steps": [
+    20
+  ],
+  "scheduler_last_epoch": 20,
+  "lr": [
+    18.261088182004684
+  ],
+  "reconstruction_max_abs_m_s": 0.0
+}

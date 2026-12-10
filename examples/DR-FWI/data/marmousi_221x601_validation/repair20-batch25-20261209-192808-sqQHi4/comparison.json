@@ -1,0 +1,506 @@
+{
+  "original_l2": {
+    "status": {
+      "pid": 751117,
+      "host": "titan",
+      "phase": "holdout",
+      "state": "completed",
+      "updated": "2026-12-09T18:38:09+08:00",
+      "arm": "l2",
+      "completed_updates": 20
+    },
+    "regions": {
+      "sediment": {
+        "update_rms_m_s": 7.206034927193796,
+        "initial_rmse_m_s": 344.13498367632764,
+        "updated_rmse_m_s": 344.5892978741792,
+        "initial_bias_m_s": -20.958644781669435,
+        "updated_bias_m_s": -27.97874000967131
+      },
+      "center_shallow": {
+        "update_rms_m_s": 7.082176848678616,
+        "initial_rmse_m_s": 134.37217522073578,
+        "updated_rmse_m_s": 134.62016353962176,
+        "initial_bias_m_s": -7.343584085311693,
+        "updated_bias_m_s": -14.22366152280922
+      },
+      "center_middle": {
+        "update_rms_m_s": 7.290386017944313,
+        "initial_rmse_m_s": 269.32693672190436,
+        "updated_rmse_m_s": 269.5300773895739,
+        "initial_bias_m_s": -2.6483702454166886,
+        "updated_bias_m_s": -9.758361024921443
+      },
+      "center_deep": {
+        "update_rms_m_s": 7.141063546941035,
+        "initial_rmse_m_s": 471.91534845685464,
+        "updated_rmse_m_s": 472.56044792636874,
+        "initial_bias_m_s": -42.46682108271813,
+        "updated_bias_m_s": -49.42895282055937
+      },
+      "left_deep": {
+        "update_rms_m_s": 7.31955912180574,
+        "initial_rmse_m_s": 446.8248761683858,
+        "updated_rmse_m_s": 447.98805245539677,
+        "initial_bias_m_s": -70.5471990808264,
+        "updated_bias_m_s": -77.70632240988992
+      },
+      "right_deep": {
+        "update_rms_m_s": 7.241106427830863,
+        "initial_rmse_m_s": 479.5857265128855,
+        "updated_rmse_m_s": 480.62739057174645,
+        "initial_bias_m_s": -71.90493711000913,
+        "updated_bias_m_s": -78.9602428882153
+      }
+    },
+    "cumulative_update": null,
+    "holdout_pressure_relative_l2": {
+      "initial": {
+        "all_shots": 0.2706195650206019,
+        "by_shot": {
+          "4": 0.29292135432526467,
+          "10": 0.23137935118006814,
+          "16": 0.26396507893174553,
+          "22": 0.2911011852346373,
+          "28": 0.268945995777778
+        }
+      },
+      "final": {
+        "all_shots": 0.272767363736074,
+        "by_shot": {
+          "4": 0.28431162428882206,
+          "10": 0.23089072490051413,
+          "16": 0.2740509227557525,
+          "22": 0.30097142362185325,
+          "28": 0.2678333298404674
+        }
+      }
+    },
+    "last_logged_train_objective_ratio": 0.9797654837469206,
+    "training_seconds": 2401.662580993958
+  },
+  "original_ws_duot": {
+    "status": {
+      "pid": 751122,
+      "host": "titan",
+      "phase": "holdout",
+      "state": "completed",
+      "updated": "2026-12-09T18:41:01+08:00",
+      "arm": "ws_duot",
+      "completed_updates": 20
+    },
+    "regions": {
+      "sediment": {
+        "update_rms_m_s": 21.252219101475802,
+        "initial_rmse_m_s": 344.13498367632764,
+        "updated_rmse_m_s": 342.03525962866297,
+        "initial_bias_m_s": -20.958644781669435,
+        "updated_bias_m_s": -36.279949888913634
+      },
+      "center_shallow": {
+        "update_rms_m_s": 20.70154509134021,
+        "initial_rmse_m_s": 134.37217522073578,
+        "updated_rmse_m_s": 133.8226682402272,
+        "initial_bias_m_s": -7.343584085311693,
+        "updated_bias_m_s": -21.456170861255718
+      },
+      "center_middle": {
+        "update_rms_m_s": 22.07704528102115,
+        "initial_rmse_m_s": 269.32693672190436,
+        "updated_rmse_m_s": 265.41761321295746,
+        "initial_bias_m_s": -2.6483702454166886,
+        "updated_bias_m_s": -18.945139744384488
+      },
+      "center_deep": {
+        "update_rms_m_s": 20.983202639149493,
+        "initial_rmse_m_s": 471.91534845685464,
+        "updated_rmse_m_s": 468.902894240137,
+        "initial_bias_m_s": -42.46682108271813,
+        "updated_bias_m_s": -57.650015229221424
+      },
+      "left_deep": {
+        "update_rms_m_s": 20.214614456645236,
+        "initial_rmse_m_s": 446.8248761683858,
+        "updated_rmse_m_s": 446.7812787859857,
+        "initial_bias_m_s": -70.5471990808264,
+        "updated_bias_m_s": -85.45491190328227
+      },
+      "right_deep": {
+        "update_rms_m_s": 20.225867590030784,
+        "initial_rmse_m_s": 479.5857265128855,
+        "updated_rmse_m_s": 480.3376620492581,
+        "initial_bias_m_s": -71.90493711000913,
+        "updated_bias_m_s": -86.67678880567675
+      }
+    },
+    "cumulative_update": null,
+    "holdout_pressure_relative_l2": {
+      "initial": {
+        "all_shots": 0.2706195650206019,
+        "by_shot": {
+          "4": 0.29292135432526467,
+          "10": 0.23137935118006814,
+          "16": 0.26396507893174553,
+          "22": 0.2911011852346373,
+          "28": 0.268945995777778
+        }
+      },
+      "final": {
+        "all_shots": 0.2746991089243135,
+        "by_shot": {
+          "4": 0.2708908479370531,
+          "10": 0.23569129808098574,
+          "16": 0.2793752414142964,
+          "22": 0.3095252781420644,
+          "28": 0.2714211813510137
+        }
+      }
+    },
+    "last_logged_train_objective_ratio": 0.6622928934122959,
+    "training_seconds": 2573.8060465194285
+  },
+  "smooth_grid_l2": {
+    "status": {
+      "pid": 938490,
+      "host": "titan",
+      "phase": "holdout",
+      "state": "completed",
+      "updated": "2026-12-09T20:47:53+08:00",
+      "arm": "l2",
+      "method": "smooth_grid",
+      "completed_updates": 20
+    },
+    "regions": {
+      "sediment": {
+        "update_rms_m_s": 118.50262050823893,
+        "initial_rmse_m_s": 344.13498367632764,
+        "updated_rmse_m_s": 316.89074906185135,
+        "initial_bias_m_s": -20.958644781669435,
+        "updated_bias_m_s": -20.93985343667625
+      },
+      "center_shallow": {
+        "update_rms_m_s": 107.52918624776385,
+        "initial_rmse_m_s": 134.37217522073578,
+        "updated_rmse_m_s": 90.3656411593042,
+        "initial_bias_m_s": -7.343584085311693,
+        "updated_bias_m_s": -12.417279155409135
+      },
+      "center_middle": {
+        "update_rms_m_s": 126.66078466848043,
+        "initial_rmse_m_s": 269.32693672190436,
+        "updated_rmse_m_s": 218.25834875931554,
+        "initial_bias_m_s": -2.6483702454166886,
+        "updated_bias_m_s": -17.27242088317871
+      },
+      "center_deep": {
+        "update_rms_m_s": 136.32031674650943,
+        "initial_rmse_m_s": 471.91534845685464,
+        "updated_rmse_m_s": 447.35627280092064,
+        "initial_bias_m_s": -42.46682108271813,
+        "updated_bias_m_s": -53.42245313092431
+      },
+      "left_deep": {
+        "update_rms_m_s": 93.92564719750409,
+        "initial_rmse_m_s": 446.8248761683858,
+        "updated_rmse_m_s": 421.0271690454169,
+        "initial_bias_m_s": -70.5471990808264,
+        "updated_bias_m_s": 9.219220525568181
+      },
+      "right_deep": {
+        "update_rms_m_s": 114.07001351661077,
+        "initial_rmse_m_s": 479.5857265128855,
+        "updated_rmse_m_s": 450.4487564523419,
+        "initial_bias_m_s": -71.90493711000913,
+        "updated_bias_m_s": 18.14127054586039
+      }
+    },
+    "cumulative_update": {
+      "mean_m_s": 0.01879134499318674,
+      "std_m_s": 118.50261901833665,
+      "centered_truth_correlation": 0.39369940947899273,
+      "bound_hit_fraction": 0.0006058742675251393
+    },
+    "holdout_pressure_relative_l2": {
+      "initial": {
+        "all_shots": 0.2706195650206019,
+        "by_shot": {
+          "4": 0.29292135432526467,
+          "10": 0.23137935118006814,
+          "16": 0.26396507893174553,
+          "22": 0.2911011852346373,
+          "28": 0.268945995777778
+        }
+      },
+      "final": {
+        "all_shots": 0.11443429297745969,
+        "by_shot": {
+          "4": 0.10226392325170716,
+          "10": 0.10663494090037588,
+          "16": 0.11855719751926112,
+          "22": 0.12505533733084742,
+          "28": 0.11748948271636506
+        }
+      }
+    },
+    "last_logged_train_objective_ratio": 0.16920562314577986,
+    "training_seconds": 2298.0258239945397
+  },
+  "deep_cnn_l2": {
+    "status": {
+      "pid": 880014,
+      "host": "titan",
+      "phase": "holdout",
+      "state": "completed",
+      "updated": "2026-12-09T20:09:18+08:00",
+      "arm": "l2",
+      "method": "deep_cnn",
+      "completed_updates": 20
+    },
+    "regions": {
+      "sediment": {
+        "update_rms_m_s": 72.53644211264431,
+        "initial_rmse_m_s": 344.13498367632764,
+        "updated_rmse_m_s": 343.0269404168923,
+        "initial_bias_m_s": -20.958644781669435,
+        "updated_bias_m_s": -20.95836239969093
+      },
+      "center_shallow": {
+        "update_rms_m_s": 73.7705201690795,
+        "initial_rmse_m_s": 134.37217522073578,
+        "updated_rmse_m_s": 100.82360445735914,
+        "initial_bias_m_s": -7.343584085311693,
+        "updated_bias_m_s": -12.95285249667939
+      },
+      "center_middle": {
+        "update_rms_m_s": 92.98472934443933,
+        "initial_rmse_m_s": 269.32693672190436,
+        "updated_rmse_m_s": 257.78741690727526,
+        "initial_bias_m_s": -2.6483702454166886,
+        "updated_bias_m_s": -10.198719362012383
+      },
+      "center_deep": {
+        "update_rms_m_s": 58.48091428170371,
+        "initial_rmse_m_s": 471.91534845685464,
+        "updated_rmse_m_s": 477.81815212933395,
+        "initial_bias_m_s": -42.46682108271813,
+        "updated_bias_m_s": -42.90646453344257
+      },
+      "left_deep": {
+        "update_rms_m_s": 67.64678964358669,
+        "initial_rmse_m_s": 446.8248761683858,
+        "updated_rmse_m_s": 444.90499360462775,
+        "initial_bias_m_s": -70.5471990808264,
+        "updated_bias_m_s": -7.602743926605621
+      },
+      "right_deep": {
+        "update_rms_m_s": 57.22086283242439,
+        "initial_rmse_m_s": 479.5857265128855,
+        "updated_rmse_m_s": 479.6487150223442,
+        "initial_bias_m_s": -71.90493711000913,
+        "updated_bias_m_s": -23.072704642159596
+      }
+    },
+    "cumulative_update": {
+      "mean_m_s": 0.0002823819785044627,
+      "std_m_s": 72.53644211209466,
+      "centered_truth_correlation": 0.12086472656444551,
+      "bound_hit_fraction": 5.4257397091803516e-05
+    },
+    "holdout_pressure_relative_l2": {
+      "initial": {
+        "all_shots": 0.2706195650206019,
+        "by_shot": {
+          "4": 0.29292135432526467,
+          "10": 0.23137935118006814,
+          "16": 0.26396507893174553,
+          "22": 0.2911011852346373,
+          "28": 0.268945995777778
+        }
+      },
+      "final": {
+        "all_shots": 0.17352910678522881,
+        "by_shot": {
+          "4": 0.18592879096194467,
+          "10": 0.1662047367621473,
+          "16": 0.1627359282087007,
+          "22": 0.17154344690337148,
+          "28": 0.18067075047291087
+        }
+      }
+    },
+    "last_logged_train_objective_ratio": 0.45639780729708057,
+    "training_seconds": 2298.8622152796015
+  },
+  "smooth_grid_ws_duot": {
+    "status": {
+      "pid": 942255,
+      "host": "titan",
+      "phase": "holdout",
+      "state": "completed",
+      "updated": "2026-12-09T20:53:36+08:00",
+      "arm": "ws_duot",
+      "method": "smooth_grid",
+      "completed_updates": 20
+    },
+    "regions": {
+      "sediment": {
+        "update_rms_m_s": 141.8773160827598,
+        "initial_rmse_m_s": 344.13498367632764,
+        "updated_rmse_m_s": 304.08720942582124,
+        "initial_bias_m_s": -20.958644781669435,
+        "updated_bias_m_s": -20.95191769012449
+      },
+      "center_shallow": {
+        "update_rms_m_s": 121.95260982206342,
+        "initial_rmse_m_s": 134.37217522073578,
+        "updated_rmse_m_s": 104.1867257369589,
+        "initial_bias_m_s": -7.343584085311693,
+        "updated_bias_m_s": -4.85878120514497
+      },
+      "center_middle": {
+        "update_rms_m_s": 156.86558477759297,
+        "initial_rmse_m_s": 269.32693672190436,
+        "updated_rmse_m_s": 223.51973323916351,
+        "initial_bias_m_s": -2.6483702454166886,
+        "updated_bias_m_s": -10.37663813999721
+      },
+      "center_deep": {
+        "update_rms_m_s": 165.5096561958256,
+        "initial_rmse_m_s": 471.91534845685464,
+        "updated_rmse_m_s": 417.0811711327572,
+        "initial_bias_m_s": -42.46682108271813,
+        "updated_bias_m_s": -52.29709961340123
+      },
+      "left_deep": {
+        "update_rms_m_s": 118.69883768456515,
+        "initial_rmse_m_s": 446.8248761683858,
+        "updated_rmse_m_s": 395.5391763351562,
+        "initial_bias_m_s": -70.5471990808264,
+        "updated_bias_m_s": -52.107670930144074
+      },
+      "right_deep": {
+        "update_rms_m_s": 116.90153714094203,
+        "initial_rmse_m_s": 479.5857265128855,
+        "updated_rmse_m_s": 458.9061152734206,
+        "initial_bias_m_s": -71.90493711000913,
+        "updated_bias_m_s": -28.219801627815542
+      }
+    },
+    "cumulative_update": {
+      "mean_m_s": 0.006727091544945472,
+      "std_m_s": 141.8773159232778,
+      "centered_truth_correlation": 0.47285723189483536,
+      "bound_hit_fraction": 0.0001989437893366129
+    },
+    "holdout_pressure_relative_l2": {
+      "initial": {
+        "all_shots": 0.2706195650206019,
+        "by_shot": {
+          "4": 0.29292135432526467,
+          "10": 0.23137935118006814,
+          "16": 0.26396507893174553,
+          "22": 0.2911011852346373,
+          "28": 0.268945995777778
+        }
+      },
+      "final": {
+        "all_shots": 0.15828804905980928,
+        "by_shot": {
+          "4": 0.14653748041977666,
+          "10": 0.15732536093551006,
+          "16": 0.1538726545784478,
+          "22": 0.16571565957975554,
+          "28": 0.16656595971934207
+        }
+      }
+    },
+    "last_logged_train_objective_ratio": 0.11537162383129937,
+    "training_seconds": 2468.7753069251776
+  },
+  "deep_cnn_ws_duot": {
+    "status": {
+      "pid": 880013,
+      "host": "titan",
+      "phase": "holdout",
+      "state": "completed",
+      "updated": "2026-12-09T20:12:11+08:00",
+      "arm": "ws_duot",
+      "method": "deep_cnn",
+      "completed_updates": 20
+    },
+    "regions": {
+      "sediment": {
+        "update_rms_m_s": 209.0922848544827,
+        "initial_rmse_m_s": 344.13498367632764,
+        "updated_rmse_m_s": 355.48540731409093,
+        "initial_bias_m_s": -20.958644781669435,
+        "updated_bias_m_s": -20.753859953710244
+      },
+      "center_shallow": {
+        "update_rms_m_s": 137.04356840260675,
+        "initial_rmse_m_s": 134.37217522073578,
+        "updated_rmse_m_s": 193.43401680707194,
+        "initial_bias_m_s": -7.343584085311693,
+        "updated_bias_m_s": -86.45254122800404
+      },
+      "center_middle": {
+        "update_rms_m_s": 149.08321254435015,
+        "initial_rmse_m_s": 269.32693672190436,
+        "updated_rmse_m_s": 282.34653679613905,
+        "initial_bias_m_s": -2.6483702454166886,
+        "updated_bias_m_s": -2.5136738342492757
+      },
+      "center_deep": {
+        "update_rms_m_s": 305.8146532015043,
+        "initial_rmse_m_s": 471.91534845685464,
+        "updated_rmse_m_s": 477.3502457407754,
+        "initial_bias_m_s": -42.46682108271813,
+        "updated_bias_m_s": 27.188786805221955
+      },
+      "left_deep": {
+        "update_rms_m_s": 184.49590597152084,
+        "initial_rmse_m_s": 446.8248761683858,
+        "updated_rmse_m_s": 450.06642182710993,
+        "initial_bias_m_s": -70.5471990808264,
+        "updated_bias_m_s": -105.26552080426897
+      },
+      "right_deep": {
+        "update_rms_m_s": 197.88289920367586,
+        "initial_rmse_m_s": 479.5857265128855,
+        "updated_rmse_m_s": 482.09840081763537,
+        "initial_bias_m_s": -71.90493711000913,
+        "updated_bias_m_s": -101.84413416478542
+      }
+    },
+    "cumulative_update": {
+      "mean_m_s": 0.20478482795918995,
+      "std_m_s": 209.09218457140474,
+      "centered_truth_correlation": 0.24901722070452198,
+      "bound_hit_fraction": 0.006818346234536642
+    },
+    "holdout_pressure_relative_l2": {
+      "initial": {
+        "all_shots": 0.2706195650206019,
+        "by_shot": {
+          "4": 0.29292135432526467,
+          "10": 0.23137935118006814,
+          "16": 0.26396507893174553,
+          "22": 0.2911011852346373,
+          "28": 0.268945995777778
+        }
+      },
+      "final": {
+        "all_shots": 0.4354068543432217,
+        "by_shot": {
+          "4": 0.443105881379565,
+          "10": 0.4091708050902493,
+          "16": 0.41216823197221997,
+          "22": 0.4621215462590396,
+          "28": 0.4471222717772429
+        }
+      }
+    },
+    "last_logged_train_objective_ratio": 0.7693346663501657,
+    "training_seconds": 2471.2600119495764
+  }
+}
