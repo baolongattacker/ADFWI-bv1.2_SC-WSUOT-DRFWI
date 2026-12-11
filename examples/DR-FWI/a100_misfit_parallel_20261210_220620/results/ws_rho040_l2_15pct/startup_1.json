@@ -1,0 +1,20 @@
+{
+  "phase": "ready",
+  "pid": 4031913,
+  "seconds": 27.782457302790135,
+  "peak_allocated_bytes": 1527355904,
+  "peak_reserved_bytes": 1883242496,
+  "loss": 7.7541073351101835,
+  "loss_ws": 7.625188827514648,
+  "loss_peak_l2": 58.89964294433594,
+  "sinkhorn_max_iterations": 24,
+  "sinkhorn_max_residual": 7.677823305130005e-06,
+  "hybrid_diagnostics": {
+    "r_J": 0.016906926570834094,
+    "r_g": 0.017554694456811723,
+    "cosine": 0.18023404501360013,
+    "gradient_norm_ws": 0.001814059521732123,
+    "gradient_norm_weighted_l2": 3.184526063047742e-05,
+    "weighted_l2": 0.1289185075955347
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "first_step": 1,
+    "objective": "ws",
+    "adam_epsilon": 1e-08,
+    "gradient_rms": 8.17467174171585e-06,
+    "lr_cal_m_s": 20.22735595703125,
+    "eta_min_m_s": 10.0,
+    "target_first_update_rms_m_s": 20.0
+  },
+  {
+    "first_step": 61,
+    "objective": "l2",
+    "adam_epsilon": 1e-08,
+    "gradient_rms": 3.980769611691898e-05,
+    "lr_cal_m_s": 15.081024169921875,
+    "eta_min_m_s": 3.75,
+    "target_first_update_rms_m_s": 15.0
+  }
+]

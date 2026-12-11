@@ -1,0 +1,27 @@
+{
+  "dataset": "marmousi_221x601",
+  "observations": "examples/DR-FWI/data/marmousi_221x601_validation/training25-20261209-170700-rP5kH0",
+  "pml": {
+    "type": "split_pml",
+    "cells": 64
+  },
+  "band_hz": 10,
+  "training": {
+    "loss_type": "ws_duot",
+    "parameterization": "grid",
+    "center_sediment": true,
+    "updates": 100,
+    "batch_size": 25,
+    "checkpoint_segments": 128,
+    "lr": 0.001,
+    "adam_eps": 1e-12,
+    "decay_every": 1,
+    "decay": 1,
+    "first_step_rms_targets_m_s": [
+      5,
+      3,
+      1.5
+    ],
+    "subsequent_guard": true
+  }
+}

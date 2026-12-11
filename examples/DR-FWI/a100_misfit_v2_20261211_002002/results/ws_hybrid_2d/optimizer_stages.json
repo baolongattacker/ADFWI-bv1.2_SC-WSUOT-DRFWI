@@ -1,0 +1,11 @@
+[
+  {
+    "first_step": 1,
+    "objective": "hybrid",
+    "adam_epsilon": 1e-08,
+    "gradient_rms": 1.0214420074154595e-05,
+    "lr_cal_m_s": 20.2215576171875,
+    "eta_min_m_s": 5.055389404296875,
+    "target_first_update_rms_m_s": 20.0
+  }
+]

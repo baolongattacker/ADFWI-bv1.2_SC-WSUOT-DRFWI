@@ -1,0 +1,223 @@
+{
+  "experiment": "111x301_25m_marmousi_strong_cycle_skip",
+  "seed": 1234,
+  "gpu": {
+    "physical_index": 1,
+    "uuid": "GPU-7c07fa17-9c5f-fed3-2ecb-38e1991d3157",
+    "python": "/home1/jiangdx/.conda/envs/adfwi/bin/python"
+  },
+  "model": {
+    "source_directory": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/ADFWI/model/model_geometry",
+    "input_shape_zx": [
+      221,
+      601
+    ],
+    "input_dtype": "<f4",
+    "input_order": "F",
+    "stride_zx": [
+      2,
+      2
+    ],
+    "shape_zx": [
+      111,
+      301
+    ],
+    "dx_m": 25.0,
+    "dz_m": 25.0,
+    "water_rows": 19,
+    "water_velocity_m_s": 1500.0,
+    "initial_clip_m_s": [
+      1500.0,
+      4800.0
+    ],
+    "inversion_clip_m_s": [
+      1400.0,
+      4800.0
+    ],
+    "deep_bounds_m": [
+      2000.0,
+      2750.0
+    ]
+  },
+  "acquisition": {
+    "train_x_m": [
+      250,
+      7250,
+      500
+    ],
+    "holdout_x_m": [
+      1500,
+      3500,
+      5500
+    ],
+    "receiver_grid_start_stop_step": [
+      0,
+      301,
+      2
+    ],
+    "source_z_idx": 1,
+    "receiver_z_idx": 1,
+    "pressure_layout": [
+      "shot",
+      "time",
+      "receiver"
+    ]
+  },
+  "time": {
+    "record_end_s": 5.5,
+    "preferred_dt_s": 0.002,
+    "fallback_dt_s": 0.0015
+  },
+  "wavelet": {
+    "ricker_f0_hz": 8.0,
+    "delay_s": 0.5,
+    "butterworth_order": 8,
+    "bandpass_hz": [
+      3.0,
+      8.5
+    ]
+  },
+  "pml": {
+    "kind": "split_pml",
+    "free_surface": false,
+    "reference_cells": 64,
+    "preferred_cells": 32,
+    "fallback_cells": 40,
+    "global_error_limit": 0.02,
+    "far_offset_m_exclusive": 4000.0,
+    "late_time_s_exclusive": 3.5,
+    "reference_velocity_m_s": 4800.0
+  },
+  "optimization": {
+    "steps": 100,
+    "method": "Adam",
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_epsilon": 1e-08,
+    "start_rms_m_s": 5.0,
+    "start_rms_tolerance_m_s": 0.0001,
+    "eta_min_fraction": 0.1,
+    "diagnostic_interval": 10,
+    "batch_size_checkpoint_segments": [
+      [
+        15,
+        32
+      ],
+      [
+        15,
+        64
+      ],
+      [
+        5,
+        64
+      ]
+    ],
+    "physical_step_guard": {
+      "max_rms": 15.0,
+      "max_p99": 60.0,
+      "max_clip": 0.02,
+      "backoff": 0.5,
+      "max_retries": 5
+    }
+  },
+  "ws_duot": {
+    "frequencies": [
+      4.7,
+      6.8,
+      8.5
+    ],
+    "J": 6,
+    "epsilon": 0.00844835,
+    "pre_trace_normalize": true,
+    "trace_normalize": false,
+    "normalize_mass": false,
+    "amplitude_floor": 0.001,
+    "mass_floor": 1e-06,
+    "max_iter": 512,
+    "tolerance": 1e-05,
+    "relative_tolerance": false,
+    "chunk_size": 128,
+    "cache_observed": true,
+    "time_gain_power": 0.0
+  },
+  "arms": {
+    "l2": {
+      "objective": "l2_peaknorm"
+    },
+    "ws_default": {
+      "objective": "ws_duot",
+      "rho": 0.211209
+    },
+    "ws_rho040": {
+      "objective": "ws_duot",
+      "rho": 0.04
+    },
+    "ws_rho040_l2_15pct": {
+      "objective": "hybrid",
+      "rho": 0.04,
+      "calibration_lag_s": 0.1,
+      "calibration_l2_over_ws": 0.15
+    }
+  },
+  "effective": {
+    "runtime": {
+      "repo_head": "5b948e47ed2a43301ced9e8e4efc2124ae768b4d",
+      "reused_file_sha256": {
+        "ADFWI/propagator/acoustic_split_pml.py": "77974f47db8fde470f97a3feff5c88779bbac29cd0e6370d88a161a7f6cfe009",
+        "ADFWI/propagator/acoustic_propagator.py": "d921be7b33e1a0245d74b9774cee79c4ea83a2974b7b5358cf915dd9e2b0eceb",
+        "ADFWI/model/acoustic_model.py": "87fa0e437776bc645bad02f776ef7462036c5dd39b42dd33e8362ca7e71c0803",
+        "ADFWI/fwi/misfit/ws_duot.py": "24f8647fa9e53a8b3c8e4b37f049c860577db7dd07b00145e3fc1856e84a7f2b",
+        "examples/DR-FWI/workflow/_step_guard.py": "f9615b23c0781f54698b07a7821e4f053099149510a7291e425026c6ac752906"
+      },
+      "sandbox_script_sha256": "38c50f87f6a14eb578528146d2dab89f895bed89ca54b1037b13e613672be710",
+      "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+      "torch": "2.1.0+cu121",
+      "torch_cuda": "12.1",
+      "scipy": "1.10.1",
+      "numpy": "1.24.4",
+      "physical_gpu_index": 1,
+      "gpu_uuid": "GPU-7c07fa17-9c5f-fed3-2ecb-38e1991d3157",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "gpu_total_memory_bytes": 85125496832,
+      "tf32": false,
+      "torch_deterministic_algorithms": false
+    },
+    "dt_s": 0.002,
+    "nt": 2751,
+    "actual_record_end_s": 5.5,
+    "cfl": {
+      "vmax_m_s": 4800.0,
+      "x": 0.384,
+      "z": 0.384,
+      "directional_sum": 0.5430580079512686,
+      "directional_sum_limit": 0.8571428571428571,
+      "passed": true
+    },
+    "cfl_attempts": [
+      {
+        "dt_s": 0.002,
+        "nt": 2751,
+        "vmax_m_s": 4800.0,
+        "x": 0.384,
+        "z": 0.384,
+        "directional_sum": 0.5430580079512686,
+        "directional_sum_limit": 0.8571428571428571,
+        "passed": true
+      }
+    ],
+    "time_bin": 38,
+    "time_bin_s": 0.076,
+    "ws_fwhm_s": 0.128,
+    "pml_cells": 32,
+    "lambda_l2": 0.002188782497669319,
+    "batch_size": 15,
+    "checkpoint_segments": 32,
+    "microbatches_per_step": 1,
+    "startup_oom": [],
+    "lr_cal_m_s": {
+      "l2": 5.062103271484375
+    }
+  }
+}

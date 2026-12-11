@@ -1,0 +1,11 @@
+[
+  {
+    "first_step": 1,
+    "objective": "l2",
+    "adam_epsilon": 1.578944050964624e-08,
+    "gradient_rms": 0.0001578944050964624,
+    "lr_cal_m_s": 20.18829345703125,
+    "eta_min_m_s": 5.0470733642578125,
+    "target_first_update_rms_m_s": 20.0
+  }
+]

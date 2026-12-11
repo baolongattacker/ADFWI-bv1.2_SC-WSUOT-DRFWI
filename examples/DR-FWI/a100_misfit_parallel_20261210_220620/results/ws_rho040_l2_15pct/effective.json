@@ -1,0 +1,65 @@
+{
+  "runtime": {
+    "repo_head": "5b948e47ed2a43301ced9e8e4efc2124ae768b4d",
+    "reused_file_sha256": {
+      "ADFWI/propagator/acoustic_split_pml.py": "77974f47db8fde470f97a3feff5c88779bbac29cd0e6370d88a161a7f6cfe009",
+      "ADFWI/propagator/acoustic_propagator.py": "d921be7b33e1a0245d74b9774cee79c4ea83a2974b7b5358cf915dd9e2b0eceb",
+      "ADFWI/model/acoustic_model.py": "87fa0e437776bc645bad02f776ef7462036c5dd39b42dd33e8362ca7e71c0803",
+      "ADFWI/fwi/misfit/ws_duot.py": "24f8647fa9e53a8b3c8e4b37f049c860577db7dd07b00145e3fc1856e84a7f2b",
+      "examples/DR-FWI/workflow/_step_guard.py": "f9615b23c0781f54698b07a7821e4f053099149510a7291e425026c6ac752906"
+    },
+    "sandbox_script_sha256": "38c50f87f6a14eb578528146d2dab89f895bed89ca54b1037b13e613672be710",
+    "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+    "torch": "2.1.0+cu121",
+    "torch_cuda": "12.1",
+    "scipy": "1.10.1",
+    "numpy": "1.24.4",
+    "physical_gpu_index": 1,
+    "gpu_uuid": "GPU-7c07fa17-9c5f-fed3-2ecb-38e1991d3157",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "gpu_total_memory_bytes": 85125496832,
+    "tf32": false,
+    "torch_deterministic_algorithms": false
+  },
+  "dt_s": 0.002,
+  "nt": 2751,
+  "actual_record_end_s": 5.5,
+  "cfl": {
+    "vmax_m_s": 4800.0,
+    "x": 0.384,
+    "z": 0.384,
+    "directional_sum": 0.5430580079512686,
+    "directional_sum_limit": 0.8571428571428571,
+    "passed": true
+  },
+  "cfl_attempts": [
+    {
+      "dt_s": 0.002,
+      "nt": 2751,
+      "vmax_m_s": 4800.0,
+      "x": 0.384,
+      "z": 0.384,
+      "directional_sum": 0.5430580079512686,
+      "directional_sum_limit": 0.8571428571428571,
+      "passed": true
+    }
+  ],
+  "time_bin": 38,
+  "time_bin_s": 0.076,
+  "ws_fwhm_s": 0.128,
+  "pml_cells": 32,
+  "lambda_l2": 0.002188782497669319,
+  "parallel_runtime": {
+    "workers": 4,
+    "gpu_uuid": "GPU-7c07fa17-9c5f-fed3-2ecb-38e1991d3157",
+    "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+    "torch": "2.1.0+cu121",
+    "entrypoint_sha256": "eb66489055ca7d1ef0b8df6fda1dc7bb72d43b7a2d6d1e60b31eae8a29aaa2d2",
+    "inversion_sha256": "480f5bb03a4c5380ed2a591225114c77c39bcd85a82e936d9f074248398686e8"
+  },
+  "batch_size": 15,
+  "checkpoint_segments": 32,
+  "lr_cal_m_s": {
+    "ws_rho040_l2_15pct": 5.05584716796875
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "experiment": "111x301_25m_marmousi_scattered_v2",
+  "seed": 1234,
+  "gpu": {
+    "physical_index": 1,
+    "uuid": "GPU-7c07fa17-9c5f-fed3-2ecb-38e1991d3157",
+    "python": "/home1/jiangdx/.conda/envs/adfwi/bin/python"
+  },
+  "model": {
+    "source_directory": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/ADFWI/model/model_geometry",
+    "input_shape_zx": [
+      221,
+      601
+    ],
+    "input_dtype": "<f4",
+    "input_order": "F",
+    "stride_zx": [
+      2,
+      2
+    ],
+    "shape_zx": [
+      111,
+      301
+    ],
+    "dx_m": 25.0,
+    "dz_m": 25.0,
+    "water_rows": 19,
+    "water_velocity_m_s": 1500.0,
+    "initial_clip_m_s": [
+      1500.0,
+      4800.0
+    ],
+    "inversion_clip_m_s": [
+      1400.0,
+      4800.0
+    ],
+    "deep_bounds_m": [
+      2000.0,
+      2750.0
+    ]
+  },
+  "acquisition": {
+    "source_x_train_grid_start_stop_step": [
+      12,
+      289,
+      12
+    ],
+    "source_x_holdout_grid": [
+      42,
+      114,
+      186,
+      258
+    ],
+    "receiver_grid_start_stop_step": [
+      0,
+      301,
+      2
+    ],
+    "source_z_idx": 1,
+    "receiver_z_idx": 1,
+    "pressure_layout": [
+      "shot",
+      "time",
+      "receiver"
+    ]
+  },
+  "time": {
+    "dt_s": 0.002,
+    "nt": 2751,
+    "record_end_s": 5.5
+  },
+  "wavelet": {
+    "ricker_f0_hz": 6.0,
+    "delay_s": 0.8,
+    "butterworth_order": 8,
+    "bandpass_hz": [
+      2.5,
+      8.5
+    ]
+  },
+  "pml": {
+    "kind": "split_pml",
+    "free_surface": false,
+    "reference_cells": 64,
+    "preferred_cells": 32,
+    "fallback_cells": 40,
+    "global_error_limit": 0.02,
+    "far_offset_m_exclusive": 4000.0,
+    "late_time_s_exclusive": 3.5,
+    "reference_velocity_m_s": 4800.0
+  },
+  "optimization": {
+    "steps": 120,
+    "method": "Adam",
+    "adam_betas": [
+      0.9,
+      0.95
+    ],
+    "adam_epsilon": 1e-08,
+    "start_rms_m_s": 20.0,
+    "start_rms_tolerance_m_s": 0.0001,
+    "eta_min_fraction": 0.25,
+    "diagnostic_interval": 10,
+    "physical_step_guard": {
+      "max_rms": 35.0,
+      "max_p99": 100.0,
+      "max_clip": 0.05,
+      "backoff": 0.5,
+      "max_retries": 5
+    },
+    "hybrid_gradient_diagnostic_steps": [
+      0,
+      30,
+      60,
+      90,
+      120
+    ],
+    "adam_epsilon_rms_factor": 0.0001,
+    "batch_size": 24,
+    "checkpoint_segments": 32,
+    "smoothing_sigma_zx_grid": [
+      [
+        1.5,
+        2.5
+      ],
+      [
+        0.8,
+        1.2
+      ]
+    ]
+  },
+  "ws_duot": {
+    "frequencies": [
+      3.5,
+      5.5,
+      7.5
+    ],
+    "J": 6,
+    "epsilon": 0.00844835,
+    "pre_trace_normalize": true,
+    "trace_normalize": false,
+    "normalize_mass": false,
+    "amplitude_floor": 0.001,
+    "mass_floor": 1e-06,
+    "max_iter": 512,
+    "tolerance": 1e-05,
+    "relative_tolerance": false,
+    "chunk_size": 128,
+    "cache_observed": true,
+    "time_gain_power": 0.0
+  },
+  "arms": {
+    "l2": {
+      "objective": "l2_peaknorm"
+    },
+    "ws_rho040": {
+      "objective": "ws_duot",
+      "rho": 0.04
+    },
+    "ws_to_l2": {
+      "objective": "ws_then_l2",
+      "rho": 0.04,
+      "switch_step": 61,
+      "stage_a_eta_min": 10.0,
+      "stage_b_start_rms_m_s": 15.0,
+      "stage_b_eta_min": 3.75
+    },
+    "ws_hybrid_2d": {
+      "objective": "hybrid",
+      "rho": 0.04,
+      "step0_target_gradient_ratio": 0.25,
+      "first_weight_factor": 0.5,
+      "last_weight_factor": 2.5
+    }
+  },
+  "effective": {
+    "dt_s": 0.002,
+    "nt": 2751,
+    "time_bin": 38,
+    "ws_fwhm_s": 0.128,
+    "time_bin_s": 0.076,
+    "batch_size": 24,
+    "checkpoint_segments": 32,
+    "runtime": {
+      "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+      "torch": "2.1.0+cu121",
+      "cuda": "12.1",
+      "scipy": "1.10.1",
+      "numpy": "1.24.4",
+      "tf32": false,
+      "gpu_uuid": "GPU-7c07fa17-9c5f-fed3-2ecb-38e1991d3157",
+      "physical_gpu_index": 1,
+      "repo_head": "5b948e47ed2a43301ced9e8e4efc2124ae768b4d",
+      "code_sha256": {
+        "examples/DR-FWI/a100_misfit_v2_20261211_002002/run_v2.py": "b7b6c8397a1298550fafd0c25c1e177d67ab40550b7e5cc7ef4cac5cc01b281a",
+        "examples/DR-FWI/a100_misfit_v2_20261211_002002/common.py": "d68cce9b9626ee8155597498c2842999f0aaa1c17b0f84475b38916ef75e7c05",
+        "ADFWI/propagator/acoustic_split_pml.py": "77974f47db8fde470f97a3feff5c88779bbac29cd0e6370d88a161a7f6cfe009",
+        "ADFWI/fwi/misfit/ws_duot.py": "24f8647fa9e53a8b3c8e4b37f049c860577db7dd07b00145e3fc1856e84a7f2b",
+        "examples/DR-FWI/workflow/_step_guard.py": "f9615b23c0781f54698b07a7821e4f053099149510a7291e425026c6ac752906"
+      }
+    },
+    "pml_cells": 32,
+    "lambda_0": 0.033781299586729735
+  }
+}

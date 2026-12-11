@@ -1,0 +1,12 @@
+{
+  "phase": "ready",
+  "pid": 4031911,
+  "seconds": 25.0086628831923,
+  "peak_allocated_bytes": 1527087616,
+  "peak_reserved_bytes": 1883242496,
+  "loss": 34.33995819091797,
+  "loss_ws": 34.33995819091797,
+  "loss_peak_l2": null,
+  "sinkhorn_max_iterations": 112,
+  "sinkhorn_max_residual": 9.98377799987793e-06
+}
