@@ -1,0 +1,2410 @@
+{
+  "l2": [
+    {
+      "step": 1,
+      "sediment_cosine": 0.04003258046233374,
+      "deep_cosine": -0.0007120968432488295
+    },
+    {
+      "step": 2,
+      "sediment_cosine": 0.017353166299160328,
+      "deep_cosine": -0.018723130080651615
+    },
+    {
+      "step": 3,
+      "sediment_cosine": 0.006101043102116767,
+      "deep_cosine": -0.031471835563894525
+    },
+    {
+      "step": 4,
+      "sediment_cosine": 0.000365553486813007,
+      "deep_cosine": -0.03703095444728229
+    },
+    {
+      "step": 5,
+      "sediment_cosine": -0.010025792211339094,
+      "deep_cosine": -0.04488500094388669
+    },
+    {
+      "step": 6,
+      "sediment_cosine": -0.02627653135459951,
+      "deep_cosine": -0.05591653064410259
+    },
+    {
+      "step": 7,
+      "sediment_cosine": -0.04625380586670235,
+      "deep_cosine": -0.06772546487676871
+    },
+    {
+      "step": 8,
+      "sediment_cosine": -0.06857371689547698,
+      "deep_cosine": -0.07876450872604264
+    },
+    {
+      "step": 9,
+      "sediment_cosine": -0.08964401756809917,
+      "deep_cosine": -0.0877971496386721
+    },
+    {
+      "step": 10,
+      "sediment_cosine": -0.10561945010935868,
+      "deep_cosine": -0.09483174145156009
+    },
+    {
+      "step": 11,
+      "sediment_cosine": -0.11591631425368458,
+      "deep_cosine": -0.10129005904331967
+    },
+    {
+      "step": 12,
+      "sediment_cosine": -0.12102473180718902,
+      "deep_cosine": -0.1081070930364608
+    },
+    {
+      "step": 13,
+      "sediment_cosine": -0.12171913952589795,
+      "deep_cosine": -0.11511631343844722
+    },
+    {
+      "step": 14,
+      "sediment_cosine": -0.11944099500614698,
+      "deep_cosine": -0.12180470245282135
+    },
+    {
+      "step": 15,
+      "sediment_cosine": -0.11679715463909046,
+      "deep_cosine": -0.12764306475228235
+    },
+    {
+      "step": 16,
+      "sediment_cosine": -0.116234012679279,
+      "deep_cosine": -0.13171707105058925
+    },
+    {
+      "step": 17,
+      "sediment_cosine": -0.11872805480831237,
+      "deep_cosine": -0.1324454317958793
+    },
+    {
+      "step": 18,
+      "sediment_cosine": -0.12346560283076939,
+      "deep_cosine": -0.12847806698339062
+    },
+    {
+      "step": 19,
+      "sediment_cosine": -0.12730357623552888,
+      "deep_cosine": -0.12023793435052985
+    },
+    {
+      "step": 20,
+      "sediment_cosine": -0.12788680673565037,
+      "deep_cosine": -0.11034810139012168
+    },
+    {
+      "step": 21,
+      "sediment_cosine": -0.1253539046943495,
+      "deep_cosine": -0.10274189735233562
+    },
+    {
+      "step": 22,
+      "sediment_cosine": -0.12131950942626207,
+      "deep_cosine": -0.1008005653167151
+    },
+    {
+      "step": 23,
+      "sediment_cosine": -0.11639995091241988,
+      "deep_cosine": -0.10518088357687917
+    },
+    {
+      "step": 24,
+      "sediment_cosine": -0.11125178328387725,
+      "deep_cosine": -0.1133850169061302
+    },
+    {
+      "step": 25,
+      "sediment_cosine": -0.10697462966429372,
+      "deep_cosine": -0.12170341708775813
+    },
+    {
+      "step": 26,
+      "sediment_cosine": -0.10519197687361309,
+      "deep_cosine": -0.12720460788316462
+    },
+    {
+      "step": 27,
+      "sediment_cosine": -0.106601055456071,
+      "deep_cosine": -0.12817906868089754
+    },
+    {
+      "step": 28,
+      "sediment_cosine": -0.10929783959649546,
+      "deep_cosine": -0.12433227417589865
+    },
+    {
+      "step": 29,
+      "sediment_cosine": -0.11053231472931269,
+      "deep_cosine": -0.11699745683627678
+    },
+    {
+      "step": 30,
+      "sediment_cosine": -0.10893077973086981,
+      "deep_cosine": -0.10893121071813101
+    },
+    {
+      "step": 31,
+      "sediment_cosine": -0.10347085952558956,
+      "deep_cosine": -0.10291623541013277
+    },
+    {
+      "step": 32,
+      "sediment_cosine": -0.09343586906577113,
+      "deep_cosine": -0.10020725391793268
+    },
+    {
+      "step": 33,
+      "sediment_cosine": -0.08040375866421387,
+      "deep_cosine": -0.10056871134440049
+    },
+    {
+      "step": 34,
+      "sediment_cosine": -0.06940967877300272,
+      "deep_cosine": -0.10307076470480893
+    },
+    {
+      "step": 35,
+      "sediment_cosine": -0.06470321902116999,
+      "deep_cosine": -0.10566676294613772
+    },
+    {
+      "step": 36,
+      "sediment_cosine": -0.06742399480114598,
+      "deep_cosine": -0.10460068852099792
+    },
+    {
+      "step": 37,
+      "sediment_cosine": -0.07538419542013203,
+      "deep_cosine": -0.09646514364418136
+    },
+    {
+      "step": 38,
+      "sediment_cosine": -0.08497898112103285,
+      "deep_cosine": -0.08221449799388195
+    },
+    {
+      "step": 39,
+      "sediment_cosine": -0.09231131387440333,
+      "deep_cosine": -0.06653617222986695
+    },
+    {
+      "step": 40,
+      "sediment_cosine": -0.09525521907799865,
+      "deep_cosine": -0.053820894777124526
+    },
+    {
+      "step": 41,
+      "sediment_cosine": -0.09306986625400301,
+      "deep_cosine": -0.04631279789757471
+    },
+    {
+      "step": 42,
+      "sediment_cosine": -0.08479293248000982,
+      "deep_cosine": -0.043940439596511366
+    },
+    {
+      "step": 43,
+      "sediment_cosine": -0.0703630689710769,
+      "deep_cosine": -0.04460164043746367
+    },
+    {
+      "step": 44,
+      "sediment_cosine": -0.053248057679548925,
+      "deep_cosine": -0.04537559266756052
+    },
+    {
+      "step": 45,
+      "sediment_cosine": -0.03866105398338338,
+      "deep_cosine": -0.043985528813938156
+    },
+    {
+      "step": 46,
+      "sediment_cosine": -0.030213528372806202,
+      "deep_cosine": -0.039282421046352455
+    },
+    {
+      "step": 47,
+      "sediment_cosine": -0.028040186673406926,
+      "deep_cosine": -0.03139043102458096
+    },
+    {
+      "step": 48,
+      "sediment_cosine": -0.030147444920874934,
+      "deep_cosine": -0.022060286034155028
+    },
+    {
+      "step": 49,
+      "sediment_cosine": -0.034060879524814604,
+      "deep_cosine": -0.013815590304632657
+    },
+    {
+      "step": 50,
+      "sediment_cosine": -0.03785716870766442,
+      "deep_cosine": -0.008132481034244946
+    },
+    {
+      "step": 51,
+      "sediment_cosine": -0.040290096891305555,
+      "deep_cosine": -0.004947859840375203
+    },
+    {
+      "step": 52,
+      "sediment_cosine": -0.04053359111418226,
+      "deep_cosine": -0.0032912186235710687
+    },
+    {
+      "step": 53,
+      "sediment_cosine": -0.03856444206375078,
+      "deep_cosine": -0.0021782947325488062
+    },
+    {
+      "step": 54,
+      "sediment_cosine": -0.034870657494294806,
+      "deep_cosine": -0.001160177295248198
+    },
+    {
+      "step": 55,
+      "sediment_cosine": -0.030553196123029813,
+      "deep_cosine": -0.0003255387350873437
+    },
+    {
+      "step": 56,
+      "sediment_cosine": -0.02653549589286202,
+      "deep_cosine": 0.00023199144028519269
+    },
+    {
+      "step": 57,
+      "sediment_cosine": -0.023577730989477776,
+      "deep_cosine": 0.0009030299319126739
+    },
+    {
+      "step": 58,
+      "sediment_cosine": -0.021808680257909042,
+      "deep_cosine": 0.0024826241594631568
+    },
+    {
+      "step": 59,
+      "sediment_cosine": -0.02113797301782571,
+      "deep_cosine": 0.0053456578712268
+    },
+    {
+      "step": 60,
+      "sediment_cosine": -0.020839525889352024,
+      "deep_cosine": 0.008828451059653025
+    },
+    {
+      "step": 61,
+      "sediment_cosine": -0.012057147894171236,
+      "deep_cosine": 0.016741029729225445
+    },
+    {
+      "step": 62,
+      "sediment_cosine": -0.0053252355940970695,
+      "deep_cosine": 0.020115209459231384
+    },
+    {
+      "step": 63,
+      "sediment_cosine": 0.0003634890190259731,
+      "deep_cosine": 0.019453475345861816
+    },
+    {
+      "step": 64,
+      "sediment_cosine": 0.005402299562939883,
+      "deep_cosine": 0.016190964605374798
+    },
+    {
+      "step": 65,
+      "sediment_cosine": 0.009233337395823337,
+      "deep_cosine": 0.011902174826030773
+    },
+    {
+      "step": 66,
+      "sediment_cosine": 0.011126334674493752,
+      "deep_cosine": 0.007596907096684539
+    },
+    {
+      "step": 67,
+      "sediment_cosine": 0.010853149009897891,
+      "deep_cosine": 0.003552962044962728
+    },
+    {
+      "step": 68,
+      "sediment_cosine": 0.008497473654496409,
+      "deep_cosine": -0.0004191250570448875
+    },
+    {
+      "step": 69,
+      "sediment_cosine": 0.004377429000981988,
+      "deep_cosine": -0.004486735051318817
+    },
+    {
+      "step": 70,
+      "sediment_cosine": -0.0008333275373722321,
+      "deep_cosine": -0.008522556455287515
+    },
+    {
+      "step": 71,
+      "sediment_cosine": -0.006303822892369163,
+      "deep_cosine": -0.012530640248846507
+    },
+    {
+      "step": 72,
+      "sediment_cosine": -0.01130919385812579,
+      "deep_cosine": -0.01686431085242632
+    },
+    {
+      "step": 73,
+      "sediment_cosine": -0.015252576465004693,
+      "deep_cosine": -0.022146513340816465
+    },
+    {
+      "step": 74,
+      "sediment_cosine": -0.01797069730068113,
+      "deep_cosine": -0.02862918696137507
+    },
+    {
+      "step": 75,
+      "sediment_cosine": -0.019870922012368585,
+      "deep_cosine": -0.03582758251271536
+    },
+    {
+      "step": 76,
+      "sediment_cosine": -0.021690103079474773,
+      "deep_cosine": -0.04265887693766385
+    },
+    {
+      "step": 77,
+      "sediment_cosine": -0.024180727496575672,
+      "deep_cosine": -0.048154733372736555
+    },
+    {
+      "step": 78,
+      "sediment_cosine": -0.02727217020171319,
+      "deep_cosine": -0.05218496292670205
+    },
+    {
+      "step": 79,
+      "sediment_cosine": -0.030463054471502115,
+      "deep_cosine": -0.055483760658781696
+    },
+    {
+      "step": 80,
+      "sediment_cosine": -0.03305505423539665,
+      "deep_cosine": -0.05894034113813395
+    },
+    {
+      "step": 81,
+      "sediment_cosine": -0.034665496393793065,
+      "deep_cosine": -0.0628786210965234
+    },
+    {
+      "step": 82,
+      "sediment_cosine": -0.035380271768078266,
+      "deep_cosine": -0.06692888242321593
+    },
+    {
+      "step": 83,
+      "sediment_cosine": -0.03554819629073303,
+      "deep_cosine": -0.070525749869071
+    },
+    {
+      "step": 84,
+      "sediment_cosine": -0.03551784698087179,
+      "deep_cosine": -0.07347709381736811
+    },
+    {
+      "step": 85,
+      "sediment_cosine": -0.03536199108407092,
+      "deep_cosine": -0.07601724999918825
+    },
+    {
+      "step": 86,
+      "sediment_cosine": -0.03506373977584063,
+      "deep_cosine": -0.07845978848377869
+    },
+    {
+      "step": 87,
+      "sediment_cosine": -0.034606392005551025,
+      "deep_cosine": -0.08086385543513254
+    },
+    {
+      "step": 88,
+      "sediment_cosine": -0.034084597311409726,
+      "deep_cosine": -0.08305081082975402
+    },
+    {
+      "step": 89,
+      "sediment_cosine": -0.033693790901072565,
+      "deep_cosine": -0.0848939221135845
+    },
+    {
+      "step": 90,
+      "sediment_cosine": -0.033554342932772846,
+      "deep_cosine": -0.08649559914873543
+    },
+    {
+      "step": 91,
+      "sediment_cosine": -0.03372916976310989,
+      "deep_cosine": -0.08808952062114982
+    },
+    {
+      "step": 92,
+      "sediment_cosine": -0.03420167058505854,
+      "deep_cosine": -0.08978149914939415
+    },
+    {
+      "step": 93,
+      "sediment_cosine": -0.0349107224329168,
+      "deep_cosine": -0.09146696163760719
+    },
+    {
+      "step": 94,
+      "sediment_cosine": -0.03578321475127256,
+      "deep_cosine": -0.0929953147800989
+    },
+    {
+      "step": 95,
+      "sediment_cosine": -0.03659931599277892,
+      "deep_cosine": -0.09437332925445076
+    },
+    {
+      "step": 96,
+      "sediment_cosine": -0.03729574189662641,
+      "deep_cosine": -0.09574124576117048
+    },
+    {
+      "step": 97,
+      "sediment_cosine": -0.03790324505527728,
+      "deep_cosine": -0.0971505413417157
+    },
+    {
+      "step": 98,
+      "sediment_cosine": -0.03859562244985365,
+      "deep_cosine": -0.09847815946406317
+    },
+    {
+      "step": 99,
+      "sediment_cosine": -0.039415283377308014,
+      "deep_cosine": -0.09958713989130326
+    },
+    {
+      "step": 100,
+      "sediment_cosine": -0.040359062561673924,
+      "deep_cosine": -0.10053332918209593
+    },
+    {
+      "step": 101,
+      "sediment_cosine": -0.04109603437521207,
+      "deep_cosine": -0.10153591836979754
+    },
+    {
+      "step": 102,
+      "sediment_cosine": -0.041498951145483326,
+      "deep_cosine": -0.10269401374523199
+    },
+    {
+      "step": 103,
+      "sediment_cosine": -0.04160856736550612,
+      "deep_cosine": -0.10378922044945044
+    },
+    {
+      "step": 104,
+      "sediment_cosine": -0.04161766001377235,
+      "deep_cosine": -0.10421344287267896
+    },
+    {
+      "step": 105,
+      "sediment_cosine": -0.04172390258271522,
+      "deep_cosine": -0.10407021126161782
+    },
+    {
+      "step": 106,
+      "sediment_cosine": -0.041987715530568834,
+      "deep_cosine": -0.10385306963899504
+    },
+    {
+      "step": 107,
+      "sediment_cosine": -0.0420613966387943,
+      "deep_cosine": -0.10385526404595248
+    },
+    {
+      "step": 108,
+      "sediment_cosine": -0.04189199839105998,
+      "deep_cosine": -0.10417778480003037
+    },
+    {
+      "step": 109,
+      "sediment_cosine": -0.04178352337797514,
+      "deep_cosine": -0.10469436669204397
+    },
+    {
+      "step": 110,
+      "sediment_cosine": -0.04191479508771658,
+      "deep_cosine": -0.10521839492036407
+    },
+    {
+      "step": 111,
+      "sediment_cosine": -0.04235420916993975,
+      "deep_cosine": -0.10571945400761515
+    },
+    {
+      "step": 112,
+      "sediment_cosine": -0.042917840639294366,
+      "deep_cosine": -0.10633270225702177
+    },
+    {
+      "step": 113,
+      "sediment_cosine": -0.04338428501479324,
+      "deep_cosine": -0.10713343950895304
+    },
+    {
+      "step": 114,
+      "sediment_cosine": -0.0436866450932566,
+      "deep_cosine": -0.10808109746554329
+    },
+    {
+      "step": 115,
+      "sediment_cosine": -0.043900261301863155,
+      "deep_cosine": -0.10890103133741354
+    },
+    {
+      "step": 116,
+      "sediment_cosine": -0.04444159801277233,
+      "deep_cosine": -0.11000472846974577
+    },
+    {
+      "step": 117,
+      "sediment_cosine": -0.04543672803990028,
+      "deep_cosine": -0.1113128753969934
+    },
+    {
+      "step": 118,
+      "sediment_cosine": -0.04678914101117723,
+      "deep_cosine": -0.11265186061582637
+    },
+    {
+      "step": 119,
+      "sediment_cosine": -0.048435771720403926,
+      "deep_cosine": -0.11393457236100699
+    },
+    {
+      "step": 120,
+      "sediment_cosine": -0.050072224599569455,
+      "deep_cosine": -0.1152347720873993
+    }
+  ],
+  "ws_rho040": [
+    {
+      "step": 1,
+      "sediment_cosine": 0.2780822469010215,
+      "deep_cosine": 0.2818677761723933
+    },
+    {
+      "step": 2,
+      "sediment_cosine": 0.25018781034308785,
+      "deep_cosine": 0.2621452397056862
+    },
+    {
+      "step": 3,
+      "sediment_cosine": 0.2268777841354875,
+      "deep_cosine": 0.24320254095367833
+    },
+    {
+      "step": 4,
+      "sediment_cosine": 0.20803448807511316,
+      "deep_cosine": 0.2265518357536375
+    },
+    {
+      "step": 5,
+      "sediment_cosine": 0.19139098911670013,
+      "deep_cosine": 0.2107961513442193
+    },
+    {
+      "step": 6,
+      "sediment_cosine": 0.17702725660596388,
+      "deep_cosine": 0.19571175804652963
+    },
+    {
+      "step": 7,
+      "sediment_cosine": 0.1645565108360501,
+      "deep_cosine": 0.18175747892877508
+    },
+    {
+      "step": 8,
+      "sediment_cosine": 0.1544264407249648,
+      "deep_cosine": 0.1697005202418897
+    },
+    {
+      "step": 9,
+      "sediment_cosine": 0.14715097165594862,
+      "deep_cosine": 0.15983937488783076
+    },
+    {
+      "step": 10,
+      "sediment_cosine": 0.14181326036157538,
+      "deep_cosine": 0.15118018965776456
+    },
+    {
+      "step": 11,
+      "sediment_cosine": 0.1369319963958148,
+      "deep_cosine": 0.14304681785022544
+    },
+    {
+      "step": 12,
+      "sediment_cosine": 0.13176800465538754,
+      "deep_cosine": 0.1352657485208502
+    },
+    {
+      "step": 13,
+      "sediment_cosine": 0.12704982361532666,
+      "deep_cosine": 0.12770374075086116
+    },
+    {
+      "step": 14,
+      "sediment_cosine": 0.12336211204227471,
+      "deep_cosine": 0.1206432798075757
+    },
+    {
+      "step": 15,
+      "sediment_cosine": 0.12092107064694406,
+      "deep_cosine": 0.11444419334414316
+    },
+    {
+      "step": 16,
+      "sediment_cosine": 0.11948924754283893,
+      "deep_cosine": 0.10915248288340151
+    },
+    {
+      "step": 17,
+      "sediment_cosine": 0.11927412549964858,
+      "deep_cosine": 0.10496384796207625
+    },
+    {
+      "step": 18,
+      "sediment_cosine": 0.12033479431129372,
+      "deep_cosine": 0.1018934691539829
+    },
+    {
+      "step": 19,
+      "sediment_cosine": 0.12272134965447634,
+      "deep_cosine": 0.09982593851290467
+    },
+    {
+      "step": 20,
+      "sediment_cosine": 0.12617508018907655,
+      "deep_cosine": 0.09856141881186574
+    },
+    {
+      "step": 21,
+      "sediment_cosine": 0.13035194879104392,
+      "deep_cosine": 0.09801022665665575
+    },
+    {
+      "step": 22,
+      "sediment_cosine": 0.13512391974814394,
+      "deep_cosine": 0.09842600823086828
+    },
+    {
+      "step": 23,
+      "sediment_cosine": 0.1406779960689723,
+      "deep_cosine": 0.10009124482309609
+    },
+    {
+      "step": 24,
+      "sediment_cosine": 0.1467581683744277,
+      "deep_cosine": 0.10283769175703786
+    },
+    {
+      "step": 25,
+      "sediment_cosine": 0.1529624262830136,
+      "deep_cosine": 0.10641515427024213
+    },
+    {
+      "step": 26,
+      "sediment_cosine": 0.15867008400777569,
+      "deep_cosine": 0.11037261214815652
+    },
+    {
+      "step": 27,
+      "sediment_cosine": 0.16350961206669562,
+      "deep_cosine": 0.11404983184795754
+    },
+    {
+      "step": 28,
+      "sediment_cosine": 0.1677386058934339,
+      "deep_cosine": 0.11723348772806248
+    },
+    {
+      "step": 29,
+      "sediment_cosine": 0.1716705789027363,
+      "deep_cosine": 0.12018986282105572
+    },
+    {
+      "step": 30,
+      "sediment_cosine": 0.17545914281987202,
+      "deep_cosine": 0.1230525482162882
+    },
+    {
+      "step": 31,
+      "sediment_cosine": 0.1788180300494484,
+      "deep_cosine": 0.12529474372401905
+    },
+    {
+      "step": 32,
+      "sediment_cosine": 0.18156998972591717,
+      "deep_cosine": 0.12670573102893132
+    },
+    {
+      "step": 33,
+      "sediment_cosine": 0.18369681832869594,
+      "deep_cosine": 0.1271127717922311
+    },
+    {
+      "step": 34,
+      "sediment_cosine": 0.18525704068687315,
+      "deep_cosine": 0.12653216131432565
+    },
+    {
+      "step": 35,
+      "sediment_cosine": 0.18623753297240409,
+      "deep_cosine": 0.12519119021061825
+    },
+    {
+      "step": 36,
+      "sediment_cosine": 0.186673574961679,
+      "deep_cosine": 0.12349497999208274
+    },
+    {
+      "step": 37,
+      "sediment_cosine": 0.18660413027151074,
+      "deep_cosine": 0.121549321513637
+    },
+    {
+      "step": 38,
+      "sediment_cosine": 0.18615823664434292,
+      "deep_cosine": 0.11946679586541317
+    },
+    {
+      "step": 39,
+      "sediment_cosine": 0.1854109518478508,
+      "deep_cosine": 0.11737004230938747
+    },
+    {
+      "step": 40,
+      "sediment_cosine": 0.18431660799465416,
+      "deep_cosine": 0.11547329112074987
+    },
+    {
+      "step": 41,
+      "sediment_cosine": 0.18286563966080935,
+      "deep_cosine": 0.11389179306020075
+    },
+    {
+      "step": 42,
+      "sediment_cosine": 0.1813589706143875,
+      "deep_cosine": 0.11277707168304217
+    },
+    {
+      "step": 43,
+      "sediment_cosine": 0.18011450009697877,
+      "deep_cosine": 0.1120962334965696
+    },
+    {
+      "step": 44,
+      "sediment_cosine": 0.1791912236166428,
+      "deep_cosine": 0.11168255747594899
+    },
+    {
+      "step": 45,
+      "sediment_cosine": 0.17837140975304588,
+      "deep_cosine": 0.11135299621594247
+    },
+    {
+      "step": 46,
+      "sediment_cosine": 0.17754857733061266,
+      "deep_cosine": 0.11101559461419061
+    },
+    {
+      "step": 47,
+      "sediment_cosine": 0.176736817241727,
+      "deep_cosine": 0.11077598811283808
+    },
+    {
+      "step": 48,
+      "sediment_cosine": 0.17588139583562618,
+      "deep_cosine": 0.11061048394414888
+    },
+    {
+      "step": 49,
+      "sediment_cosine": 0.17500336460545748,
+      "deep_cosine": 0.11054295984389018
+    },
+    {
+      "step": 50,
+      "sediment_cosine": 0.17419377757871152,
+      "deep_cosine": 0.11056057218531916
+    },
+    {
+      "step": 51,
+      "sediment_cosine": 0.17340027660316681,
+      "deep_cosine": 0.1106294864235102
+    },
+    {
+      "step": 52,
+      "sediment_cosine": 0.17252007430805175,
+      "deep_cosine": 0.11075386877723914
+    },
+    {
+      "step": 53,
+      "sediment_cosine": 0.17154498332941437,
+      "deep_cosine": 0.11094028575324284
+    },
+    {
+      "step": 54,
+      "sediment_cosine": 0.1705915537447036,
+      "deep_cosine": 0.11117516237918312
+    },
+    {
+      "step": 55,
+      "sediment_cosine": 0.16975309634935548,
+      "deep_cosine": 0.11150974976534742
+    },
+    {
+      "step": 56,
+      "sediment_cosine": 0.1691424651918195,
+      "deep_cosine": 0.11198013489443107
+    },
+    {
+      "step": 57,
+      "sediment_cosine": 0.16897832045402209,
+      "deep_cosine": 0.1126366832693779
+    },
+    {
+      "step": 58,
+      "sediment_cosine": 0.16951009045506135,
+      "deep_cosine": 0.11351118829332578
+    },
+    {
+      "step": 59,
+      "sediment_cosine": 0.17070285809063504,
+      "deep_cosine": 0.1146329374302048
+    },
+    {
+      "step": 60,
+      "sediment_cosine": 0.17221627407775558,
+      "deep_cosine": 0.11582974259438468
+    },
+    {
+      "step": 61,
+      "sediment_cosine": 0.17685111615707946,
+      "deep_cosine": 0.1196518659213691
+    },
+    {
+      "step": 62,
+      "sediment_cosine": 0.17694034462303343,
+      "deep_cosine": 0.12110603668239504
+    },
+    {
+      "step": 63,
+      "sediment_cosine": 0.17499047281446756,
+      "deep_cosine": 0.12073229660395988
+    },
+    {
+      "step": 64,
+      "sediment_cosine": 0.17244010223277662,
+      "deep_cosine": 0.11951564460410107
+    },
+    {
+      "step": 65,
+      "sediment_cosine": 0.17009975604441746,
+      "deep_cosine": 0.11831139539775846
+    },
+    {
+      "step": 66,
+      "sediment_cosine": 0.16883784875872107,
+      "deep_cosine": 0.11762774650719852
+    },
+    {
+      "step": 67,
+      "sediment_cosine": 0.1688125711718415,
+      "deep_cosine": 0.11753348155258433
+    },
+    {
+      "step": 68,
+      "sediment_cosine": 0.16944588501233873,
+      "deep_cosine": 0.11775633404932333
+    },
+    {
+      "step": 69,
+      "sediment_cosine": 0.17020637988127663,
+      "deep_cosine": 0.11805009299185253
+    },
+    {
+      "step": 70,
+      "sediment_cosine": 0.170734026384015,
+      "deep_cosine": 0.11846301394358884
+    },
+    {
+      "step": 71,
+      "sediment_cosine": 0.17113465738302563,
+      "deep_cosine": 0.1191624946698334
+    },
+    {
+      "step": 72,
+      "sediment_cosine": 0.17165037191827903,
+      "deep_cosine": 0.12029896539341638
+    },
+    {
+      "step": 73,
+      "sediment_cosine": 0.17246222046383133,
+      "deep_cosine": 0.12199882610811853
+    },
+    {
+      "step": 74,
+      "sediment_cosine": 0.17353846789248042,
+      "deep_cosine": 0.12417964461645574
+    },
+    {
+      "step": 75,
+      "sediment_cosine": 0.17476488125815795,
+      "deep_cosine": 0.1267402438164026
+    },
+    {
+      "step": 76,
+      "sediment_cosine": 0.1758905681656583,
+      "deep_cosine": 0.1294584385771796
+    },
+    {
+      "step": 77,
+      "sediment_cosine": 0.17679495319038366,
+      "deep_cosine": 0.13225062103777158
+    },
+    {
+      "step": 78,
+      "sediment_cosine": 0.17754664778035062,
+      "deep_cosine": 0.1351207096057739
+    },
+    {
+      "step": 79,
+      "sediment_cosine": 0.1783158147967912,
+      "deep_cosine": 0.1380680207668391
+    },
+    {
+      "step": 80,
+      "sediment_cosine": 0.17930332360022927,
+      "deep_cosine": 0.14110374133536704
+    },
+    {
+      "step": 81,
+      "sediment_cosine": 0.18045401747481465,
+      "deep_cosine": 0.14433034166355355
+    },
+    {
+      "step": 82,
+      "sediment_cosine": 0.18177562235206843,
+      "deep_cosine": 0.14769035487593998
+    },
+    {
+      "step": 83,
+      "sediment_cosine": 0.18313202482287438,
+      "deep_cosine": 0.1510343846562887
+    },
+    {
+      "step": 84,
+      "sediment_cosine": 0.18473977436022945,
+      "deep_cosine": 0.1543211119907468
+    },
+    {
+      "step": 85,
+      "sediment_cosine": 0.18642533858423324,
+      "deep_cosine": 0.15759043976386508
+    },
+    {
+      "step": 86,
+      "sediment_cosine": 0.1881665924792277,
+      "deep_cosine": 0.16093671217906258
+    },
+    {
+      "step": 87,
+      "sediment_cosine": 0.1899313915172546,
+      "deep_cosine": 0.16436415464152948
+    },
+    {
+      "step": 88,
+      "sediment_cosine": 0.1915482432892093,
+      "deep_cosine": 0.16791679796639067
+    },
+    {
+      "step": 89,
+      "sediment_cosine": 0.19332073938908484,
+      "deep_cosine": 0.17166439863689553
+    },
+    {
+      "step": 90,
+      "sediment_cosine": 0.19510624723624753,
+      "deep_cosine": 0.1756350803148204
+    },
+    {
+      "step": 91,
+      "sediment_cosine": 0.1970368490953635,
+      "deep_cosine": 0.17988625793246946
+    },
+    {
+      "step": 92,
+      "sediment_cosine": 0.19930582169695363,
+      "deep_cosine": 0.1845059324695354
+    },
+    {
+      "step": 93,
+      "sediment_cosine": 0.20190349782912306,
+      "deep_cosine": 0.18953555072495326
+    },
+    {
+      "step": 94,
+      "sediment_cosine": 0.20483116564073853,
+      "deep_cosine": 0.19495895745386868
+    },
+    {
+      "step": 95,
+      "sediment_cosine": 0.20818767885435088,
+      "deep_cosine": 0.20071099472191434
+    },
+    {
+      "step": 96,
+      "sediment_cosine": 0.2118161299821901,
+      "deep_cosine": 0.20660730967884752
+    },
+    {
+      "step": 97,
+      "sediment_cosine": 0.21558865011787567,
+      "deep_cosine": 0.21240704295157634
+    },
+    {
+      "step": 98,
+      "sediment_cosine": 0.21940393673815117,
+      "deep_cosine": 0.21789100144284365
+    },
+    {
+      "step": 99,
+      "sediment_cosine": 0.22338330613988364,
+      "deep_cosine": 0.22293497872757512
+    },
+    {
+      "step": 100,
+      "sediment_cosine": 0.22732199283811186,
+      "deep_cosine": 0.22750615312494166
+    },
+    {
+      "step": 101,
+      "sediment_cosine": 0.23117049018785696,
+      "deep_cosine": 0.23161915910161546
+    },
+    {
+      "step": 102,
+      "sediment_cosine": 0.234913272074871,
+      "deep_cosine": 0.23530640266502567
+    },
+    {
+      "step": 103,
+      "sediment_cosine": 0.23830332386532488,
+      "deep_cosine": 0.2385926884379159
+    },
+    {
+      "step": 104,
+      "sediment_cosine": 0.24130090379162578,
+      "deep_cosine": 0.2415321106403356
+    },
+    {
+      "step": 105,
+      "sediment_cosine": 0.24400416213089843,
+      "deep_cosine": 0.24419793519653224
+    },
+    {
+      "step": 106,
+      "sediment_cosine": 0.2463426576667115,
+      "deep_cosine": 0.24666460567995524
+    },
+    {
+      "step": 107,
+      "sediment_cosine": 0.24851820409025002,
+      "deep_cosine": 0.24900860954258866
+    },
+    {
+      "step": 108,
+      "sediment_cosine": 0.2505041766765184,
+      "deep_cosine": 0.2513041850285541
+    },
+    {
+      "step": 109,
+      "sediment_cosine": 0.25225416882872537,
+      "deep_cosine": 0.25361564572471224
+    },
+    {
+      "step": 110,
+      "sediment_cosine": 0.25392444399728736,
+      "deep_cosine": 0.25595255818529977
+    },
+    {
+      "step": 111,
+      "sediment_cosine": 0.2555261599535348,
+      "deep_cosine": 0.2582656682621648
+    },
+    {
+      "step": 112,
+      "sediment_cosine": 0.25689176733696767,
+      "deep_cosine": 0.2604699150071464
+    },
+    {
+      "step": 113,
+      "sediment_cosine": 0.25818496782211214,
+      "deep_cosine": 0.2625102313183783
+    },
+    {
+      "step": 114,
+      "sediment_cosine": 0.2593104217719259,
+      "deep_cosine": 0.26437461728778444
+    },
+    {
+      "step": 115,
+      "sediment_cosine": 0.26031935170115994,
+      "deep_cosine": 0.26606952940322576
+    },
+    {
+      "step": 116,
+      "sediment_cosine": 0.2611753691370378,
+      "deep_cosine": 0.26763292308973813
+    },
+    {
+      "step": 117,
+      "sediment_cosine": 0.2619164573008473,
+      "deep_cosine": 0.26911669532580973
+    },
+    {
+      "step": 118,
+      "sediment_cosine": 0.26250044428248254,
+      "deep_cosine": 0.2705752556642757
+    },
+    {
+      "step": 119,
+      "sediment_cosine": 0.2629905856315952,
+      "deep_cosine": 0.27205236947908723
+    },
+    {
+      "step": 120,
+      "sediment_cosine": 0.26354374446397627,
+      "deep_cosine": 0.2735656135598718
+    }
+  ],
+  "ws_to_l2": [
+    {
+      "step": 1,
+      "sediment_cosine": 0.27808224252205144,
+      "deep_cosine": 0.2818677667870011
+    },
+    {
+      "step": 2,
+      "sediment_cosine": 0.25018776704336876,
+      "deep_cosine": 0.26214514829023094
+    },
+    {
+      "step": 3,
+      "sediment_cosine": 0.2268826909441523,
+      "deep_cosine": 0.24320643509994708
+    },
+    {
+      "step": 4,
+      "sediment_cosine": 0.20806184675793687,
+      "deep_cosine": 0.2265744205581595
+    },
+    {
+      "step": 5,
+      "sediment_cosine": 0.19146765627051726,
+      "deep_cosine": 0.21086106405849878
+    },
+    {
+      "step": 6,
+      "sediment_cosine": 0.17718778631080673,
+      "deep_cosine": 0.1958503879257524
+    },
+    {
+      "step": 7,
+      "sediment_cosine": 0.16483919941408648,
+      "deep_cosine": 0.18199960845555163
+    },
+    {
+      "step": 8,
+      "sediment_cosine": 0.15485471707191228,
+      "deep_cosine": 0.17006718614664978
+    },
+    {
+      "step": 9,
+      "sediment_cosine": 0.14774514896848184,
+      "deep_cosine": 0.16036978962540377
+    },
+    {
+      "step": 10,
+      "sediment_cosine": 0.1426370294130323,
+      "deep_cosine": 0.15194946475185514
+    },
+    {
+      "step": 11,
+      "sediment_cosine": 0.13807759490727853,
+      "deep_cosine": 0.14409224487552053
+    },
+    {
+      "step": 12,
+      "sediment_cosine": 0.13331701894591474,
+      "deep_cosine": 0.13664723917994054
+    },
+    {
+      "step": 13,
+      "sediment_cosine": 0.12893583715834792,
+      "deep_cosine": 0.12943427645325972
+    },
+    {
+      "step": 14,
+      "sediment_cosine": 0.12558871112347558,
+      "deep_cosine": 0.12268604402179713
+    },
+    {
+      "step": 15,
+      "sediment_cosine": 0.12348161169446761,
+      "deep_cosine": 0.11673202848385868
+    },
+    {
+      "step": 16,
+      "sediment_cosine": 0.12237712111568128,
+      "deep_cosine": 0.11169427274000886
+    },
+    {
+      "step": 17,
+      "sediment_cosine": 0.12238840807381757,
+      "deep_cosine": 0.10767570214970988
+    },
+    {
+      "step": 18,
+      "sediment_cosine": 0.12353710157795599,
+      "deep_cosine": 0.10479129491006024
+    },
+    {
+      "step": 19,
+      "sediment_cosine": 0.12596001572843268,
+      "deep_cosine": 0.10289828408133089
+    },
+    {
+      "step": 20,
+      "sediment_cosine": 0.12946792866529652,
+      "deep_cosine": 0.10182617433292092
+    },
+    {
+      "step": 21,
+      "sediment_cosine": 0.13371961115449751,
+      "deep_cosine": 0.10144447945512888
+    },
+    {
+      "step": 22,
+      "sediment_cosine": 0.13842464724440193,
+      "deep_cosine": 0.10180271685710504
+    },
+    {
+      "step": 23,
+      "sediment_cosine": 0.14368288299808193,
+      "deep_cosine": 0.10325698234978734
+    },
+    {
+      "step": 24,
+      "sediment_cosine": 0.1495051349969163,
+      "deep_cosine": 0.10579238920703367
+    },
+    {
+      "step": 25,
+      "sediment_cosine": 0.15557703516074894,
+      "deep_cosine": 0.10911367157377239
+    },
+    {
+      "step": 26,
+      "sediment_cosine": 0.16150257983623872,
+      "deep_cosine": 0.11301086306549998
+    },
+    {
+      "step": 27,
+      "sediment_cosine": 0.1667502203995715,
+      "deep_cosine": 0.11696459287325986
+    },
+    {
+      "step": 28,
+      "sediment_cosine": 0.17124480126461722,
+      "deep_cosine": 0.12053286877322401
+    },
+    {
+      "step": 29,
+      "sediment_cosine": 0.17525092549128385,
+      "deep_cosine": 0.12347190416696172
+    },
+    {
+      "step": 30,
+      "sediment_cosine": 0.17897056592022215,
+      "deep_cosine": 0.1260146178975716
+    },
+    {
+      "step": 31,
+      "sediment_cosine": 0.1825141963382962,
+      "deep_cosine": 0.12834216460827752
+    },
+    {
+      "step": 32,
+      "sediment_cosine": 0.1857369168195478,
+      "deep_cosine": 0.13014152572867904
+    },
+    {
+      "step": 33,
+      "sediment_cosine": 0.18853249046789047,
+      "deep_cosine": 0.13130193354833258
+    },
+    {
+      "step": 34,
+      "sediment_cosine": 0.19085956583742647,
+      "deep_cosine": 0.13179137318160117
+    },
+    {
+      "step": 35,
+      "sediment_cosine": 0.19269940325858703,
+      "deep_cosine": 0.1315848901173749
+    },
+    {
+      "step": 36,
+      "sediment_cosine": 0.19401639610104837,
+      "deep_cosine": 0.13071721762511015
+    },
+    {
+      "step": 37,
+      "sediment_cosine": 0.19478517379449475,
+      "deep_cosine": 0.12938942952125188
+    },
+    {
+      "step": 38,
+      "sediment_cosine": 0.19501609397460037,
+      "deep_cosine": 0.12789242340005907
+    },
+    {
+      "step": 39,
+      "sediment_cosine": 0.19495456893711727,
+      "deep_cosine": 0.12646048663350282
+    },
+    {
+      "step": 40,
+      "sediment_cosine": 0.1947322305432886,
+      "deep_cosine": 0.12514799014156744
+    },
+    {
+      "step": 41,
+      "sediment_cosine": 0.19434067346807746,
+      "deep_cosine": 0.12393848846945389
+    },
+    {
+      "step": 42,
+      "sediment_cosine": 0.1936715405931192,
+      "deep_cosine": 0.12286378939333671
+    },
+    {
+      "step": 43,
+      "sediment_cosine": 0.1927541912467997,
+      "deep_cosine": 0.12193470954688293
+    },
+    {
+      "step": 44,
+      "sediment_cosine": 0.19177078449684004,
+      "deep_cosine": 0.12124472092741513
+    },
+    {
+      "step": 45,
+      "sediment_cosine": 0.19103468043413066,
+      "deep_cosine": 0.12094286827702116
+    },
+    {
+      "step": 46,
+      "sediment_cosine": 0.19057670781325284,
+      "deep_cosine": 0.12093060397443003
+    },
+    {
+      "step": 47,
+      "sediment_cosine": 0.19024589512319104,
+      "deep_cosine": 0.12111681547669342
+    },
+    {
+      "step": 48,
+      "sediment_cosine": 0.18996443239638378,
+      "deep_cosine": 0.1213565952316137
+    },
+    {
+      "step": 49,
+      "sediment_cosine": 0.18968977866364017,
+      "deep_cosine": 0.12156450940002694
+    },
+    {
+      "step": 50,
+      "sediment_cosine": 0.18940345732423777,
+      "deep_cosine": 0.12171950020187483
+    },
+    {
+      "step": 51,
+      "sediment_cosine": 0.18903319983969466,
+      "deep_cosine": 0.12178878462840771
+    },
+    {
+      "step": 52,
+      "sediment_cosine": 0.18856375901068265,
+      "deep_cosine": 0.12180866913247036
+    },
+    {
+      "step": 53,
+      "sediment_cosine": 0.18805949177959758,
+      "deep_cosine": 0.12173991760255895
+    },
+    {
+      "step": 54,
+      "sediment_cosine": 0.18758301094130173,
+      "deep_cosine": 0.12161974986042302
+    },
+    {
+      "step": 55,
+      "sediment_cosine": 0.18711793806753868,
+      "deep_cosine": 0.12143637385934831
+    },
+    {
+      "step": 56,
+      "sediment_cosine": 0.18660328389726952,
+      "deep_cosine": 0.12117129283010605
+    },
+    {
+      "step": 57,
+      "sediment_cosine": 0.1859931552899163,
+      "deep_cosine": 0.12079823500495256
+    },
+    {
+      "step": 58,
+      "sediment_cosine": 0.18531766850344775,
+      "deep_cosine": 0.12033674492312253
+    },
+    {
+      "step": 59,
+      "sediment_cosine": 0.1846052061408613,
+      "deep_cosine": 0.11981645847225263
+    },
+    {
+      "step": 60,
+      "sediment_cosine": 0.18382941741769954,
+      "deep_cosine": 0.1192773347301349
+    },
+    {
+      "step": 61,
+      "sediment_cosine": 0.1403418141740238,
+      "deep_cosine": 0.09352633055154394
+    },
+    {
+      "step": 62,
+      "sediment_cosine": 0.17463529863930338,
+      "deep_cosine": 0.12000043094842322
+    },
+    {
+      "step": 63,
+      "sediment_cosine": 0.17558934317934058,
+      "deep_cosine": 0.11629288575247923
+    },
+    {
+      "step": 64,
+      "sediment_cosine": 0.16520949648457994,
+      "deep_cosine": 0.10610809348303261
+    },
+    {
+      "step": 65,
+      "sediment_cosine": 0.15761181717687955,
+      "deep_cosine": 0.09613646644922699
+    },
+    {
+      "step": 66,
+      "sediment_cosine": 0.14836008511855178,
+      "deep_cosine": 0.08702856029172688
+    },
+    {
+      "step": 67,
+      "sediment_cosine": 0.1369811252266011,
+      "deep_cosine": 0.07870730930534123
+    },
+    {
+      "step": 68,
+      "sediment_cosine": 0.1267993239368634,
+      "deep_cosine": 0.07212873608134426
+    },
+    {
+      "step": 69,
+      "sediment_cosine": 0.11928404834325754,
+      "deep_cosine": 0.06798279028864929
+    },
+    {
+      "step": 70,
+      "sediment_cosine": 0.11424223523693738,
+      "deep_cosine": 0.067115475913343
+    },
+    {
+      "step": 71,
+      "sediment_cosine": 0.11200843429852031,
+      "deep_cosine": 0.06998714537773597
+    },
+    {
+      "step": 72,
+      "sediment_cosine": 0.1118320567371032,
+      "deep_cosine": 0.07539196133388379
+    },
+    {
+      "step": 73,
+      "sediment_cosine": 0.11205717217733849,
+      "deep_cosine": 0.08138917977511509
+    },
+    {
+      "step": 74,
+      "sediment_cosine": 0.11229273812448218,
+      "deep_cosine": 0.08715151360124089
+    },
+    {
+      "step": 75,
+      "sediment_cosine": 0.11273865871850663,
+      "deep_cosine": 0.09329526748697765
+    },
+    {
+      "step": 76,
+      "sediment_cosine": 0.11465455138433508,
+      "deep_cosine": 0.10098727815273137
+    },
+    {
+      "step": 77,
+      "sediment_cosine": 0.11905742291354796,
+      "deep_cosine": 0.11053066155895264
+    },
+    {
+      "step": 78,
+      "sediment_cosine": 0.12488629215109105,
+      "deep_cosine": 0.12068159801176757
+    },
+    {
+      "step": 79,
+      "sediment_cosine": 0.1297023692890353,
+      "deep_cosine": 0.12943659391053933
+    },
+    {
+      "step": 80,
+      "sediment_cosine": 0.13240434560543057,
+      "deep_cosine": 0.13550455420842542
+    },
+    {
+      "step": 81,
+      "sediment_cosine": 0.13389222266509243,
+      "deep_cosine": 0.13892704403548348
+    },
+    {
+      "step": 82,
+      "sediment_cosine": 0.13540355157320427,
+      "deep_cosine": 0.14072243484659483
+    },
+    {
+      "step": 83,
+      "sediment_cosine": 0.1380015489591637,
+      "deep_cosine": 0.14220877069160495
+    },
+    {
+      "step": 84,
+      "sediment_cosine": 0.14199585923684743,
+      "deep_cosine": 0.14430779110368652
+    },
+    {
+      "step": 85,
+      "sediment_cosine": 0.14728313229860157,
+      "deep_cosine": 0.14718195618303298
+    },
+    {
+      "step": 86,
+      "sediment_cosine": 0.15303572361548093,
+      "deep_cosine": 0.15040665779509838
+    },
+    {
+      "step": 87,
+      "sediment_cosine": 0.15845706257067288,
+      "deep_cosine": 0.15346075651139396
+    },
+    {
+      "step": 88,
+      "sediment_cosine": 0.16314380452648433,
+      "deep_cosine": 0.15600038904456545
+    },
+    {
+      "step": 89,
+      "sediment_cosine": 0.16665962096499914,
+      "deep_cosine": 0.1578400268585588
+    },
+    {
+      "step": 90,
+      "sediment_cosine": 0.16896621205079565,
+      "deep_cosine": 0.15917719415061934
+    },
+    {
+      "step": 91,
+      "sediment_cosine": 0.17102489334197743,
+      "deep_cosine": 0.16076754407824534
+    },
+    {
+      "step": 92,
+      "sediment_cosine": 0.17384721921209523,
+      "deep_cosine": 0.163442128071932
+    },
+    {
+      "step": 93,
+      "sediment_cosine": 0.17771186582175963,
+      "deep_cosine": 0.16737048426363854
+    },
+    {
+      "step": 94,
+      "sediment_cosine": 0.18182637121600717,
+      "deep_cosine": 0.1719091291851926
+    },
+    {
+      "step": 95,
+      "sediment_cosine": 0.18550975242441756,
+      "deep_cosine": 0.17622042609268979
+    },
+    {
+      "step": 96,
+      "sediment_cosine": 0.18836138338796746,
+      "deep_cosine": 0.17984595619041702
+    },
+    {
+      "step": 97,
+      "sediment_cosine": 0.1904511499082625,
+      "deep_cosine": 0.18272738645666842
+    },
+    {
+      "step": 98,
+      "sediment_cosine": 0.19210562159976993,
+      "deep_cosine": 0.18494070598370183
+    },
+    {
+      "step": 99,
+      "sediment_cosine": 0.19329725465670894,
+      "deep_cosine": 0.1864979103355788
+    },
+    {
+      "step": 100,
+      "sediment_cosine": 0.1937639982575857,
+      "deep_cosine": 0.18741587884054672
+    },
+    {
+      "step": 101,
+      "sediment_cosine": 0.19367275531686484,
+      "deep_cosine": 0.1879447286817369
+    },
+    {
+      "step": 102,
+      "sediment_cosine": 0.1938256028078846,
+      "deep_cosine": 0.18867065658312007
+    },
+    {
+      "step": 103,
+      "sediment_cosine": 0.19520512580234373,
+      "deep_cosine": 0.19024880195216431
+    },
+    {
+      "step": 104,
+      "sediment_cosine": 0.19814856555572338,
+      "deep_cosine": 0.1929355929831763
+    },
+    {
+      "step": 105,
+      "sediment_cosine": 0.20195263276914516,
+      "deep_cosine": 0.19634691983741148
+    },
+    {
+      "step": 106,
+      "sediment_cosine": 0.2054760260962722,
+      "deep_cosine": 0.19972775282179736
+    },
+    {
+      "step": 107,
+      "sediment_cosine": 0.20816384460187495,
+      "deep_cosine": 0.2024489169797677
+    },
+    {
+      "step": 108,
+      "sediment_cosine": 0.2101063535222058,
+      "deep_cosine": 0.20424656101869212
+    },
+    {
+      "step": 109,
+      "sediment_cosine": 0.21152014712480788,
+      "deep_cosine": 0.20516402153413485
+    },
+    {
+      "step": 110,
+      "sediment_cosine": 0.21240310062178366,
+      "deep_cosine": 0.20543444066409028
+    },
+    {
+      "step": 111,
+      "sediment_cosine": 0.2130237403014271,
+      "deep_cosine": 0.20543167685070612
+    },
+    {
+      "step": 112,
+      "sediment_cosine": 0.21409107030584498,
+      "deep_cosine": 0.2055724374346841
+    },
+    {
+      "step": 113,
+      "sediment_cosine": 0.21610593021764593,
+      "deep_cosine": 0.20611566773979598
+    },
+    {
+      "step": 114,
+      "sediment_cosine": 0.21879216752956557,
+      "deep_cosine": 0.20703465491454595
+    },
+    {
+      "step": 115,
+      "sediment_cosine": 0.22139500410214363,
+      "deep_cosine": 0.20810111516626592
+    },
+    {
+      "step": 116,
+      "sediment_cosine": 0.22341649138203612,
+      "deep_cosine": 0.20907267562914103
+    },
+    {
+      "step": 117,
+      "sediment_cosine": 0.22486603094828203,
+      "deep_cosine": 0.20979630010917913
+    },
+    {
+      "step": 118,
+      "sediment_cosine": 0.2259159890503708,
+      "deep_cosine": 0.21019549462638937
+    },
+    {
+      "step": 119,
+      "sediment_cosine": 0.22658710685219993,
+      "deep_cosine": 0.21023894712242866
+    },
+    {
+      "step": 120,
+      "sediment_cosine": 0.2267906371693954,
+      "deep_cosine": 0.20997572768403203
+    }
+  ],
+  "ws_hybrid_2d": [
+    {
+      "step": 1,
+      "sediment_cosine": 0.28189556543621647,
+      "deep_cosine": 0.28371898447642124
+    },
+    {
+      "step": 2,
+      "sediment_cosine": 0.2537896708034849,
+      "deep_cosine": 0.2622574506539202
+    },
+    {
+      "step": 3,
+      "sediment_cosine": 0.23037359589316442,
+      "deep_cosine": 0.24221946889180945
+    },
+    {
+      "step": 4,
+      "sediment_cosine": 0.21245005920978427,
+      "deep_cosine": 0.22466417428376
+    },
+    {
+      "step": 5,
+      "sediment_cosine": 0.19777603927006054,
+      "deep_cosine": 0.20848571134590743
+    },
+    {
+      "step": 6,
+      "sediment_cosine": 0.18563805538253855,
+      "deep_cosine": 0.19317939081173807
+    },
+    {
+      "step": 7,
+      "sediment_cosine": 0.17577287880985532,
+      "deep_cosine": 0.17974522484503153
+    },
+    {
+      "step": 8,
+      "sediment_cosine": 0.16845267144120651,
+      "deep_cosine": 0.16878925626823033
+    },
+    {
+      "step": 9,
+      "sediment_cosine": 0.16391561293511012,
+      "deep_cosine": 0.16034377217656715
+    },
+    {
+      "step": 10,
+      "sediment_cosine": 0.1613707888091857,
+      "deep_cosine": 0.1538898917025189
+    },
+    {
+      "step": 11,
+      "sediment_cosine": 0.15967030006268781,
+      "deep_cosine": 0.14852292685532867
+    },
+    {
+      "step": 12,
+      "sediment_cosine": 0.15756744638177847,
+      "deep_cosine": 0.1432903317957371
+    },
+    {
+      "step": 13,
+      "sediment_cosine": 0.15533339240050772,
+      "deep_cosine": 0.13822184830524495
+    },
+    {
+      "step": 14,
+      "sediment_cosine": 0.154032041451843,
+      "deep_cosine": 0.1338347258575486
+    },
+    {
+      "step": 15,
+      "sediment_cosine": 0.15455142799829202,
+      "deep_cosine": 0.1303264690867878
+    },
+    {
+      "step": 16,
+      "sediment_cosine": 0.15643092380286472,
+      "deep_cosine": 0.12793176349103277
+    },
+    {
+      "step": 17,
+      "sediment_cosine": 0.15907382568811507,
+      "deep_cosine": 0.1263265217062975
+    },
+    {
+      "step": 18,
+      "sediment_cosine": 0.1624912207312884,
+      "deep_cosine": 0.12567101417862517
+    },
+    {
+      "step": 19,
+      "sediment_cosine": 0.16625362212035652,
+      "deep_cosine": 0.12601083954572903
+    },
+    {
+      "step": 20,
+      "sediment_cosine": 0.1699776969580257,
+      "deep_cosine": 0.12706290027641504
+    },
+    {
+      "step": 21,
+      "sediment_cosine": 0.1735827216212575,
+      "deep_cosine": 0.12862467907614827
+    },
+    {
+      "step": 22,
+      "sediment_cosine": 0.1768906608354218,
+      "deep_cosine": 0.13045232750015276
+    },
+    {
+      "step": 23,
+      "sediment_cosine": 0.17970817643202955,
+      "deep_cosine": 0.1325739480743785
+    },
+    {
+      "step": 24,
+      "sediment_cosine": 0.18233507693769732,
+      "deep_cosine": 0.13498850249018057
+    },
+    {
+      "step": 25,
+      "sediment_cosine": 0.18501880550676397,
+      "deep_cosine": 0.13728088107166364
+    },
+    {
+      "step": 26,
+      "sediment_cosine": 0.18804163212459946,
+      "deep_cosine": 0.1389688946576059
+    },
+    {
+      "step": 27,
+      "sediment_cosine": 0.19096552062358366,
+      "deep_cosine": 0.13988043401145958
+    },
+    {
+      "step": 28,
+      "sediment_cosine": 0.19360301104595856,
+      "deep_cosine": 0.14003754521032677
+    },
+    {
+      "step": 29,
+      "sediment_cosine": 0.1960440075583754,
+      "deep_cosine": 0.13975819756129715
+    },
+    {
+      "step": 30,
+      "sediment_cosine": 0.1985319928392555,
+      "deep_cosine": 0.13944584136748195
+    },
+    {
+      "step": 31,
+      "sediment_cosine": 0.20117508336276124,
+      "deep_cosine": 0.1395319429305252
+    },
+    {
+      "step": 32,
+      "sediment_cosine": 0.20397374241835634,
+      "deep_cosine": 0.14006543741845062
+    },
+    {
+      "step": 33,
+      "sediment_cosine": 0.2067336969558046,
+      "deep_cosine": 0.14126608943508318
+    },
+    {
+      "step": 34,
+      "sediment_cosine": 0.20914812248462086,
+      "deep_cosine": 0.14307141286453465
+    },
+    {
+      "step": 35,
+      "sediment_cosine": 0.21115163366547268,
+      "deep_cosine": 0.14518464809700865
+    },
+    {
+      "step": 36,
+      "sediment_cosine": 0.21272964423008275,
+      "deep_cosine": 0.1474909539435818
+    },
+    {
+      "step": 37,
+      "sediment_cosine": 0.21392363993940525,
+      "deep_cosine": 0.14995056625265443
+    },
+    {
+      "step": 38,
+      "sediment_cosine": 0.21453089815875678,
+      "deep_cosine": 0.1525148193260299
+    },
+    {
+      "step": 39,
+      "sediment_cosine": 0.21429380393224035,
+      "deep_cosine": 0.15503914173595804
+    },
+    {
+      "step": 40,
+      "sediment_cosine": 0.21337686223704225,
+      "deep_cosine": 0.15758162845805976
+    },
+    {
+      "step": 41,
+      "sediment_cosine": 0.2121438377672994,
+      "deep_cosine": 0.16009703041367146
+    },
+    {
+      "step": 42,
+      "sediment_cosine": 0.21067596648815567,
+      "deep_cosine": 0.16253591135241377
+    },
+    {
+      "step": 43,
+      "sediment_cosine": 0.20882854603518147,
+      "deep_cosine": 0.1645917742725103
+    },
+    {
+      "step": 44,
+      "sediment_cosine": 0.20662444692381426,
+      "deep_cosine": 0.16599790495887864
+    },
+    {
+      "step": 45,
+      "sediment_cosine": 0.204235154929051,
+      "deep_cosine": 0.16662290028215795
+    },
+    {
+      "step": 46,
+      "sediment_cosine": 0.20171854489684643,
+      "deep_cosine": 0.16642848769495586
+    },
+    {
+      "step": 47,
+      "sediment_cosine": 0.19910675916646867,
+      "deep_cosine": 0.16536379279357225
+    },
+    {
+      "step": 48,
+      "sediment_cosine": 0.1966110518077392,
+      "deep_cosine": 0.16343367166413544
+    },
+    {
+      "step": 49,
+      "sediment_cosine": 0.19436808664953714,
+      "deep_cosine": 0.1605559600187757
+    },
+    {
+      "step": 50,
+      "sediment_cosine": 0.19221877721280678,
+      "deep_cosine": 0.15665606235134152
+    },
+    {
+      "step": 51,
+      "sediment_cosine": 0.18990897695644005,
+      "deep_cosine": 0.15187419133161795
+    },
+    {
+      "step": 52,
+      "sediment_cosine": 0.18731705791369893,
+      "deep_cosine": 0.14642478517135674
+    },
+    {
+      "step": 53,
+      "sediment_cosine": 0.1845323958919869,
+      "deep_cosine": 0.14057471066672567
+    },
+    {
+      "step": 54,
+      "sediment_cosine": 0.18145900452787622,
+      "deep_cosine": 0.1344261832257243
+    },
+    {
+      "step": 55,
+      "sediment_cosine": 0.17795956397211254,
+      "deep_cosine": 0.1280716244757422
+    },
+    {
+      "step": 56,
+      "sediment_cosine": 0.17408504910549977,
+      "deep_cosine": 0.12169530203455105
+    },
+    {
+      "step": 57,
+      "sediment_cosine": 0.17002872142329395,
+      "deep_cosine": 0.11553921244934962
+    },
+    {
+      "step": 58,
+      "sediment_cosine": 0.1659168177329596,
+      "deep_cosine": 0.10987133999660731
+    },
+    {
+      "step": 59,
+      "sediment_cosine": 0.16194500919813173,
+      "deep_cosine": 0.10496540137560204
+    },
+    {
+      "step": 60,
+      "sediment_cosine": 0.15846880056604165,
+      "deep_cosine": 0.10107558472577312
+    },
+    {
+      "step": 61,
+      "sediment_cosine": 0.16058376442589195,
+      "deep_cosine": 0.1023076723199627
+    },
+    {
+      "step": 62,
+      "sediment_cosine": 0.15991517766484592,
+      "deep_cosine": 0.103638942767322
+    },
+    {
+      "step": 63,
+      "sediment_cosine": 0.15840575932150175,
+      "deep_cosine": 0.10542801678762562
+    },
+    {
+      "step": 64,
+      "sediment_cosine": 0.15698340192926274,
+      "deep_cosine": 0.10774023743478668
+    },
+    {
+      "step": 65,
+      "sediment_cosine": 0.15616629796971898,
+      "deep_cosine": 0.11068300551599515
+    },
+    {
+      "step": 66,
+      "sediment_cosine": 0.15612736660730983,
+      "deep_cosine": 0.1143601189068346
+    },
+    {
+      "step": 67,
+      "sediment_cosine": 0.15680961645896296,
+      "deep_cosine": 0.11878036641238017
+    },
+    {
+      "step": 68,
+      "sediment_cosine": 0.15793293492460492,
+      "deep_cosine": 0.12378612586923984
+    },
+    {
+      "step": 69,
+      "sediment_cosine": 0.15920659984429097,
+      "deep_cosine": 0.1292103513891928
+    },
+    {
+      "step": 70,
+      "sediment_cosine": 0.16042781207598075,
+      "deep_cosine": 0.13478215845857883
+    },
+    {
+      "step": 71,
+      "sediment_cosine": 0.16157587749142055,
+      "deep_cosine": 0.14024874854112804
+    },
+    {
+      "step": 72,
+      "sediment_cosine": 0.1626861921019561,
+      "deep_cosine": 0.1454898375641726
+    },
+    {
+      "step": 73,
+      "sediment_cosine": 0.16388667910901714,
+      "deep_cosine": 0.15053152326690641
+    },
+    {
+      "step": 74,
+      "sediment_cosine": 0.16533490306093152,
+      "deep_cosine": 0.15546202914704657
+    },
+    {
+      "step": 75,
+      "sediment_cosine": 0.16718039532311932,
+      "deep_cosine": 0.16035210685702478
+    },
+    {
+      "step": 76,
+      "sediment_cosine": 0.16949304610503524,
+      "deep_cosine": 0.16525309672578925
+    },
+    {
+      "step": 77,
+      "sediment_cosine": 0.17220394288605034,
+      "deep_cosine": 0.1701008777389284
+    },
+    {
+      "step": 78,
+      "sediment_cosine": 0.17528305179687087,
+      "deep_cosine": 0.1748559351300702
+    },
+    {
+      "step": 79,
+      "sediment_cosine": 0.1785859835586614,
+      "deep_cosine": 0.17944628072215457
+    },
+    {
+      "step": 80,
+      "sediment_cosine": 0.18208131575388323,
+      "deep_cosine": 0.1838379253808997
+    },
+    {
+      "step": 81,
+      "sediment_cosine": 0.185739254621937,
+      "deep_cosine": 0.1880099805359892
+    },
+    {
+      "step": 82,
+      "sediment_cosine": 0.1894944438207905,
+      "deep_cosine": 0.19192147870370208
+    },
+    {
+      "step": 83,
+      "sediment_cosine": 0.1932554802221921,
+      "deep_cosine": 0.1955660708589203
+    },
+    {
+      "step": 84,
+      "sediment_cosine": 0.19690363696224208,
+      "deep_cosine": 0.19894677174489625
+    },
+    {
+      "step": 85,
+      "sediment_cosine": 0.2003479695466717,
+      "deep_cosine": 0.2020477839547745
+    },
+    {
+      "step": 86,
+      "sediment_cosine": 0.20355883713552386,
+      "deep_cosine": 0.20488072502822857
+    },
+    {
+      "step": 87,
+      "sediment_cosine": 0.2065614247933323,
+      "deep_cosine": 0.20750722457677837
+    },
+    {
+      "step": 88,
+      "sediment_cosine": 0.2094377671900016,
+      "deep_cosine": 0.20998140922008743
+    },
+    {
+      "step": 89,
+      "sediment_cosine": 0.2122879504415144,
+      "deep_cosine": 0.21234091767383884
+    },
+    {
+      "step": 90,
+      "sediment_cosine": 0.21513872125571062,
+      "deep_cosine": 0.21455478816165402
+    },
+    {
+      "step": 91,
+      "sediment_cosine": 0.2179662775647581,
+      "deep_cosine": 0.21657647378868816
+    },
+    {
+      "step": 92,
+      "sediment_cosine": 0.22076271371085793,
+      "deep_cosine": 0.21836815503670054
+    },
+    {
+      "step": 93,
+      "sediment_cosine": 0.22354426612966566,
+      "deep_cosine": 0.21990236779339636
+    },
+    {
+      "step": 94,
+      "sediment_cosine": 0.22632607152225676,
+      "deep_cosine": 0.22116853439082879
+    },
+    {
+      "step": 95,
+      "sediment_cosine": 0.2291065389425132,
+      "deep_cosine": 0.2221809977351054
+    },
+    {
+      "step": 96,
+      "sediment_cosine": 0.2318398730944362,
+      "deep_cosine": 0.22297876438029848
+    },
+    {
+      "step": 97,
+      "sediment_cosine": 0.23443738046141674,
+      "deep_cosine": 0.22362208473418305
+    },
+    {
+      "step": 98,
+      "sediment_cosine": 0.23684907545096462,
+      "deep_cosine": 0.22420123488673813
+    },
+    {
+      "step": 99,
+      "sediment_cosine": 0.2391071699879932,
+      "deep_cosine": 0.22482302256281445
+    },
+    {
+      "step": 100,
+      "sediment_cosine": 0.24123975327647765,
+      "deep_cosine": 0.22557021325216062
+    },
+    {
+      "step": 101,
+      "sediment_cosine": 0.24322974181559467,
+      "deep_cosine": 0.2264693187486353
+    },
+    {
+      "step": 102,
+      "sediment_cosine": 0.24508130034103293,
+      "deep_cosine": 0.22748317846049948
+    },
+    {
+      "step": 103,
+      "sediment_cosine": 0.24680438769627405,
+      "deep_cosine": 0.22854622712092962
+    },
+    {
+      "step": 104,
+      "sediment_cosine": 0.24839323546021197,
+      "deep_cosine": 0.2295873836559437
+    },
+    {
+      "step": 105,
+      "sediment_cosine": 0.24982690628725987,
+      "deep_cosine": 0.2305588171013864
+    },
+    {
+      "step": 106,
+      "sediment_cosine": 0.2511030682711129,
+      "deep_cosine": 0.23145323726358877
+    },
+    {
+      "step": 107,
+      "sediment_cosine": 0.25229964850670455,
+      "deep_cosine": 0.2323049005155848
+    },
+    {
+      "step": 108,
+      "sediment_cosine": 0.25348799731226435,
+      "deep_cosine": 0.23314292201738215
+    },
+    {
+      "step": 109,
+      "sediment_cosine": 0.25465456808199455,
+      "deep_cosine": 0.2339541465066157
+    },
+    {
+      "step": 110,
+      "sediment_cosine": 0.255743721659766,
+      "deep_cosine": 0.2346793955324223
+    },
+    {
+      "step": 111,
+      "sediment_cosine": 0.2567169775448143,
+      "deep_cosine": 0.23524059900933042
+    },
+    {
+      "step": 112,
+      "sediment_cosine": 0.25757553893230994,
+      "deep_cosine": 0.23557324772130384
+    },
+    {
+      "step": 113,
+      "sediment_cosine": 0.2583159902995697,
+      "deep_cosine": 0.23564767392540129
+    },
+    {
+      "step": 114,
+      "sediment_cosine": 0.25892061293328333,
+      "deep_cosine": 0.23547020069090238
+    },
+    {
+      "step": 115,
+      "sediment_cosine": 0.2593582380956517,
+      "deep_cosine": 0.23506808991713202
+    },
+    {
+      "step": 116,
+      "sediment_cosine": 0.25959966911061977,
+      "deep_cosine": 0.23447992678307103
+    },
+    {
+      "step": 117,
+      "sediment_cosine": 0.2596470763817866,
+      "deep_cosine": 0.2337506618004775
+    },
+    {
+      "step": 118,
+      "sediment_cosine": 0.25955197357714843,
+      "deep_cosine": 0.23292812084758122
+    },
+    {
+      "step": 119,
+      "sediment_cosine": 0.2593796325971212,
+      "deep_cosine": 0.23205229796627974
+    },
+    {
+      "step": 120,
+      "sediment_cosine": 0.25912232524766066,
+      "deep_cosine": 0.23114287105674997
+    }
+  ]
+}

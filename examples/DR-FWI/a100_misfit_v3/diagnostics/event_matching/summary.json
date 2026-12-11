@@ -1,0 +1,1943 @@
+{
+  "status_codes": {
+    "reliable": 0,
+    "record_boundary": 1,
+    "no_variance": 2,
+    "search_boundary": 3,
+    "low_correlation": 4,
+    "ambiguous": 5,
+    "no_band_energy": 6
+  },
+  "models": {
+    "l2": {
+      "single_event": {
+        "method": "主观测包络峰附近的局部归一包络互相关",
+        "max_search_lag_s": 1.0,
+        "window_half_width_s": 0.336,
+        "half_period_s": 0.08402051282051282,
+        "far_offset_m_exclusive": 4000.0,
+        "global_all_shots": {
+          "total_traces": 4228,
+          "matched_traces": 4228,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.0,
+          "max_abs_shift_s": 0.024,
+          "median_envelope_correlation": 0.9998893324409217,
+          "search_edge_traces": 42
+        },
+        "far_all_shots": {
+          "total_traces": 872,
+          "matched_traces": 872,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.002,
+          "max_abs_shift_s": 0.024,
+          "median_envelope_correlation": 0.9995639983879323,
+          "search_edge_traces": 42
+        },
+        "global_train": {
+          "total_traces": 3624,
+          "matched_traces": 3624,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.0,
+          "max_abs_shift_s": 0.024,
+          "median_envelope_correlation": 0.9998905413693604,
+          "search_edge_traces": 42
+        },
+        "far_train": {
+          "total_traces": 748,
+          "matched_traces": 748,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.002,
+          "max_abs_shift_s": 0.024,
+          "median_envelope_correlation": 0.999557163637149,
+          "search_edge_traces": 42
+        },
+        "global_holdout": {
+          "total_traces": 604,
+          "matched_traces": 604,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.002,
+          "max_abs_shift_s": 0.01,
+          "median_envelope_correlation": 0.9998843626389735,
+          "search_edge_traces": 0
+        },
+        "far_holdout": {
+          "total_traces": 124,
+          "matched_traces": 124,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.002,
+          "max_abs_shift_s": 0.01,
+          "median_envelope_correlation": 0.99960078054948,
+          "search_edge_traces": 0
+        }
+      },
+      "multi_event": [
+        {
+          "split": "all",
+          "offset_m": "all",
+          "traces": 4228,
+          "median_abs_lag_s": 0.004,
+          "data_relative_l2": 0.09240360081825638,
+          "total": 12954,
+          "high": 199,
+          "unreliable": 5157,
+          "R_low": 0.015362050331943801,
+          "R_upper": 0.4134630230044774,
+          "status_counts": {
+            "reliable": 7797,
+            "record_boundary": 63,
+            "no_variance": 0,
+            "search_boundary": 36,
+            "low_correlation": 28,
+            "ambiguous": 5030,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "0–2000",
+          "traces": 1960,
+          "median_abs_lag_s": 0.004,
+          "data_relative_l2": 0.1027781672347161,
+          "total": 8145,
+          "high": 156,
+          "unreliable": 3670,
+          "R_low": 0.019152854511970532,
+          "R_upper": 0.46973603437691835,
+          "status_counts": {
+            "reliable": 4475,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 22,
+            "low_correlation": 14,
+            "ambiguous": 3634,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "2000–4000",
+          "traces": 1370,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.08264034900447932,
+          "total": 3156,
+          "high": 31,
+          "unreliable": 923,
+          "R_low": 0.00982256020278834,
+          "R_upper": 0.30228136882129275,
+          "status_counts": {
+            "reliable": 2233,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 12,
+            "low_correlation": 8,
+            "ambiguous": 903,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "4000–6000",
+          "traces": 748,
+          "median_abs_lag_s": 0.004,
+          "data_relative_l2": 0.0873695067987207,
+          "total": 1318,
+          "high": 11,
+          "unreliable": 370,
+          "R_low": 0.00834597875569044,
+          "R_upper": 0.2890743550834598,
+          "status_counts": {
+            "reliable": 948,
+            "record_boundary": 1,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 6,
+            "ambiguous": 363,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "6000–7500",
+          "traces": 150,
+          "median_abs_lag_s": 0.004,
+          "data_relative_l2": 0.10606352912997256,
+          "total": 335,
+          "high": 1,
+          "unreliable": 194,
+          "R_low": 0.0029850746268656717,
+          "R_upper": 0.582089552238806,
+          "status_counts": {
+            "reliable": 141,
+            "record_boundary": 62,
+            "no_variance": 0,
+            "search_boundary": 2,
+            "low_correlation": 0,
+            "ambiguous": 130,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "all",
+          "traces": 3624,
+          "median_abs_lag_s": 0.004,
+          "data_relative_l2": 0.09228879684873288,
+          "total": 11083,
+          "high": 167,
+          "unreliable": 4342,
+          "R_low": 0.015068122349544346,
+          "R_upper": 0.40683930343769736,
+          "status_counts": {
+            "reliable": 6741,
+            "record_boundary": 61,
+            "no_variance": 0,
+            "search_boundary": 33,
+            "low_correlation": 23,
+            "ambiguous": 4225,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "0–2000",
+          "traces": 1680,
+          "median_abs_lag_s": 0.004,
+          "data_relative_l2": 0.10264480201670748,
+          "total": 6977,
+          "high": 130,
+          "unreliable": 3111,
+          "R_low": 0.018632650136161673,
+          "R_upper": 0.4645263007023076,
+          "status_counts": {
+            "reliable": 3866,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 19,
+            "low_correlation": 13,
+            "ambiguous": 3079,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "2000–4000",
+          "traces": 1174,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.08255701016595728,
+          "total": 2687,
+          "high": 27,
+          "unreliable": 750,
+          "R_low": 0.010048381094157052,
+          "R_upper": 0.2891700781540752,
+          "status_counts": {
+            "reliable": 1937,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 12,
+            "low_correlation": 6,
+            "ambiguous": 732,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "4000–6000",
+          "traces": 640,
+          "median_abs_lag_s": 0.004,
+          "data_relative_l2": 0.08707306954648449,
+          "total": 1125,
+          "high": 9,
+          "unreliable": 315,
+          "R_low": 0.008,
+          "R_upper": 0.288,
+          "status_counts": {
+            "reliable": 810,
+            "record_boundary": 1,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 4,
+            "ambiguous": 310,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "6000–7500",
+          "traces": 130,
+          "median_abs_lag_s": 0.004,
+          "data_relative_l2": 0.1047168410695061,
+          "total": 294,
+          "high": 1,
+          "unreliable": 166,
+          "R_low": 0.003401360544217687,
+          "R_upper": 0.5680272108843537,
+          "status_counts": {
+            "reliable": 128,
+            "record_boundary": 60,
+            "no_variance": 0,
+            "search_boundary": 2,
+            "low_correlation": 0,
+            "ambiguous": 104,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "all",
+          "traces": 604,
+          "median_abs_lag_s": 0.004,
+          "data_relative_l2": 0.09309581765611438,
+          "total": 1871,
+          "high": 32,
+          "unreliable": 815,
+          "R_low": 0.017103153393907,
+          "R_upper": 0.45269909139497594,
+          "status_counts": {
+            "reliable": 1056,
+            "record_boundary": 2,
+            "no_variance": 0,
+            "search_boundary": 3,
+            "low_correlation": 5,
+            "ambiguous": 805,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "0–2000",
+          "traces": 280,
+          "median_abs_lag_s": 0.004,
+          "data_relative_l2": 0.10361890481247553,
+          "total": 1168,
+          "high": 26,
+          "unreliable": 559,
+          "R_low": 0.02226027397260274,
+          "R_upper": 0.5008561643835616,
+          "status_counts": {
+            "reliable": 609,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 3,
+            "low_correlation": 1,
+            "ambiguous": 555,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "2000–4000",
+          "traces": 196,
+          "median_abs_lag_s": 0.004,
+          "data_relative_l2": 0.08311388794413134,
+          "total": 469,
+          "high": 4,
+          "unreliable": 173,
+          "R_low": 0.008528784648187633,
+          "R_upper": 0.3773987206823028,
+          "status_counts": {
+            "reliable": 296,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 2,
+            "ambiguous": 171,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "4000–6000",
+          "traces": 108,
+          "median_abs_lag_s": 0.004,
+          "data_relative_l2": 0.08921729567948981,
+          "total": 193,
+          "high": 2,
+          "unreliable": 55,
+          "R_low": 0.010362694300518135,
+          "R_upper": 0.29533678756476683,
+          "status_counts": {
+            "reliable": 138,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 2,
+            "ambiguous": 53,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "6000–7500",
+          "traces": 20,
+          "median_abs_lag_s": 0.006,
+          "data_relative_l2": 0.11383662101155685,
+          "total": 41,
+          "high": 0,
+          "unreliable": 28,
+          "R_low": 0.0,
+          "R_upper": 0.6829268292682927,
+          "status_counts": {
+            "reliable": 13,
+            "record_boundary": 2,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 0,
+            "ambiguous": 26,
+            "no_band_energy": 0
+          }
+        }
+      ]
+    },
+    "ws_rho040": {
+      "single_event": {
+        "method": "主观测包络峰附近的局部归一包络互相关",
+        "max_search_lag_s": 1.0,
+        "window_half_width_s": 0.336,
+        "half_period_s": 0.08402051282051282,
+        "far_offset_m_exclusive": 4000.0,
+        "global_all_shots": {
+          "total_traces": 4228,
+          "matched_traces": 4228,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.0,
+          "max_abs_shift_s": 0.012,
+          "median_envelope_correlation": 0.999928610704647,
+          "search_edge_traces": 42
+        },
+        "far_all_shots": {
+          "total_traces": 872,
+          "matched_traces": 872,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.002,
+          "max_abs_shift_s": 0.008,
+          "median_envelope_correlation": 0.999820056708018,
+          "search_edge_traces": 42
+        },
+        "global_train": {
+          "total_traces": 3624,
+          "matched_traces": 3624,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.0,
+          "max_abs_shift_s": 0.01,
+          "median_envelope_correlation": 0.9999293901305558,
+          "search_edge_traces": 42
+        },
+        "far_train": {
+          "total_traces": 748,
+          "matched_traces": 748,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.002,
+          "max_abs_shift_s": 0.008,
+          "median_envelope_correlation": 0.9998115394743496,
+          "search_edge_traces": 42
+        },
+        "global_holdout": {
+          "total_traces": 604,
+          "matched_traces": 604,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.0,
+          "max_abs_shift_s": 0.012,
+          "median_envelope_correlation": 0.9999232887919747,
+          "search_edge_traces": 0
+        },
+        "far_holdout": {
+          "total_traces": 124,
+          "matched_traces": 124,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.002,
+          "max_abs_shift_s": 0.006,
+          "median_envelope_correlation": 0.9998460728080916,
+          "search_edge_traces": 0
+        }
+      },
+      "multi_event": [
+        {
+          "split": "all",
+          "offset_m": "all",
+          "traces": 4228,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.10329486762639195,
+          "total": 12954,
+          "high": 306,
+          "unreliable": 5027,
+          "R_low": 0.023622047244094488,
+          "R_upper": 0.4116875096495291,
+          "status_counts": {
+            "reliable": 7927,
+            "record_boundary": 63,
+            "no_variance": 0,
+            "search_boundary": 51,
+            "low_correlation": 43,
+            "ambiguous": 4870,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "0–2000",
+          "traces": 1960,
+          "median_abs_lag_s": 0.004,
+          "data_relative_l2": 0.1452952468853873,
+          "total": 8145,
+          "high": 259,
+          "unreliable": 3625,
+          "R_low": 0.03179864947820749,
+          "R_upper": 0.4768569674647023,
+          "status_counts": {
+            "reliable": 4520,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 44,
+            "low_correlation": 33,
+            "ambiguous": 3548,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "2000–4000",
+          "traces": 1370,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.06410780421520411,
+          "total": 3156,
+          "high": 40,
+          "unreliable": 855,
+          "R_low": 0.012674271229404309,
+          "R_upper": 0.2835868187579214,
+          "status_counts": {
+            "reliable": 2301,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 6,
+            "low_correlation": 8,
+            "ambiguous": 841,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "4000–6000",
+          "traces": 748,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.05418905963336124,
+          "total": 1318,
+          "high": 5,
+          "unreliable": 354,
+          "R_low": 0.0037936267071320183,
+          "R_upper": 0.2723823975720789,
+          "status_counts": {
+            "reliable": 964,
+            "record_boundary": 1,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 2,
+            "ambiguous": 351,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "6000–7500",
+          "traces": 150,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.07917690373960873,
+          "total": 335,
+          "high": 2,
+          "unreliable": 193,
+          "R_low": 0.005970149253731343,
+          "R_upper": 0.582089552238806,
+          "status_counts": {
+            "reliable": 142,
+            "record_boundary": 62,
+            "no_variance": 0,
+            "search_boundary": 1,
+            "low_correlation": 0,
+            "ambiguous": 130,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "all",
+          "traces": 3624,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.10445403109223726,
+          "total": 11083,
+          "high": 280,
+          "unreliable": 4212,
+          "R_low": 0.02526391771181088,
+          "R_upper": 0.4053054227194803,
+          "status_counts": {
+            "reliable": 6871,
+            "record_boundary": 61,
+            "no_variance": 0,
+            "search_boundary": 44,
+            "low_correlation": 41,
+            "ambiguous": 4066,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "0–2000",
+          "traces": 1680,
+          "median_abs_lag_s": 0.004,
+          "data_relative_l2": 0.14687781888946763,
+          "total": 6977,
+          "high": 239,
+          "unreliable": 3067,
+          "R_low": 0.03425541063494338,
+          "R_upper": 0.47384262577038844,
+          "status_counts": {
+            "reliable": 3910,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 37,
+            "low_correlation": 32,
+            "ambiguous": 2998,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "2000–4000",
+          "traces": 1174,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.06450408915652356,
+          "total": 2687,
+          "high": 35,
+          "unreliable": 685,
+          "R_low": 0.013025679196129512,
+          "R_upper": 0.2679568291775214,
+          "status_counts": {
+            "reliable": 2002,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 6,
+            "low_correlation": 7,
+            "ambiguous": 672,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "4000–6000",
+          "traces": 640,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.05419960161366876,
+          "total": 1125,
+          "high": 5,
+          "unreliable": 296,
+          "R_low": 0.0044444444444444444,
+          "R_upper": 0.26755555555555555,
+          "status_counts": {
+            "reliable": 829,
+            "record_boundary": 1,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 2,
+            "ambiguous": 293,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "6000–7500",
+          "traces": 130,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.07750443143908865,
+          "total": 294,
+          "high": 1,
+          "unreliable": 164,
+          "R_low": 0.003401360544217687,
+          "R_upper": 0.5612244897959183,
+          "status_counts": {
+            "reliable": 130,
+            "record_boundary": 60,
+            "no_variance": 0,
+            "search_boundary": 1,
+            "low_correlation": 0,
+            "ambiguous": 103,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "all",
+          "traces": 604,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.09597644613169885,
+          "total": 1871,
+          "high": 26,
+          "unreliable": 815,
+          "R_low": 0.01389631213254944,
+          "R_upper": 0.4494922501336184,
+          "status_counts": {
+            "reliable": 1056,
+            "record_boundary": 2,
+            "no_variance": 0,
+            "search_boundary": 7,
+            "low_correlation": 2,
+            "ambiguous": 804,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "0–2000",
+          "traces": 280,
+          "median_abs_lag_s": 0.004,
+          "data_relative_l2": 0.1348406497245144,
+          "total": 1168,
+          "high": 20,
+          "unreliable": 558,
+          "R_low": 0.017123287671232876,
+          "R_upper": 0.4948630136986301,
+          "status_counts": {
+            "reliable": 610,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 7,
+            "low_correlation": 1,
+            "ambiguous": 550,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "2000–4000",
+          "traces": 196,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.06179996275197743,
+          "total": 469,
+          "high": 5,
+          "unreliable": 170,
+          "R_low": 0.010660980810234541,
+          "R_upper": 0.373134328358209,
+          "status_counts": {
+            "reliable": 299,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 1,
+            "ambiguous": 169,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "4000–6000",
+          "traces": 108,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.05412249300009162,
+          "total": 193,
+          "high": 0,
+          "unreliable": 58,
+          "R_low": 0.0,
+          "R_upper": 0.3005181347150259,
+          "status_counts": {
+            "reliable": 135,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 0,
+            "ambiguous": 58,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "6000–7500",
+          "traces": 20,
+          "median_abs_lag_s": 0.005,
+          "data_relative_l2": 0.08858301568501911,
+          "total": 41,
+          "high": 1,
+          "unreliable": 29,
+          "R_low": 0.024390243902439025,
+          "R_upper": 0.7317073170731707,
+          "status_counts": {
+            "reliable": 12,
+            "record_boundary": 2,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 0,
+            "ambiguous": 27,
+            "no_band_energy": 0
+          }
+        }
+      ]
+    },
+    "ws_to_l2": {
+      "single_event": {
+        "method": "主观测包络峰附近的局部归一包络互相关",
+        "max_search_lag_s": 1.0,
+        "window_half_width_s": 0.336,
+        "half_period_s": 0.08402051282051282,
+        "far_offset_m_exclusive": 4000.0,
+        "global_all_shots": {
+          "total_traces": 4228,
+          "matched_traces": 4228,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.0,
+          "max_abs_shift_s": 0.008,
+          "median_envelope_correlation": 0.9999655749014829,
+          "search_edge_traces": 41
+        },
+        "far_all_shots": {
+          "total_traces": 872,
+          "matched_traces": 872,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.0,
+          "max_abs_shift_s": 0.008,
+          "median_envelope_correlation": 0.9998743747620444,
+          "search_edge_traces": 41
+        },
+        "global_train": {
+          "total_traces": 3624,
+          "matched_traces": 3624,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.0,
+          "max_abs_shift_s": 0.008,
+          "median_envelope_correlation": 0.9999652670885963,
+          "search_edge_traces": 41
+        },
+        "far_train": {
+          "total_traces": 748,
+          "matched_traces": 748,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.0,
+          "max_abs_shift_s": 0.006,
+          "median_envelope_correlation": 0.9998709472459101,
+          "search_edge_traces": 41
+        },
+        "global_holdout": {
+          "total_traces": 604,
+          "matched_traces": 604,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.0,
+          "max_abs_shift_s": 0.008,
+          "median_envelope_correlation": 0.999968415970768,
+          "search_edge_traces": 0
+        },
+        "far_holdout": {
+          "total_traces": 124,
+          "matched_traces": 124,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.002,
+          "max_abs_shift_s": 0.008,
+          "median_envelope_correlation": 0.9998861437633804,
+          "search_edge_traces": 0
+        }
+      },
+      "multi_event": [
+        {
+          "split": "all",
+          "offset_m": "all",
+          "traces": 4228,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.053526679786116166,
+          "total": 12954,
+          "high": 110,
+          "unreliable": 5031,
+          "R_low": 0.008491585610622202,
+          "R_upper": 0.39686583294735217,
+          "status_counts": {
+            "reliable": 7923,
+            "record_boundary": 63,
+            "no_variance": 0,
+            "search_boundary": 28,
+            "low_correlation": 15,
+            "ambiguous": 4925,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "0–2000",
+          "traces": 1960,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.06407327273801489,
+          "total": 8145,
+          "high": 73,
+          "unreliable": 3645,
+          "R_low": 0.00896255371393493,
+          "R_upper": 0.45647636586863105,
+          "status_counts": {
+            "reliable": 4500,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 21,
+            "low_correlation": 14,
+            "ambiguous": 3610,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "2000–4000",
+          "traces": 1370,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.04613758041487462,
+          "total": 3156,
+          "high": 33,
+          "unreliable": 842,
+          "R_low": 0.010456273764258554,
+          "R_upper": 0.27724968314321924,
+          "status_counts": {
+            "reliable": 2314,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 6,
+            "low_correlation": 0,
+            "ambiguous": 836,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "4000–6000",
+          "traces": 748,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.04220685755522877,
+          "total": 1318,
+          "high": 4,
+          "unreliable": 351,
+          "R_low": 0.0030349013657056147,
+          "R_upper": 0.26934749620637327,
+          "status_counts": {
+            "reliable": 967,
+            "record_boundary": 1,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 1,
+            "ambiguous": 349,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "6000–7500",
+          "traces": 150,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.05508637100779137,
+          "total": 335,
+          "high": 0,
+          "unreliable": 193,
+          "R_low": 0.0,
+          "R_upper": 0.5761194029850746,
+          "status_counts": {
+            "reliable": 142,
+            "record_boundary": 62,
+            "no_variance": 0,
+            "search_boundary": 1,
+            "low_correlation": 0,
+            "ambiguous": 130,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "all",
+          "traces": 3624,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.05375411771968763,
+          "total": 11083,
+          "high": 91,
+          "unreliable": 4243,
+          "R_low": 0.008210773256338537,
+          "R_upper": 0.39104935486781556,
+          "status_counts": {
+            "reliable": 6840,
+            "record_boundary": 61,
+            "no_variance": 0,
+            "search_boundary": 22,
+            "low_correlation": 15,
+            "ambiguous": 4145,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "0–2000",
+          "traces": 1680,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.06442961030816385,
+          "total": 6977,
+          "high": 60,
+          "unreliable": 3099,
+          "R_low": 0.008599684678228465,
+          "R_upper": 0.4527733983087287,
+          "status_counts": {
+            "reliable": 3878,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 16,
+            "low_correlation": 14,
+            "ambiguous": 3069,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "2000–4000",
+          "traces": 1174,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.04626288439002843,
+          "total": 2687,
+          "high": 28,
+          "unreliable": 684,
+          "R_low": 0.01042054335690361,
+          "R_upper": 0.26497953107554895,
+          "status_counts": {
+            "reliable": 2003,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 5,
+            "low_correlation": 0,
+            "ambiguous": 679,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "4000–6000",
+          "traces": 640,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.042075375160622056,
+          "total": 1125,
+          "high": 3,
+          "unreliable": 296,
+          "R_low": 0.0026666666666666666,
+          "R_upper": 0.2657777777777778,
+          "status_counts": {
+            "reliable": 829,
+            "record_boundary": 1,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 1,
+            "ambiguous": 294,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "6000–7500",
+          "traces": 130,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.054623274895112324,
+          "total": 294,
+          "high": 0,
+          "unreliable": 164,
+          "R_low": 0.0,
+          "R_upper": 0.5578231292517006,
+          "status_counts": {
+            "reliable": 130,
+            "record_boundary": 60,
+            "no_variance": 0,
+            "search_boundary": 1,
+            "low_correlation": 0,
+            "ambiguous": 103,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "all",
+          "traces": 604,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.05212814149376533,
+          "total": 1871,
+          "high": 19,
+          "unreliable": 788,
+          "R_low": 0.010154997327632281,
+          "R_upper": 0.4313201496525922,
+          "status_counts": {
+            "reliable": 1083,
+            "record_boundary": 2,
+            "no_variance": 0,
+            "search_boundary": 6,
+            "low_correlation": 0,
+            "ambiguous": 780,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "0–2000",
+          "traces": 280,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.061768532654344344,
+          "total": 1168,
+          "high": 13,
+          "unreliable": 546,
+          "R_low": 0.01113013698630137,
+          "R_upper": 0.4785958904109589,
+          "status_counts": {
+            "reliable": 622,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 5,
+            "low_correlation": 0,
+            "ambiguous": 541,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "2000–4000",
+          "traces": 196,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.04541658803598516,
+          "total": 469,
+          "high": 5,
+          "unreliable": 158,
+          "R_low": 0.010660980810234541,
+          "R_upper": 0.34754797441364604,
+          "status_counts": {
+            "reliable": 311,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 1,
+            "low_correlation": 0,
+            "ambiguous": 157,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "4000–6000",
+          "traces": 108,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.04302723856348365,
+          "total": 193,
+          "high": 1,
+          "unreliable": 55,
+          "R_low": 0.0051813471502590676,
+          "R_upper": 0.29015544041450775,
+          "status_counts": {
+            "reliable": 138,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 0,
+            "ambiguous": 55,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "6000–7500",
+          "traces": 20,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.05779662245896878,
+          "total": 41,
+          "high": 0,
+          "unreliable": 29,
+          "R_low": 0.0,
+          "R_upper": 0.7073170731707317,
+          "status_counts": {
+            "reliable": 12,
+            "record_boundary": 2,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 0,
+            "ambiguous": 27,
+            "no_band_energy": 0
+          }
+        }
+      ]
+    },
+    "ws_hybrid_2d": {
+      "single_event": {
+        "method": "主观测包络峰附近的局部归一包络互相关",
+        "max_search_lag_s": 1.0,
+        "window_half_width_s": 0.336,
+        "half_period_s": 0.08402051282051282,
+        "far_offset_m_exclusive": 4000.0,
+        "global_all_shots": {
+          "total_traces": 4228,
+          "matched_traces": 4228,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.0,
+          "max_abs_shift_s": 0.008,
+          "median_envelope_correlation": 0.9999797088187546,
+          "search_edge_traces": 45
+        },
+        "far_all_shots": {
+          "total_traces": 872,
+          "matched_traces": 872,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.0,
+          "max_abs_shift_s": 0.008,
+          "median_envelope_correlation": 0.9999029011284586,
+          "search_edge_traces": 45
+        },
+        "global_train": {
+          "total_traces": 3624,
+          "matched_traces": 3624,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.0,
+          "max_abs_shift_s": 0.008,
+          "median_envelope_correlation": 0.9999793549684544,
+          "search_edge_traces": 45
+        },
+        "far_train": {
+          "total_traces": 748,
+          "matched_traces": 748,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.0,
+          "max_abs_shift_s": 0.008,
+          "median_envelope_correlation": 0.9999025834875925,
+          "search_edge_traces": 45
+        },
+        "global_holdout": {
+          "total_traces": 604,
+          "matched_traces": 604,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.0,
+          "max_abs_shift_s": 0.004,
+          "median_envelope_correlation": 0.9999810900360738,
+          "search_edge_traces": 0
+        },
+        "far_holdout": {
+          "total_traces": 124,
+          "matched_traces": 124,
+          "over_half_period_traces": 0,
+          "over_half_period_ratio": 0.0,
+          "median_abs_shift_s": 0.0,
+          "max_abs_shift_s": 0.004,
+          "median_envelope_correlation": 0.9999155429960773,
+          "search_edge_traces": 0
+        }
+      },
+      "multi_event": [
+        {
+          "split": "all",
+          "offset_m": "all",
+          "traces": 4228,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.043112724785024974,
+          "total": 12954,
+          "high": 50,
+          "unreliable": 5011,
+          "R_low": 0.0038598116411919098,
+          "R_upper": 0.3906901343214451,
+          "status_counts": {
+            "reliable": 7943,
+            "record_boundary": 63,
+            "no_variance": 0,
+            "search_boundary": 14,
+            "low_correlation": 7,
+            "ambiguous": 4927,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "0–2000",
+          "traces": 1960,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.05172832641933091,
+          "total": 8145,
+          "high": 30,
+          "unreliable": 3636,
+          "R_low": 0.003683241252302026,
+          "R_upper": 0.45009208103130754,
+          "status_counts": {
+            "reliable": 4509,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 10,
+            "low_correlation": 5,
+            "ambiguous": 3621,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "2000–4000",
+          "traces": 1370,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.03508326690303703,
+          "total": 3156,
+          "high": 14,
+          "unreliable": 829,
+          "R_low": 0.004435994930291508,
+          "R_upper": 0.2671102661596958,
+          "status_counts": {
+            "reliable": 2327,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 4,
+            "low_correlation": 1,
+            "ambiguous": 824,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "4000–6000",
+          "traces": 748,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.03649796023833581,
+          "total": 1318,
+          "high": 4,
+          "unreliable": 356,
+          "R_low": 0.0030349013657056147,
+          "R_upper": 0.2731411229135053,
+          "status_counts": {
+            "reliable": 962,
+            "record_boundary": 1,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 1,
+            "ambiguous": 354,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "6000–7500",
+          "traces": 150,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.05659999460830127,
+          "total": 335,
+          "high": 2,
+          "unreliable": 190,
+          "R_low": 0.005970149253731343,
+          "R_upper": 0.573134328358209,
+          "status_counts": {
+            "reliable": 145,
+            "record_boundary": 62,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 0,
+            "ambiguous": 128,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "all",
+          "traces": 3624,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.04326558585963955,
+          "total": 11083,
+          "high": 46,
+          "unreliable": 4211,
+          "R_low": 0.004150500766940359,
+          "R_upper": 0.3841017774970676,
+          "status_counts": {
+            "reliable": 6872,
+            "record_boundary": 61,
+            "no_variance": 0,
+            "search_boundary": 13,
+            "low_correlation": 7,
+            "ambiguous": 4130,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "0–2000",
+          "traces": 1680,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.05188404361113586,
+          "total": 6977,
+          "high": 27,
+          "unreliable": 3088,
+          "R_low": 0.003869858105202809,
+          "R_upper": 0.4464669628780278,
+          "status_counts": {
+            "reliable": 3889,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 9,
+            "low_correlation": 5,
+            "ambiguous": 3074,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "2000–4000",
+          "traces": 1174,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.035250115800289104,
+          "total": 2687,
+          "high": 14,
+          "unreliable": 666,
+          "R_low": 0.005210271678451805,
+          "R_upper": 0.2530703386676591,
+          "status_counts": {
+            "reliable": 2021,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 4,
+            "low_correlation": 1,
+            "ambiguous": 661,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "4000–6000",
+          "traces": 640,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.0365111946408034,
+          "total": 1125,
+          "high": 4,
+          "unreliable": 297,
+          "R_low": 0.0035555555555555557,
+          "R_upper": 0.26755555555555555,
+          "status_counts": {
+            "reliable": 828,
+            "record_boundary": 1,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 1,
+            "ambiguous": 295,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "6000–7500",
+          "traces": 130,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.05577171750110974,
+          "total": 294,
+          "high": 1,
+          "unreliable": 160,
+          "R_low": 0.003401360544217687,
+          "R_upper": 0.5476190476190477,
+          "status_counts": {
+            "reliable": 134,
+            "record_boundary": 60,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 0,
+            "ambiguous": 100,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "all",
+          "traces": 604,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.04217517796137684,
+          "total": 1871,
+          "high": 4,
+          "unreliable": 800,
+          "R_low": 0.002137894174238375,
+          "R_upper": 0.42971672902191344,
+          "status_counts": {
+            "reliable": 1071,
+            "record_boundary": 2,
+            "no_variance": 0,
+            "search_boundary": 1,
+            "low_correlation": 0,
+            "ambiguous": 797,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "0–2000",
+          "traces": 280,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.05073092634474974,
+          "total": 1168,
+          "high": 3,
+          "unreliable": 548,
+          "R_low": 0.0025684931506849314,
+          "R_upper": 0.4717465753424658,
+          "status_counts": {
+            "reliable": 620,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 1,
+            "low_correlation": 0,
+            "ambiguous": 547,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "2000–4000",
+          "traces": 196,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.03411643626039777,
+          "total": 469,
+          "high": 0,
+          "unreliable": 163,
+          "R_low": 0.0,
+          "R_upper": 0.34754797441364604,
+          "status_counts": {
+            "reliable": 306,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 0,
+            "ambiguous": 163,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "4000–6000",
+          "traces": 108,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.0364143410063612,
+          "total": 193,
+          "high": 0,
+          "unreliable": 59,
+          "R_low": 0.0,
+          "R_upper": 0.30569948186528495,
+          "status_counts": {
+            "reliable": 134,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 0,
+            "ambiguous": 59,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "6000–7500",
+          "traces": 20,
+          "median_abs_lag_s": 0.002,
+          "data_relative_l2": 0.061351711772547446,
+          "total": 41,
+          "high": 1,
+          "unreliable": 30,
+          "R_low": 0.024390243902439025,
+          "R_upper": 0.7560975609756098,
+          "status_counts": {
+            "reliable": 11,
+            "record_boundary": 2,
+            "no_variance": 0,
+            "search_boundary": 0,
+            "low_correlation": 0,
+            "ambiguous": 28,
+            "no_band_energy": 0
+          }
+        }
+      ]
+    },
+    "initial": {
+      "single_event": {
+        "method": "主观测包络峰附近的局部归一包络互相关",
+        "max_search_lag_s": 1.0,
+        "window_half_width_s": 0.336,
+        "half_period_s": 0.08402051282051282,
+        "far_offset_m_exclusive": 4000.0,
+        "global_all_shots": {
+          "total_traces": 4228,
+          "matched_traces": 4228,
+          "over_half_period_traces": 481,
+          "over_half_period_ratio": 0.11376537369914853,
+          "median_abs_shift_s": 0.01,
+          "max_abs_shift_s": 1.0,
+          "median_envelope_correlation": 0.988659228731033,
+          "search_edge_traces": 18
+        },
+        "far_all_shots": {
+          "total_traces": 872,
+          "matched_traces": 872,
+          "over_half_period_traces": 206,
+          "over_half_period_ratio": 0.23623853211009174,
+          "median_abs_shift_s": 0.025,
+          "max_abs_shift_s": 0.88,
+          "median_envelope_correlation": 0.9718172910040618,
+          "search_edge_traces": 7
+        },
+        "global_train": {
+          "total_traces": 3624,
+          "matched_traces": 3624,
+          "over_half_period_traces": 415,
+          "over_half_period_ratio": 0.11451434878587197,
+          "median_abs_shift_s": 0.012,
+          "max_abs_shift_s": 1.0,
+          "median_envelope_correlation": 0.9885953858053096,
+          "search_edge_traces": 18
+        },
+        "far_train": {
+          "total_traces": 748,
+          "matched_traces": 748,
+          "over_half_period_traces": 183,
+          "over_half_period_ratio": 0.2446524064171123,
+          "median_abs_shift_s": 0.026000000000000002,
+          "max_abs_shift_s": 0.88,
+          "median_envelope_correlation": 0.9700829425598742,
+          "search_edge_traces": 7
+        },
+        "global_holdout": {
+          "total_traces": 604,
+          "matched_traces": 604,
+          "over_half_period_traces": 66,
+          "over_half_period_ratio": 0.10927152317880795,
+          "median_abs_shift_s": 0.008,
+          "max_abs_shift_s": 0.97,
+          "median_envelope_correlation": 0.9889576071162807,
+          "search_edge_traces": 0
+        },
+        "far_holdout": {
+          "total_traces": 124,
+          "matched_traces": 124,
+          "over_half_period_traces": 23,
+          "over_half_period_ratio": 0.18548387096774194,
+          "median_abs_shift_s": 0.018000000000000002,
+          "max_abs_shift_s": 0.73,
+          "median_envelope_correlation": 0.9775660950417115,
+          "search_edge_traces": 0
+        }
+      },
+      "multi_event": [
+        {
+          "split": "all",
+          "offset_m": "all",
+          "traces": 4228,
+          "median_abs_lag_s": 0.05,
+          "data_relative_l2": 0.8043377986208223,
+          "total": 12954,
+          "high": 3481,
+          "unreliable": 4720,
+          "R_low": 0.26872008645978074,
+          "R_upper": 0.633086305388297,
+          "status_counts": {
+            "reliable": 8234,
+            "record_boundary": 68,
+            "no_variance": 0,
+            "search_boundary": 381,
+            "low_correlation": 790,
+            "ambiguous": 3481,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "0–2000",
+          "traces": 1960,
+          "median_abs_lag_s": 0.064,
+          "data_relative_l2": 0.5920080240955544,
+          "total": 8145,
+          "high": 2390,
+          "unreliable": 2935,
+          "R_low": 0.29343155310006136,
+          "R_upper": 0.6537753222836096,
+          "status_counts": {
+            "reliable": 5210,
+            "record_boundary": 1,
+            "no_variance": 0,
+            "search_boundary": 220,
+            "low_correlation": 310,
+            "ambiguous": 2404,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "2000–4000",
+          "traces": 1370,
+          "median_abs_lag_s": 0.038,
+          "data_relative_l2": 0.8905810556485438,
+          "total": 3156,
+          "high": 782,
+          "unreliable": 908,
+          "R_low": 0.24778200253485425,
+          "R_upper": 0.5354879594423321,
+          "status_counts": {
+            "reliable": 2248,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 107,
+            "low_correlation": 326,
+            "ambiguous": 475,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "4000–6000",
+          "traces": 748,
+          "median_abs_lag_s": 0.064,
+          "data_relative_l2": 0.9692932485764559,
+          "total": 1318,
+          "high": 242,
+          "unreliable": 744,
+          "R_low": 0.18361153262518967,
+          "R_upper": 0.7481031866464339,
+          "status_counts": {
+            "reliable": 574,
+            "record_boundary": 5,
+            "no_variance": 0,
+            "search_boundary": 52,
+            "low_correlation": 150,
+            "ambiguous": 537,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "all",
+          "offset_m": "6000–7500",
+          "traces": 150,
+          "median_abs_lag_s": 0.024,
+          "data_relative_l2": 0.9592475576191841,
+          "total": 335,
+          "high": 67,
+          "unreliable": 133,
+          "R_low": 0.2,
+          "R_upper": 0.5970149253731343,
+          "status_counts": {
+            "reliable": 202,
+            "record_boundary": 62,
+            "no_variance": 0,
+            "search_boundary": 2,
+            "low_correlation": 4,
+            "ambiguous": 65,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "all",
+          "traces": 3624,
+          "median_abs_lag_s": 0.05,
+          "data_relative_l2": 0.8093422285709667,
+          "total": 11083,
+          "high": 2937,
+          "unreliable": 4080,
+          "R_low": 0.2650004511413877,
+          "R_upper": 0.6331318235134892,
+          "status_counts": {
+            "reliable": 7003,
+            "record_boundary": 66,
+            "no_variance": 0,
+            "search_boundary": 330,
+            "low_correlation": 697,
+            "ambiguous": 2987,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "0–2000",
+          "traces": 1680,
+          "median_abs_lag_s": 0.062,
+          "data_relative_l2": 0.592190266695612,
+          "total": 6977,
+          "high": 2019,
+          "unreliable": 2550,
+          "R_low": 0.28937938942238783,
+          "R_upper": 0.6548659882470976,
+          "status_counts": {
+            "reliable": 4427,
+            "record_boundary": 1,
+            "no_variance": 0,
+            "search_boundary": 188,
+            "low_correlation": 288,
+            "ambiguous": 2073,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "2000–4000",
+          "traces": 1174,
+          "median_abs_lag_s": 0.04,
+          "data_relative_l2": 0.9017641502539572,
+          "total": 2687,
+          "high": 654,
+          "unreliable": 773,
+          "R_low": 0.24339411983624862,
+          "R_upper": 0.5310755489393375,
+          "status_counts": {
+            "reliable": 1914,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 95,
+            "low_correlation": 285,
+            "ambiguous": 393,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "4000–6000",
+          "traces": 640,
+          "median_abs_lag_s": 0.064,
+          "data_relative_l2": 0.9714984701337067,
+          "total": 1125,
+          "high": 204,
+          "unreliable": 638,
+          "R_low": 0.18133333333333335,
+          "R_upper": 0.7484444444444445,
+          "status_counts": {
+            "reliable": 487,
+            "record_boundary": 5,
+            "no_variance": 0,
+            "search_boundary": 46,
+            "low_correlation": 121,
+            "ambiguous": 466,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "train",
+          "offset_m": "6000–7500",
+          "traces": 130,
+          "median_abs_lag_s": 0.024,
+          "data_relative_l2": 0.9636126736112072,
+          "total": 294,
+          "high": 60,
+          "unreliable": 119,
+          "R_low": 0.20408163265306123,
+          "R_upper": 0.608843537414966,
+          "status_counts": {
+            "reliable": 175,
+            "record_boundary": 60,
+            "no_variance": 0,
+            "search_boundary": 1,
+            "low_correlation": 3,
+            "ambiguous": 55,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "all",
+          "traces": 604,
+          "median_abs_lag_s": 0.058,
+          "data_relative_l2": 0.7733398792030519,
+          "total": 1871,
+          "high": 544,
+          "unreliable": 640,
+          "R_low": 0.290753607696419,
+          "R_upper": 0.632816675574559,
+          "status_counts": {
+            "reliable": 1231,
+            "record_boundary": 2,
+            "no_variance": 0,
+            "search_boundary": 51,
+            "low_correlation": 93,
+            "ambiguous": 494,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "0–2000",
+          "traces": 280,
+          "median_abs_lag_s": 0.07200000000000001,
+          "data_relative_l2": 0.5908524089165977,
+          "total": 1168,
+          "high": 371,
+          "unreliable": 385,
+          "R_low": 0.3176369863013699,
+          "R_upper": 0.6472602739726028,
+          "status_counts": {
+            "reliable": 783,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 32,
+            "low_correlation": 22,
+            "ambiguous": 331,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "2000–4000",
+          "traces": 196,
+          "median_abs_lag_s": 0.035,
+          "data_relative_l2": 0.8239290216345121,
+          "total": 469,
+          "high": 128,
+          "unreliable": 135,
+          "R_low": 0.27292110874200426,
+          "R_upper": 0.5607675906183369,
+          "status_counts": {
+            "reliable": 334,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 12,
+            "low_correlation": 41,
+            "ambiguous": 82,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "4000–6000",
+          "traces": 108,
+          "median_abs_lag_s": 0.07200000000000001,
+          "data_relative_l2": 0.955261030795825,
+          "total": 193,
+          "high": 38,
+          "unreliable": 106,
+          "R_low": 0.19689119170984457,
+          "R_upper": 0.7461139896373057,
+          "status_counts": {
+            "reliable": 87,
+            "record_boundary": 0,
+            "no_variance": 0,
+            "search_boundary": 6,
+            "low_correlation": 29,
+            "ambiguous": 71,
+            "no_band_energy": 0
+          }
+        },
+        {
+          "split": "holdout",
+          "offset_m": "6000–7500",
+          "traces": 20,
+          "median_abs_lag_s": 0.014,
+          "data_relative_l2": 0.9325300725938823,
+          "total": 41,
+          "high": 7,
+          "unreliable": 14,
+          "R_low": 0.17073170731707318,
+          "R_upper": 0.5121951219512195,
+          "status_counts": {
+            "reliable": 27,
+            "record_boundary": 2,
+            "no_variance": 0,
+            "search_boundary": 1,
+            "low_correlation": 1,
+            "ambiguous": 10,
+            "no_band_energy": 0
+          }
+        }
+      ]
+    }
+  }
+}

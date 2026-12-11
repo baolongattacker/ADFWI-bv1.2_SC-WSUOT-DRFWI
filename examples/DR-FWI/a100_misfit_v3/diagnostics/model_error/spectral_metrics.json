@@ -1,0 +1,27 @@
+{
+  "l2": {
+    "low_rmse_m_s": 273.6029105710274,
+    "high_rmse_m_s": 340.2335855458996,
+    "cross_energy_fraction": 0.11439161610837825
+  },
+  "ws_rho040": {
+    "low_rmse_m_s": 143.80018475926303,
+    "high_rmse_m_s": 243.97782668480272,
+    "cross_energy_fraction": 0.14705884277683845
+  },
+  "ws_to_l2": {
+    "low_rmse_m_s": 147.45854652669846,
+    "high_rmse_m_s": 242.90124856019344,
+    "cross_energy_fraction": 0.14359027684530637
+  },
+  "ws_hybrid_2d": {
+    "low_rmse_m_s": 141.3058423306733,
+    "high_rmse_m_s": 230.89572443951087,
+    "cross_energy_fraction": 0.1416408015473354
+  },
+  "initial": {
+    "low_rmse_m_s": 205.95658577678566,
+    "high_rmse_m_s": 319.3612466798607,
+    "cross_energy_fraction": 0.16340015279576373
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "repo_head": "b50d00b8da8b5aa9e7e685dcaf024025458bda13",
+  "source_v2": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/a100_misfit_v2_20261211_002002",
+  "runtime": {
+    "host": "titan",
+    "gpu_uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+    "gpu": "NVIDIA A10",
+    "torch": "2.1.0+cu121",
+    "cuda": "12.1",
+    "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+    "numpy": "1.24.4",
+    "scipy": "1.10.1",
+    "seed": 1234,
+    "tf32": false
+  },
+  "sha256": {
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/run_v2.py": "b7b6c8397a1298550fafd0c25c1e177d67ab40550b7e5cc7ef4cac5cc01b281a",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/common.py": "00edb13d052ad28186e10642952f75f2e0c196f32aab292b1ed9ecbe3ff9ed80",
+    "ADFWI/propagator/acoustic_split_pml.py": "77974f47db8fde470f97a3feff5c88779bbac29cd0e6370d88a161a7f6cfe009",
+    "ADFWI/fwi/misfit/ws_duot.py": "24f8647fa9e53a8b3c8e4b37f049c860577db7dd07b00145e3fc1856e84a7f2b",
+    "examples/DR-FWI/workflow/_step_guard.py": "f9615b23c0781f54698b07a7821e4f053099149510a7291e425026c6ac752906",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/frozen/models_and_geometry.npz": "fffd42d30b81e0c3f6a2af7937ec4acad8b53ca5d8f2dbfba5b59712ca6582c9",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/frozen/wavelet.npz": "22285cb90a4b49e9aa37549fc0c619f4b821e8bb1bcf7bf7a4bdcc8f260a114d",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/frozen/observed_pml64.npz": "b03e3392bafb351e30374fba46fb4a55529c64db0051754f390ed7d171aadcc3",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/frozen/direct_pml32.npy": "c9e9dabe0455b23b29f7192699142dd21e157d2c660fb29ba544afa584baa97a",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/frozen/step0_pressure.npz": "31ceddd2553abc6752a451ed9ae77cf33a537eea2d596d5f6728fec418106b9d",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/frozen/manifest.json": "d333f9f2ff1aa0124dd99145670d10688383ff9c5bff68ce2643e477fad59097",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/frozen/step0_lag.npz": "f98c3d9d569ee2f6ef685dbc5c3b5334f260302f7ba52144a99381f4af9d9ab2",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/results/l2/vp_final.npy": "74a9391c8970e819011ac256628de54198a129ff2e2642520f5e1dd244780ccc",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/results/ws_rho040/vp_final.npy": "ccfe0f25ae74b0c826f1889c9c1abeb4a71fb4f1dccadb2ada6a4d57bace51ce",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/results/ws_to_l2/vp_final.npy": "f013e032a4891cdf94b4f1a1946dce108881b741a0b570acda1dcccd1035a8c3",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/results/ws_hybrid_2d/vp_final.npy": "2e4316c7cea5bbc5fb19178ab3152a447e1ba3dde3fe4c7c8bd4d6e7561531d7",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/config.json": "75c4ac1e620df156f4afb3afc9c30854a82a6b216458a5e9ffc4f53f2734c7da",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/comparison_summary.json": "4fc6620ae0173bc57c2965ebd35621743fbecfd79c506268bd3f5484bad18da1",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/launch.sh": "1b5c0a2ca367e27128cf700033c03719c89c54981be880cdac97676af078478c",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/results/l2/history.jsonl": "86cec99062f47c06219051c38aa70e4d85b03f55d6b7b01f2eecab58bdadbcdd",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/results/ws_rho040/history.jsonl": "d527a050b2fe87194732f179fd7fddcd5de6b8fc8dfc894f36e137ee5caebc62",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/results/ws_to_l2/history.jsonl": "673b493d950bccce8022a38fe0cd4a26b6281bbcd6173b07aee6c1c950c9072b",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/results/ws_hybrid_2d/history.jsonl": "d54c5b145529eb12ddbfdb0aa75f423e2347e1a8913a86fcbeb5b4f0377745f3",
+    "examples/DR-FWI/a100_misfit_v3/config.json": "17af5ca412fdc1315cabc8cda927e262f264ec1b88f1b68dac12fcbd794cf2df",
+    "examples/DR-FWI/a100_misfit_v3/common.py": "f26bb77b5b785b35dc4509c21c5b8d5bcc0f19d6e2def1751cd33f7f268bb966",
+    "examples/DR-FWI/a100_misfit_v3/run_v3.py": "fac2338a61b67534732343c2445c6be86ebc489607c60d3ed6e6768e2dac734d",
+    "examples/DR-FWI/a100_misfit_v3/diagnose_v3.py": "6c5f78c575f066aa145eaaee89f9441087eea31bf31dcc68f6f95f601ab5049c",
+    "examples/DR-FWI/a100_misfit_v3/compare_v3.py": "31eeba3713c37cea516de489516a58970f3934ca94bc9db64a709d80ded74dc3",
+    "examples/DR-FWI/a100_misfit_v3/launch.sh": "94eca33d91073571442dce86b4aa2fd5cdd4c5bee31019f1dd5ca11c89c5c58d"
+  },
+  "v2_run_code_hash_differences": {
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/common.py": {
+      "at_v2_run": "d68cce9b9626ee8155597498c2842999f0aaa1c17b0f84475b38916ef75e7c05",
+      "current": "00edb13d052ad28186e10642952f75f2e0c196f32aab292b1ed9ecbe3ff9ed80"
+    }
+  }
+}

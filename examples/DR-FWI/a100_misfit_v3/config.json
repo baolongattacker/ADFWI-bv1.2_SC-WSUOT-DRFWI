@@ -1,0 +1,32 @@
+{
+  "source_v2": {
+    "directory": "../a100_misfit_v2_20261211_002002",
+    "read_only": true,
+    "start_model": "results/ws_hybrid_2d/vp_final.npy",
+    "start_step": 120
+  },
+  "continuation": {
+    "steps": 60,
+    "adam_betas": [0.9, 0.95],
+    "start_rms_m_s": 2.0,
+    "eta_min_fraction": 0.25,
+    "smoothing_sigma_zx_grid": [0.8, 1.2],
+    "diagnostic_interval": 10,
+    "checkpoint_interval": 10,
+    "physical_step_guard": {
+      "max_rms": 35.0, "max_p99": 100.0, "max_clip": 0.05,
+      "backoff": 0.5, "max_retries": 5
+    }
+  },
+  "fixed_hybrid": {"lambda_l2": 0.08445324896682434},
+  "adaptive_hybrid": {"enabled": false},
+  "diagnostics": {
+    "depth_edges_m": [475, 1000, 1500, 2000, 2750],
+    "offset_edges_m": [0, 2000, 4000, 6000, 7500],
+    "lateral_edges_m": [0, 2500, 5000, 7500],
+    "spectral_separation_sigma_m": 150.0,
+    "event_min_correlation": 0.8,
+    "event_min_peak_gap": 0.05,
+    "event_max_search_lag_s": 0.5
+  }
+}

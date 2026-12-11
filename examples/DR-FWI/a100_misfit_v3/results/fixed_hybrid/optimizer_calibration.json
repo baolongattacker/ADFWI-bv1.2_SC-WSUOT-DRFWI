@@ -1,0 +1,7 @@
+{
+  "lr_cal_m_s": 2.71142578125,
+  "adam_epsilon": 1e-08,
+  "gradient_rms": 6.96057049213576e-08,
+  "eta_min_m_s": 0.6778564453125,
+  "target_first_update_rms_m_s": 2.0
+}

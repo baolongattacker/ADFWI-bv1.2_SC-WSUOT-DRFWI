@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "rmse": {
+    "sediment_rmse_m_s": {
+      "actual": 292.185541146945,
+      "expected": 292.185541146945,
+      "absolute_error": 0.0
+    },
+    "deep_rmse_m_s": {
+      "actual": 445.3056869628978,
+      "expected": 445.3056869628978,
+      "absolute_error": 0.0
+    }
+  },
+  "loss": {
+    "j_ws": {
+      "actual": 0.09604869782924652,
+      "expected": 0.09604866802692413,
+      "relative_error": 3.1028355729212365e-07
+    },
+    "j_l2": {
+      "actual": 0.5457577109336853,
+      "expected": 0.5457577109336853,
+      "relative_error": 0.0
+    },
+    "loss": {
+      "actual": 0.14213970303535461,
+      "expected": 0.14213967323303223,
+      "relative_error": 2.0966927616328235e-07
+    }
+  },
+  "step0": {
+    "global_all_shots": {
+      "actual": 481,
+      "expected": 481,
+      "total": 4228,
+      "ratio": 0.11376537369914853
+    },
+    "far_all_shots": {
+      "actual": 206,
+      "expected": 206,
+      "total": 872,
+      "ratio": 0.23623853211009174
+    },
+    "global_train": {
+      "actual": 415,
+      "expected": 415,
+      "total": 3624,
+      "ratio": 0.11451434878587197
+    },
+    "far_train": {
+      "actual": 183,
+      "expected": 183,
+      "total": 748,
+      "ratio": 0.2446524064171123
+    },
+    "global_holdout": {
+      "actual": 66,
+      "expected": 66,
+      "total": 604,
+      "ratio": 0.10927152317880795
+    },
+    "far_holdout": {
+      "actual": 23,
+      "expected": 23,
+      "total": 124,
+      "ratio": 0.18548387096774194
+    }
+  },
+  "gradient_relative_l2": 4.20414786091926e-07,
+  "runtime": {
+    "host": "titan",
+    "gpu_uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+    "gpu": "NVIDIA A10",
+    "torch": "2.1.0+cu121",
+    "cuda": "12.1",
+    "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+    "numpy": "1.24.4",
+    "scipy": "1.10.1",
+    "seed": 1234,
+    "tf32": false
+  },
+  "lambda_l2": 0.08445324896682434
+}

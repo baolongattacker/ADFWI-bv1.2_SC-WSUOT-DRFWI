@@ -1,0 +1,25 @@
+{
+  "seed": 1234,
+  "v2_directory": "../a100_misfit_v2_20261211_002002",
+  "arm_sources": {
+    "l2_to_multiscale_l2": "l2",
+    "ws_to_multiscale_l2": "ws_rho040",
+    "hybrid_to_multiscale_l2": "ws_hybrid_2d"
+  },
+  "shape_zx": [221, 601],
+  "spacing_m": 12.5,
+  "vp_bounds_m_s": [1400, 4800],
+  "dt_s": 0.001,
+  "nt": 5501,
+  "wavelet": {"ricker_hz": 10.0, "delay_s": 0.8, "order": 4, "padding_s": 2.0, "source_taper_s": 0.25, "record_taper_s": 0.25},
+  "pml": {"reference_cells": 160, "inversion_cells": 64, "reference_speed_m_s": 4800},
+  "stages": [
+    {"name": "stage_2a", "file": "band_8p5", "band_hz": [2.5, 8.5], "steps": 20, "first_rms_m_s": 6, "sigma_zx": [1.6, 2.4]},
+    {"name": "stage_2b", "file": "band_11", "band_hz": [2.5, 11.0], "steps": 40, "first_rms_m_s": 8, "sigma_zx": [1.0, 1.5]},
+    {"name": "stage_2c", "file": "band_15", "band_hz": [2.5, 15.0], "steps": 60, "first_rms_m_s": 6, "sigma_zx": [0.8, 1.2]}
+  ],
+  "optimization": {"betas": [0.9, 0.95], "adam_eps": 1e-8, "eps_rms_factor": 1e-4, "eta_min_fraction": 0.5, "first_rms_rel_tol": 0.05, "checkpoint_interval": 10, "guard": {"max_rms": 35, "max_p99": 100, "max_clip": 0.05, "max_retries": 5, "backoff": 0.5, "max_loss_multiple": 1.25}},
+  "qc": {"pml_limit": 0.02, "replay_limit": 0.01, "source_first_sample_limit": 1e-4, "ppw_min": 6, "uniform_correlation_min": 0.99, "microbatch_rel_tol": 1e-5},
+  "probe": {"batch_sizes": [12, 8, 6, 4], "checkpoint_segments": [32, 64], "memory_fraction_limit": 0.75},
+  "plot": {"vp_limits_m_s": [1400, 4800], "error_limits_m_s": [-800, 800], "deep_x_km": [1.5, 6], "deep_z_km": [1.8, 2.75], "profiles_x_km": [1.5, 3.75, 6.0]}
+}

@@ -1,0 +1,345 @@
+{
+  "repo_head": "b50d00b8da8b5aa9e7e685dcaf024025458bda13",
+  "inputs": {
+    "ADFWI/model/model_geometry/rho_00221_00601_12.5m.bin": "8a8e936aaf7935ae2cdc61341a676a51066d475fef531b689866170de6fcce0e",
+    "ADFWI/model/model_geometry/vp_00221_00601_12.5m.bin": "d39a8c5b044598104da7dd45e9e7be32f927e63a98b809b88b3e47e335e0eaf6",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/common.py": "00edb13d052ad28186e10642952f75f2e0c196f32aab292b1ed9ecbe3ff9ed80",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/config.json": "75c4ac1e620df156f4afb3afc9c30854a82a6b216458a5e9ffc4f53f2734c7da",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/frozen/manifest.json": "d333f9f2ff1aa0124dd99145670d10688383ff9c5bff68ce2643e477fad59097",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/frozen/models_and_geometry.npz": "fffd42d30b81e0c3f6a2af7937ec4acad8b53ca5d8f2dbfba5b59712ca6582c9",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/frozen/wavelet.npz": "22285cb90a4b49e9aa37549fc0c619f4b821e8bb1bcf7bf7a4bdcc8f260a114d",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/results/l2/summary.json": "92ef412a0ba072db6df60b5d499f43e8750371c77b01aaf6c748cfef52cf164d",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/results/l2/vp_final.npy": "74a9391c8970e819011ac256628de54198a129ff2e2642520f5e1dd244780ccc",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/results/ws_hybrid_2d/summary.json": "fb86c4dd058624a29482cff775f6c9b71297f2172bd0cc914618f937b199d366",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/results/ws_hybrid_2d/vp_final.npy": "2e4316c7cea5bbc5fb19178ab3152a447e1ba3dde3fe4c7c8bd4d6e7561531d7",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/results/ws_rho040/summary.json": "10897d5a186ac3c1a36b63e8e19aa4adfd41deca47d8432d2353e54f93937eb9",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/results/ws_rho040/vp_final.npy": "ccfe0f25ae74b0c826f1889c9c1abeb4a71fb4f1dccadb2ada6a4d57bace51ce",
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/run_v2.py": "b7b6c8397a1298550fafd0c25c1e177d67ab40550b7e5cc7ef4cac5cc01b281a",
+    "examples/DR-FWI/a100_misfit_v3/TEST_REPORT.md": "6c92fa1b96211a4f14850265684603d19fba56643bde5f37b00d67d82cdf040a",
+    "examples/DR-FWI/a100_misfit_v3/common.py": "f26bb77b5b785b35dc4509c21c5b8d5bcc0f19d6e2def1751cd33f7f268bb966",
+    "examples/DR-FWI/a100_misfit_v3/compare_v3.py": "31eeba3713c37cea516de489516a58970f3934ca94bc9db64a709d80ded74dc3",
+    "examples/DR-FWI/a100_misfit_v3/diagnose_v3.py": "6c5f78c575f066aa145eaaee89f9441087eea31bf31dcc68f6f95f601ab5049c",
+    "examples/DR-FWI/a100_misfit_v3/run_v3.py": "fac2338a61b67534732343c2445c6be86ebc489607c60d3ed6e6768e2dac734d"
+  },
+  "execution": {
+    "ADFWI/model/acoustic_model.py": "87fa0e437776bc645bad02f776ef7462036c5dd39b42dd33e8362ca7e71c0803",
+    "ADFWI/propagator/acoustic_propagator.py": "d921be7b33e1a0245d74b9774cee79c4ea83a2974b7b5358cf915dd9e2b0eceb",
+    "ADFWI/propagator/acoustic_split_pml.py": "77974f47db8fde470f97a3feff5c88779bbac29cd0e6370d88a161a7f6cfe009",
+    "examples/DR-FWI/a100_multiscale_v4/common.py": "78de7637d2f168339a3ba804fe3c2f6e150f2c66a4159babe0664732c1b22a92",
+    "examples/DR-FWI/a100_multiscale_v4/compare_v4.py": "9b11d4aeac1c611fc99b30031715ea32be9f81d55941b2c81ad1463d0f7220ba",
+    "examples/DR-FWI/a100_multiscale_v4/config.json": "534ace4dfcb8b27141aefce8abce1d23e21a6e7499e251e9bc45d6b9e054da7d",
+    "examples/DR-FWI/a100_multiscale_v4/event_diagnostics.py": "81a9afff4436d4ed38eb171d48efec27c354dcf1f8d2dcfa1672ebaffe1fb3ae",
+    "examples/DR-FWI/a100_multiscale_v4/launch.sh": "6deb2f084709f8edc02b140a601f49c9bb1d393b60e5265e9ea9ea4a62f8b903",
+    "examples/DR-FWI/a100_multiscale_v4/prepare_v4.py": "bc2794ff424efde9b6ba75b578f483c2e6c1edf8bafcdfeda983c58c6f898eb8",
+    "examples/DR-FWI/a100_multiscale_v4/run_v4.py": "89c1ec2a0cc99c25dbc8bdb523f134ca04055c429631409eedf18ca365a00dee",
+    "examples/DR-FWI/a100_multiscale_v4/test_v4_checks.py": "2918542a68aa3e265823a245d1aa298da9adaa21faf5e3a4d6e97d3d830df577",
+    "examples/DR-FWI/workflow/_step_guard.py": "f9615b23c0781f54698b07a7821e4f053099149510a7291e425026c6ac752906"
+  },
+  "v2_historical_code_differences": {
+    "examples/DR-FWI/a100_misfit_v2_20261211_002002/common.py": {
+      "archived": "d68cce9b9626ee8155597498c2842999f0aaa1c17b0f84475b38916ef75e7c05",
+      "current": "00edb13d052ad28186e10642952f75f2e0c196f32aab292b1ed9ecbe3ff9ed80"
+    }
+  },
+  "v2_common_review": "V3 TEST_REPORT.md records an end-of-file blank line difference and identical Python AST.",
+  "runtime": {
+    "gpu_uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+    "gpu": "NVIDIA A10",
+    "total_bytes": 23684841472,
+    "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+    "numpy": "1.24.4",
+    "scipy": "1.10.1",
+    "torch": "2.1.0+cu121",
+    "cuda": "12.1",
+    "tf32": false,
+    "seed": 1234,
+    "host": "titan"
+  },
+  "wavelets": {
+    "band_8p5": {
+      "f_peak_hz": 7.14111328125,
+      "f95_hz": 8.575439453125,
+      "f99_hz": 9.33837890625,
+      "ppw": 11.99351633986928,
+      "peak_amplitude": 0.30722329020500183,
+      "first_over_peak": 0.0,
+      "untapered_first_over_peak": 0.0014298545429483056,
+      "early_max_over_peak": 0.004274811459671503,
+      "early_energy_fraction": 1.7252381489614397e-05,
+      "taper_change_relative_l2": 0.0029329786708163223
+    },
+    "band_11": {
+      "f_peak_hz": 8.6669921875,
+      "f95_hz": 10.833740234375,
+      "f99_hz": 11.871337890625,
+      "ppw": 9.434488431876607,
+      "peak_amplitude": 0.5095366835594177,
+      "first_over_peak": 0.0,
+      "untapered_first_over_peak": 0.0006745514110662043,
+      "early_max_over_peak": 0.0018457053834545793,
+      "early_energy_fraction": 5.011787703340312e-06,
+      "taper_change_relative_l2": 0.0016498729629577222
+    },
+    "band_15": {
+      "f_peak_hz": 9.857177734375,
+      "f95_hz": 13.702392578125,
+      "f99_hz": 15.167236328125,
+      "ppw": 7.384338028169014,
+      "peak_amplitude": 0.7669317126274109,
+      "first_over_peak": 0.0,
+      "untapered_first_over_peak": 0.00033236172748729587,
+      "early_max_over_peak": 0.0010217671638871099,
+      "early_energy_fraction": 2.005067596975727e-06,
+      "taper_change_relative_l2": 0.00099926674173145
+    }
+  },
+  "model": {
+    "water_rows": 37,
+    "coarse_water_rows": 19,
+    "last_water_sample_m": [
+      450.0,
+      450.0
+    ],
+    "first_sediment_sample_m": [
+      462.5,
+      462.5
+    ],
+    "coarse_first_sediment_m": 475.0,
+    "vp_true_range_m_s": [
+      1500.0,
+      4670.0
+    ],
+    "rho_range_kg_m3": [
+      1009.999267578125,
+      2622.999267578125
+    ],
+    "starts": {
+      "l2_to_multiscale_l2": {
+        "water_max_difference_m_s": 0.0,
+        "sediment_interface_difference_min_max_m_s": [
+          -50.0,
+          88.18280029296875
+        ],
+        "first_sediment_rmse_m_s": 56.365061385894876,
+        "first_sediment_bias_m_s": 26.24888186843542,
+        "inherited_first_sediment_below_water": 48,
+        "regions": {
+          "sediment": {
+            "rmse_m_s": 458.0196428022313,
+            "bias_m_s": 14.87054097296265,
+            "nodes": 110584
+          },
+          "deep": {
+            "rmse_m_s": 623.9314226850743,
+            "bias_m_s": -43.59296132941959,
+            "nodes": 36661
+          },
+          "core": {
+            "rmse_m_s": 259.38957561705735,
+            "bias_m_s": -18.836212414560954,
+            "nodes": 44403
+          },
+          "deep_left": {
+            "rmse_m_s": 755.08132094172,
+            "bias_m_s": 273.19510077804813,
+            "nodes": 7320
+          },
+          "deep_right": {
+            "rmse_m_s": 715.7479582022726,
+            "bias_m_s": -285.1467447249616,
+            "nodes": 7320
+          },
+          "deep_corners": {
+            "rmse_m_s": 735.6775587530909,
+            "bias_m_s": -5.975821973456711,
+            "nodes": 14640
+          }
+        },
+        "wavelength_rmse_m_s": {
+          ">800": 291.6876718587053,
+          "400–800": 197.36460790660914,
+          "200–400": 212.34404681908342,
+          "100–200": 146.66349327263973,
+          "50–100": 106.19140841228474,
+          "<50": 88.71706219876106
+        },
+        "parseval_difference_m2_s2": -5.820766091346741e-11
+      },
+      "ws_to_multiscale_l2": {
+        "water_max_difference_m_s": 0.0,
+        "sediment_interface_difference_min_max_m_s": [
+          1.78826904296875,
+          86.0106201171875
+        ],
+        "first_sediment_rmse_m_s": 48.59011648677534,
+        "first_sediment_bias_m_s": 39.34738245502288,
+        "inherited_first_sediment_below_water": 0,
+        "regions": {
+          "sediment": {
+            "rmse_m_s": 302.98798476417664,
+            "bias_m_s": -20.557407728249142,
+            "nodes": 110584
+          },
+          "deep": {
+            "rmse_m_s": 460.7554955997178,
+            "bias_m_s": -50.81881752242037,
+            "nodes": 36661
+          },
+          "core": {
+            "rmse_m_s": 166.77234383589132,
+            "bias_m_s": -13.030110880520109,
+            "nodes": 44403
+          },
+          "deep_left": {
+            "rmse_m_s": 499.0734686258872,
+            "bias_m_s": -3.318898585585297,
+            "nodes": 7320
+          },
+          "deep_right": {
+            "rmse_m_s": 628.3031487878642,
+            "bias_m_s": -266.9286110466295,
+            "nodes": 7320
+          },
+          "deep_corners": {
+            "rmse_m_s": 567.3795792337875,
+            "bias_m_s": -135.1237548161074,
+            "nodes": 14640
+          }
+        },
+        "wavelength_rmse_m_s": {
+          ">800": 164.50665775921894,
+          "400–800": 135.71581320392158,
+          "200–400": 108.01834048595857,
+          "100–200": 125.75075901335109,
+          "50–100": 104.32472454029562,
+          "<50": 89.19435568780922
+        },
+        "parseval_difference_m2_s2": -4.3655745685100555e-11
+      },
+      "hybrid_to_multiscale_l2": {
+        "water_max_difference_m_s": 0.0,
+        "sediment_interface_difference_min_max_m_s": [
+          20.3582763671875,
+          85.159912109375
+        ],
+        "first_sediment_rmse_m_s": 48.11348920139425,
+        "first_sediment_bias_m_s": 44.942626953125,
+        "inherited_first_sediment_below_water": 0,
+        "regions": {
+          "sediment": {
+            "rmse_m_s": 288.8650566180901,
+            "bias_m_s": -24.461625014253165,
+            "nodes": 110584
+          },
+          "deep": {
+            "rmse_m_s": 444.1036088626672,
+            "bias_m_s": -57.27848564233897,
+            "nodes": 36661
+          },
+          "core": {
+            "rmse_m_s": 153.16854008649162,
+            "bias_m_s": -14.372957558008292,
+            "nodes": 44403
+          },
+          "deep_left": {
+            "rmse_m_s": 500.1270965054097,
+            "bias_m_s": -37.19982066336877,
+            "nodes": 7320
+          },
+          "deep_right": {
+            "rmse_m_s": 603.6985182945859,
+            "bias_m_s": -293.21145388076866,
+            "nodes": 7320
+          },
+          "deep_corners": {
+            "rmse_m_s": 554.3369975249758,
+            "bias_m_s": -165.2056372720687,
+            "nodes": 14640
+          }
+        },
+        "wavelength_rmse_m_s": {
+          ">800": 159.28191367758765,
+          "400–800": 125.67051221382827,
+          "200–400": 92.83400685596564,
+          "100–200": 122.66812547364539,
+          "50–100": 103.37892616373765,
+          "<50": 89.03028169770629
+        },
+        "parseval_difference_m2_s2": 0.0
+      },
+      "init_linear_fine": {
+        "water_max_difference_m_s": 0.0,
+        "sediment_interface_difference_min_max_m_s": [
+          32.73626708984375,
+          32.73626708984375
+        ],
+        "first_sediment_rmse_m_s": 25.4725341796875,
+        "first_sediment_bias_m_s": 25.4725341796875,
+        "inherited_first_sediment_below_water": 0,
+        "regions": {
+          "sediment": {
+            "rmse_m_s": 414.2080597985137,
+            "bias_m_s": 0.2837823860760683,
+            "nodes": 110584
+          },
+          "deep": {
+            "rmse_m_s": 565.5027792635078,
+            "bias_m_s": -3.298171780223279,
+            "nodes": 36661
+          },
+          "core": {
+            "rmse_m_s": 321.2388501043433,
+            "bias_m_s": -55.170004453835816,
+            "nodes": 44403
+          },
+          "deep_left": {
+            "rmse_m_s": 553.1007263759359,
+            "bias_m_s": 21.23245416026298,
+            "nodes": 7320
+          },
+          "deep_right": {
+            "rmse_m_s": 701.9439148252605,
+            "bias_m_s": -272.9185875064037,
+            "nodes": 7320
+          },
+          "deep_corners": {
+            "rmse_m_s": 631.9199605479323,
+            "bias_m_s": -125.84306667307035,
+            "nodes": 14640
+          }
+        },
+        "wavelength_rmse_m_s": {
+          ">800": 230.0869296325232,
+          "400–800": 224.95324300741726,
+          "200–400": 178.77901273532106,
+          "100–200": 135.21192875450294,
+          "50–100": 100.37623602189673,
+          "<50": 87.77682065739715
+        },
+        "parseval_difference_m2_s2": -5.820766091346741e-11
+      }
+    }
+  },
+  "geometry": {
+    "max_error_m": 0.0,
+    "by_array_m": {
+      "source_x_train": 0.0,
+      "source_x_holdout": 0.0,
+      "source_x": 0.0,
+      "source_z": 0.0,
+      "receiver_x": 0.0,
+      "receiver_z": 0.0
+    },
+    "ntrain": 24,
+    "nholdout": 4,
+    "nreceiver": 151
+  },
+  "artifacts": {
+    "models_and_geometry.npz": "b5c5f2b7e931a0f6970b7644a9c193b34355c3c18d8a0b4c2d1a09430e29f7c7",
+    "master_wavelet.npz": "0b167058dca446d7ac5e2f50cf29fb0ca164dd9c05dc574fc8136a22dad828f8",
+    "observed_master.npz": "ef38a46df8b37ebe0cce9b30ede9f3f353e1d0a979249ad62cf1fe499e324995",
+    "bands/band_8p5.npz": "17de06f1d96bdfc80cbfeaea83d9df4bac09c85a9b3f21fbb15c482aefec4b9c",
+    "bands/band_11.npz": "e86255eeaa1bb5c5fba83731a75c1890471ceee50bcb598d0212e900b92b2507",
+    "bands/band_15.npz": "ed85d89cda2d15aa998e30af6203f785afc23a53fd8eb1c6c79b7717aa32263f"
+  }
+}

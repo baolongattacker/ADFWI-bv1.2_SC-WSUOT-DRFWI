@@ -1,0 +1,256 @@
+{
+  "regions": {
+    "raw/sediment": {
+      "r_R": 0.9137943392710132,
+      "c_R": -0.6028881263357179,
+      "q_R": 0.44741710188568595,
+      "a_R": 0.16408235622563683,
+      "mean_pressure_squared_time": 1.5089300132697452e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 1.0
+    },
+    "raw/deep": {
+      "r_R": 0.4842024232125343,
+      "c_R": 0.13787907775304145,
+      "q_R": 0.7880357224161341,
+      "a_R": 0.18652643308501068,
+      "mean_pressure_squared_time": 9.976876708815702e-08,
+      "mean_pressure_squared_time_relative_to_sediment": 0.6611888305671986
+    },
+    "raw/475–1000/0–2500": {
+      "r_R": 1.021725409835929,
+      "c_R": -0.7252758085962667,
+      "q_R": 0.3707582900625494,
+      "a_R": 0.2006388437208535,
+      "mean_pressure_squared_time": 1.9455685192258985e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 1.289369620934233
+    },
+    "raw/475–1000/2500–5000": {
+      "r_R": 1.00545559664043,
+      "c_R": -0.7393018433844777,
+      "q_R": 0.3610478003256969,
+      "a_R": 0.11385826204566023,
+      "mean_pressure_squared_time": 2.4317218647671063e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 1.6115537787585894
+    },
+    "raw/475–1000/5000–7500": {
+      "r_R": 0.9916461454080959,
+      "c_R": -0.7260954458738271,
+      "q_R": 0.3700911522799811,
+      "a_R": 0.09360130546228751,
+      "mean_pressure_squared_time": 2.0414686572216784e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 1.3529246812434723
+    },
+    "raw/1000–1500/0–2500": {
+      "r_R": 0.9527611866291009,
+      "c_R": -0.7185885113392194,
+      "q_R": 0.37577732498317834,
+      "a_R": 0.32688894393511797,
+      "mean_pressure_squared_time": 1.6489005259791158e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 1.0927614345784429
+    },
+    "raw/1000–1500/2500–5000": {
+      "r_R": 1.0602392568645786,
+      "c_R": -0.6836154962075952,
+      "q_R": 0.39863758923891324,
+      "a_R": 0.18969815107432517,
+      "mean_pressure_squared_time": 1.9794114711839937e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 1.3117980647059622
+    },
+    "raw/1000–1500/5000–7500": {
+      "r_R": 0.9494222056243522,
+      "c_R": -0.7232657998858119,
+      "q_R": 0.37275609055021397,
+      "a_R": 0.33381200307648834,
+      "mean_pressure_squared_time": 1.458340145552146e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 0.9664730191110887
+    },
+    "raw/1500–2000/0–2500": {
+      "r_R": 0.8826614961186842,
+      "c_R": -0.4724196558688216,
+      "q_R": 0.5163816310902197,
+      "a_R": 0.42900343712974603,
+      "mean_pressure_squared_time": 1.427799656703428e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 0.9462331878530844
+    },
+    "raw/1500–2000/2500–5000": {
+      "r_R": 0.9899365923386033,
+      "c_R": -0.654288759886602,
+      "q_R": 0.41578452842791486,
+      "a_R": 0.22122175544394837,
+      "mean_pressure_squared_time": 1.6806290519889444e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 1.1137886033210642
+    },
+    "raw/1500–2000/5000–7500": {
+      "r_R": 0.9938310441065519,
+      "c_R": -0.56877738879089,
+      "q_R": 0.4643477301900996,
+      "a_R": 0.23519836321968488,
+      "mean_pressure_squared_time": 1.254590562569833e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 0.8314438387047676
+    },
+    "raw/2000–2750/0–2500": {
+      "r_R": 0.5193521100890566,
+      "c_R": 0.03400582722043981,
+      "q_R": 0.7518910424599851,
+      "a_R": 0.13614768166585828,
+      "mean_pressure_squared_time": 1.0522826235002515e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 0.6973700663691015
+    },
+    "raw/2000–2750/2500–5000": {
+      "r_R": 0.693022020638293,
+      "c_R": 0.011845436335099189,
+      "q_R": 0.7226108127150299,
+      "a_R": 0.29191916113536315,
+      "mean_pressure_squared_time": 1.0779519794830836e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 0.7143816943154556
+    },
+    "raw/2000–2750/5000–7500": {
+      "r_R": 0.4505065749664744,
+      "c_R": 0.17794905008728282,
+      "q_R": 0.8049604072049895,
+      "a_R": 0.1940718604661978,
+      "mean_pressure_squared_time": 8.641636498714766e-08,
+      "mean_pressure_squared_time_relative_to_sediment": 0.5726996230917926
+    },
+    "smoothed/sediment": {
+      "r_R": 0.923055317666544,
+      "c_R": -0.7122534930977437,
+      "q_R": 0.3811087202156033,
+      "a_R": 0.2217958916744168,
+      "mean_pressure_squared_time": 1.5089300132697452e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 1.0
+    },
+    "smoothed/deep": {
+      "r_R": 0.5818612826825466,
+      "c_R": -0.027844417351869735,
+      "q_R": 0.7224864219159239,
+      "a_R": 0.229134836813096,
+      "mean_pressure_squared_time": 9.976876708815702e-08,
+      "mean_pressure_squared_time_relative_to_sediment": 0.6611888305671986
+    },
+    "smoothed/475–1000/0–2500": {
+      "r_R": 1.0423701195375124,
+      "c_R": -0.8303339612230038,
+      "q_R": 0.2919364442884003,
+      "a_R": 0.35239787310818843,
+      "mean_pressure_squared_time": 1.9455685192258985e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 1.289369620934233
+    },
+    "smoothed/475–1000/2500–5000": {
+      "r_R": 0.9726856892565274,
+      "c_R": -0.8757883919230783,
+      "q_R": 0.24957086366190845,
+      "a_R": 0.07197839252541133,
+      "mean_pressure_squared_time": 2.4317218647671063e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 1.6115537787585894
+    },
+    "smoothed/475–1000/5000–7500": {
+      "r_R": 0.9948803675691235,
+      "c_R": -0.8812524300983511,
+      "q_R": 0.24368007762365776,
+      "a_R": 0.1208128420346679,
+      "mean_pressure_squared_time": 2.0414686572216784e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 1.3529246812434723
+    },
+    "smoothed/1000–1500/0–2500": {
+      "r_R": 0.997382105342353,
+      "c_R": -0.6994767256456329,
+      "q_R": 0.3876378424372738,
+      "a_R": 0.4219227838549923,
+      "mean_pressure_squared_time": 1.6489005259791158e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 1.0927614345784429
+    },
+    "smoothed/1000–1500/2500–5000": {
+      "r_R": 1.0285947457236,
+      "c_R": -0.813256793742101,
+      "q_R": 0.3058622950973948,
+      "a_R": 0.17331233198737797,
+      "mean_pressure_squared_time": 1.9794114711839937e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 1.3117980647059622
+    },
+    "smoothed/1000–1500/5000–7500": {
+      "r_R": 0.919097230233314,
+      "c_R": -0.7780112219425126,
+      "q_R": 0.33552096377986557,
+      "a_R": 0.3801247561302588,
+      "mean_pressure_squared_time": 1.458340145552146e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 0.9664730191110887
+    },
+    "smoothed/1500–2000/0–2500": {
+      "r_R": 0.8464808664936947,
+      "c_R": -0.4779915669309044,
+      "q_R": 0.5158609578797715,
+      "a_R": 0.49916325718860727,
+      "mean_pressure_squared_time": 1.427799656703428e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 0.9462331878530844
+    },
+    "smoothed/1500–2000/2500–5000": {
+      "r_R": 0.9355223722936379,
+      "c_R": -0.7325040557692581,
+      "q_R": 0.36702763884933964,
+      "a_R": 0.23155999100117688,
+      "mean_pressure_squared_time": 1.6806290519889444e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 1.1137886033210642
+    },
+    "smoothed/1500–2000/5000–7500": {
+      "r_R": 1.004135508141667,
+      "c_R": -0.628794732167701,
+      "q_R": 0.4308202660085396,
+      "a_R": 0.2770964458345841,
+      "mean_pressure_squared_time": 1.254590562569833e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 0.8314438387047676
+    },
+    "smoothed/2000–2750/0–2500": {
+      "r_R": 0.6416457938639473,
+      "c_R": -0.14185969931618855,
+      "q_R": 0.6754814265190302,
+      "a_R": 0.1747280687121657,
+      "mean_pressure_squared_time": 1.0522826235002515e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 0.6973700663691015
+    },
+    "smoothed/2000–2750/2500–5000": {
+      "r_R": 0.7035053004080818,
+      "c_R": -0.0196813681636929,
+      "q_R": 0.7110584248239469,
+      "a_R": 0.31325299322629024,
+      "mean_pressure_squared_time": 1.0779519794830836e-07,
+      "mean_pressure_squared_time_relative_to_sediment": 0.7143816943154556
+    },
+    "smoothed/2000–2750/5000–7500": {
+      "r_R": 0.552810815113695,
+      "c_R": -0.015326519143804125,
+      "q_R": 0.7310543984851469,
+      "a_R": 0.24172505791207027,
+      "mean_pressure_squared_time": 8.641636498714766e-08,
+      "mean_pressure_squared_time_relative_to_sediment": 0.5726996230917926
+    }
+  },
+  "deep_directional_derivative": {
+    "evaluated": true,
+    "perturbation_rms_m_s": 1.0,
+    "losses_minus": {
+      "loss": 0.14235520362854004,
+      "j_ws": 0.09620992839336395,
+      "j_l2": 0.5464003086090088,
+      "sinkhorn_max_iterations": 24,
+      "sinkhorn_max_residual": 3.259629011154175e-06
+    },
+    "losses_plus": {
+      "loss": 0.14193138480186462,
+      "j_ws": 0.09589201211929321,
+      "j_l2": 0.5451462864875793,
+      "sinkhorn_max_iterations": 24,
+      "sinkhorn_max_residual": 3.259629011154175e-06
+    },
+    "gradient": {
+      "j_ws": -0.00015897623020815377,
+      "j_l2": -0.0006269666772874699,
+      "loss": -0.00021192560309901508
+    },
+    "central_difference": {
+      "j_ws": -0.00015895813703536987,
+      "j_l2": -0.0006270110607147217,
+      "loss": -0.00021190941333770752
+    }
+  }
+}
