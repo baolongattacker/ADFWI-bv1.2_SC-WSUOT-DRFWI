@@ -9,12 +9,11 @@
 
 from ADFWI.model import AbstractModel
 from ADFWI.utils import numpy2tensor
-from ADFWI.view import plot_vp_rho,plot_model
+from ADFWI.utils._compat import model_summary
 from typing import Optional,Tuple,Union
 import torch
 from torch import Tensor
 import numpy as np
-from torchinfo import summary
 
 class DIP_AcousticModel2(AbstractModel):
     """Acoustic Velocity model with re-parameterize vp and rho using one model
@@ -142,7 +141,7 @@ class DIP_AcousticModel2(AbstractModel):
         info += f"  Absorbing layers: {self.nabc}\n"
         info += f"  NN structure\n"
         if self.DIP_model is not None:
-            info += str(summary(self.DIP_model,device=self.device))
+            info += model_summary(self.DIP_model,device=self.device)
         return info
      
     
@@ -160,12 +159,14 @@ class DIP_AcousticModel2(AbstractModel):
     def _plot_vp_rho(self,**kwargs):
         """plot velocity model
         """
+        from ADFWI.view import plot_vp_rho
         plot_vp_rho(self.vp,self.rho, dx=self.dx,dz=self.dz,**kwargs)
         return
     
     def _plot(self,var,**kwargs):
         """plot single velocity model
         """
+        from ADFWI.view import plot_model
         model_data = self.get_model(var)
         plot_model(model_data,title=var,**kwargs)
         return

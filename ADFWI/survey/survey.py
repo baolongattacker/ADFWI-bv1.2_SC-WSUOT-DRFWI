@@ -15,7 +15,6 @@ from typing import Optional
 from .receiver import Receiver
 from .source import Source
 from ADFWI.utils import list2numpy
-from ADFWI.view import plot_survey
 import numpy as np
 
 class Survey(object):
@@ -74,6 +73,7 @@ class Survey(object):
         return info
     
     def plot(self,model_data,**kwargs):
+        from ADFWI.view import plot_survey
         src_x = list2numpy(self.source.loc_x)
         src_z = list2numpy(self.source.loc_z)
         rcv_x = list2numpy(self.receiver.loc_x)
@@ -82,6 +82,7 @@ class Survey(object):
         plot_survey(src_x,src_z,rcv_x,rcv_z,model_data,**kwargs)
     
     def plot_single_shot(self,model_data,src_idx,**kwargs):
+        from ADFWI.view import plot_survey
         src_x = list2numpy(self.source.loc_x[src_idx])
         src_z = list2numpy(self.source.loc_z[src_idx])
         rcv_x = list2numpy(self.receiver.loc_x)

@@ -11,15 +11,13 @@ import os
 import math
 import torch
 import numpy as np
-from tqdm import tqdm
+from ADFWI.utils._compat import tqdm_progress as tqdm
 from ADFWI.model       import AbstractModel
 from ADFWI.propagator  import AcousticPropagator,GradProcessor
 from ADFWI.survey      import SeismicData
 from ADFWI.fwi.misfit  import Misfit,Misfit_NIM
 from ADFWI.fwi.regularization import Regularization
-from ADFWI.fwi.optimizer import NLCG
 from ADFWI.utils       import numpy2tensor
-from ADFWI.view        import plot_model
 
 from ADFWI.utils.first_arrivel_picking import apply_mute
 from ADFWI.utils.offset_mute import mute_offset
@@ -82,7 +80,12 @@ class AcousticFWI(torch.nn.Module):
         self.obs_data                   = obs_data
         self.gradient_processor         = gradient_processor
         self.device                     = self.propagator.device
-        self.dtype                      = self.propagator.dtype 
+        self.dtype                      = self.propagator.dtype
+        if (
+            getattr(self.propagator, "backend", "adfwi") == "deepwave"
+            and not getattr(self.propagator, "_record_illumination_explicit", False)
+        ):
+            self.propagator.record_illumination = self._needs_forw_illumination()
         
         # Real-Case settings: for trace missing, partial data missing
         receiver_masks = self.propagator.receiver_masks
@@ -140,6 +143,16 @@ class AcousticFWI(torch.nn.Module):
         self.save_fig_epoch = save_fig_epoch
         self.save_fig_path  = save_fig_path
     
+    def _needs_forw_illumination(self):
+        if self.gradient_processor is None:
+            return False
+        processors = (
+            [self.gradient_processor]
+            if isinstance(self.gradient_processor, GradProcessor)
+            else list(self.gradient_processor)
+        )
+        return any(getattr(proc, "forw_illumination", False) for proc in processors if proc is not None)
+
     def _normalize(self,data):
         mask    = torch.sum(torch.abs(data),axis=1,keepdim=True) == 0
         max_val = torch.max(torch.abs(data),axis=1,keepdim=True).values
@@ -230,6 +243,7 @@ class AcousticFWI(torch.nn.Module):
             pass
         elif i%self.save_fig_epoch == 0:
             if os.path.exists(self.save_fig_path):
+                from ADFWI.view import plot_model
                 if model_type == "vp":
                     plot_model(data,title=f"Iteration {i}",
                             dx=self.model.dx,dz=self.model.dz,
@@ -262,7 +276,8 @@ class AcousticFWI(torch.nn.Module):
         start_iter (int)                    : The starting iteration for the optimization process (e.g., for optimizers like Adam/AdamW, and learning rate schedulers like step_lr). Default is 0.
         cutoff_freq (Optional[float])       : The cutoff frequency for low-pass filtering, if specified. Default is None (no filtering applied).
         """
-        if isinstance(self.optimizer,torch.optim.LBFGS) or isinstance(self.optimizer,NLCG):
+        from ADFWI.fwi.optimizer import NLCG
+        if isinstance(self.optimizer,torch.optim.LBFGS) or (NLCG is not None and isinstance(self.optimizer,NLCG)):
             return self.forward_closure(iteration=iteration,batch_size=batch_size,checkpoint_segments=checkpoint_segments,start_iter=start_iter,cutoff_freq=cutoff_freq)
 
         n_shots = self.propagator.src_n
@@ -275,6 +290,7 @@ class AcousticFWI(torch.nn.Module):
             # batch
             self.optimizer.zero_grad()
             loss_batch = 0
+            forw = None
             vp_grad_accum = None
             rho_grad_accum = None
             pbar_batch = tqdm(range(math.ceil(n_shots/batch_size)),position=1,leave=False,colour='red',ncols=80)
@@ -286,10 +302,9 @@ class AcousticFWI(torch.nn.Module):
                 record_waveform = self.propagator.forward(shot_index=shot_index,checkpoint_segments=checkpoint_segments)
                 rcv_p,rcv_u,rcv_w = record_waveform["p"],record_waveform["u"],record_waveform["w"]
                 forward_wavefield_p,forward_wavefield_u,forward_wavefield_w = record_waveform["forward_wavefield_p"],record_waveform["forward_wavefield_u"],record_waveform["forward_wavefield_w"]
-                if batch == 0:
-                    forw  = forward_wavefield_p.cpu().detach().numpy()
-                else:
-                    forw += forward_wavefield_p.cpu().detach().numpy()
+                if forward_wavefield_p is not None and forward_wavefield_p.numel() > 0:
+                    forw_batch = forward_wavefield_p.cpu().detach().numpy()
+                    forw = forw_batch if forw is None else (forw + forw_batch)
                 
                 # misfit
                 if rcv_p.shape == self.obs_p[shot_index].shape: # observed and synthetic data with the same shape (partial-data missing)
@@ -344,10 +359,11 @@ class AcousticFWI(torch.nn.Module):
                 self.model.rho.grad = rho_grad_accum
             
             # gradient process
-            if self.model.get_requires_grad("vp"):
-                self.process_gradient(self.model.vp, forw=forw, idx=0)
-            if self.model.get_requires_grad("rho"):
-                self.process_gradient(self.model.rho, forw=forw, idx=1)
+            if self.gradient_processor is not None:
+                if self.model.get_requires_grad("vp"):
+                    self.process_gradient(self.model.vp, forw=forw, idx=0)
+                if self.model.get_requires_grad("rho"):
+                    self.process_gradient(self.model.rho, forw=forw, idx=1)
         
             self.optimizer.step()
             self.scheduler.step()
@@ -401,6 +417,7 @@ class AcousticFWI(torch.nn.Module):
                 # batch (for the clouser we hold 1 batch)
                 self.optimizer.zero_grad()
                 loss_batch = 0
+                self.forw = None
                 vp_grad_accum = None
                 rho_grad_accum = None
                 pbar_batch = tqdm(range(math.ceil(n_shots/batch_size)),position=1,leave=False,colour='red',ncols=80)
@@ -412,10 +429,9 @@ class AcousticFWI(torch.nn.Module):
                     record_waveform = self.propagator.forward(shot_index=shot_index,checkpoint_segments=checkpoint_segments)
                     rcv_p,rcv_u,rcv_w = record_waveform["p"],record_waveform["u"],record_waveform["w"]
                     forward_wavefield_p,forward_wavefield_u,forward_wavefield_w = record_waveform["forward_wavefield_p"],record_waveform["forward_wavefield_u"],record_waveform["forward_wavefield_w"]
-                    if batch == 0:
-                        self.forw  = forward_wavefield_p.cpu().detach().numpy()
-                    else:
-                        self.forw += forward_wavefield_p.cpu().detach().numpy()
+                    if forward_wavefield_p is not None and forward_wavefield_p.numel() > 0:
+                        forw_batch = forward_wavefield_p.cpu().detach().numpy()
+                        self.forw = forw_batch if self.forw is None else (self.forw + forw_batch)
                     
                     # misfit
                     if rcv_p.shape == self.obs_p[shot_index].shape: # observed and synthetic data with the same shape (partial-data missing)
@@ -463,10 +479,11 @@ class AcousticFWI(torch.nn.Module):
                     self.model.rho.grad = rho_grad_accum
                 self.true_epoch = self.true_epoch + 1
                 # gradient process
-                if self.model.get_requires_grad("vp"):
-                    self.process_gradient(self.model.vp, forw=self.forw, idx=0)
-                if self.model.get_requires_grad("rho"):
-                    self.process_gradient(self.model.rho, forw=self.forw, idx=1)
+                if self.gradient_processor is not None:
+                    if self.model.get_requires_grad("vp"):
+                        self.process_gradient(self.model.vp, forw=self.forw, idx=0)
+                    if self.model.get_requires_grad("rho"):
+                        self.process_gradient(self.model.rho, forw=self.forw, idx=1)
                 return loss_batch
             
             loss_batch = self.optimizer.step(closure=closure)

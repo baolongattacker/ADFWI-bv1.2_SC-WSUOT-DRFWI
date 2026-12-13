@@ -16,7 +16,6 @@ from ADFWI.model.parameters import (thomsen_init,elastic_moduli_init,
                          vs_vp_to_Lame,thomsen_to_elastic_moduli,
                          elastic_moduli_for_isotropic,elastic_moduli_for_TI,
                          parameter_staggered_grid)
-from ADFWI.view import (plot_vp_rho,plot_vp_vs_rho,plot_eps_delta_gamma,plot_lam_mu,plot_model)
 from ADFWI.survey import Survey
 
 class IsotropicElasticModel(AbstractModel):
@@ -181,6 +180,7 @@ class IsotropicElasticModel(AbstractModel):
     def _plot_vp_vs_rho(self,**kwargs):
         """plot velocity model
         """
+        from ADFWI.view import plot_vp_vs_rho
         plot_vp_vs_rho(self.vp,self.vs,self.rho,
                             dx=self.dx,dz=self.dz,**kwargs)
         return
@@ -188,6 +188,7 @@ class IsotropicElasticModel(AbstractModel):
     def _plot_eps_delta_gamma(self,**kwargs):
         """plot anisotropic parameters
         """
+        from ADFWI.view import plot_eps_delta_gamma
         plot_eps_delta_gamma(self.eps,self.delta,self.gamma,
                             dx=self.dx,dz=self.dz,**kwargs)
         return
@@ -195,6 +196,7 @@ class IsotropicElasticModel(AbstractModel):
     def _plot_lam_mu(self,**kwargs):
         """plot lame parameters
         """
+        from ADFWI.view import plot_lam_mu
         plot_lam_mu(self.lam,self.mu,
                             dx=self.dx,dz=self.dz,**kwargs)
         return
@@ -202,6 +204,7 @@ class IsotropicElasticModel(AbstractModel):
     def _plot(self,var,**kwargs):
         """plot single velocity model
         """
+        from ADFWI.view import plot_model
         model_data = self.get_model(var)
         plot_model(model_data,title=var,**kwargs)
         return
@@ -460,6 +463,7 @@ class AnisotropicElasticModel(AbstractModel):
     def _plot_vp_vs_rho(self,**kwargs):
         """plot velocity model
         """
+        from ADFWI.view import plot_vp_vs_rho
         plot_vp_vs_rho(self.vp,self.vs,self.rho,
                             dx=self.dx,dz=self.dz,**kwargs)
         return
@@ -467,6 +471,7 @@ class AnisotropicElasticModel(AbstractModel):
     def _plot_eps_delta_gamma(self,**kwargs):
         """plot anisotropic parameters
         """
+        from ADFWI.view import plot_eps_delta_gamma
         plot_eps_delta_gamma(self.eps,self.delta,self.gamma,
                             dx=self.dx,dz=self.dz,**kwargs)
         return
@@ -474,6 +479,7 @@ class AnisotropicElasticModel(AbstractModel):
     def _plot_lam_mu(self,**kwargs):
         """plot lame parameters
         """
+        from ADFWI.view import plot_lam_mu
         plot_lam_mu(self.lam,self.mu,
                             dx=self.dx,dz=self.dz,**kwargs)
         return
@@ -481,6 +487,7 @@ class AnisotropicElasticModel(AbstractModel):
     def _plot(self,var,**kwargs):
         """plot single velocity model
         """
+        from ADFWI.view import plot_model
         model_data = self.get_model(var)
         plot_model(model_data,title=var,**kwargs)
         return

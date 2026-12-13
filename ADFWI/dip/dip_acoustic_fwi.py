@@ -11,14 +11,13 @@ import os
 import math
 import torch
 import numpy as np
-from tqdm import tqdm
+from ADFWI.utils._compat import tqdm_progress as tqdm
 from ADFWI.model                    import AbstractModel
 from ADFWI.propagator               import AcousticPropagator,GradProcessor
 from ADFWI.survey                   import SeismicData
 from ADFWI.fwi.misfit               import Misfit,Misfit_NIM
 from ADFWI.fwi.regularization       import Regularization
 from ADFWI.utils                    import numpy2tensor
-from ADFWI.view                     import plot_model
 from ADFWI.fwi.multiScaleProcessing import lpass
 
 from ADFWI.utils.first_arrivel_picking import apply_mute
@@ -75,7 +74,12 @@ class DIP_AcousticFWI(torch.nn.Module):
         self.obs_data                   = obs_data
         self.gradient_processor         = gradient_processor
         self.device                     = self.propagator.device
-        self.dtype                      = self.propagator.dtype 
+        self.dtype                      = self.propagator.dtype
+        if (
+            getattr(self.propagator, "backend", "adfwi") == "deepwave"
+            and not getattr(self.propagator, "_record_illumination_explicit", False)
+        ):
+            self.propagator.record_illumination = self._needs_forw_illumination()
         
         # optimizer
         if not isinstance(self.optimizer, list):
@@ -134,6 +138,16 @@ class DIP_AcousticFWI(torch.nn.Module):
         # save figure
         self.save_fig_epoch = save_fig_epoch
         self.save_fig_path  = save_fig_path
+
+    def _needs_forw_illumination(self):
+        if self.gradient_processor is None:
+            return False
+        processors = (
+            [self.gradient_processor]
+            if isinstance(self.gradient_processor, GradProcessor)
+            else list(self.gradient_processor)
+        )
+        return any(getattr(proc, "forw_illumination", False) for proc in processors if proc is not None)
 
     def _normalize(self,data):
         mask    = torch.sum(torch.abs(data),axis=1,keepdim=True) == 0
@@ -210,6 +224,7 @@ class DIP_AcousticFWI(torch.nn.Module):
             pass
         elif i%self.save_fig_epoch == 0:
             if os.path.exists(self.save_fig_path):
+                from ADFWI.view import plot_model
                 if model_type == "vp":
                     plot_model(data,title=f"Iteration {i}",
                             dx=self.model.dx,dz=self.model.dz,
@@ -266,6 +281,7 @@ class DIP_AcousticFWI(torch.nn.Module):
 
             # batch
             loss_batch = 0
+            forw = None
             pbar_batch = tqdm(range(math.ceil(n_shots/batch_size)),position=1,leave=False,colour='red',ncols=80)
             for batch in pbar_batch:
                 # forward simulation
@@ -275,11 +291,11 @@ class DIP_AcousticFWI(torch.nn.Module):
                 record_waveform = self.propagator.forward(shot_index=shot_index,checkpoint_segments=checkpoint_segments)
                 rcv_p,rcv_u,rcv_w = record_waveform["p"],record_waveform["u"],record_waveform["w"]
                 forward_wavefield_p,forward_wavefield_u,forward_wavefield_w = record_waveform["forward_wavefield_p"],record_waveform["forward_wavefield_u"],record_waveform["forward_wavefield_w"]
-                forw_batch = forward_wavefield_p.cpu().detach().numpy()
-                if batch == 0:
-                    forw  = forw_batch.copy()
+                if forward_wavefield_p is not None and forward_wavefield_p.numel() > 0:
+                    forw_batch = forward_wavefield_p.cpu().detach().numpy()
+                    forw = forw_batch.copy() if forw is None else (forw + forw_batch)
                 else:
-                    forw += forw_batch
+                    forw_batch = None
                 
                 # misfit
                 if rcv_p.shape == self.obs_p[shot_index].shape: # observed and synthetic data with the same shape (partial-data missing)

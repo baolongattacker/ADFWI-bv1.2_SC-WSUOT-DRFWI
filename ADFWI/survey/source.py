@@ -15,7 +15,6 @@ import numpy as np
 from typing import List, Optional
 import numpy as np
 from ADFWI.utils import list2numpy,numpy2list
-from ADFWI.view import plot_wavelet
 
 class Source(object):
     """Seismic Source class
@@ -197,6 +196,7 @@ class Source(object):
         return type
     
     def plot_wavelet(self,index=0,src_idx=None,**kwargs):
+        from ADFWI.view import plot_wavelet
         tlist = self.t
         wavelet = self.get_wavelet()
         # for encoded source

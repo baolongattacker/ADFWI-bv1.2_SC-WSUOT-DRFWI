@@ -12,7 +12,6 @@ from torch import Tensor
 from typing import Optional,Tuple,Union
 from ADFWI.utils       import gpu2cpu,numpy2tensor
 from ADFWI.model.base  import AbstractModel
-from ADFWI.view        import (plot_vp_rho,plot_model)
 from ADFWI.survey      import Survey
 
 class AcousticModel(AbstractModel):
@@ -114,6 +113,7 @@ class AcousticModel(AbstractModel):
     def _plot_vp_rho(self,**kwargs):
         """plot velocity model
         """
+        from ADFWI.view import plot_vp_rho
         plot_vp_rho(self.vp,self.rho,
                     dx=self.dx,dz=self.dz,**kwargs)
         return
@@ -121,6 +121,7 @@ class AcousticModel(AbstractModel):
     def _plot(self,var,**kwargs):
         """plot single velocity model
         """
+        from ADFWI.view import plot_model
         model_data = self.get_model(var)
         plot_model(model_data,title=var,**kwargs)
         return

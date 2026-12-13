@@ -9,8 +9,6 @@
 '''
 import numpy as np
 import torch 
-import numpy as np
-from scipy.signal import butter, filtfilt
 
 ##################################################################################
 #                   multi-frequency processing
@@ -79,6 +77,7 @@ def lowpass(x, highcut, fn, order=1, axis=1):
     np.ndarray: Low-pass filtered signal.
     """
     # Nyquist frequency
+    from scipy.signal import butter, filtfilt
     nyquist = 0.5 * fn
     # Normalized cutoff frequency
     normal_cutoff = highcut / nyquist
@@ -108,6 +107,7 @@ def adj_lowpass(x, highcut, fn, order=1, axis=1):
     np.ndarray: Adjoint low-pass filtered signal.
     """
     # Nyquist frequency
+    from scipy.signal import butter, filtfilt
     nyquist = 0.5 * fn
     # Normalized cutoff frequency
     normal_cutoff = highcut / nyquist

@@ -1,5 +1,4 @@
 import numpy as np
-from skimage.metrics import structural_similarity as ssim
 
 def MSE(true_v,inv_v):
     nz,nx = true_v.shape
@@ -24,6 +23,7 @@ def MAPE(true_v,inv_v):
     return res
 
 def SSIM(true_v,inv_v,win_size=11):
+    from skimage.metrics import structural_similarity as ssim
     if len(true_v.shape) != len(inv_v.shape):
         ssim_res = []
         for i in range(inv_v.shape[0]):

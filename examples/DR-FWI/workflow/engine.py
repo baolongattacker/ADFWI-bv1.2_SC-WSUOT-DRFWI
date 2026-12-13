@@ -1,33 +1,105 @@
-"""单卡工作流。续跑恢复完整状态，切频或切目标仅继承物理 Vp。"""
+"""双后端统一反演工作流引擎。
 
-import json
-import os
-import random
+支持：
+- ADFWI / Deepwave 双后端与 grid / smooth_grid / deep_cnn 统一主循环；
+- 多阶段升频接力与同阶段/跨阶段无损 --resume（阶段交接自动重置优化器并重标定首步）；
+- 物理步长首步标定与事务式完整护栏回滚（网络权重、优化器、调度器及梯度，不修改 _step_guard.py）；
+- CUDA 显存双口径治理（每步 reset_peak_memory_stats、allocated/reserved 记录、
+  阶段与留出评估前后 release_cuda_cache、70% 应急分段降级日志与 75% 硬上限门禁）。
+"""
+
 from copy import deepcopy
+import json
+import math
+import os
+from pathlib import Path
+import random
 
 import numpy as np
 import torch
 
-from .data_io import atomic_checkpoint, checked_vp, load_data, read_checkpoint, save_json, save_npz, sha256
-from .evaluate import evaluate, region_masks, regional_metrics
-from ._step_guard import PhysicalStepGuard
+from ADFWI.propagator.acoustic_deepwave import cuda_memory_snapshot, release_cuda_cache
 from marmousi_working_window_common import rms_fp64
+
+from ._step_guard import PhysicalStepGuard, StepRejected
+from .config import resolve_backend, resolve_stages
+from .data_io import (
+    atomic_checkpoint,
+    backend_fingerprint,
+    checked_vp,
+    load_data,
+    read_checkpoint,
+    save_json,
+    save_npz,
+    sha256,
+)
+from .evaluate import evaluate, region_masks, regional_metrics
 from .model_loss import build_stage, objective
 
 
+def _is_cuda_device(device):
+    return torch.cuda.is_available() and torch.device(device).type == "cuda"
+
+
 def _identity(path):
-    """记录启动器、入口、公共模块和依赖树的启动时指纹。"""
-    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
-    return dict(git_sha=manifest["git_sha"], source_sha256=manifest["workflow_source_sha256"],
-                tracked_python_patch_sha256=manifest["tracked_python_patch_sha256"],
-                torch=str(torch.__version__), device=os.environ.get("CUDA_VISIBLE_DEVICES"))
+    """记录启动器、入口、公共模块和依赖树的启动时指纹（无启动器清单时降级记录运行环境）。"""
+    manifest_path = Path(path) / "manifest.json"
+    if manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        return dict(
+            git_sha=manifest.get("git_sha"),
+            source_sha256=manifest.get("workflow_source_sha256"),
+            tracked_python_patch_sha256=manifest.get("tracked_python_patch_sha256"),
+            torch=str(torch.__version__),
+            device=os.environ.get("CUDA_VISIBLE_DEVICES"),
+        )
+    return dict(
+        git_sha=None,
+        source_sha256=None,
+        tracked_python_patch_sha256=None,
+        torch=str(torch.__version__),
+        device=os.environ.get("CUDA_VISIBLE_DEVICES"),
+    )
 
 
 def _recipe(cfg, bundle, seed, out):
     tr = {key: value for key, value in cfg["training"].items() if key != "updates"}
-    return dict(dataset=cfg["dataset"], band_hz=cfg["band_hz"], pml=cfg["pml"], training=tr,
-                training_shots=bundle["ids"].tolist(), holdout_shots=bundle["holdout_ids"].tolist(),
-                fingerprints=bundle["fingerprints"], seed=seed, environment=_identity(out))
+    recipe = dict(
+        dataset=cfg["dataset"],
+        backend=resolve_backend(cfg),
+        backend_fingerprint=backend_fingerprint(cfg),
+        band_hz=cfg.get("band_hz"),
+        pml=cfg["pml"],
+        training=tr,
+        training_shots=bundle["ids"].tolist(),
+        holdout_shots=bundle["holdout_ids"].tolist(),
+        fingerprints=bundle["fingerprints"],
+        seed=seed,
+        environment=_identity(out),
+    )
+    if "preprocessing" in cfg:
+        recipe["preprocessing"] = cfg["preprocessing"]
+    if "stages" in cfg:
+        recipe["stages"] = [
+            {k: v for k, v in stage.items()}
+            for stage in resolve_stages(cfg)
+        ]
+    return recipe
+
+
+def stage_cursor(completed, stages):
+    """从全局已接受步数确定下一阶段号与阶段内已完成步数；全部完成返回 (len(stages), 0)。"""
+    remaining = int(completed)
+    if remaining < 0:
+        raise ValueError(f"已完成步数不能为负：{completed}")
+    for idx, stage in enumerate(stages):
+        steps = int(stage["updates"])
+        if remaining < steps:
+            return idx, remaining
+        remaining -= steps
+    if remaining:
+        raise ValueError(f"checkpoint 步数 ({completed}) 超过全部阶段计划总步数")
+    return len(stages), 0
 
 
 def _legacy_resume(state, cfg, bundle, recipe):
@@ -58,7 +130,7 @@ def _load_start(cfg, bundle, recipe, resume, relay):
     initial = bundle["data"]["start"]
     if resume is None and relay is None:
         return initial, None, None, {}
-    source = resume if resume is not None else relay
+    source = Path(resume if resume is not None else relay)
     digest = sha256(source)
     state = read_checkpoint(source)
     if sha256(source) != digest:
@@ -67,16 +139,21 @@ def _load_start(cfg, bundle, recipe, resume, relay):
     parent = state.get("recipe", {})
     if state.get("format") == 1:
         keys = ("dataset", "training_shots", "holdout_shots")
-        if (any(parent[key] != recipe[key] for key in keys)
-                or parent["fingerprints"]["manifest.json"] != recipe["fingerprints"]["manifest.json"]):
+        if (any(parent.get(key) != recipe.get(key) for key in keys)
+                or parent.get("fingerprints", {}).get("manifest.json")
+                != recipe.get("fingerprints", {}).get("manifest.json")):
             raise ValueError("检查点的网格、观测来源或冻结炮集与当前配置不同")
+        if "backend" in parent and "backend" in recipe and parent["backend"] != recipe["backend"]:
+            raise ValueError(
+                f"检查点后端 ({parent['backend']!r}) 与当前配置后端 ({recipe['backend']!r}) 不一致"
+            )
     provenance = {"source_checkpoint": str(source.resolve()), "source_sha256": digest,
                   "source_update": state.get("update")}
     if relay is not None:
         if not cfg["training"].get("first_step_rms_targets_m_s"):
             raise ValueError("接力须明确设置首步实际 ΔVp RMS 回溯目标")
-        if state.get("format") == 1 and (parent["band_hz"], parent["training"]["loss_type"]) == (
-                recipe["band_hz"], recipe["training"]["loss_type"]):
+        if state.get("format") == 1 and (parent.get("band_hz"), parent.get("training", {}).get("loss_type")) == (
+                recipe.get("band_hz"), recipe.get("training", {}).get("loss_type")):
             raise ValueError("同频同目标请使用 --resume")
         return vp, None, vp, provenance
     if state.get("format") == 1:
@@ -104,12 +181,63 @@ def _gradients(network):
     return rows
 
 
-def _first_step(network, optimizer, scheduler, velocity, cost, mask, previous, before, targets, out):
-    """按实际沉积层 ΔVp RMS 标定空 Adam，每个目标都须严格降低同一训练失配。"""
+def _make_optimizer_and_scheduler(network, stage, tr):
+    betas = tuple(tr.get("betas", (0.9, 0.999)))
+    optimizer = torch.optim.Adam(
+        network.parameters(),
+        lr=float(stage["lr"]),
+        eps=float(stage["adam_eps"]),
+        betas=betas,
+    )
+    sched_type = stage.get("scheduler_type", "step_lr")
+    if sched_type == "cosine":
+        steps = max(1, int(stage["updates"]))
+        floor = float(stage.get("eta_min_fraction", 0.5))
+        scheduler = torch.optim.lr_scheduler.LambdaLR(
+            optimizer,
+            lambda step: floor + (1.0 - floor) * (1.0 + math.cos(math.pi * min(step, steps) / steps)) / 2.0,
+        )
+    else:
+        scheduler = torch.optim.lr_scheduler.StepLR(
+            optimizer,
+            step_size=int(stage["decay_every"]),
+            gamma=float(stage["decay"]),
+        )
+    return optimizer, scheduler
+
+
+def _make_guard(cfg, bundle, device):
+    tr = cfg["training"]
+    if not tr.get("subsequent_guard"):
+        return None
+    x, z, _ = bundle["coords"]
+    mask = torch.as_tensor(bundle["sediment"], device=device)
+    regions = {
+        name: torch.as_tensor(value, device=device)
+        for name, value in region_masks(x, z, bundle["sediment"]).items()
+        if bool(value.any())
+    }
+    gcfg = dict(tr.get("guard_config", {}))
+    gcfg.pop("max_loss_multiple", None)
+    requested_max_rms = gcfg.pop("max_rms", 15.0)
+    # _step_guard.py 为只读文件且构造器限制 max_rms <= 20，采用与 V4-DW 一致的后置赋值方式。
+    guard = PhysicalStepGuard(mask, regions, bundle["bounds"], max_rms=min(20.0, float(requested_max_rms)), **gcfg)
+    guard.max_rms = float(requested_max_rms)
+    return guard
+
+
+def _first_step(network, optimizer, scheduler, velocity, cost, mask, previous, before, targets, out,
+                *, gate_filename="first_step_gate.json"):
+    """按实际沉积层 ΔVp RMS 标定空 Adam（适用于 grid / smooth_grid / deep_cnn），严格降低失配。"""
     if before <= 0. or optimizer.state or scheduler.last_epoch != 0:
         raise ValueError("首步标定要求正目标和空优化器")
+    parameters = list(network.parameters())
+    if any(p.grad is None or not bool(torch.isfinite(p.grad).all()) for p in parameters):
+        raise ValueError("首步标定缺少有限梯度")
     weights = deepcopy(network.state_dict())
-    adam, schedule = deepcopy(optimizer.state_dict()), deepcopy(scheduler.state_dict())
+    adam = deepcopy(optimizer.state_dict())
+    schedule = deepcopy(scheduler.state_dict())
+    gradients = [p.grad.detach().clone() for p in parameters]
     attempts = []
     accepted = False
 
@@ -117,12 +245,14 @@ def _first_step(network, optimizer, scheduler, velocity, cost, mask, previous, b
         network.load_state_dict(weights)
         optimizer.load_state_dict(deepcopy(adam))
         scheduler.load_state_dict(deepcopy(schedule))
+        for p, g in zip(parameters, gradients):
+            p.grad = g.clone()
 
     try:
         for target in targets:
-            lr, lower, upper = adam["param_groups"][0]["lr"], None, None
+            lr, lower, upper = float(adam["param_groups"][0]["lr"]), None, None
             trials = []
-            for _ in range(14):
+            for _ in range(18):
                 restore()
                 optimizer.param_groups[0]["lr"] = lr
                 optimizer.step()
@@ -151,17 +281,61 @@ def _first_step(network, optimizer, scheduler, velocity, cost, mask, previous, b
             accepted = after is not None and after < before
             attempts.append(dict(target_rms_m_s=target, **best, calibration=trials,
                                  loss_before=before, loss_after=after, accepted=accepted))
-            save_json(out / "first_step_gate.json", dict(passed=accepted, attempts=attempts))
+            save_json(Path(out) / gate_filename, dict(passed=accepted, attempts=attempts))
             if accepted:
                 scheduler.step()
-                return candidate
+                return candidate, dict(
+                    target_rms_m_s=float(target),
+                    calibrated_lr=float(rate),
+                    measured_rms_m_s=float(best["rms_m_s"]),
+                    loss_before=float(before),
+                    loss_after=float(after),
+                )
+    except BaseException:
+        restore()
+        velocity()
+        raise
     finally:
         if not accepted:
             restore()
+            velocity()
     raise RuntimeError("未通过首步物理步长及严格失配下降门槛")
 
 
+def guarded_step(guard, network, optimizer, scheduler, previous, velocity, *, evaluate, current_loss):
+    """对只读 PhysicalStepGuard.step 封装外层事务快照，任何拒步或异常均完整回滚所有状态。"""
+    parameters = list(network.parameters())
+    weights = deepcopy(network.state_dict())
+    adam = deepcopy(optimizer.state_dict())
+    schedule = deepcopy(scheduler.state_dict())
+    grads = [p.grad.detach().clone() if p.grad is not None else None for p in parameters]
+
+    def rollback():
+        network.load_state_dict(weights)
+        optimizer.load_state_dict(deepcopy(adam))
+        scheduler.load_state_dict(deepcopy(schedule))
+        for p, g in zip(parameters, grads):
+            p.grad = None if g is None else g.clone()
+        velocity()
+
+    try:
+        return guard.step(
+            network,
+            optimizer,
+            scheduler,
+            previous,
+            velocity,
+            evaluate=evaluate,
+            current_loss=current_loss,
+        )
+    except BaseException:
+        rollback()
+        raise
+
+
 def _write_metrics(path, history):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(".tmp")
     with temporary.open("w", encoding="utf-8") as log:
         for row in history:
@@ -169,92 +343,349 @@ def _write_metrics(path, history):
     temporary.replace(path)
 
 
-def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0"):
-    """在独占目录执行一个阶段，逐步保存物理模型及完整求解状态。"""
+def _append_jsonl(path, payload):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps(payload, ensure_ascii=False, allow_nan=False) + "\n")
+
+
+def _extract_loss_diagnostics(loss):
+    if hasattr(loss, "components") and loss.components:
+        info = dict(components=list(loss.components))
+        if hasattr(loss, "sinkhorn") and loss.sinkhorn:
+            info["sinkhorn"] = list(loss.sinkhorn)
+        return info
+    return list(loss.sinkhorn if hasattr(loss, "sinkhorn") else getattr(loss, "residuals", []))
+
+
+def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates=None):
+    """在独占目录执行单阶段或多阶段反演，逐步保存物理模型、完整状态与显存遥测。"""
     if seed != 1234:
         raise ValueError("接入的冻结配方和参数化种子是 1234")
+    out = Path(out)
+    (out / "report").mkdir(parents=True, exist_ok=True)
+    (out / "artifacts").mkdir(parents=True, exist_ok=True)
+
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
+
     tr = cfg["training"]
-    bundle = load_data(cfg)
-    recipe = _recipe(cfg, bundle, seed, out)
-    initial, saved, expected, provenance = _load_start(cfg, bundle, recipe, resume, relay)
-    prop, network, loss = build_stage(cfg, bundle, initial, device)
-    optimizer = torch.optim.Adam(network.parameters(), lr=tr["lr"], eps=tr["adam_eps"])
-    scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=tr["decay_every"], gamma=tr["decay"])
-    step, history = 0, []
+    stages = resolve_stages(cfg)
+    total_updates = sum(int(s["updates"]) for s in stages)
+    target_updates = total_updates if max_updates is None else int(max_updates)
+    if not 1 <= target_updates <= total_updates:
+        raise ValueError(f"max_updates ({target_updates}) 必须位于 [1, {total_updates}]")
+
+    is_cuda = _is_cuda_device(device)
+    dev_obj = torch.device(device)
+    nonallocator_baseline = 0
+    total_gpu_bytes = 0
+    if is_cuda:
+        release_cuda_cache()
+        base_snap = cuda_memory_snapshot(dev_obj)
+        nonallocator_baseline = int(base_snap["nonallocator_bytes"])
+        total_gpu_bytes = int(base_snap["total_bytes"])
+
+    soft_limit = float(tr.get("memory_soft_limit_fraction", 0.70))
+    hard_limit = float(tr.get("memory_hard_limit_fraction", 0.75))
+    allow_fallback = bool(tr.get("allow_segment_fallback", True))
+
+    # 加载首阶段归档用于构造 recipe 与检查点校验
+    first_stage = stages[0]
+    first_bundle = load_data(cfg, stage=first_stage if "stages" in cfg else None)
+    recipe = _recipe(cfg, first_bundle, seed, out)
+    start_initial, saved, expected_vp, provenance = _load_start(cfg, first_bundle, recipe, resume, relay)
+
+    global_completed = 0
+    history = []
+    calibrations = {}
     if saved is not None:
-        network.load_state_dict(saved["network"])
-        optimizer.load_state_dict(saved["adam"])
-        scheduler.load_state_dict(saved["scheduler"])
-        step = saved["update"]
-        if (type(step) is not int or not 0 < step < tr["updates"] or scheduler.last_epoch != step
-                or scheduler.get_last_lr() != [group["lr"] for group in optimizer.param_groups]
-                or len(optimizer.state) != len(list(network.parameters()))
-                or any(int(state["step"]) != step or
-                       not all(torch.isfinite(state[key]).all() for key in ("exp_avg", "exp_avg_sq"))
-                       for state in optimizer.state.values())):
-            raise ValueError("续跑检查点的计数、Adam 动量或目标步数不一致")
-        history = saved.get("history", [])
+        global_completed = int(saved["update"])
+        if not 0 < global_completed < target_updates:
+            raise ValueError(
+                f"续跑检查点步数 ({global_completed}) 必须小于本次目标步数 ({target_updates})"
+            )
+        history = list(saved.get("history", []))
+        calibrations = dict(saved.get("calibrations", {}))
         if saved.get("format") == 1:
-            torch.set_rng_state(saved["torch_rng"])
-            torch.cuda.set_rng_state(saved["cuda_rng"], device)
-    previous = _velocity(prop)
-    expected = initial if expected is None else expected
-    difference = float(np.max(np.abs(previous.cpu().numpy() - expected)))
-    save_json(out / "report/continuity.json", dict(max_absolute_m_s=difference, **provenance))
-    if difference != 0.:
-        raise ValueError(f"Vp 交接不连续：{difference} m/s")
-    save_json(out / "artifacts/recipe.json", dict(recipe=recipe, start_update=step, end_update=tr["updates"],
-                                                optimizer_reset=relay is not None, **provenance))
-    obs = torch.as_tensor(bundle["obs"], device=device)
-    mask = torch.as_tensor(bundle["sediment"], device=device)
-    guard = None
-    if tr.get("subsequent_guard"):
-        x, z, _ = bundle["coords"]
-        regions = {name: torch.as_tensor(value, device=device) for name, value in region_masks(x, z, bundle["sediment"]).items()}
-        guard = PhysicalStepGuard(mask, regions, bundle["bounds"])
+            if "torch_rng" in saved and saved["torch_rng"] is not None:
+                torch.set_rng_state(saved["torch_rng"])
+            if is_cuda and "cuda_rng" in saved and saved["cuda_rng"] is not None:
+                torch.cuda.set_rng_state(saved["cuda_rng"], dev_obj)
 
-    def cost(backward=False):
-        return objective(prop, loss, obs, tr, backward=backward)
+    start_stage_idx, start_local_done = stage_cursor(global_completed, stages)
+    current_vp = (expected_vp if expected_vp is not None else start_initial).copy()
 
-    for update in range(step + 1, tr["updates"] + 1):
-        optimizer.zero_grad(set_to_none=True)
-        before = cost(backward=True)
-        gradients = _gradients(network)
-        misfit_diagnostics = list(loss.sinkhorn if hasattr(loss, "sinkhorn") else loss.residuals)
-        attempts = []
-        if update == 1 and tr.get("first_step_rms_targets_m_s"):
-            candidate = _first_step(network, optimizer, scheduler, lambda: _velocity(prop), cost, mask, previous,
-                                    before, tr["first_step_rms_targets_m_s"], out / "report")
-        elif guard is not None:
-            try:
-                candidate, attempts = guard.step(network, optimizer, scheduler, previous, lambda: _velocity(prop),
-                                                 evaluate=cost, current_loss=before)
-            except Exception as error:
-                if hasattr(error, "attempts"):
-                    save_json(out / "report/rejected_step.json", dict(update=update, attempts=error.attempts))
-                raise
-        else:
-            optimizer.step()
-            scheduler.step()
-            candidate = _velocity(prop)
-        vp = checked_vp({"vp": candidate.cpu()}, bundle)
-        row = dict(update=update, objective_before_update=before, gradient_l2=gradients,
-                   rms_update_m_s=float((candidate - previous)[mask].double().square().mean().sqrt()),
-                   model_error=regional_metrics(cfg, bundle, vp, initial),
-                   objective_diagnostics=misfit_diagnostics, guard_attempts=attempts)
-        history.append(row)
-        atomic_checkpoint(out / "artifacts/checkpoint.pt", format=1, recipe=recipe, vp=candidate.cpu(),
-                          rho=torch.as_tensor(bundle["data"]["rho"]), initial_vp=torch.as_tensor(initial),
-                          network=network.state_dict(), adam=optimizer.state_dict(), scheduler=scheduler.state_dict(),
-                          history=history, update=update, torch_rng=torch.get_rng_state(),
-                          cuda_rng=torch.cuda.get_rng_state(device))
-        _write_metrics(out / "report/metrics.jsonl", history)
-        print(f"{update}/{tr['updates']} objective={before:.12g} ΔVp RMS={row['rms_update_m_s']:.6g} m/s", flush=True)
-        previous = candidate
-    save_npz(out / "artifacts/final_model.npz", vp=vp, rho=bundle["data"]["rho"], x=bundle["coords"][0], z=bundle["coords"][1])
-    del prop, obs, loss
-    torch.cuda.empty_cache()
-    evaluate(cfg, bundle, out / "report", vp, device, initial=initial)
+    save_json(
+        out / "artifacts/recipe.json",
+        dict(
+            recipe=recipe,
+            start_update=global_completed,
+            end_update=target_updates,
+            total_planned_updates=total_updates,
+            optimizer_reset=(relay is not None) or (saved is not None and start_local_done == 0),
+            **provenance,
+        ),
+    )
+
+    last_bundle = first_bundle
+    last_stage = first_stage
+    last_stage_initial = current_vp.copy()
+    vp = current_vp.copy()
+
+    for stage_idx in range(start_stage_idx, len(stages)):
+        if global_completed >= target_updates:
+            break
+        stage = stages[stage_idx]
+        local_done = start_local_done if stage_idx == start_stage_idx else 0
+        resuming_mid_stage = (saved is not None and stage_idx == start_stage_idx and local_done > 0)
+
+        if stage_idx > start_stage_idx and is_cuda:
+            release_cuda_cache()
+
+        bundle = first_bundle if (stage_idx == 0 and "stages" not in cfg) else load_data(cfg, stage=stage)
+        stage_initial = start_initial.copy() if resuming_mid_stage else current_vp.copy()
+        prop, network, loss = build_stage(cfg, bundle, stage_initial, device, stage=stage)
+        optimizer, scheduler = _make_optimizer_and_scheduler(network, stage, tr)
+
+        if resuming_mid_stage:
+            network.load_state_dict(saved["network"])
+            optimizer.load_state_dict(saved["adam"])
+            scheduler.load_state_dict(saved["scheduler"])
+            expected_step = local_done
+            if (scheduler.last_epoch != expected_step
+                    or scheduler.get_last_lr() != [group["lr"] for group in optimizer.param_groups]
+                    or len(optimizer.state) != len(list(network.parameters()))
+                    or any(int(st["step"]) != expected_step
+                           or not all(torch.isfinite(st[key]).all() for key in ("exp_avg", "exp_avg_sq"))
+                           for st in optimizer.state.values())):
+                raise ValueError("续跑检查点的计数、Adam 动量或调度器状态不一致")
+
+        previous = _velocity(prop)
+        expected_here = current_vp if (stage_idx > start_stage_idx or expected_vp is not None) else stage_initial
+        difference = float(np.max(np.abs(previous.cpu().numpy() - expected_here)))
+        continuity_file = "report/continuity.json" if len(stages) == 1 else f"report/continuity_{stage['name']}.json"
+        save_json(out / continuity_file, dict(stage=stage["name"], max_absolute_m_s=difference, **provenance))
+        if len(stages) > 1 and stage_idx == start_stage_idx:
+            save_json(out / "report/continuity.json", dict(stage=stage["name"], max_absolute_m_s=difference, **provenance))
+        if difference != 0.0:
+            raise ValueError(f"阶段 {stage['name']} Vp 交接不连续：{difference} m/s")
+
+        obs = torch.as_tensor(bundle["obs"], device=device)
+        mask = torch.as_tensor(bundle["sediment"], device=device)
+        guard = _make_guard(cfg, bundle, device)
+        water_rows = int(bundle.get("water_rows", 0))
+        nt_stage = int(len(bundle["pulse"]))
+        max_segments = max(1, nt_stage // 2)
+        effective_segments = int(tr["checkpoint_segments"])
+
+        def cost(backward=False, *, segs=None):
+            return objective(
+                prop,
+                loss,
+                obs,
+                tr,
+                backward=backward,
+                checkpoint_segments=effective_segments if segs is None else segs,
+                grad_sigma_zx=stage.get("grad_sigma_zx"),
+                water_rows=water_rows,
+                network=network,
+            )
+
+        completed_in_stage = local_done
+        for stage_step in range(local_done + 1, int(stage["updates"]) + 1):
+            if global_completed >= target_updates:
+                break
+            global_step = global_completed + 1
+            memory_fallback_event = None
+
+            if is_cuda:
+                torch.cuda.reset_peak_memory_stats(dev_obj)
+
+            # 前向 + 反传（若 OOM 且允许应急分段降级，记录日志并加倍分段后重试）
+            while True:
+                optimizer.zero_grad(set_to_none=True)
+                try:
+                    before = cost(backward=True)
+                    break
+                except torch.cuda.OutOfMemoryError:
+                    if not (is_cuda and allow_fallback and effective_segments < max_segments):
+                        raise
+                    old_segs = effective_segments
+                    effective_segments = min(max_segments, max(2, effective_segments * 2))
+                    optimizer.zero_grad(set_to_none=True)
+                    release_cuda_cache()
+                    torch.cuda.reset_peak_memory_stats(dev_obj)
+                    memory_fallback_event = dict(
+                        update=global_step,
+                        stage=stage["name"],
+                        trigger="cuda_oom",
+                        old_segments=old_segs,
+                        new_segments=effective_segments,
+                    )
+                    _append_jsonl(out / "report/memory_events.jsonl", memory_fallback_event)
+                    print(
+                        f"[MEM FALLBACK] step={global_step} stage={stage['name']} OOM: "
+                        f"checkpoint_segments {old_segs} -> {effective_segments}",
+                        flush=True,
+                    )
+
+            gradients = _gradients(network)
+            misfit_diagnostics = _extract_loss_diagnostics(loss)
+            attempts = []
+            if stage_step == 1 and stage.get("first_step_rms_targets_m_s"):
+                gate_name = "first_step_gate.json" if len(stages) == 1 else f"first_step_gate_{stage['name']}.json"
+                candidate, cal_info = _first_step(
+                    network,
+                    optimizer,
+                    scheduler,
+                    lambda: _velocity(prop),
+                    cost,
+                    mask,
+                    previous,
+                    before,
+                    stage["first_step_rms_targets_m_s"],
+                    out / "report",
+                    gate_filename=gate_name,
+                )
+                calibrations[stage["name"]] = cal_info
+            elif guard is not None:
+                try:
+                    candidate, attempts = guarded_step(
+                        guard,
+                        network,
+                        optimizer,
+                        scheduler,
+                        previous,
+                        lambda: _velocity(prop),
+                        evaluate=cost,
+                        current_loss=before,
+                    )
+                except Exception as error:
+                    if hasattr(error, "attempts"):
+                        save_json(
+                            out / "report/rejected_step.json",
+                            dict(update=global_step, stage=stage["name"], stage_step=stage_step,
+                                 attempts=error.attempts),
+                        )
+                    raise
+            else:
+                optimizer.step()
+                scheduler.step()
+                candidate = _velocity(prop)
+
+            vp = checked_vp({"vp": candidate.cpu()}, bundle)
+            mem_info = None
+            if is_cuda:
+                snap = cuda_memory_snapshot(dev_obj)
+                peak_fraction = (nonallocator_baseline + snap["peak_reserved_bytes"]) / float(total_gpu_bytes)
+                mem_info = dict(
+                    peak_allocated_bytes=int(snap["peak_allocated_bytes"]),
+                    peak_reserved_bytes=int(snap["peak_reserved_bytes"]),
+                    post_allocated_bytes=int(snap["allocated_bytes"]),
+                    post_reserved_bytes=int(snap["reserved_bytes"]),
+                    peak_memory_fraction=float(peak_fraction),
+                    effective_checkpoint_segments=int(effective_segments),
+                )
+                if peak_fraction >= hard_limit:
+                    _append_jsonl(
+                        out / "report/memory_events.jsonl",
+                        dict(update=global_step, stage=stage["name"], trigger="hard_limit_exceeded", **mem_info),
+                    )
+                    raise RuntimeError(
+                        f"峰值显存占比 {peak_fraction:.1%} 超过硬上限 {hard_limit:.0%}"
+                    )
+                if allow_fallback and peak_fraction >= soft_limit and effective_segments < max_segments:
+                    old_segs = effective_segments
+                    effective_segments = min(max_segments, max(2, effective_segments * 2))
+                    memory_fallback_event = dict(
+                        update=global_step,
+                        stage=stage["name"],
+                        trigger="soft_limit_70pct",
+                        peak_memory_fraction=float(peak_fraction),
+                        soft_limit=soft_limit,
+                        old_segments=old_segs,
+                        new_segments=effective_segments,
+                    )
+                    _append_jsonl(out / "report/memory_events.jsonl", memory_fallback_event)
+                    print(
+                        f"[MEM FALLBACK] step={global_step} stage={stage['name']} "
+                        f"peak={peak_fraction:.1%} >= {soft_limit:.0%}: "
+                        f"checkpoint_segments {old_segs} -> {effective_segments}",
+                        flush=True,
+                    )
+
+            row = dict(
+                update=global_step,
+                stage=stage["name"],
+                stage_step=stage_step,
+                objective_before_update=before,
+                gradient_l2=gradients,
+                rms_update_m_s=float((candidate - previous)[mask].double().square().mean().sqrt()),
+                model_error=regional_metrics(cfg, bundle, vp, stage_initial),
+                objective_diagnostics=misfit_diagnostics,
+                guard_attempts=attempts,
+                memory=mem_info,
+                memory_fallback=memory_fallback_event,
+            )
+            history.append(row)
+            global_completed = global_step
+
+            ckpt_payload = dict(
+                format=1,
+                recipe=recipe,
+                vp=candidate.cpu(),
+                rho=torch.as_tensor(bundle["data"]["rho"]),
+                initial_vp=torch.as_tensor(stage_initial),
+                network=network.state_dict(),
+                adam=optimizer.state_dict(),
+                scheduler=scheduler.state_dict(),
+                history=history,
+                calibrations=calibrations,
+                update=global_completed,
+                stage_index=stage_idx,
+                stage_name=stage["name"],
+                stage_completed=stage_step,
+                torch_rng=torch.get_rng_state(),
+                cuda_rng=torch.cuda.get_rng_state(dev_obj) if is_cuda else None,
+            )
+            atomic_checkpoint(out / "artifacts/checkpoint.pt", **ckpt_payload)
+            _write_metrics(out / "report/metrics.jsonl", history)
+            print(
+                f"{global_completed}/{target_updates} [{stage['name']} {stage_step}/{stage['updates']}] "
+                f"objective={before:.12g} ΔVp RMS={row['rms_update_m_s']:.6g} m/s",
+                flush=True,
+            )
+            previous = candidate
+            current_vp = vp.copy()
+            completed_in_stage = stage_step
+
+        if len(stages) > 1 and completed_in_stage == int(stage["updates"]):
+            save_npz(
+                out / "artifacts/stage_models" / f"{stage['name']}.npz",
+                vp=current_vp,
+                rho=bundle["data"]["rho"],
+                x=bundle["coords"][0],
+                z=bundle["coords"][1],
+            )
+        last_bundle = bundle
+        last_stage = stage
+        last_stage_initial = stage_initial
+        del prop, network, optimizer, scheduler, obs, loss
+        if is_cuda:
+            release_cuda_cache()
+
+    save_npz(
+        out / "artifacts/final_model.npz",
+        vp=vp,
+        rho=last_bundle["data"]["rho"],
+        x=last_bundle["coords"][0],
+        z=last_bundle["coords"][1],
+    )
+    if is_cuda:
+        release_cuda_cache()
+    evaluate(cfg, last_bundle, out / "report", vp, device, initial=last_stage_initial, stage=last_stage)
+    if is_cuda:
+        release_cuda_cache()

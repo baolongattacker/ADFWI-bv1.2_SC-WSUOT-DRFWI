@@ -8,13 +8,8 @@
 * Copyright (c) 2023 by ${liufeng2317} email: ${liufeng2317}, All Rights Reserved.
 '''
 
-import numpy as np 
-import matplotlib.pyplot as plt
-import os 
-import obspy
-from scipy.interpolate import interp2d
-from scipy.ndimage import gaussian_filter
-from scipy.ndimage import gaussian_filter1d
+import numpy as np
+import os
 
 
 ############################################################
@@ -39,6 +34,7 @@ def load_marmousi_model(in_dir):
               along with spatial coordinates and increments.
     """
     download_marmousi_model(in_dir)
+    import obspy
     
     def extract_data(meta):
         data = []
@@ -85,6 +81,7 @@ def resample_marmousi_model(x, y, model):
     """
 
     # Perform cubic interpolation for shear wave velocity (vs)
+    from scipy.interpolate import interp2d
     vs = interp2d(model['y'], model['x'], model['vs'], kind='cubic')(y, x)
     
     # Perform cubic interpolation for primary wave velocity (vp)
@@ -121,6 +118,7 @@ def get_smooth_marmousi_model(model, gaussian_kernel=10, mask_extra_detph=2, rcv
     """
 
     # Create copies of the velocity and density models for smoothing
+    from scipy.ndimage import gaussian_filter
     vp = model['vp'].copy()
     vs = model['vs'].copy()
     rho = model['rho'].copy()
@@ -238,6 +236,7 @@ def get_linear_marmousi2_model(model,smooth_kernel=10,idx=None,mask_depth=10):
         vs      = np.ones_like(vs_true)*vs_true[:,idx].reshape(-1,1)    
         rho     = np.ones_like(rho_true)*rho_true[:,idx].reshape(-1,1)      
         
+    from scipy.ndimage import gaussian_filter1d
     vp      = gaussian_filter1d(vp      , sigma=smooth_kernel, axis=0)
     vs      = gaussian_filter1d(vs      , sigma=smooth_kernel, axis=0)
     rho     = gaussian_filter1d(rho     , sigma=smooth_kernel, axis=0)
@@ -258,7 +257,6 @@ def get_linear_marmousi2_model(model,smooth_kernel=10,idx=None,mask_depth=10):
 ############################################################
 #                   Layer Model
 ############################################################
-from scipy.interpolate import interp1d
 
 def step_profile_layerModel(x_range, y_range, step):
     """Generate a step-profile layer model based on specified ranges and step size.
@@ -317,6 +315,7 @@ def build_layer_model(x, y, step):
     y_step, vp_step, vs_step, rho_step = step_profile_layerModel([x[0], x[-1]], [y[0], y[-1]], step)
 
     # Interpolate velocities and density to match the specified y-coordinates
+    from scipy.interpolate import interp1d
     vp = interp1d(y_step, vp_step, kind='slinear')(y)
     vs = interp1d(y_step, vs_step, kind='slinear')(y)
     rho = interp1d(y_step, rho_step, kind='slinear')(y)
@@ -354,6 +353,7 @@ def get_smooth_layer_model(model, smooth_kernel=10):
     """
 
     # Apply Gaussian smoothing to the velocity and density fields
+    from scipy.ndimage import gaussian_filter
     vp = gaussian_filter(model['vp'].copy(), [smooth_kernel, smooth_kernel], mode='reflect')
     vs = gaussian_filter(model['vs'].copy(), [smooth_kernel, smooth_kernel], mode='reflect')
     rho = gaussian_filter(model['rho'].copy(), [smooth_kernel, smooth_kernel], mode='reflect')
@@ -375,7 +375,6 @@ def get_smooth_layer_model(model, smooth_kernel=10):
 ############################################################
 #                   Layer Anomaly Model
 ############################################################
-from scipy.interpolate import interp1d
 def step_profile_anomaly(x_range, y_range, step):
     """Generate a stepped profile with anomalies in velocity and density.
 
@@ -441,6 +440,7 @@ def build_anomaly_background_model(x, y, step):
     y_step, vp_step, vs_step, rho_step = step_profile_anomaly([x[0], x[-1]], [y[0], y[-1]], step)
 
     # Interpolate velocities and density values based on the step profile
+    from scipy.interpolate import interp1d
     vp = interp1d(y_step, vp_step, kind='slinear')(y)  # Interpolated primary wave velocity
     vs = interp1d(y_step, vs_step, kind='slinear')(y)  # Interpolated shear wave velocity
     rho = interp1d(y_step, rho_step, kind='slinear')(y)  # Interpolated density
@@ -536,7 +536,6 @@ def get_anomaly_model(layer_model, n_pml):
 ############################################################
 #                   Overthrust model
 ############################################################
-import h5py
 
 def download_overthrust_model(in_dir):
     if not os.path.exists(in_dir):
@@ -545,6 +544,7 @@ def download_overthrust_model(in_dir):
     return
 
 def load_overthrust_model(in_dir):
+    import h5py
     download_overthrust_model(in_dir)
     h5_data = h5py.File(os.path.join(in_dir,"overthrust_3D_true_model.h5"))
     data_m = np.array(h5_data["m"]).astype(float)
@@ -564,6 +564,7 @@ def load_overthrust_model(in_dir):
     return overthrust_model
 
 def load_overthrust_initial_model(in_dir):
+    import h5py
     download_overthrust_model(in_dir)
     h5_data = h5py.File(os.path.join(in_dir,"overthrust_3D_initial_model.h5"))
     data_m = np.array(h5_data["m0"]).astype(float)
@@ -650,6 +651,7 @@ def load_valhall_model(in_dir):
 def get_smooth_valhall_model(model, gaussian_kernel=10):
     
     # Create copies of the velocity and density models for smoothing
+    from scipy.ndimage import gaussian_filter
     vp = model['vp'].copy()
     rho = model['rho'].copy()
     # Smooth the entire model
@@ -673,7 +675,6 @@ def get_smooth_valhall_model(model, gaussian_kernel=10):
 ############################################################
 import gzip
 import shutil
-import segyio
 
 def download_hess(in_dir):
     if not os.path.exists(in_dir):
@@ -688,6 +689,7 @@ def download_hess(in_dir):
     return
 
 def load_hess_model(in_dir):
+    import segyio
     download_hess(in_dir)
     
     file_list = os.listdir(in_dir)
@@ -737,6 +739,7 @@ def load_hess_model(in_dir):
 def get_smooth_hess_model(model, gaussian_kernel=10):
     
     # Create copies of the velocity and density models for smoothing
+    from scipy.ndimage import gaussian_filter
     vp      = model['vp'].copy()
     rho     = model['rho'].copy()
     delta   = model['delta'].copy()
@@ -793,6 +796,7 @@ def get_linear_hess_model(model,smooth_kernel=50,idx=None):
         epsilon = np.ones_like(eps_true)*eps_true[:,idx].reshape(-1,1)    
         delta   = np.ones_like(delta_true)*delta_true[:,idx].reshape(-1,1)    
         
+    from scipy.ndimage import gaussian_filter1d
     vp      = gaussian_filter1d(vp      , sigma=smooth_kernel, axis=0)
     rho     = gaussian_filter1d(rho     , sigma=smooth_kernel, axis=0)
     epsilon = gaussian_filter1d(epsilon , sigma=smooth_kernel, axis=0)

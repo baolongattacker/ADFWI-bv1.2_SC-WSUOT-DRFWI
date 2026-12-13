@@ -6,23 +6,43 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from scipy.signal import butter, sosfilt
 
-from .config import REPO, resolve
-from run_sc_wsuot_small import save_json, save_npz
+from .config import REPO, resolve, resolve_backend
+
+
+def save_json(path, value):
+    """先写同目录临时文件，再原子发布完整 JSON。"""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".json.tmp")
+    temporary.write_text(
+        json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+    temporary.replace(path)
+
+
+def save_npz(path, **arrays):
+    """原子保存实验数组；中途退出时保留上一份完整快照。"""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".npz.tmp")
+    with temporary.open("wb") as file:
+        np.savez(file, **arrays)
+    temporary.replace(path)
 
 
 def sha256(path):
     """流式计算大压力文件及检查点的 SHA-256。"""
     digest = hashlib.sha256()
-    with path.open("rb") as stream:
+    with Path(path).open("rb") as stream:
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
 
 
 def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 # 固定 221×601 合成模型的网格、采样和物理速度范围。
@@ -41,8 +61,115 @@ def require(condition, message):
         raise RuntimeError(message)
 
 
+def cosine_record_taper(nt, dt, record_taper_s):
+    """与 V4-DW 完全一致的末端余弦渐灭窗，返回长度 nt 的 float32 一维数组。"""
+    nt_int = int(nt)
+    dt_val = float(dt)
+    taper_s = float(record_taper_s)
+    if nt_int <= 0 or dt_val <= 0:
+        raise ValueError(f"nt ({nt}) 与 dt ({dt}) 必须为正")
+    if taper_s < 0:
+        raise ValueError(f"record_taper_s ({record_taper_s}) 必须为非负数")
+    if taper_s == 0.0:
+        return np.ones(nt_int, dtype=np.float32)
+    times = np.arange(nt_int, dtype=np.float64) * dt_val
+    rev = times[::-1]
+    taper = 0.5 * (1.0 - np.cos(np.pi * np.clip(rev / taper_s, 0.0, 1.0)))
+    return taper.astype(np.float32)
+
+
+def backend_fingerprint(cfg):
+    """提取规范化的后端与边界条件指纹，用于观测清单绑定和跨后端拦截。"""
+    backend = resolve_backend(cfg)
+    pml = cfg["pml"]
+    if backend == "adfwi":
+        return dict(
+            backend="adfwi",
+            pml_type=str(pml["type"]),
+            pml_cells=int(pml["cells"]),
+            free_surface=bool(pml.get("free_surface", False)),
+        )
+    return dict(
+        backend="deepwave",
+        pml_type=str(pml["type"]),
+        pml_cells=int(pml["cells"]),
+        max_vel_m_s=float(pml["max_vel_m_s"]),
+        pml_freq_hz=float(pml["pml_freq_hz"]),
+        accuracy=int(pml["accuracy"]),
+        strict_step_ratio_one=bool(pml["strict_step_ratio_one"]),
+        free_surface=bool(pml.get("free_surface", False)),
+    )
+
+
+def verify_observation_backend(manifest, cfg):
+    """强制校验观测归档清单的后端与边界指纹，拦截任何跨后端混用。"""
+    expected = backend_fingerprint(cfg)
+    recorded = manifest.get("backend_fingerprint")
+    if recorded is None:
+        # 历史 Split-PML 观测归档未写 backend_fingerprint，按 adfwi/split_pml 严格归属。
+        recorded = dict(
+            backend=manifest.get("backend", "adfwi"),
+            pml_type=manifest.get("pml_type", "split_pml"),
+            free_surface=bool(manifest.get("free_surface", False)),
+        )
+        if "pml_cells" in manifest:
+            recorded["pml_cells"] = int(manifest["pml_cells"])
+
+    if recorded.get("backend") != expected["backend"]:
+        raise ValueError(
+            f"跨后端混用被拦截：观测归档由 backend={recorded.get('backend')!r} 生成，"
+            f"但当前配置要求 backend={expected['backend']!r}"
+        )
+    if recorded.get("pml_type") != expected["pml_type"]:
+        raise ValueError(
+            f"边界类型不匹配被拦截：观测归档 pml_type={recorded.get('pml_type')!r}，"
+            f"当前配置 pml.type={expected['pml_type']!r}"
+        )
+    if bool(recorded.get("free_surface", False)) != expected["free_surface"]:
+        raise ValueError(
+            f"自由面配置不匹配被拦截：观测归档 free_surface={recorded.get('free_surface')!r}，"
+            f"当前配置 free_surface={expected['free_surface']!r}"
+        )
+
+    if expected["backend"] == "deepwave":
+        for key in ("max_vel_m_s", "pml_freq_hz", "accuracy", "strict_step_ratio_one"):
+            if key not in recorded:
+                raise ValueError(f"Deepwave 观测归档缺少必须的边界指纹字段 {key!r}")
+            rec_val = recorded[key]
+            exp_val = expected[key]
+            if isinstance(exp_val, float):
+                if not np.isclose(float(rec_val), exp_val, rtol=0.0, atol=1e-9):
+                    raise ValueError(
+                        f"Deepwave 边界指纹 {key} 不匹配：观测={rec_val!r} vs 配置={exp_val!r}"
+                    )
+            elif rec_val != exp_val:
+                raise ValueError(
+                    f"Deepwave 边界指纹 {key} 不匹配：观测={rec_val!r} vs 配置={exp_val!r}"
+                )
+        # 允许观测归档声明 reference_pml_cells（参考大 PML）+ inversion_pml_cells，或单一 pml_cells。
+        if "inversion_pml_cells" in recorded:
+            if int(recorded["inversion_pml_cells"]) != expected["pml_cells"]:
+                raise ValueError(
+                    f"Deepwave 反演 PML 格数不匹配：观测声明 {recorded['inversion_pml_cells']} "
+                    f"vs 配置 {expected['pml_cells']}"
+                )
+        elif "pml_cells" in recorded and int(recorded["pml_cells"]) != expected["pml_cells"]:
+            raise ValueError(
+                f"Deepwave PML 格数不匹配：观测声明 {recorded['pml_cells']} "
+                f"vs 配置 {expected['pml_cells']}"
+            )
+    else:
+        if "pml_cells" in recorded and int(recorded["pml_cells"]) != expected["pml_cells"]:
+            raise ValueError(
+                f"Split-PML 格数不匹配：观测声明 {recorded['pml_cells']} "
+                f"vs 配置 {expected['pml_cells']}"
+            )
+
+
 def load_inputs():
     """读取 SI 单位的 [z,x] 介质、全炮检网格索引和两档子波。"""
+    from scipy.signal import butter, sosfilt
+
     files = dict(truth="vp_00221_00601_12.5m.bin", start="vp_smooth_00221_00601_12.5m.bin",
                  rho="rho_00221_00601_12.5m.bin", geometry="acquisition.json",
                  wavelet="ricker_6001_1ms_10Hz_delay0.15ms.bin")
@@ -85,10 +212,12 @@ def check_pilot(directory):
     return manifest
 
 
-def load_221(root, band):
+def load_221(root, band, *, cfg=None):
     """核对冻结 25 炮训练压力、固定五炮留出、坐标及原始数据指纹。"""
     manifest_file = root / "manifest.json"
     manifest = read_json(manifest_file)
+    if cfg is not None:
+        verify_observation_backend(manifest, cfg)
     require(read_json(root / "run_status.json")["state"] == "passed", "25 炮训练观测尚未验收")
     pilot = Path(manifest["pilot_directory"])
     check_pilot(pilot)
@@ -115,21 +244,252 @@ def load_221(root, band):
     sediment = np.broadcast_to(np.arange(SHAPE[0])[:, None] >= WATER_ROWS, SHAPE)
     return dict(data=data, coords=coords, ids=ids, holdout_ids=holdout,
                 mask=mask, taper=taper, offsets=offsets, obs=obs, pulse=pulses[band],
-                case=dict(full_case, source_x=source_x[ids - 1]),
-                holdout=dict(full_case, source_x=source_x[holdout - 1]),
-                sediment=sediment, bounds=BOUNDS,
+                case=dict(full_case, source_x=source_x[ids - 1], dx_m=12.5, dz_m=12.5,
+                          dt_s=DT, acquisition_z=2, water_rows=WATER_ROWS,
+                          source_z=np.full(ids.size, 2, dtype=int),
+                          receiver_z=np.full(full_case["receiver_x"].size, 2, dtype=int)),
+                holdout=dict(full_case, source_x=source_x[holdout - 1], dx_m=12.5, dz_m=12.5,
+                             dt_s=DT, acquisition_z=2, water_rows=WATER_ROWS,
+                             source_z=np.full(holdout.size, 2, dtype=int),
+                             receiver_z=np.full(full_case["receiver_x"].size, 2, dtype=int)),
+                sediment=sediment, bounds=BOUNDS, water_rows=WATER_ROWS, dt_s=DT,
+                obs_preprocessed=False, direct=None,
                 fingerprints={path.name: sha256(path) for path in (mask_file, pressure_file, manifest_file)})
 
 
-def load_data(cfg):
-    """以配置选择已经验证的观测归档，返回带指纹的训练与留出信息。"""
+def _band_file_key(band_hz, stage=None):
+    if stage is not None and stage.get("file"):
+        return str(stage["file"])
+    if isinstance(band_hz, list):
+        lo, hi = band_hz
+        return f"band_{str(lo).replace('.', 'p')}_{str(hi).replace('.', 'p')}hz"
+    return f"band_{str(band_hz).replace('.', 'p')}hz"
+
+
+def write_observation_bundle(
+    root,
+    *,
+    backend_fp,
+    vp_true,
+    vp_start,
+    rho,
+    dx_m,
+    dz_m,
+    dt_s,
+    water_rows,
+    bounds,
+    source_x,
+    source_z,
+    receiver_x,
+    receiver_z,
+    train_indices,
+    holdout_indices,
+    bands,
+):
+    """写出带后端与边界指纹及 SHA-256 的自包含观测归档（供双后端与多阶段统一加载）。"""
+    root = Path(root)
+    root.mkdir(parents=True, exist_ok=True)
+    nz, nx = vp_true.shape
+    model_file = root / "models_and_geometry.npz"
+    save_npz(
+        model_file,
+        vp_true=np.asarray(vp_true, dtype=np.float32),
+        vp_start=np.asarray(vp_start, dtype=np.float32),
+        rho=np.asarray(rho, dtype=np.float32),
+        source_x=np.asarray(source_x, dtype=np.int64),
+        source_z=np.asarray(source_z, dtype=np.int64),
+        receiver_x=np.asarray(receiver_x, dtype=np.int64),
+        receiver_z=np.asarray(receiver_z, dtype=np.int64),
+        train_indices=np.asarray(train_indices, dtype=np.int64),
+        holdout_indices=np.asarray(holdout_indices, dtype=np.int64),
+    )
+    band_entries = {}
+    file_hashes = {"models_and_geometry.npz": sha256(model_file)}
+    bands_dir = root / "bands"
+    bands_dir.mkdir(parents=True, exist_ok=True)
+    for key, payload in bands.items():
+        rel = f"bands/{key}.npz"
+        path = root / rel
+        arrays = dict(
+            obs=np.asarray(payload["obs"], dtype=np.float32),
+            wavelet=np.asarray(payload["wavelet"], dtype=np.float32),
+        )
+        if payload.get("direct") is not None:
+            arrays["direct"] = np.asarray(payload["direct"], dtype=np.float32)
+        if payload.get("mask") is not None:
+            arrays["mask"] = np.asarray(payload["mask"], dtype=bool)
+        if payload.get("taper") is not None:
+            arrays["taper"] = np.asarray(payload["taper"], dtype=np.float32)
+        save_npz(path, **arrays)
+        file_hashes[rel] = sha256(path)
+        band_entries[str(key)] = dict(
+            file=rel,
+            nt=int(arrays["wavelet"].shape[-1]),
+            obs_preprocessed=bool(payload.get("obs_preprocessed", False)),
+            has_direct=payload.get("direct") is not None,
+        )
+    manifest = dict(
+        format="dual_backend_observation_v1",
+        backend_fingerprint=dict(backend_fp),
+        shape_zx=[int(nz), int(nx)],
+        dx_m=float(dx_m),
+        dz_m=float(dz_m),
+        dt_s=float(dt_s),
+        water_rows=int(water_rows),
+        vp_bounds_m_s=[float(bounds[0]), float(bounds[1])],
+        bands=band_entries,
+        files=file_hashes,
+    )
+    manifest_file = root / "manifest.json"
+    save_json(manifest_file, manifest)
+    return manifest
+
+
+def load_custom_bundle(root, cfg, *, stage=None):
+    """加载带后端指纹锁定的自包含观测归档（支持 Deepwave/ADFWI 与多阶段）。"""
+    root = Path(root)
+    manifest_file = root / "manifest.json"
+    manifest = read_json(manifest_file)
+    verify_observation_backend(manifest, cfg)
+
+    files = manifest.get("files", {})
+    model_path = root / "models_and_geometry.npz"
+    if "models_and_geometry.npz" in files:
+        require(sha256(model_path) == files["models_and_geometry.npz"], "模型与几何文件指纹不匹配")
+    with np.load(model_path, allow_pickle=False) as m:
+        vp_true = m["vp_true"].astype(np.float32).copy()
+        vp_start = m["vp_start"].astype(np.float32).copy()
+        rho = m["rho"].astype(np.float32).copy()
+        source_x = m["source_x"].astype(np.int64).copy()
+        source_z = m["source_z"].astype(np.int64).copy()
+        receiver_x = m["receiver_x"].astype(np.int64).copy()
+        receiver_z = m["receiver_z"].astype(np.int64).copy()
+        train_idx = m["train_indices"].astype(np.int64).copy()
+        holdout_idx = m["holdout_indices"].astype(np.int64).copy()
+
+    require(not np.isin(train_idx, holdout_idx).any(), "训练炮与留出炮存在重叠")
+    nz, nx = vp_true.shape
+    dx_m = float(manifest["dx_m"])
+    dz_m = float(manifest["dz_m"])
+    dt_s = float(manifest["dt_s"])
+    water_rows = int(manifest["water_rows"])
+    bounds = tuple(float(v) for v in manifest["vp_bounds_m_s"])
+
+    band_hz = stage["band_hz"] if stage is not None else cfg["band_hz"]
+    band_key = _band_file_key(band_hz, stage)
+    bands_meta = manifest.get("bands", {})
+    if band_key not in bands_meta:
+        raise ValueError(f"观测归档中缺少频带键 {band_key!r}（可用：{sorted(bands_meta.keys())}）")
+    bmeta = bands_meta[band_key]
+    band_rel = bmeta["file"]
+    band_path = root / band_rel
+    if band_rel in files:
+        require(sha256(band_path) == files[band_rel], f"频带观测文件指纹不匹配：{band_rel}")
+    with np.load(band_path, allow_pickle=False) as b:
+        obs_all = b["obs"].astype(np.float32).copy()
+        wavelet = b["wavelet"].astype(np.float32).copy()
+        direct_all = b["direct"].astype(np.float32).copy() if "direct" in b else None
+        mask_saved = b["mask"].astype(bool).copy() if "mask" in b else None
+        taper_saved = b["taper"].astype(np.float32).copy() if "taper" in b else None
+
+    nt = int(wavelet.shape[-1])
+    prep = cfg.get("preprocessing", {})
+    subtract_direct = bool(prep.get("subtract_direct", False))
+    if subtract_direct and direct_all is None:
+        raise ValueError("配置要求 subtract_direct=True，但观测归档未提供 direct 场")
+    if "record_taper_s" in prep:
+        taper_1d = cosine_record_taper(nt, dt_s, prep["record_taper_s"])
+        taper = taper_1d[None, :, None]
+    elif taper_saved is not None:
+        taper = taper_saved.reshape(1, nt, 1) if taper_saved.ndim == 1 else taper_saved
+    else:
+        taper = np.ones((1, nt, 1), dtype=np.float32)
+
+    obs_train = obs_all[train_idx]
+    direct_train = direct_all[train_idx] if direct_all is not None else None
+    obs_holdout = obs_all[holdout_idx] if holdout_idx.size else None
+    direct_holdout = direct_all[holdout_idx] if (direct_all is not None and holdout_idx.size) else None
+
+    if mask_saved is None:
+        mask = np.ones((train_idx.size, receiver_x.size), dtype=bool)
+    elif mask_saved.shape[0] == source_x.size:
+        mask = mask_saved[train_idx]
+    else:
+        mask = mask_saved
+
+    sediment = np.broadcast_to(np.arange(nz)[:, None] >= water_rows, (nz, nx)).copy()
+    x = np.arange(nx, dtype=np.float64) * dx_m
+    z = np.arange(nz, dtype=np.float64) * dz_m
+    t = np.arange(nt, dtype=np.float64) * dt_s
+    offsets = dx_m * np.abs(source_x[train_idx, None] - receiver_x[None, :])
+    case = dict(
+        source_x=source_x[train_idx],
+        source_z=source_z[train_idx],
+        receiver_x=receiver_x,
+        receiver_z=receiver_z,
+        rho=rho,
+        dx_m=dx_m,
+        dz_m=dz_m,
+        dt_s=dt_s,
+        water_rows=water_rows,
+    )
+    holdout_case = dict(
+        source_x=source_x[holdout_idx],
+        source_z=source_z[holdout_idx],
+        receiver_x=receiver_x,
+        receiver_z=receiver_z,
+        rho=rho,
+        dx_m=dx_m,
+        dz_m=dz_m,
+        dt_s=dt_s,
+        water_rows=water_rows,
+    )
+    fingerprints = {
+        "manifest.json": sha256(manifest_file),
+        "models_and_geometry.npz": sha256(model_path),
+        band_rel: sha256(band_path),
+    }
+    return dict(
+        data=dict(truth=vp_true, start=vp_start, rho=rho),
+        coords=(x, z, t),
+        ids=train_idx + 1,
+        holdout_ids=holdout_idx + 1,
+        mask=mask,
+        taper=taper,
+        offsets=offsets,
+        obs=obs_train,
+        direct=direct_train,
+        holdout_obs=obs_holdout,
+        holdout_direct=direct_holdout,
+        obs_preprocessed=bool(bmeta.get("obs_preprocessed", False)),
+        pulse=wavelet,
+        case=case,
+        holdout=holdout_case,
+        sediment=sediment,
+        bounds=bounds,
+        water_rows=water_rows,
+        dt_s=dt_s,
+        manifest=manifest,
+        band_key=band_key,
+        fingerprints=fingerprints,
+    )
+
+
+def load_data(cfg, *, stage=None):
+    """以配置选择已经验证的观测归档，强制校验后端指纹，返回训练与留出信息。"""
     root = resolve(cfg["observations"])
-    band = cfg["band_hz"]
-    if cfg["dataset"] == "marmousi_221x601":
-        return load_221(root, band)
-    import run_marmousi_working_inversion as legacy
     manifest_path = root / "manifest.json"
     manifest = read_json(manifest_path)
+    verify_observation_backend(manifest, cfg)
+
+    if cfg["dataset"] == "custom_acoustic" or manifest.get("format") == "dual_backend_observation_v1":
+        return load_custom_bundle(root, cfg, stage=stage)
+
+    band = stage["band_hz"] if stage is not None else cfg["band_hz"]
+    if cfg["dataset"] == "marmousi_221x601":
+        return load_221(root, band, cfg=cfg)
+
+    import run_marmousi_working_inversion as legacy
     ids = legacy.select_shots(manifest, cfg["train_shots"])
     holdout = np.asarray(manifest["holdout_shot_indices"], dtype=int)
     if not np.array_equal(holdout, legacy.HOLDOUT) or np.isin(ids, holdout).any():
@@ -142,11 +502,13 @@ def load_data(cfg):
                 coords=(case["x"], case["z"], case["t"]), bounds=tuple(case["config"]["vp_bound_m_s"]),
                 sediment=np.ones(case["vp"].shape, dtype=bool), case=case, obs=case["obs"],
                 root=root, manifest=manifest, ids=ids + 1, holdout_ids=holdout + 1,
+                water_rows=0, dt_s=float(case["config"]["dt_s"]), obs_preprocessed=False, direct=None,
                 fingerprints={"manifest.json": sha256(manifest_path), **{name: manifest["files"][name] for name in files}})
 
 
 def read_checkpoint(path):
     """读取本地张量检查点，允许历史 Vp/终模 NPZ 用于只读取物理速度。"""
+    path = Path(path)
     if path.suffix == ".npz":
         with np.load(path) as arrays:
             return {key: torch.from_numpy(arrays[key]) for key in ("vp", "rho") if key in arrays}
@@ -176,7 +538,9 @@ def checked_vp(saved, bundle):
 
 
 def atomic_checkpoint(path, **state):
-    """原子发布一个接受步的完整状态，供同频续跑。"""
+    """原子发布一个接受步的完整状态，供同频或跨阶段续跑。"""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(".pt.tmp")
     torch.save(state, temporary)
     temporary.replace(path)

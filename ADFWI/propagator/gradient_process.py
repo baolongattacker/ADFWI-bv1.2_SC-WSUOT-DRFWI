@@ -7,10 +7,21 @@
 * Copyright (c) 2024 by liufeng, Email: liufeng2317@sjtu.edu.cn, All Rights Reserved.
 '''
 
-import scipy.ndimage as _ndimage
-import scipy.signal as _signal
-import scipy
 import numpy as np
+
+_NDIMAGE_UNSET = object()
+_ndimage = _NDIMAGE_UNSET
+
+
+def _get_scipy_ndimage():
+    global _ndimage
+    if _ndimage is _NDIMAGE_UNSET:
+        try:
+            import scipy.ndimage as ndimage
+        except ImportError:
+            ndimage = None
+        _ndimage = ndimage
+    return _ndimage
 
 def gauss2(X, Y, mu, sigma, normalize=True):
     ''' Evaluates Gaussian over points of X,Y
@@ -27,6 +38,41 @@ def gauss2(X, Y, mu, sigma, normalize=True):
     return Z
 
 
+def _gaussian_kernel_1d(span_int):
+    t = np.linspace(-2.0 * span_int, 2.0 * span_int, 2 * span_int + 1, dtype=np.float64)
+    k = np.exp(-0.5 * (t / float(span_int)) ** 2)
+    return k / np.sum(k)
+
+
+def _smooth2d_scipy(Z, span_int):
+    ndimage = _get_scipy_ndimage()
+    if ndimage is None:
+        raise ImportError("scipy.ndimage is not installed")
+    k = _gaussian_kernel_1d(span_int)
+    # 2D isotropic Gaussian kernel F = k[:, None] * k[None, :] is strictly separable;
+    # mode='constant', cval=0.0 with symmetric odd kernel matches convolve2d(..., 'same').
+    Z_smooth = ndimage.convolve1d(Z, k, axis=0, mode='constant', cval=0.0)
+    Z_smooth = ndimage.convolve1d(Z_smooth, k, axis=1, mode='constant', cval=0.0)
+    w0 = ndimage.convolve1d(np.ones(Z.shape[0], dtype=np.float64), k, mode='constant', cval=0.0)
+    w1 = ndimage.convolve1d(np.ones(Z.shape[1], dtype=np.float64), k, mode='constant', cval=0.0)
+    return Z_smooth / (w0[:, None] * w1[None, :])
+
+
+def _smooth2d_torch(Z, span_int):
+    import torch
+    import torch.nn.functional as F
+
+    k = _gaussian_kernel_1d(span_int)
+    with torch.no_grad():
+        kt = torch.from_numpy(k)
+        zt = torch.from_numpy(np.ascontiguousarray(Z, dtype=np.float64))[None, None]
+        z_smooth = F.conv2d(zt, kt.view(1, 1, -1, 1), padding=(span_int, 0))
+        z_smooth = F.conv2d(z_smooth, kt.view(1, 1, 1, -1), padding=(0, span_int))[0, 0]
+        w0 = F.conv1d(torch.ones((1, 1, Z.shape[0]), dtype=torch.float64), kt.view(1, 1, -1), padding=span_int)[0, 0]
+        w1 = F.conv1d(torch.ones((1, 1, Z.shape[1]), dtype=torch.float64), kt.view(1, 1, -1), padding=span_int)[0, 0]
+        return (z_smooth / (w0[:, None] * w1[None, :])).numpy()
+
+
 def smooth2d(Z, span=10):
     ''' Smooths values on 2D rectangular grid using exact separable 1D Gaussian convolution.
     '''
@@ -35,17 +81,12 @@ def smooth2d(Z, span=10):
         return Z
 
     span_int = int(span)
-    t = np.linspace(-2.0 * span_int, 2.0 * span_int, 2 * span_int + 1)
-    k = np.exp(-0.5 * (t / float(span_int)) ** 2)
-    k = k / np.sum(k)
+    if span_int <= 0:
+        return Z
 
-    # 2D isotropic Gaussian kernel F = k[:, None] * k[None, :] is strictly separable;
-    # mode='constant', cval=0.0 with symmetric odd kernel matches convolve2d(..., 'same').
-    Z_smooth = _ndimage.convolve1d(Z, k, axis=0, mode='constant', cval=0.0)
-    Z_smooth = _ndimage.convolve1d(Z_smooth, k, axis=1, mode='constant', cval=0.0)
-    w0 = _ndimage.convolve1d(np.ones(Z.shape[0], dtype=np.float64), k, mode='constant', cval=0.0)
-    w1 = _ndimage.convolve1d(np.ones(Z.shape[1], dtype=np.float64), k, mode='constant', cval=0.0)
-    return Z_smooth / (w0[:, None] * w1[None, :])
+    if _get_scipy_ndimage() is not None:
+        return _smooth2d_scipy(Z, span_int)
+    return _smooth2d_torch(Z, span_int)
 
 def grad_taper(nz, nx, tapersize=20, thred=0.05, marine_or_land='marine'):
     ''' Gradient taper
@@ -57,7 +98,7 @@ def grad_taper(nz, nx, tapersize=20, thred=0.05, marine_or_land='marine'):
             
     # for the land gradient damping, use the small threds
     else:
-        H = scipy.signal.hamming(tapersize*2)  # gaussian window
+        H = np.hamming(tapersize*2)  # hamming window (identical to scipy.signal.windows.hamming)
         H = H[tapersize:]
         taper = np.zeros((nz, nx))
         for ix in range(nz):

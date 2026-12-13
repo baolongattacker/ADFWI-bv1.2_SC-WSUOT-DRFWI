@@ -9,7 +9,6 @@
 from typing import Optional
 import numpy as np
 import torch
-import matplotlib.pyplot as plt
 from ADFWI.model import AbstractModel
 from ADFWI.survey import Survey
 from .boundary_condition import bc_pml_xz,bc_gerjan,bc_sincos

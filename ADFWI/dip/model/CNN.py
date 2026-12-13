@@ -81,7 +81,11 @@ class CNN(torch.nn.Module):
         
         # latent variable
         torch.manual_seed(1234)
-        self.random_latent_vector = torch.rand(self.in_features).to(self.device)
+        self.register_buffer(
+            "random_latent_vector",
+            torch.rand(self.in_features).to(self.device),
+            persistent=False,
+        )
     
     def forward(self):
         # neural network generation

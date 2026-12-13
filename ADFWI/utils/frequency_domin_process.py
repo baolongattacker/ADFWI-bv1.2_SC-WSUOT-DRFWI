@@ -1,6 +1,4 @@
 import numpy as np
-import matplotlib.pyplot as plt
-import scipy.signal as signal
 
 #---------------------------------------------------------------------------------
 #                                       Processing
@@ -68,6 +66,7 @@ def filter_low_frequencies_zero_phase(data, dt, cutoff_freq=5):
     normalized_cutoff = cutoff_freq / nyquist  # Normalize the cutoff frequency
     
     # Design a Butterworth lowpass filter
+    import scipy.signal as signal
     b, a = signal.butter(6, normalized_cutoff, btype='high')
     
     # Apply zero-phase filtering to each trace using filtfilt
@@ -97,6 +96,7 @@ def plot_spectrum(positive_freqs, amplitude_spectrum, power_spectrum,
     None
     """
     # 2. Plot the frequency spectrum for one receiver (for example)
+    import matplotlib.pyplot as plt
     plt.figure(figsize=(12, 4))
     plt.subplot(121)
     plt.plot(positive_freqs, amplitude_spectrum[0], label="Receiver 1 Amplitude Spectrum", color='blue')
@@ -144,6 +144,7 @@ def plot_frequency_distribution(positive_freqs, amplitude_spectrum,
     total_amplitude = np.sum(amplitude_spectrum, axis=0)
     
     # Plot the frequency distribution
+    import matplotlib.pyplot as plt
     plt.figure(figsize=(10, 6))
     plt.plot(positive_freqs, total_amplitude, label="Total Amplitude Spectrum", color='green')
     plt.title("Frequency Distribution of Seismic Data")
@@ -170,6 +171,7 @@ def plot_filtered_data(original_data, filtered_data, shot_idx=0,cutoff_freq=5,sa
     Returns:
     None
     """
+    import matplotlib.pyplot as plt
     plt.figure(figsize=(10, 6))
     plt.subplot(1, 2, 1)
     plt.imshow(original_data[shot_idx], label='Original Data',aspect='auto',cmap='gray')

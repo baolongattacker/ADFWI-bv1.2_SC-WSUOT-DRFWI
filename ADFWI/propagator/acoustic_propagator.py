@@ -11,7 +11,6 @@ from typing import Optional,Dict
 import numpy as np
 import torch
 from torch import Tensor
-import matplotlib.pyplot as plt
 from ADFWI.model import AbstractModel
 from ADFWI.survey import Survey
 from ADFWI.utils import numpy2tensor
@@ -19,6 +18,13 @@ from .boundary_condition import bc_pml,bc_gerjan,bc_sincos
 from .acoustic_kernels import forward_kernel
 from .acoustic_split_pml import forward_split_pml, split_pml_profiles
 from .acoustic_cpml import forward_cpml, cpml_profiles
+from .acoustic_deepwave import (
+    forward_deepwave_acoustic,
+    resolve_deepwave_bounds,
+    validate_geometry_and_free_surface,
+    _normalize_sources,
+    _normalize_receivers,
+)
 
 class AcousticPropagator(torch.nn.Module):
     """Defines the propagator for the isotropic acoustic wave
@@ -40,7 +46,16 @@ class AcousticPropagator(torch.nn.Module):
                  device : Optional[str] = 'cpu',
                  cpu_num: Optional[int] = 1,
                  gpu_num: Optional[int] = 1,
-                 dtype  : torch.dtype = torch.float32
+                 dtype  : torch.dtype = torch.float32,
+                 backend: str = 'adfwi',
+                 pml_freq: Optional[float] = None,
+                 max_vel: Optional[float] = None,
+                 storage_mode: str = 'device',
+                 accuracy: int = 4,
+                 strict_step_ratio_one: bool = True,
+                 record_velocity: bool = True,
+                 record_illumination: Optional[bool] = None,
+                 illumination_callback_frequency: int = 1,
                  ):
         super().__init__()
         
@@ -50,6 +65,10 @@ class AcousticPropagator(torch.nn.Module):
 
         if not isinstance(survey, Survey):
             raise ValueError("survey is not an instance of Survey")
+
+        backend_norm = str(backend).lower()
+        if backend_norm not in ("adfwi", "deepwave"):
+            raise ValueError(f"不支持的声学传播后端 {backend!r}，仅支持 'adfwi' 或 'deepwave'")
         
         # ---------------------------------------------------------------
         # set the model and survey
@@ -60,7 +79,15 @@ class AcousticPropagator(torch.nn.Module):
         self.dtype          = dtype
         self.cpu_num        = cpu_num
         self.gpu_num        = gpu_num
-        self.record_velocity = True
+        self.backend        = backend_norm
+        self.record_velocity = bool(record_velocity)
+        self._record_illumination_explicit = record_illumination is not None
+        self.record_illumination = False if record_illumination is None else bool(record_illumination)
+        self.illumination_callback_frequency = illumination_callback_frequency
+        self.storage_mode   = storage_mode
+        self.accuracy       = accuracy
+        self.strict_step_ratio_one = bool(strict_step_ratio_one)
+        self.last_run_info  = None
         
         # ---------------------------------------------------------------
         # parse parameters for model
@@ -79,7 +106,17 @@ class AcousticPropagator(torch.nn.Module):
         self.nabc           = model.nabc
         self.free_surface   = model.free_surface
         self.bcx,self.bcz,self.damp   = None,None,None
-        self.boundary_condition()
+        if self.backend == "deepwave":
+            self.max_vel, self.pml_freq = resolve_deepwave_bounds(
+                model.get_bound("vp"),
+                self.f0,
+                max_vel=max_vel,
+                pml_freq=pml_freq,
+            )
+        else:
+            self.max_vel = max_vel
+            self.pml_freq = pml_freq
+            self.boundary_condition()
         
         # ---------------------------------------------------------------
         # parameters for source
@@ -103,9 +140,27 @@ class AcousticPropagator(torch.nn.Module):
         
         self.receiver_masks     = self.survey.receiver_masks
         self.receiver_masks_obs = self.survey.receiver_masks_obs
+
+        if self.backend == "deepwave":
+            dev = torch.device(self.device)
+            sources_zx, _ = _normalize_sources(
+                self.src_x, self.src_z, self.wavelet, device=dev, dtype=self.dtype
+            )
+            receivers_zx = _normalize_receivers(
+                self.rcv_x, self.rcv_z, sources_zx.shape[0], device=dev
+            )
+            validate_geometry_and_free_surface(
+                self.free_surface, sources_zx, receivers_zx, nz=self.nz, nx=self.nx
+            )
         
     def boundary_condition(self, vmax=None):
         """Set boundary conditions based on the specified ABC type."""
+        if getattr(self, "backend", "adfwi") == "deepwave":
+            if vmax is not None:
+                self.max_vel, _ = resolve_deepwave_bounds(
+                    (None, vmax), self.f0, max_vel=vmax, pml_freq=self.pml_freq
+                )
+            return
         if self.abc_type.lower() == "cpml":
             if self.free_surface:
                 raise ValueError("声学 CPML 当前要求 free_surface=False")
@@ -160,10 +215,34 @@ class AcousticPropagator(torch.nn.Module):
         model.forward()
         
         # foward simulation for select shots
-        src_x = self.src_x[shot_index] if shot_index is not None else self.src_x
-        src_z = self.src_z[shot_index] if shot_index is not None else self.src_z
+        if shot_index is not None and isinstance(shot_index, (int, np.integer)):
+            shot_selector = [int(shot_index)]
+        else:
+            shot_selector = shot_index
+        src_x = self.src_x[shot_selector] if shot_selector is not None else self.src_x
+        src_z = self.src_z[shot_selector] if shot_selector is not None else self.src_z
         src_n = len(src_x)
-        wavelet = self.wavelet[shot_index] if shot_index is not None else self.wavelet
+        wavelet = self.wavelet[shot_selector] if shot_selector is not None else self.wavelet
+
+        if self.backend == "deepwave":
+            result = forward_deepwave_acoustic(
+                self.nx, self.nz, self.dx, self.dz, self.dt, self.nabc,
+                self.free_surface, src_x, src_z, wavelet, self.rcv_x, self.rcv_z,
+                model.vp, model.rho,
+                pml_freq=self.pml_freq,
+                max_vel=self.max_vel,
+                checkpoint_segments=checkpoint_segments,
+                device=self.device,
+                dtype=self.dtype,
+                record_velocity=self.record_velocity,
+                record_illumination=self.record_illumination,
+                illumination_callback_frequency=self.illumination_callback_frequency,
+                accuracy=self.accuracy,
+                storage_mode=self.storage_mode,
+                strict_step_ratio_one=self.strict_step_ratio_one,
+            )
+            self.last_run_info = result.pop("run_info", None)
+            return result
 
         if self.abc_type.lower() == "cpml":
             return forward_cpml(

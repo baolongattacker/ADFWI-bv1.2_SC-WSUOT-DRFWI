@@ -10,7 +10,6 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from FyeldGenerator import generate_field
 import numpy as np
 
 # Helper that generates power-law power spectrum
@@ -25,6 +24,7 @@ def distrib(shape):
     return a + 1j * b
 
 def generate_grf(shape,alpha,unit_length=10,device='cpu'):
+    from FyeldGenerator import generate_field
     field = generate_field(distrib, Pkgen(alpha), shape, unit_length=unit_length)
     return torch.tensor(field,dtype=torch.float32,device=device)
 

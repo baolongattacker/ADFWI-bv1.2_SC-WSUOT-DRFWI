@@ -9,6 +9,17 @@
 # https://pytorch.org/docs/stable/optim.html
 from torch.optim import Adadelta,Adagrad,Adam,AdamW,Adamax,ASGD,NAdam,RAdam,Rprop,SGD
 
-from ncg_optimizer import LCG, BASIC as NLCG
-
 from .optimizer_swit import Swit_Optimizer
+
+
+def __getattr__(name):
+    if name in ("LCG", "NLCG"):
+        try:
+            from ncg_optimizer import LCG, BASIC as NLCG
+        except ImportError:
+            LCG = None
+            NLCG = None
+        globals()["LCG"] = LCG
+        globals()["NLCG"] = NLCG
+        return globals()[name]
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

@@ -12,12 +12,10 @@
 """
 
 import numpy as np 
-import matplotlib.pyplot as plt
 
 from typing import Optional,List,Union
 from ADFWI.survey import Survey
 from ADFWI.utils import gpu2cpu,tensor2numpy
-from ADFWI.view import plot_waveform2D,plot_waveform_wiggle,plot_waveform_trace
 
 class SeismicData():
     def __init__(self,survey:Survey):
@@ -133,6 +131,7 @@ class SeismicData():
         return pressure,u,w    
     
     def plot_waveform2D(self,i_shot,rcv_type="pressure",acoustic_or_elastic="acoustic",normalize=True,**kwargs):
+        from ADFWI.view import plot_waveform2D
         if acoustic_or_elastic == "acoustic":
             pressure,vx,vz = self.parse_acoustic_data(normalize=normalize)
         elif acoustic_or_elastic == "elastic":
@@ -149,6 +148,7 @@ class SeismicData():
         return
     
     def plot_waveform_wiggle(self,i_shot,rcv_type="pressure",acoustic_or_elastic="acoustic",normalize=True,**kwargs):
+        from ADFWI.view import plot_waveform_wiggle
         if acoustic_or_elastic == "acoustic":
             pressure,vx,vz = self.parse_acoustic_data(normalize=normalize)
         elif acoustic_or_elastic == "elastic":
@@ -165,6 +165,7 @@ class SeismicData():
         return
     
     def plot_waveform_trace(self,i_shot,i_trace,rcv_type="pressure",acoustic_or_elastic="acoustic",normalize=True,**kwargs):
+        from ADFWI.view import plot_waveform_trace
         if acoustic_or_elastic == "acoustic":
             pressure,vx,vz = self.parse_acoustic_data(normalize=normalize)
         elif acoustic_or_elastic == "elastic":

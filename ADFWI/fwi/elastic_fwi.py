@@ -11,14 +11,13 @@ import os
 import math
 import torch
 import numpy as np
-from tqdm import tqdm
+from ADFWI.utils._compat import tqdm_progress as tqdm
 from ADFWI.model       import AbstractModel,IsotropicElasticModel,AnisotropicElasticModel
 from ADFWI.propagator  import ElasticPropagator,GradProcessor
 from ADFWI.survey      import SeismicData
 from ADFWI.fwi.misfit  import Misfit
 from ADFWI.fwi.regularization import Regularization
 from ADFWI.utils       import numpy2tensor
-from ADFWI.view        import plot_vp_vs_rho,plot_model,plot_eps_delta_gamma
 
 from ADFWI.fwi.multiScaleProcessing import lpass
 from ADFWI.utils.first_arrivel_picking import apply_mute
@@ -238,6 +237,7 @@ class ElasticFWI(torch.nn.Module):
             pass
         elif epoch_id%self.save_fig_epoch == 0:
             if os.path.exists(self.save_fig_path):
+                from ADFWI.view import plot_vp_vs_rho
                 plot_vp_vs_rho(
                     vp=vp,vs=vs,rho=rho,
                     # title=f"Iteration {i}",
@@ -280,6 +280,7 @@ class ElasticFWI(torch.nn.Module):
             pass
         elif epoch_id%self.save_fig_epoch == 0:
             if os.path.exists(self.save_fig_path):
+                from ADFWI.view import plot_eps_delta_gamma
                 plot_eps_delta_gamma(
                     eps=eps,delta=delta,gamma=gamma,
                     # title=f"Iteration {i}",
@@ -295,6 +296,7 @@ class ElasticFWI(torch.nn.Module):
             pass
         elif epoch_id%self.save_fig_epoch == 0:
             if os.path.exists(self.save_fig_path):
+                from ADFWI.view import plot_model
                 plot_model(data,title=f"Iteration {epoch_id}",
                         dx=self.model.dx,dz=self.model.dz,
                         save_path=os.path.join(self.save_fig_path,f"{model_type}_{epoch_id}.png"),

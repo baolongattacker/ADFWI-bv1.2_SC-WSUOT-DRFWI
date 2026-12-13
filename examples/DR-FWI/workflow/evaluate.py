@@ -6,9 +6,8 @@ import os
 import socket
 
 import numpy as np
-from scipy.signal import correlate
 
-from .config import resolve
+from .config import resolve, resolve_backend
 from .data_io import BOUNDS, DT, HOLDOUT, NT, PML_CELLS, REFERENCE_CELLS, load_221, read_json, require, save_json, save_npz
 from .model_loss import pressure
 from marmousi_working_window_common import make_taper_10s, rel_l2_fp64, rms_fp64
@@ -33,6 +32,8 @@ def update_regions(model, start, truth, x, z, sediment):
     regions = region_masks(x, z, sediment)
     rows = {}
     for name, region in regions.items():
+        if not bool(region.any()):
+            continue
         initial, updated = start[region], model[region]
         error_before, error_after = initial - truth[region], updated - truth[region]
         rows[name] = dict(update_rms_m_s=rms_fp64(updated - initial),
@@ -60,6 +61,8 @@ def spectrum(pulse):
 
 def correlate_event(reference, candidate, center, half_width, max_shift):
     """局部归一互相关，返回采样时移、相关系数和局部能量中值频率。"""
+    from scipy.signal import correlate
+
     left, right = center - half_width, center + half_width + 1
     lo, hi = max(0, left - max_shift), min(len(candidate), right + max_shift)
     if left < 0 or right > len(reference) or hi-lo < right-left:
@@ -258,9 +261,9 @@ def regional_metrics(cfg, bundle, vp, initial=None):
     """以历史分区口径统计 [z,x] Vp 的 RMSE 和偏差（m/s）。"""
     data = bundle["data"]
     x, z, _ = bundle["coords"]
-    if cfg["dataset"] == "marmousi_221x601":
+    if cfg["dataset"] in ("marmousi_221x601", "custom_acoustic"):
         return update_regions(vp, data["start"] if initial is None else initial,
-                                                    data["truth"], x, z, bundle["sediment"])
+                              data["truth"], x, z, bundle["sediment"])
     import run_marmousi_working_inversion as legacy
     return legacy.regional_errors(vp, bundle["case"])
 
@@ -336,7 +339,49 @@ def model_figure(out, bundle, vp, initial):
     plt.close(fig)
 
 
-def evaluate(cfg, bundle, out, vp, device, *, initial=None, events_only=False):
+def _evaluate_custom_holdout(cfg, bundle, out, vp, device, *, stage=None):
+    """双后端自定义归档的留出炮相对 L2 评估（支持直达波扣除与末端窗）。"""
+    holdout_case = bundle.get("holdout")
+    if holdout_case is None or len(holdout_case.get("source_x", [])) == 0:
+        return None
+    cells = int(cfg["pml"]["cells"])
+    prep = cfg.get("preprocessing", {})
+    subtract_direct = bool(prep.get("subtract_direct", False))
+    taper = bundle["taper"]
+    pred_init = pressure(holdout_case, bundle["data"]["start"], bundle["pulse"], cells, device,
+                         cfg=cfg, stage=stage, bounds=bundle["bounds"])
+    pred_final = pressure(holdout_case, vp, bundle["pulse"], cells, device,
+                          cfg=cfg, stage=stage, bounds=bundle["bounds"])
+    ref = bundle.get("holdout_obs")
+    if ref is None:
+        ref_raw = pressure(holdout_case, bundle["data"]["truth"], bundle["pulse"], cells, device,
+                           cfg=cfg, stage=stage, bounds=bundle["bounds"])
+        if subtract_direct and bundle.get("holdout_direct") is not None:
+            ref = (ref_raw - bundle["holdout_direct"]) * taper
+        else:
+            ref = ref_raw * taper
+    elif not bundle.get("obs_preprocessed", False):
+        ref = ref * taper
+    if subtract_direct and bundle.get("holdout_direct") is not None:
+        direct = bundle["holdout_direct"]
+        pred_init_eff = (pred_init - direct) * taper
+        pred_final_eff = (pred_final - direct) * taper
+    else:
+        pred_init_eff = pred_init * taper
+        pred_final_eff = pred_final * taper
+    metrics = dict(
+        backend=resolve_backend(cfg),
+        shot_ids=bundle["holdout_ids"].tolist(),
+        pressure_relative_l2=dict(
+            initial=rel_l2_fp64(pred_init_eff, ref),
+            final=rel_l2_fp64(pred_final_eff, ref),
+        ),
+    )
+    save_json(out / "holdout_metrics.json", metrics)
+    return metrics
+
+
+def evaluate(cfg, bundle, out, vp, device, *, initial=None, events_only=False, stage=None):
     """保存留出残差、指定事件口径和速度图。events_only 用于单独重放历史事件。"""
     data = bundle["data"]
     initial = data["start"] if initial is None else initial
@@ -345,7 +390,12 @@ def evaluate(cfg, bundle, out, vp, device, *, initial=None, events_only=False):
     if cfg.get("event_reference"):
         summary["event_retest"] = event_retest(cfg, out, bundle, vp, device)
     if not events_only:
-        if cfg["dataset"] == "marmousi_221x601":
+        if cfg["dataset"] == "custom_acoustic" or (
+                resolve_backend(cfg) == "deepwave" and bundle.get("manifest", {}).get("format") == "dual_backend_observation_v1"):
+            holdout_res = _evaluate_custom_holdout(cfg, bundle, out, vp, device, stage=stage)
+            if holdout_res is not None:
+                summary["holdout"] = holdout_res
+        elif cfg["dataset"] == "marmousi_221x601":
             evaluate_holdout(out, bundle["holdout"], data, vp, bundle["pulse"], bundle["coords"][2], device)
         else:
             import run_marmousi_working_inversion as legacy
@@ -363,6 +413,9 @@ def evaluate(cfg, bundle, out, vp, device, *, initial=None, events_only=False):
             else:
                 vp_holdout = vp
             legacy.evaluate_holdout(holdout, vp_holdout, out, device)
-        model_figure(out, bundle, vp, initial)
+        try:
+            model_figure(out, bundle, vp, initial)
+        except ImportError:
+            summary["figure_skipped"] = "matplotlib not installed"
     save_json(out / "evaluation.json", summary)
     return summary

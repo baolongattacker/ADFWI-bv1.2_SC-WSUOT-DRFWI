@@ -11,7 +11,6 @@ import torch
 from torch import Tensor
 from torch.utils.checkpoint import checkpoint
 import numpy as np
-import matplotlib.pyplot as plt
 from typing import Optional,List
 
 ##########################################################################

@@ -1,17 +1,41 @@
-"""复用冻结参数化和失配。Vp 单位 m/s，压力维度 [炮,时间,道]。"""
+"""双后端声学传播算子、共享参数化（grid/smooth_grid/deep_cnn）与 4 种已验证失配。
 
+Vp 单位 m/s，压力维度 [炮,时间,道]，零 SciPy/Matplotlib/skimage 顶层依赖。
+"""
+
+import math
 import numpy as np
 import torch
+import torch.nn.functional as F
 
+from ADFWI.dip import DIP_AcousticModel
+from ADFWI.dip.model.CNN import CNN
+from ADFWI.fwi.misfit import Misfit_WS_dUOT
 from ADFWI.fwi.misfit.base import Misfit
+from ADFWI.model import AcousticModel
+from ADFWI.propagator import AcousticPropagator
+from ADFWI.survey import Receiver, Source, Survey
 from marmousi_working_window_common import make_ws_duot, rms_fp64
-import run_sc_wsuot_imaging as imaging
-from run_sc_wsuot_small import SEED, ZeroInitDeltaNet
 
+from .config import resolve_backend
 from .data_io import BOUNDS, DT, NT, SHAPE, WATER_ROWS, require
 
+SEED = 1234
 GRID_SIGMA = 4  # 网格点，约 50 m
 WS_CONFIG = dict(amplitude_floor=1e-3, mass_floor=1e-6, max_iter=512, tolerance=1e-5)
+
+
+class ZeroInitDeltaNet(torch.nn.Module):
+    """从无随机前向的骨干输出中减去固定初值，返回 m/s 速度增量。"""
+
+    def __init__(self, backbone):
+        super().__init__()
+        self.backbone = backbone
+        with torch.no_grad():
+            self.register_buffer("initial_output", backbone().detach().clone())
+
+    def forward(self):
+        return self.backbone() - self.initial_output
 
 
 class SedimentDelta(torch.nn.Module):
@@ -20,11 +44,13 @@ class SedimentDelta(torch.nn.Module):
     def __init__(self, network, water_rows):
         super().__init__()
         self.network = network
-        self.water_rows = water_rows
+        self.water_rows = int(water_rows)
 
     def forward(self):
+        if self.water_rows <= 0:
+            return self.network()
         delta = self.network()[self.water_rows:]
-        return torch.nn.functional.pad(delta, (0, 0, self.water_rows, 0))
+        return F.pad(delta, (0, 0, self.water_rows, 0))
 
 
 class GridDelta(torch.nn.Module):
@@ -41,59 +67,223 @@ class GridDelta(torch.nn.Module):
 class SmoothGrid(torch.nn.Module):
     """将沉积层自由像素 [z,x] 以可微高斯卷积映射为 m/s 增量。"""
 
-    def __init__(self, device):
+    def __init__(self, device, *, shape=SHAPE, water_rows=WATER_ROWS, sigma=GRID_SIGMA):
         super().__init__()
-        self.pixel = torch.nn.Parameter(torch.zeros((1, 1, SHAPE[0] - WATER_ROWS, SHAPE[1]), device=device))
-        self.radius = round(4 * GRID_SIGMA)
+        self.water_rows = int(water_rows)
+        self.sigma = float(sigma)
+        nz, nx = int(shape[0]), int(shape[1])
+        self.pixel = torch.nn.Parameter(
+            torch.zeros((1, 1, nz - self.water_rows, nx), device=device)
+        )
+        self.radius = max(1, round(4 * self.sigma))
         axis = torch.arange(-self.radius, self.radius + 1, dtype=torch.float32, device=device)
-        kernel = torch.exp(-.5 * (axis / GRID_SIGMA).square())
+        kernel = torch.exp(-0.5 * (axis / self.sigma).square())
         self.register_buffer("kernel", kernel / kernel.sum())
 
     def forward(self):
         r = self.radius
-        x = torch.nn.functional.conv2d(torch.nn.functional.pad(self.pixel, (r, r, 0, 0), mode="replicate"), self.kernel[None, None, None, :])
-        x = torch.nn.functional.conv2d(torch.nn.functional.pad(x, (0, 0, r, r), mode="replicate"), self.kernel[None, None, :, None])
-        return torch.nn.functional.pad(x[0, 0], (0, 0, WATER_ROWS, 0))
+        x = F.conv2d(F.pad(self.pixel, (r, r, 0, 0), mode="replicate"), self.kernel[None, None, None, :])
+        x = F.conv2d(F.pad(x, (0, 0, r, r), mode="replicate"), self.kernel[None, None, :, None])
+        if self.water_rows <= 0:
+            return x[0, 0]
+        return F.pad(x[0, 0], (0, 0, self.water_rows, 0))
 
 
 class CenterSediment(torch.nn.Module):
-    """扣除沉积层增量均值并冻结水层。两种参数化采用同一结构约束。"""
+    """扣除沉积层增量均值并冻结水层。"""
 
-    def __init__(self, network):
+    def __init__(self, network, water_rows=WATER_ROWS):
         super().__init__()
         self.network = network
+        self.water_rows = int(water_rows)
 
     def forward(self):
-        delta = self.network()[WATER_ROWS:]
-        return torch.nn.functional.pad(delta - delta.mean(), (0, 0, WATER_ROWS, 0))
+        if self.water_rows <= 0:
+            delta = self.network()
+            return delta - delta.mean()
+        delta = self.network()[self.water_rows:]
+        return F.pad(delta - delta.mean(), (0, 0, self.water_rows, 0))
 
 
-def make_network(method, device):
-    """构造零起步的平滑网格或四级上采样 CNN，输入固定且冻结水层。"""
-    if method == "smooth_grid":
-        return CenterSediment(SmoothGrid(device))
-    torch.manual_seed(SEED)
-    cnn = imaging.CNN(SHAPE, in_channels=[64, 64, 48, 32, 16], unit=1000., device=device).to(device)
-    latent = cnn.random_latent_vector
-    del cnn.random_latent_vector
-    cnn.register_buffer("random_latent_vector", latent)
-    return CenterSediment(ZeroInitDeltaNet(cnn))
+def make_network(
+    method,
+    device,
+    *,
+    shape=SHAPE,
+    water_rows=WATER_ROWS,
+    center_sediment=True,
+    grid_sigma=GRID_SIGMA,
+    cnn_channels=(64, 64, 48, 32, 16),
+    cnn_unit=1000.0,
+    cnn_random_state_num=100,
+):
+    """构造零起步的 grid / smooth_grid / deep_cnn，输入固定且冻结水层。"""
+    nz, nx = int(shape[0]), int(shape[1])
+    if method == "grid":
+        pixels = torch.nn.Parameter(torch.zeros((nz, nx), device=device))
+        base = GridDelta(pixels)
+    elif method == "smooth_grid":
+        base = SmoothGrid(device, shape=(nz, nx), water_rows=water_rows, sigma=grid_sigma)
+    elif method == "deep_cnn":
+        torch.manual_seed(SEED)
+        cnn = CNN(
+            (nz, nx),
+            in_channels=list(cnn_channels),
+            unit=float(cnn_unit),
+            dropout_prob=0.0,
+            random_state_num=int(cnn_random_state_num),
+            device=device,
+        ).to(device)
+        base = ZeroInitDeltaNet(cnn)
+    else:
+        raise ValueError(f"未知参数化类型：{method!r}")
+    if center_sediment:
+        return CenterSediment(base, water_rows=water_rows)
+    return SedimentDelta(base, water_rows=water_rows)
 
 
-def operator(case, velocity, pulse, cells, device, *, trainable=False, network=None):
-    """构造同一 [z,x] 物性、炮检和 Split-PML 的 ADFWI 压力算子。"""
-    cfg = dict(nx=601, nz=221, dx_m=12.5, dz_m=12.5, nt=len(pulse), dt_s=DT,
-               source_f0_hz=10., acquisition_z=2, vp_bound_m_s=BOUNDS, abc_type="split_pml", nabc=cells)
-    model = imaging.make_model(velocity, case["rho"], cfg, device, trainable=trainable, network=network)
-    survey = imaging.make_survey(case, cfg, pulse)
-    prop = imaging.make_propagator(model, survey, device, config=cfg)
-    prop.record_velocity = False
+def smooth_sediment_gradient(grad, water_rows, sigma_zx):
+    """与 V4-DW 完全一致的沉积层反射高斯平滑，水层梯度严格置零。"""
+    rows = int(water_rows)
+    field = grad[None, None, rows:, :]
+    for axis, sigma in ((-1, float(sigma_zx[1])), (-2, float(sigma_zx[0]))):
+        if sigma <= 0:
+            continue
+        radius = math.ceil(4.0 * sigma)
+        offsets = torch.arange(-radius, radius + 1, device=grad.device, dtype=grad.dtype)
+        weight = torch.exp(-0.5 * (offsets / sigma).square())
+        weight = weight / weight.sum()
+        if axis == -1:
+            field = F.conv2d(F.pad(field, (radius, radius, 0, 0), mode="reflect"), weight.view(1, 1, 1, -1))
+        else:
+            field = F.conv2d(F.pad(field, (0, 0, radius, radius), mode="reflect"), weight.view(1, 1, -1, 1))
+    if rows <= 0:
+        return field[0, 0]
+    return F.pad(field[0, 0], (0, 0, rows, 0))
+
+
+def observation_peak(obs):
+    """与 V2/V4-DW 完全一致的逐道峰值归一化分母：仅零峰值置 1.0。"""
+    peak = obs.abs().amax(dim=1, keepdim=True)
+    return torch.where(peak > 0, peak, torch.ones_like(peak))
+
+
+def peak_normalized_l2(syn, obs, *, dt=DT, peak=None, mask=None):
+    """V2/V4-DW 逐道峰值归一化 L2：0.5 * dt * sum(((syn - obs) / safe_peak)^2)。"""
+    safe_peak = observation_peak(obs) if peak is None else peak
+    per_trace = 0.5 * float(dt) * ((syn - obs) / safe_peak).square().sum(dim=1)
+    if mask is not None:
+        per_trace = per_trace * mask
+    return per_trace.sum()
+
+
+def _make_survey(case, pulse, *, dt_s, source_f0_hz):
+    nt = int(len(pulse))
+    source_x = np.asarray(case["source_x"], dtype=np.int64)
+    if "source_z" in case:
+        source_z = np.asarray(case["source_z"], dtype=np.int64)
+    else:
+        source_z = np.full(source_x.size, int(case.get("acquisition_z", 2)), dtype=np.int64)
+    receiver_x = np.asarray(case["receiver_x"], dtype=np.int64)
+    if "receiver_z" in case:
+        receiver_z = np.asarray(case["receiver_z"], dtype=np.int64)
+    else:
+        receiver_z = np.full(receiver_x.size, int(case.get("acquisition_z", 2)), dtype=np.int64)
+
+    source = Source(nt, float(dt_s), float(source_f0_hz))
+    for ix, iz in zip(source_x, source_z):
+        source.add_source(int(ix), int(iz), pulse, "mt", np.eye(3))
+    receiver = Receiver(nt, float(dt_s))
+    receiver.add_receivers(receiver_x, receiver_z, "pr")
+    return Survey(source, receiver)
+
+
+def operator(
+    case,
+    velocity,
+    pulse,
+    cells,
+    device,
+    *,
+    trainable=False,
+    network=None,
+    cfg=None,
+    stage=None,
+    bounds=None,
+):
+    """构造 ADFWI 或 Deepwave 统一声学压力算子，返回 (propagator, survey)。"""
+    vp_arr = np.asarray(velocity, dtype=np.float32)
+    rho_arr = np.asarray(case["rho"], dtype=np.float32)
+    nz, nx = vp_arr.shape
+    dx_m = float(case.get("dx_m", 12.5))
+    dz_m = float(case.get("dz_m", 12.5))
+    dt_s = float(case.get("dt_s", DT))
+    vp_bounds = tuple(bounds) if bounds is not None else BOUNDS
+
+    backend = resolve_backend(cfg) if cfg is not None else "adfwi"
+    pml_cfg = cfg["pml"] if cfg is not None else {"type": "split_pml", "cells": int(cells)}
+    free_surface = bool(pml_cfg.get("free_surface", False))
+    nabc = int(cells)
+
+    if backend == "deepwave":
+        pml_freq = float(
+            (stage.get("pml_freq_hz") if stage is not None and stage.get("pml_freq_hz") is not None
+             else pml_cfg["pml_freq_hz"])
+        )
+        max_vel = float(pml_cfg["max_vel_m_s"])
+        accuracy = int(pml_cfg["accuracy"])
+        strict_step_ratio_one = bool(pml_cfg["strict_step_ratio_one"])
+        source_f0 = pml_freq
+        abc_type = "PML"
+    else:
+        source_f0 = 10.0
+        abc_type = "split_pml"
+
+    survey = _make_survey(case, pulse, dt_s=dt_s, source_f0_hz=source_f0)
+    common_model = dict(
+        vp_bound=vp_bounds,
+        auto_update_rho=False,
+        auto_update_vp=False,
+        free_surface=free_surface,
+        abc_type=abc_type,
+        nabc=nabc,
+        device=device,
+    )
+    if network is None:
+        model = AcousticModel(0, 0, nx, nz, dx_m, dz_m, vp_arr, rho_arr, vp_grad=trainable, **common_model)
+    else:
+        model = DIP_AcousticModel(
+            0, 0, nx, nz, dx_m, dz_m,
+            DIP_model_vp=network,
+            reparameterization_strategy="vel_diff",
+            reparameterization_inputs="random",
+            vp_init=vp_arr,
+            rho_init=rho_arr,
+            **common_model,
+        )
+
+    if backend == "deepwave":
+        prop = AcousticPropagator(
+            model,
+            survey,
+            device=device,
+            backend="deepwave",
+            pml_freq=pml_freq,
+            max_vel=max_vel,
+            accuracy=accuracy,
+            strict_step_ratio_one=strict_step_ratio_one,
+            record_velocity=False,
+            record_illumination=False,
+        )
+    else:
+        prop = AcousticPropagator(model, survey, device=device, backend="adfwi", record_velocity=False)
+        prop.boundary_condition(vmax=vp_bounds[1])
     return prop, survey
 
 
-def pressure(case, velocity, pulse, cells, device):
-    """返回三炮压力 [炮, Time, 道]，不保留自动微分图。"""
-    prop, _ = operator(case, velocity, pulse, cells, device)
+def pressure(case, velocity, pulse, cells, device, *, cfg=None, stage=None, bounds=None):
+    """返回压力 [炮, 时间, 道]，不保留自动微分图。"""
+    prop, _ = operator(case, velocity, pulse, cells, device, cfg=cfg, stage=stage, bounds=bounds)
     with torch.no_grad():
         result = prop.forward(checkpoint_segments=0)["p"].cpu().numpy()
     require(np.isfinite(result).all(), f"{cells} 格正演压力出现非有限值")
@@ -106,13 +296,14 @@ class WindowLoss(Misfit):
     _supports_shot_index = True
 
     def __init__(self, kind, band, taper, mask, device, *, cache=False):
+        super().__init__()
         self.taper = torch.as_tensor(taper.astype(np.float32), device=device)
         self.mask = torch.as_tensor(mask, device=device)
         self.ws = None
         self.sinkhorn = []
         if kind == "ws_duot":
             self.ws, _ = make_ws_duot(DT, NT, band, trace_mask=self.mask,
-                                     cache_observed=cache, **WS_CONFIG)
+                                      cache_observed=cache, **WS_CONFIG)
 
     def forward(self, syn, obs, shot_index):
         syn, obs = syn * self.taper, obs * self.taper
@@ -137,54 +328,276 @@ class ScaledLoss(WindowLoss):
         return self.scale * super().forward(syn, obs, shot_index)
 
 
-def build_stage(cfg, bundle, initial, device):
-    """构造传播器、参数网络与优化失配，保持各数据集已有的数学口径。"""
+def _build_ws_misfit(dt_s, nt, band, mask, ws_config=None):
+    if ws_config and "frequencies" in ws_config:
+        kwargs = dict(ws_config)
+        freqs = tuple(float(v) for v in kwargs.pop("frequencies"))
+        return Misfit_WS_dUOT(
+            dt=float(dt_s),
+            frequencies=freqs,
+            J=int(kwargs.pop("J", 3)),
+            epsilon=float(kwargs.pop("epsilon", 0.002)),
+            rho=float(kwargs.pop("rho", 0.1)),
+            time_bin=int(kwargs.pop("time_bin", 8)),
+            chunk_size=int(kwargs.pop("chunk_size", 64)),
+            amplitude_floor=float(kwargs.pop("amplitude_floor", 1e-3)),
+            mass_floor=float(kwargs.pop("mass_floor", 1e-6)),
+            tolerance=float(kwargs.pop("tolerance", 1e-5)),
+            max_iter=int(kwargs.pop("max_iter", 512)),
+            trace_mask=mask,
+            cache_observed=bool(kwargs.pop("cache_observed", False)),
+        )
+    merged = dict(WS_CONFIG)
+    if ws_config:
+        merged.update(ws_config)
+    band_int = int(round(band[1])) if isinstance(band, (list, tuple)) else int(round(band))
+    ws_obj, _ = make_ws_duot(float(dt_s), int(nt), band_int, trace_mask=mask, **merged)
+    return ws_obj
+
+
+class StageLoss(Misfit):
+    """统一已验证的 4 种失配（l2_squared / l2_peak / ws_duot / hybrid）与直达波扣除/末端窗。"""
+
+    _supports_shot_index = True
+
+    def __init__(
+        self,
+        loss_type,
+        *,
+        dt_s,
+        nt,
+        band,
+        taper,
+        mask,
+        device,
+        obs_all=None,
+        direct_all=None,
+        subtract_direct=False,
+        obs_preprocessed=False,
+        l2_scale=1.0,
+        hybrid_weight=None,
+        ws_config=None,
+    ):
+        super().__init__()
+        if loss_type not in ("l2_squared", "l2_peak", "ws_duot", "hybrid"):
+            raise ValueError(f"不支持的失配类型：{loss_type!r}")
+        if loss_type == "hybrid" and (hybrid_weight is None or hybrid_weight <= 0):
+            raise ValueError("hybrid 失配要求正的 hybrid_weight")
+        self.loss_type = loss_type
+        self.dt_s = float(dt_s)
+        self.obs_preprocessed = bool(obs_preprocessed)
+        self.subtract_direct = bool(subtract_direct)
+        self.l2_scale = float(l2_scale)
+        self.hybrid_weight = float(hybrid_weight) if hybrid_weight is not None else 0.0
+        taper_arr = np.asarray(taper, dtype=np.float32)
+        if taper_arr.ndim == 1:
+            taper_arr = taper_arr[None, :, None]
+        self.taper = torch.as_tensor(taper_arr, device=device)
+        self.mask = torch.as_tensor(np.asarray(mask, dtype=bool), device=device)
+        if self.subtract_direct:
+            if direct_all is None:
+                raise ValueError("开启直达波扣除时必须提供 direct 场")
+            self.direct = torch.as_tensor(np.asarray(direct_all, dtype=np.float32), device=device)
+        else:
+            self.direct = None
+
+        self.obs_peak = None
+        if loss_type in ("l2_peak", "hybrid") and obs_all is not None:
+            obs_t = torch.as_tensor(np.asarray(obs_all, dtype=np.float32), device=device)
+            obs_eff = obs_t if self.obs_preprocessed else (obs_t * self.taper)
+            self.obs_peak = observation_peak(obs_eff)
+
+        self.ws = None
+        if loss_type in ("ws_duot", "hybrid"):
+            self.ws = _build_ws_misfit(self.dt_s, int(nt), band, self.mask, ws_config=ws_config)
+
+        self.sinkhorn = []
+        self.components = []
+
+    def _select_indices(self, shot_index, device):
+        return torch.as_tensor(shot_index, device=device, dtype=torch.long)
+
+    def _preprocess(self, syn, obs, shot_index):
+        idx = self._select_indices(shot_index, syn.device)
+        if self.direct is not None:
+            syn_eff = (syn - self.direct.index_select(0, idx)) * self.taper
+        else:
+            syn_eff = syn * self.taper
+        obs_eff = obs if self.obs_preprocessed else (obs * self.taper)
+        return syn_eff, obs_eff, idx
+
+    def forward(self, syn, obs, shot_index):
+        syn_eff, obs_eff, idx = self._preprocess(syn, obs, shot_index)
+        active_mask = self.mask.index_select(0, idx)
+        j_ws = None
+        j_l2 = None
+
+        if self.loss_type == "l2_squared":
+            per_trace = 0.5 * self.dt_s * (syn_eff - obs_eff).square().sum(dim=1) * active_mask
+            j_l2 = self.l2_scale * per_trace.sum()
+            total = j_l2
+        elif self.loss_type == "l2_peak":
+            peak = self.obs_peak.index_select(0, idx) if self.obs_peak is not None else observation_peak(obs_eff)
+            j_l2 = peak_normalized_l2(syn_eff, obs_eff, dt=self.dt_s, peak=peak, mask=active_mask)
+            total = j_l2
+        elif self.loss_type == "ws_duot":
+            values = self.ws.trace_losses(syn_eff, obs_eff, shot_index=shot_index)
+            self.sinkhorn.append((self.ws.last_iterations, self.ws.last_residual))
+            j_ws = values.sum()
+            total = j_ws
+        else:  # hybrid
+            values = self.ws.trace_losses(syn_eff, obs_eff, shot_index=shot_index)
+            self.sinkhorn.append((self.ws.last_iterations, self.ws.last_residual))
+            j_ws = values.sum()
+            peak = self.obs_peak.index_select(0, idx) if self.obs_peak is not None else observation_peak(obs_eff)
+            j_l2 = peak_normalized_l2(syn_eff, obs_eff, dt=self.dt_s, peak=peak, mask=active_mask)
+            total = j_ws + self.hybrid_weight * j_l2
+
+        require(bool(torch.isfinite(total)), "失配出现非有限值")
+        self.components.append(dict(
+            j_ws=float(j_ws.detach()) if j_ws is not None else None,
+            j_l2=float(j_l2.detach()) if j_l2 is not None else None,
+            total=float(total.detach()),
+        ))
+        return total
+
+
+def build_stage(cfg, bundle, initial, device, *, stage=None):
+    """构造双后端传播器、共享参数化网络与已验证失配。"""
     tr = cfg["training"]
-    kind = "ws_duot" if tr["loss_type"] == "ws_duot" else "l2"
-    band = cfg["band_hz"]
-    if cfg["dataset"] == "marmousi_25m":
+    backend = resolve_backend(cfg)
+    loss_type = stage["loss_type"] if stage is not None else tr["loss_type"]
+    band = stage["band_hz"] if stage is not None else cfg["band_hz"]
+    if cfg["dataset"] == "marmousi_25m" and backend == "adfwi":
         import run_marmousi_working_inversion as legacy
+        kind = "ws_duot" if loss_type == "ws_duot" else "l2"
         recipe = dict(lr=tr["lr"], decay_every=tr["decay_every"], decay=tr["decay"],
                       depth_taper=tr.get("depth_taper"))
         fwi, _, _ = legacy.make_fwi(bundle["case"], band, kind, initial, recipe, 1, device)
         return fwi.propagator, fwi.model.DIP_model_vp, fwi.loss_fn
+
+    shape = tuple(initial.shape)
+    water_rows = int(bundle.get("water_rows", WATER_ROWS))
     method = tr["parameterization"]
-    if method == "grid":
-        pixels = torch.nn.Parameter(torch.zeros(SHAPE, device=device))
-        network = GridDelta(pixels)
-        network = (CenterSediment(network) if tr["center_sediment"]
-                   else SedimentDelta(network, WATER_ROWS))
+    network = make_network(
+        method,
+        device,
+        shape=shape,
+        water_rows=water_rows,
+        center_sediment=bool(tr["center_sediment"]),
+        grid_sigma=tr.get("grid_sigma", GRID_SIGMA),
+        cnn_channels=tr.get("cnn_channels", (64, 64, 48, 32, 16)),
+        cnn_unit=tr.get("cnn_unit", 1000.0),
+        cnn_random_state_num=tr.get("cnn_random_state_num", 100),
+    )
+
+    dt_s = float(bundle.get("dt_s", DT))
+    nt = int(len(bundle["pulse"]))
+    prep = cfg.get("preprocessing", {})
+    subtract_direct = bool(prep.get("subtract_direct", False))
+    obs_preprocessed = bool(bundle.get("obs_preprocessed", False))
+
+    # 保持历史 221×601 Split-PML 路径与 ScaledLoss 的数值等价性
+    if (backend == "adfwi" and cfg["dataset"] == "marmousi_221x601"
+            and loss_type in ("l2_squared", "ws_duot") and not subtract_direct
+            and not obs_preprocessed and tr.get("ws_config") is None):
+        kind = "ws_duot" if loss_type == "ws_duot" else "l2"
+        scale = 1.0
+        if kind == "l2":
+            obs_tapered = np.transpose(bundle["obs"] * bundle["taper"], (0, 2, 1))[bundle["mask"]]
+            rms = rms_fp64(obs_tapered)
+            if not np.isfinite(rms) or rms <= 0:
+                raise ValueError("冻结压力 RMS 无效")
+            scale = rms ** -2
+        loss = ScaledLoss(kind, band, bundle["taper"], bundle["mask"], device, scale)
     else:
-        network = make_network(method, device)
-        if not tr["center_sediment"]:
-            network = SedimentDelta(network.network, WATER_ROWS)
-    scale = 1.
-    if kind == "l2":
-        # 平方 L2：0.5*dt*sum((窗乘压力差)^2)，仅用冻结观测压力 RMS 缩放。
-        pressure = np.transpose(bundle["obs"] * bundle["taper"], (0, 2, 1))[bundle["mask"]]
-        rms = rms_fp64(pressure)
-        if not np.isfinite(rms) or rms <= 0:
-            raise ValueError("冻结压力 RMS 无效")
-        scale = rms ** -2
-    loss = ScaledLoss(kind, band, bundle["taper"], bundle["mask"], device, scale)
-    prop, _ = operator(bundle["case"], initial, bundle["pulse"], cfg["pml"]["cells"], device, network=network)
+        l2_scale = 1.0
+        if loss_type == "l2_squared":
+            obs_for_rms = bundle["obs"] if obs_preprocessed else (bundle["obs"] * bundle["taper"])
+            active_obs = np.transpose(obs_for_rms, (0, 2, 1))[bundle["mask"]]
+            rms = rms_fp64(active_obs)
+            if not np.isfinite(rms) or rms <= 0:
+                raise ValueError("冻结压力 RMS 无效")
+            l2_scale = rms ** -2
+        hybrid_weight = stage["hybrid_weight"] if stage is not None else tr.get("hybrid_weight")
+        ws_cfg = stage["ws_config"] if stage is not None else tr.get("ws_config")
+        loss = StageLoss(
+            loss_type,
+            dt_s=dt_s,
+            nt=nt,
+            band=band,
+            taper=bundle["taper"],
+            mask=bundle["mask"],
+            device=device,
+            obs_all=bundle["obs"],
+            direct_all=bundle.get("direct"),
+            subtract_direct=subtract_direct,
+            obs_preprocessed=obs_preprocessed,
+            l2_scale=l2_scale,
+            hybrid_weight=hybrid_weight,
+            ws_config=ws_cfg,
+        )
+
+    prop, _ = operator(
+        bundle["case"],
+        initial,
+        bundle["pulse"],
+        cfg["pml"]["cells"],
+        device,
+        network=network,
+        cfg=cfg,
+        stage=stage,
+        bounds=bundle["bounds"],
+    )
     return prop, network, loss
 
 
-def objective(prop, loss, obs, tr, *, backward):
+def _apply_grid_gradient_smoothing(network, water_rows, sigma_zx):
+    """对 grid 参数化的沉积层像素梯度执行 V4-DW 反射高斯平滑。"""
+    if sigma_zx is None:
+        return
+    base = getattr(network, "network", network)
+    if isinstance(base, GridDelta) and base.pixels.grad is not None:
+        with torch.no_grad():
+            base.pixels.grad.copy_(smooth_sediment_gradient(base.pixels.grad, water_rows, sigma_zx))
+
+
+def objective(
+    prop,
+    loss,
+    obs,
+    tr,
+    *,
+    backward,
+    checkpoint_segments=None,
+    grad_sigma_zx=None,
+    water_rows=0,
+    network=None,
+):
     """按冻结炮顺序累加失配；需要时把梯度累加到同一参数网络。"""
-    diagnostics = loss.sinkhorn if hasattr(loss, "sinkhorn") else loss.residuals
-    diagnostics.clear()
-    total = 0.
-    batch = tr["batch_size"]
+    if hasattr(loss, "sinkhorn"):
+        loss.sinkhorn.clear()
+    elif hasattr(loss, "residuals"):
+        loss.residuals.clear()
+    if hasattr(loss, "components"):
+        loss.components.clear()
+
+    total = 0.0
+    batch = int(tr["batch_size"])
+    segs = int(tr["checkpoint_segments"] if checkpoint_segments is None else checkpoint_segments)
     with torch.set_grad_enabled(backward):
         for begin in range(0, len(obs), batch):
             indices = np.arange(begin, min(begin + batch, len(obs)))
-            pred = prop.forward(shot_index=indices, checkpoint_segments=tr["checkpoint_segments"] if backward else 0)["p"]
+            pred = prop.forward(
+                shot_index=indices,
+                checkpoint_segments=segs if backward else 0,
+            )["p"]
             value = loss.forward(pred, obs[indices], indices)
             if backward:
                 value.backward()
             total += float(value.detach())
+    if backward and grad_sigma_zx is not None and network is not None:
+        _apply_grid_gradient_smoothing(network, water_rows, grad_sigma_zx)
     if not np.isfinite(total):
         raise ValueError("目标函数非有限")
     return total

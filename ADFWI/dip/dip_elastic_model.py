@@ -9,16 +9,15 @@
 
 from ADFWI.model import AbstractModel
 from ADFWI.utils import numpy2tensor
+from ADFWI.utils._compat import model_summary
 from ADFWI.model.parameters import (thomsen_init,elastic_moduli_init,
                          vs_vp_to_Lame,thomsen_to_elastic_moduli,
                          elastic_moduli_for_isotropic,elastic_moduli_for_TI,
                          parameter_staggered_grid)
-from ADFWI.view import (plot_vp_vs_rho,plot_eps_delta_gamma,plot_lam_mu,plot_model)
 from typing import Optional,Tuple,Union
 import torch
 from torch import Tensor
 import numpy as np
-from torchinfo import summary
 
 class DIP_ElasticModel(AbstractModel):
     """Elastic Velocity model using re-parameterized vp, vs and rho
@@ -187,11 +186,11 @@ class DIP_ElasticModel(AbstractModel):
         info += f"  Absorbing layers: {self.nabc}\n"
         info += f"  NN structure\n"
         if self.DIP_model_vp is not None:
-            info += str(summary(self.DIP_model_vp,device=self.device))
+            info += model_summary(self.DIP_model_vp,device=self.device)
         if self.DIP_model_vs is not None:
-            info += str(summary(self.DIP_model_vs,device=self.device))
+            info += model_summary(self.DIP_model_vs,device=self.device)
         if self.DIP_model_rho is not None:
-            info += str(summary(self.DIP_model_rho,device=self.device))
+            info += model_summary(self.DIP_model_rho,device=self.device)
         return info
     
     def set_rho_using_empirical_function(self):
@@ -286,6 +285,7 @@ class DIP_ElasticModel(AbstractModel):
     def _plot_vp_vs_rho(self,**kwargs):
         """plot velocity model
         """
+        from ADFWI.view import plot_vp_vs_rho
         plot_vp_vs_rho(self.vp,self.vs,self.rho,
                             dx=self.dx,dz=self.dz,**kwargs)
         return
@@ -293,6 +293,7 @@ class DIP_ElasticModel(AbstractModel):
     def _plot_eps_delta_gamma(self,**kwargs):
         """plot anisotropic parameters
         """
+        from ADFWI.view import plot_eps_delta_gamma
         plot_eps_delta_gamma(self.eps,self.delta,self.gamma,
                             dx=self.dx,dz=self.dz,**kwargs)
         return
@@ -300,6 +301,7 @@ class DIP_ElasticModel(AbstractModel):
     def _plot_lam_mu(self,**kwargs):
         """plot lame parameters
         """
+        from ADFWI.view import plot_lam_mu
         plot_lam_mu(self.lam,self.mu,
                             dx=self.dx,dz=self.dz,**kwargs)
         return
@@ -307,6 +309,7 @@ class DIP_ElasticModel(AbstractModel):
     def _plot(self,var,**kwargs):
         """plot single velocity model
         """
+        from ADFWI.view import plot_model
         model_data = self.get_model(var)
         plot_model(model_data,title=var,**kwargs)
         return
