@@ -41,14 +41,14 @@ def resume_state(path, arm, fingerprint):
     return state
 
 
-def save_checkpoint(output, state, idx, vp, adam, scheduler, calibration):
+def save_checkpoint(output, state, idx, vp, adam, scheduler, calibration, runtime=None):
     """保存已接受状态和本阶段全部优化器信息，输出路径保持原历史可读。"""
     completed = state["completed"]
     stage_offset = sum(stage["steps"] for stage in c.STAGES[:idx])
     transaction = dict(state, stage_index=idx, stage_name=c.STAGES[idx]["name"],
                        stage_completed=completed - stage_offset, vp=vp.detach().cpu(),
                        adam=adam.state_dict(), scheduler=scheduler.state_dict(),
-                       calibration=calibration, rng=rng_state())
+                       calibration=calibration, rng=rng_state(), runtime=runtime)
     filename = output / "checkpoints" / f"step_{completed:04d}.pt"
     c.atomic_write(filename, lambda file: torch.save(transaction, file))
     return filename
@@ -177,19 +177,19 @@ def run_arm(output, arm, cap, resume, manifest, fingerprint, settings, device, r
                 smooth_rms = float(vp.grad[guard.sediment].double().square().mean().sqrt())
                 if calibration is None:
                     calibration = c.calibrate(vp, true, water, guard, stage["first_rms_m_s"])
-                    state["calibrations"][stage["name"]] = calibration
                     adam = c.make_adam(vp, calibration["lr"], calibration["eps"])
                     scheduler = c.make_scheduler(adam, stage["steps"])
                 try:
                     delta, attempts = c.guarded_update(vp, true, water, adam, scheduler, guard, before, loss,
-                                     first_target=stage["first_rms_m_s"] if stage_step == 1 else None)
+                                     first_target=stage["first_rms_m_s"] if stage_step == 1 else None,
+                                     first_backoff=stage_idx > 0 and stage_step == 1)
                 except c.StepRejected as exc:
                     rejected = dict(stage=stage["name"], stage_step=stage_step, step=state["completed"]+1,
                                     pre_loss=before, attempts=exc.attempts)
                     c.save_json(output / "rejected_step.json", rejected)
                     # 阶段首步被拒时保留上一阶段的最后 checkpoint。
                     if stage_step > 1:
-                        last_checkpoint = save_checkpoint(output, state, stage_idx, vp, adam, scheduler, calibration)
+                        last_checkpoint = save_checkpoint(output, state, stage_idx, vp, adam, scheduler, calibration, runtime)
                     status("stopped_by_guard", rejected=rejected)
                     raise
 
@@ -203,6 +203,13 @@ def run_arm(output, arm, cap, resume, manifest, fingerprint, settings, device, r
                     denominator = np.linalg.norm(a) * np.linalg.norm(b)
                     cosines[label] = float(np.dot(a, b) / denominator) if denominator else None
                 accepted = attempts[-1]
+                if stage_step == 1:
+                    calibration.update(calibrated_lr=calibration["lr"], lr=accepted["accepted_stage_base_lr"],
+                                       accepted_first_rms_m_s=accepted["rms_m_s"], first_step_retries=accepted["retry"])
+                    state["calibrations"][stage["name"]] = calibration
+                    print(f"{arm} {stage['name']} first-step calibrated LR={calibration['calibrated_lr']:.8g} "
+                          f"accepted base LR={calibration['lr']:.8g} RMS={accepted['rms_m_s']:.8g} "
+                          f"retries={accepted['retry']}", flush=True)
                 state["completed"] += 1
                 state["cumulative_update_rms_m_s"] += accepted["rms_m_s"]
                 row = dict(step=state["completed"], stage=stage["name"], stage_step=stage_step,
@@ -230,7 +237,7 @@ def run_arm(output, arm, cap, resume, manifest, fingerprint, settings, device, r
                 with (output / "history.jsonl").open("a", encoding="utf-8") as stream:
                     print(json.dumps(row, allow_nan=False), file=stream)
                 if periodic or end_stage or reached_cap:
-                    last_checkpoint = save_checkpoint(output, state, stage_idx, vp, adam, scheduler, calibration)
+                    last_checkpoint = save_checkpoint(output, state, stage_idx, vp, adam, scheduler, calibration, runtime)
                 status("running", stage=stage["name"], step_rms_m_s=accepted["rms_m_s"],
                        train_loss=row["post_loss"], seconds=row["seconds"])
                 if reached_cap:

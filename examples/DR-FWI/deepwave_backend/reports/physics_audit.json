@@ -1,0 +1,1591 @@
+{
+  "runtime": {
+    "host": "titan",
+    "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+    "torch": "2.14.1+cu132",
+    "cuda": "13.2",
+    "numpy": "2.4.6",
+    "deepwave": "0.1.0",
+    "deepwave_path": "/polaris/opt/apps/anaconda3/envs/deepwave/lib/python3.11/site-packages/deepwave/__init__.py",
+    "repo_head": "78b58fd051ae293be5e6f33a344f9a9ec73df2da"
+  },
+  "seed": 1234,
+  "signatures": {
+    "acoustic": "(v: torch.Tensor, rho: torch.Tensor, grid_spacing: Union[float, collections.abc.Sequence[float]], dt: float, *, sources: Optional[collections.abc.Mapping[str, Union[ForwardRef('tuple[torch.Tensor, LocationsLike]'), ForwardRef('tuple[torch.Tensor, LocationsLike, Optional[torch.Tensor]]')]]] = None, receivers: Optional[collections.abc.Mapping[str, Union[ForwardRef('LocationsLike'), ForwardRef('tuple[LocationsLike, Optional[torch.Tensor]]')]]] = None, source_amplitudes_volume_rate: Optional[torch.Tensor] = None, source_amplitudes_p: Optional[torch.Tensor] = None, source_amplitudes_z: Optional[torch.Tensor] = None, source_amplitudes_y: Optional[torch.Tensor] = None, source_amplitudes_x: Optional[torch.Tensor] = None, source_locations_volume_rate: Union[torch.Tensor, ForwardRef('Hicks', module='deepwave._location_interpolation'), NoneType] = None, source_locations_p: Union[torch.Tensor, ForwardRef('Hicks', module='deepwave._location_interpolation'), NoneType] = None, source_locations_z: Union[torch.Tensor, ForwardRef('Hicks', module='deepwave._location_interpolation'), NoneType] = None, source_locations_y: Union[torch.Tensor, ForwardRef('Hicks', module='deepwave._location_interpolation'), NoneType] = None, source_locations_x: Union[torch.Tensor, ForwardRef('Hicks', module='deepwave._location_interpolation'), NoneType] = None, source_mask_volume_rate: Optional[torch.Tensor] = None, source_mask_z: Optional[torch.Tensor] = None, source_mask_y: Optional[torch.Tensor] = None, source_mask_x: Optional[torch.Tensor] = None, receiver_locations_p: Union[torch.Tensor, ForwardRef('Hicks', module='deepwave._location_interpolation'), NoneType] = None, receiver_locations_z: Union[torch.Tensor, ForwardRef('Hicks', module='deepwave._location_interpolation'), NoneType] = None, receiver_locations_y: Union[torch.Tensor, ForwardRef('Hicks', module='deepwave._location_interpolation'), NoneType] = None, receiver_locations_x: Union[torch.Tensor, ForwardRef('Hicks', module='deepwave._location_interpolation'), NoneType] = None, receiver_mask_p: Optional[torch.Tensor] = None, receiver_mask_z: Optional[torch.Tensor] = None, receiver_mask_y: Optional[torch.Tensor] = None, receiver_mask_x: Optional[torch.Tensor] = None, pressure_0: Optional[torch.Tensor] = None, vz_0: Optional[torch.Tensor] = None, vy_0: Optional[torch.Tensor] = None, vx_0: Optional[torch.Tensor] = None, initial_state: Union[ForwardRef('PropagatorOutput', module='deepwave.types'), collections.abc.Mapping[str, Union[torch.Tensor, ForwardRef('AuxiliaryState', module='deepwave._engine')]], NoneType] = None, accuracy: Literal[2, 4, 6, 8] = 4, pml_width: Union[int, collections.abc.Sequence[int]] = 20, boundary: Union[str, collections.abc.Sequence[str], NoneType] = None, pml_freq: Optional[float] = None, max_vel: Optional[float] = None, courant_number: Optional[float] = None, survey_pad: Union[int, collections.abc.Sequence[Optional[int]], NoneType] = None, origin: Optional[collections.abc.Sequence[int]] = None, nt: Optional[int] = None, model_gradient_sampling_interval: int = 1, checkpoint_segments: Optional[int] = None, freq_taper_frac: float = 0.0, time_pad_frac: float = 0.0, time_taper: bool = False, check_output_finite: bool = True, forward_callback: Optional[deepwave.Callback] = None, backward_callback: Optional[deepwave.Callback] = None, callback_frequency: int = 1, backend: str = 'auto', python_backend: Union[Literal['eager', 'jit', 'compile'], bool, NoneType] = None, storage: Union[str, ForwardRef('Storage', module='deepwave._storage'), NoneType] = None, storage_mode: Optional[Literal['device', 'cpu', 'disk', 'none']] = None, storage_path: Union[str, os.PathLike[str], NoneType] = None, storage_compression: Optional[bool] = None, location_interpolation: Literal['auto', 'hicks', 'none'] = 'auto', location_interpolation_halfwidth: int = 4) -> 'deepwave.PropagatorOutput'",
+    "estimate_memory": "(propagator: Union[Callable[..., Any], str], model_shape: collections.abc.Sequence[int], nt: int, n_shots: int, dtype: torch.dtype = torch.float32, *, accuracy: int = 4, pml_width: Union[int, collections.abc.Sequence[int]] = 20, model_gradient_sampling_interval: int = 1, storage: Union[str, ForwardRef('Storage', module='deepwave._storage'), NoneType] = None, storage_mode: Optional[Literal['device', 'cpu', 'disk', 'none']] = None, storage_path: Union[str, os.PathLike[str], NoneType] = None, storage_compression: Optional[bool] = None, n_models_requiring_grad: Optional[int] = None, models_requiring_grad: Optional[collections.abc.Sequence[str]] = None, q_n_mechanisms: int = 1, device: Union[str, torch.device] = 'cpu', n_segments: Optional[int] = None) -> deepwave.MemoryEstimate",
+    "suggest_discretisation": "(min_vel: float, max_freq: float, ndim: int, accuracy: Optional[Literal[2, 4, 6, 8]] = None, *, propagator: Union[str, Callable[..., Any], type, NoneType] = None, courant_number: Optional[float] = None, max_vel: Optional[float] = None, dispersion_error: float = 0.01, min_points_per_wavelength: float = 6.0) -> deepwave.discretisation.Discretisation"
+  },
+  "dependencies": {
+    "numpy": true,
+    "scipy": false,
+    "matplotlib": false,
+    "pytest": false,
+    "torch": true
+  },
+  "checked_reference_classes": [
+    "Misfit_WS_dUOT",
+    "CNN"
+  ],
+  "frozen_sha256": {
+    "models_and_geometry.npz": "b5c5f2b7e931a0f6970b7644a9c193b34355c3c18d8a0b4c2d1a09430e29f7c7",
+    "bands/band_8p5.npz": "17de06f1d96bdfc80cbfeaea83d9df4bac09c85a9b3f21fbb15c482aefec4b9c",
+    "bands/band_15.npz": "ed85d89cda2d15aa998e30af6203f785afc23a53fd8eb1c6c79b7717aa32263f",
+    "manifest.json": "0cc782d9530795dd7ca99fea3c0fd28ca1f55244dca5f4ce54c5b4067d06c17a",
+    "benchmark_probe.json": "e84216fe2162d187967ca00d70a13d4f362ff64b2f7d3420f5c9e12d236f8dc8"
+  },
+  "source_sha256": {
+    "examples/DR-FWI/a100_multiscale_v4/config.json": "3a036178b5c107e252768a668eacbba6b3ae89b4211721ea34b2e4f592caf005",
+    "examples/DR-FWI/a100_multiscale_v4/common.py": "236b1a4c0bbc9192353bcb77a863ad14e36f3ef4f3ffd79523a2a195d458b62f",
+    "examples/DR-FWI/a100_multiscale_v4/prepare_v4.py": "66c7366c6cdad7214114fa03d6cd9b4389af3c4a975e915d14e3abb6f1b60684",
+    "ADFWI/propagator/acoustic_split_pml.py": "77974f47db8fde470f97a3feff5c88779bbac29cd0e6370d88a161a7f6cfe009",
+    "ADFWI/propagator/acoustic_propagator.py": "d921be7b33e1a0245d74b9774cee79c4ea83a2974b7b5358cf915dd9e2b0eceb",
+    "ADFWI/fwi/misfit/ws_duot.py": "24f8647fa9e53a8b3c8e4b37f049c860577db7dd07b00145e3fc1856e84a7f2b",
+    "ADFWI/dip/model/CNN.py": "a059e44085391dcb618b86419bb48b0dd0276816c4b31b4c8a6a9580458508d0",
+    "examples/DR-FWI/deepwave_backend/backend.py": "35bc329746975b5c46539b986c9699436fe4cbeda89ffee00b1a20419c90ec62",
+    "examples/DR-FWI/deepwave_backend/reference_sources.py": "30cd9887b344cab6f208a99d81d7f59cb582308a59e6e8b1dc7203ca372b722d",
+    "examples/DR-FWI/deepwave_backend/test_backend_checks.py": "d938da52b613faa8ac229fe7d88d60f38c356ead157c4c27b7cfc5cba3dc9b06",
+    "examples/DR-FWI/deepwave_backend/verify_and_bench.py": "8ab34661339dbc8730ad9d0df5989c5322bf626c1ea1f18df7972f388c94f10f"
+  },
+  "model_geometry": {
+    "shape_zx": [
+      221,
+      601
+    ],
+    "spacing_m": 12.5,
+    "dt_s": 0.001,
+    "recorded_nt": 5501
+  },
+  "physics": {
+    "coordinates": "ADFWI (z,x) = Deepwave 2D (y,x); integer grid indices",
+    "pressure_rate": "ADFWI adds dt*a; Deepwave adds dt*K*s; s=a/K at each current source node",
+    "pressure_clock": "Deepwave records p(t) before injection; output[...,1:nt+1] with trailing zero source",
+    "pressure_sign": "compression positive in both implementations",
+    "spatial": "fourth-order centered staggered first derivatives",
+    "density": "ADFWI uses adjacent integer-node 1/rho; Deepwave uses 2/(rho_left+rho_right)",
+    "boundary": "direction-split PML vs CFS-CPML; four absorbing faces",
+    "pml_freq_hz": 10.0,
+    "max_vel_m_s": 4800,
+    "gradients": "compiled, uncompressed, internal model gradient stride 1"
+  },
+  "discretisation": {
+    "8.5": {
+      "max_freq_hz": 8.5,
+      "actual_ppw": 13.176470588235293,
+      "grid_spacing": [
+        27.450980392156865,
+        27.450980392156865
+      ],
+      "accuracy": 4,
+      "dt": 0.002426346798189134,
+      "points_per_wavelength": 6.0,
+      "courant_number": 0.6,
+      "note": "accuracy=4 as requested; 6 points per wavelength, set by the 6-point floor rather than by the 1% axial-dispersion criterion, which asks for 5.1; dt from the CFL condition at Courant number 0.6 with max_vel=4800; for acoustic, a staggered-grid propagator."
+    },
+    "11": {
+      "max_freq_hz": 11.0,
+      "actual_ppw": 10.181818181818182,
+      "grid_spacing": [
+        21.21212121212121,
+        21.21212121212121
+      ],
+      "accuracy": 4,
+      "dt": 0.0018749043440552393,
+      "points_per_wavelength": 6.0,
+      "courant_number": 0.6,
+      "note": "accuracy=4 as requested; 6 points per wavelength, set by the 6-point floor rather than by the 1% axial-dispersion criterion, which asks for 5.1; dt from the CFL condition at Courant number 0.6 with max_vel=4800; for acoustic, a staggered-grid propagator."
+    },
+    "15": {
+      "max_freq_hz": 15.0,
+      "actual_ppw": 7.466666666666667,
+      "grid_spacing": [
+        15.555555555555555,
+        15.555555555555555
+      ],
+      "accuracy": 4,
+      "dt": 0.0013749298523071756,
+      "points_per_wavelength": 6.0,
+      "courant_number": 0.6,
+      "note": "accuracy=4 as requested; 6 points per wavelength, set by the 6-point floor rather than by the 1% axial-dispersion criterion, which asks for 5.1; dt from the CFL condition at Courant number 0.6 with max_vel=4800; for acoustic, a staggered-grid propagator."
+    },
+    "18": {
+      "max_freq_hz": 18.0,
+      "actual_ppw": 6.222222222222222,
+      "grid_spacing": [
+        12.962962962962962,
+        12.962962962962962
+      ],
+      "accuracy": 4,
+      "dt": 0.001145774876922646,
+      "points_per_wavelength": 6.0,
+      "courant_number": 0.6,
+      "note": "accuracy=4 as requested; 6 points per wavelength, set by the 6-point floor rather than by the 1% axial-dispersion criterion, which asks for 5.1; dt from the CFL condition at Courant number 0.6 with max_vel=4800; for acoustic, a staggered-grid propagator."
+    },
+    "band_8p5_f99": {
+      "max_freq_hz": 9.33837890625,
+      "actual_ppw": 11.99351633986928,
+      "grid_spacing": [
+        24.98649237472767,
+        24.98649237472767
+      ],
+      "accuracy": 4,
+      "dt": 0.002208514774529487,
+      "points_per_wavelength": 6.0,
+      "courant_number": 0.6,
+      "note": "accuracy=4 as requested; 6 points per wavelength, set by the 6-point floor rather than by the 1% axial-dispersion criterion, which asks for 5.1; dt from the CFL condition at Courant number 0.6 with max_vel=4800; for acoustic, a staggered-grid propagator."
+    },
+    "band_11_f99": {
+      "max_freq_hz": 11.871337890625,
+      "actual_ppw": 9.434488431876607,
+      "grid_spacing": [
+        19.655184233076266,
+        19.655184233076266
+      ],
+      "accuracy": 4,
+      "dt": 0.0017372892570848924,
+      "points_per_wavelength": 6.0,
+      "courant_number": 0.6,
+      "note": "accuracy=4 as requested; 6 points per wavelength, set by the 6-point floor rather than by the 1% axial-dispersion criterion, which asks for 5.1; dt from the CFL condition at Courant number 0.6 with max_vel=4800; for acoustic, a staggered-grid propagator."
+    },
+    "band_15_f99": {
+      "max_freq_hz": 15.167236328125,
+      "actual_ppw": 7.384338028169014,
+      "grid_spacing": [
+        15.384037558685447,
+        15.384037558685447
+      ],
+      "accuracy": 4,
+      "dt": 0.0013597696599718773,
+      "points_per_wavelength": 6.0,
+      "courant_number": 0.6,
+      "note": "accuracy=4 as requested; 6 points per wavelength, set by the 6-point floor rather than by the 1% axial-dispersion criterion, which asks for 5.1; dt from the CFL condition at Courant number 0.6 with max_vel=4800; for acoustic, a staggered-grid propagator."
+    }
+  },
+  "memory_estimate": [
+    {
+      "pml_width": 20,
+      "shots": 24,
+      "checkpoint_segments": null,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 90396079200,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 114861600,
+      "backward_storage_bytes": 90281217600,
+      "gradient_scratch_bytes": 16408800,
+      "auxiliary_state_bytes": 0,
+      "total_bytes_lower_bound": 90412488000
+    },
+    {
+      "pml_width": 20,
+      "shots": 24,
+      "checkpoint_segments": 4,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 22923454680,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 114861600,
+      "backward_storage_bytes": 22570304400,
+      "gradient_scratch_bytes": 16408800,
+      "auxiliary_state_bytes": 225982080,
+      "total_bytes_lower_bound": 22927556880
+    },
+    {
+      "pml_width": 20,
+      "shots": 24,
+      "checkpoint_segments": 8,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 11866335660,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 114861600,
+      "backward_storage_bytes": 11285152200,
+      "gradient_scratch_bytes": 16408800,
+      "auxiliary_state_bytes": 451964160,
+      "total_bytes_lower_bound": 11868386760
+    },
+    {
+      "pml_width": 20,
+      "shots": 24,
+      "checkpoint_segments": 16,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 6676749270,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 114861600,
+      "backward_storage_bytes": 5642576100,
+      "gradient_scratch_bytes": 16408800,
+      "auxiliary_state_bytes": 903928320,
+      "total_bytes_lower_bound": 6677774820
+    },
+    {
+      "pml_width": 20,
+      "shots": 24,
+      "checkpoint_segments": 32,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 4759902315,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 114861600,
+      "backward_storage_bytes": 2821288050,
+      "gradient_scratch_bytes": 16408800,
+      "auxiliary_state_bytes": 1807856640,
+      "total_bytes_lower_bound": 4760415090
+    },
+    {
+      "pml_width": 20,
+      "shots": 12,
+      "checkpoint_segments": null,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 45198039600,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 57430800,
+      "backward_storage_bytes": 45140608800,
+      "gradient_scratch_bytes": 8204400,
+      "auxiliary_state_bytes": 0,
+      "total_bytes_lower_bound": 45206244000
+    },
+    {
+      "pml_width": 20,
+      "shots": 12,
+      "checkpoint_segments": 4,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 11461727340,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 57430800,
+      "backward_storage_bytes": 11285152200,
+      "gradient_scratch_bytes": 8204400,
+      "auxiliary_state_bytes": 112991040,
+      "total_bytes_lower_bound": 11463778440
+    },
+    {
+      "pml_width": 20,
+      "shots": 12,
+      "checkpoint_segments": 8,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 5933167830,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 57430800,
+      "backward_storage_bytes": 5642576100,
+      "gradient_scratch_bytes": 8204400,
+      "auxiliary_state_bytes": 225982080,
+      "total_bytes_lower_bound": 5934193380
+    },
+    {
+      "pml_width": 20,
+      "shots": 12,
+      "checkpoint_segments": 16,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 3338374635,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 57430800,
+      "backward_storage_bytes": 2821288050,
+      "gradient_scratch_bytes": 8204400,
+      "auxiliary_state_bytes": 451964160,
+      "total_bytes_lower_bound": 3338887410
+    },
+    {
+      "pml_width": 20,
+      "shots": 12,
+      "checkpoint_segments": 32,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 2379951157,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 57430800,
+      "backward_storage_bytes": 1410644025,
+      "gradient_scratch_bytes": 8204400,
+      "auxiliary_state_bytes": 903928320,
+      "total_bytes_lower_bound": 2380207545
+    },
+    {
+      "pml_width": 20,
+      "shots": 8,
+      "checkpoint_segments": null,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 30132026400,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 38287200,
+      "backward_storage_bytes": 30093739200,
+      "gradient_scratch_bytes": 5469600,
+      "auxiliary_state_bytes": 0,
+      "total_bytes_lower_bound": 30137496000
+    },
+    {
+      "pml_width": 20,
+      "shots": 8,
+      "checkpoint_segments": 4,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 7641151560,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 38287200,
+      "backward_storage_bytes": 7523434800,
+      "gradient_scratch_bytes": 5469600,
+      "auxiliary_state_bytes": 75327360,
+      "total_bytes_lower_bound": 7642518960
+    },
+    {
+      "pml_width": 20,
+      "shots": 8,
+      "checkpoint_segments": 8,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 3955445220,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 38287200,
+      "backward_storage_bytes": 3761717400,
+      "gradient_scratch_bytes": 5469600,
+      "auxiliary_state_bytes": 150654720,
+      "total_bytes_lower_bound": 3956128920
+    },
+    {
+      "pml_width": 20,
+      "shots": 8,
+      "checkpoint_segments": 16,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 2225583090,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 38287200,
+      "backward_storage_bytes": 1880858700,
+      "gradient_scratch_bytes": 5469600,
+      "auxiliary_state_bytes": 301309440,
+      "total_bytes_lower_bound": 2225924940
+    },
+    {
+      "pml_width": 20,
+      "shots": 8,
+      "checkpoint_segments": 32,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 1586634105,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 38287200,
+      "backward_storage_bytes": 940429350,
+      "gradient_scratch_bytes": 5469600,
+      "auxiliary_state_bytes": 602618880,
+      "total_bytes_lower_bound": 1586805030
+    },
+    {
+      "pml_width": 20,
+      "shots": 6,
+      "checkpoint_segments": null,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 22599019800,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 28715400,
+      "backward_storage_bytes": 22570304400,
+      "gradient_scratch_bytes": 4102200,
+      "auxiliary_state_bytes": 0,
+      "total_bytes_lower_bound": 22603122000
+    },
+    {
+      "pml_width": 20,
+      "shots": 6,
+      "checkpoint_segments": 4,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 5730863670,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 28715400,
+      "backward_storage_bytes": 5642576100,
+      "gradient_scratch_bytes": 4102200,
+      "auxiliary_state_bytes": 56495520,
+      "total_bytes_lower_bound": 5731889220
+    },
+    {
+      "pml_width": 20,
+      "shots": 6,
+      "checkpoint_segments": 8,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 2966583915,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 28715400,
+      "backward_storage_bytes": 2821288050,
+      "gradient_scratch_bytes": 4102200,
+      "auxiliary_state_bytes": 112991040,
+      "total_bytes_lower_bound": 2967096690
+    },
+    {
+      "pml_width": 20,
+      "shots": 6,
+      "checkpoint_segments": 16,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 1669187317,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 28715400,
+      "backward_storage_bytes": 1410644025,
+      "gradient_scratch_bytes": 4102200,
+      "auxiliary_state_bytes": 225982080,
+      "total_bytes_lower_bound": 1669443705
+    },
+    {
+      "pml_width": 20,
+      "shots": 6,
+      "checkpoint_segments": 32,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 1189975578,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 28715400,
+      "backward_storage_bytes": 705322012,
+      "gradient_scratch_bytes": 4102200,
+      "auxiliary_state_bytes": 451964160,
+      "total_bytes_lower_bound": 1190103772
+    },
+    {
+      "pml_width": 20,
+      "shots": 4,
+      "checkpoint_segments": null,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 15066013200,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 19143600,
+      "backward_storage_bytes": 15046869600,
+      "gradient_scratch_bytes": 2734800,
+      "auxiliary_state_bytes": 0,
+      "total_bytes_lower_bound": 15068748000
+    },
+    {
+      "pml_width": 20,
+      "shots": 4,
+      "checkpoint_segments": 4,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 3820575780,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 19143600,
+      "backward_storage_bytes": 3761717400,
+      "gradient_scratch_bytes": 2734800,
+      "auxiliary_state_bytes": 37663680,
+      "total_bytes_lower_bound": 3821259480
+    },
+    {
+      "pml_width": 20,
+      "shots": 4,
+      "checkpoint_segments": 8,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 1977722610,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 19143600,
+      "backward_storage_bytes": 1880858700,
+      "gradient_scratch_bytes": 2734800,
+      "auxiliary_state_bytes": 75327360,
+      "total_bytes_lower_bound": 1978064460
+    },
+    {
+      "pml_width": 20,
+      "shots": 4,
+      "checkpoint_segments": 16,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 1112791545,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 19143600,
+      "backward_storage_bytes": 940429350,
+      "gradient_scratch_bytes": 2734800,
+      "auxiliary_state_bytes": 150654720,
+      "total_bytes_lower_bound": 1112962470
+    },
+    {
+      "pml_width": 20,
+      "shots": 4,
+      "checkpoint_segments": 32,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 793317052,
+      "padded_model_shape": [
+        265,
+        645
+      ],
+      "padded_model_elements": 170925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 19143600,
+      "backward_storage_bytes": 470214675,
+      "gradient_scratch_bytes": 2734800,
+      "auxiliary_state_bytes": 301309440,
+      "total_bytes_lower_bound": 793402515
+    },
+    {
+      "pml_width": 40,
+      "shots": 24,
+      "checkpoint_segments": null,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 110492911200,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 140397600,
+      "backward_storage_bytes": 110352513600,
+      "gradient_scratch_bytes": 20056800,
+      "auxiliary_state_bytes": 0,
+      "total_bytes_lower_bound": 110512968000
+    },
+    {
+      "pml_width": 40,
+      "shots": 24,
+      "checkpoint_segments": 4,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 28046074200,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 140397600,
+      "backward_storage_bytes": 27588128400,
+      "gradient_scratch_bytes": 20056800,
+      "auxiliary_state_bytes": 302505600,
+      "total_bytes_lower_bound": 28051088400
+    },
+    {
+      "pml_width": 40,
+      "shots": 24,
+      "checkpoint_segments": 8,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 14557022700,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 140397600,
+      "backward_storage_bytes": 13794064200,
+      "gradient_scratch_bytes": 20056800,
+      "auxiliary_state_bytes": 605011200,
+      "total_bytes_lower_bound": 14559529800
+    },
+    {
+      "pml_width": 40,
+      "shots": 24,
+      "checkpoint_segments": 16,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 8266255350,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 140397600,
+      "backward_storage_bytes": 6897032100,
+      "gradient_scratch_bytes": 20056800,
+      "auxiliary_state_bytes": 1210022400,
+      "total_bytes_lower_bound": 8267508900
+    },
+    {
+      "pml_width": 40,
+      "shots": 24,
+      "checkpoint_segments": 32,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 6028388475,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 140397600,
+      "backward_storage_bytes": 3448516050,
+      "gradient_scratch_bytes": 20056800,
+      "auxiliary_state_bytes": 2420044800,
+      "total_bytes_lower_bound": 6029015250
+    },
+    {
+      "pml_width": 40,
+      "shots": 12,
+      "checkpoint_segments": null,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 55246455600,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 70198800,
+      "backward_storage_bytes": 55176256800,
+      "gradient_scratch_bytes": 10028400,
+      "auxiliary_state_bytes": 0,
+      "total_bytes_lower_bound": 55256484000
+    },
+    {
+      "pml_width": 40,
+      "shots": 12,
+      "checkpoint_segments": 4,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 14023037100,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 70198800,
+      "backward_storage_bytes": 13794064200,
+      "gradient_scratch_bytes": 10028400,
+      "auxiliary_state_bytes": 151252800,
+      "total_bytes_lower_bound": 14025544200
+    },
+    {
+      "pml_width": 40,
+      "shots": 12,
+      "checkpoint_segments": 8,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 7278511350,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 70198800,
+      "backward_storage_bytes": 6897032100,
+      "gradient_scratch_bytes": 10028400,
+      "auxiliary_state_bytes": 302505600,
+      "total_bytes_lower_bound": 7279764900
+    },
+    {
+      "pml_width": 40,
+      "shots": 12,
+      "checkpoint_segments": 16,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 4133127675,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 70198800,
+      "backward_storage_bytes": 3448516050,
+      "gradient_scratch_bytes": 10028400,
+      "auxiliary_state_bytes": 605011200,
+      "total_bytes_lower_bound": 4133754450
+    },
+    {
+      "pml_width": 40,
+      "shots": 12,
+      "checkpoint_segments": 32,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 3014194237,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 70198800,
+      "backward_storage_bytes": 1724258025,
+      "gradient_scratch_bytes": 10028400,
+      "auxiliary_state_bytes": 1210022400,
+      "total_bytes_lower_bound": 3014507625
+    },
+    {
+      "pml_width": 40,
+      "shots": 8,
+      "checkpoint_segments": null,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 36830970400,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 46799200,
+      "backward_storage_bytes": 36784171200,
+      "gradient_scratch_bytes": 6685600,
+      "auxiliary_state_bytes": 0,
+      "total_bytes_lower_bound": 36837656000
+    },
+    {
+      "pml_width": 40,
+      "shots": 8,
+      "checkpoint_segments": 4,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 9348691400,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 46799200,
+      "backward_storage_bytes": 9196042800,
+      "gradient_scratch_bytes": 6685600,
+      "auxiliary_state_bytes": 100835200,
+      "total_bytes_lower_bound": 9350362800
+    },
+    {
+      "pml_width": 40,
+      "shots": 8,
+      "checkpoint_segments": 8,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 4852340900,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 46799200,
+      "backward_storage_bytes": 4598021400,
+      "gradient_scratch_bytes": 6685600,
+      "auxiliary_state_bytes": 201670400,
+      "total_bytes_lower_bound": 4853176600
+    },
+    {
+      "pml_width": 40,
+      "shots": 8,
+      "checkpoint_segments": 16,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 2755418450,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 46799200,
+      "backward_storage_bytes": 2299010700,
+      "gradient_scratch_bytes": 6685600,
+      "auxiliary_state_bytes": 403340800,
+      "total_bytes_lower_bound": 2755836300
+    },
+    {
+      "pml_width": 40,
+      "shots": 8,
+      "checkpoint_segments": 32,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 2009462825,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 46799200,
+      "backward_storage_bytes": 1149505350,
+      "gradient_scratch_bytes": 6685600,
+      "auxiliary_state_bytes": 806681600,
+      "total_bytes_lower_bound": 2009671750
+    },
+    {
+      "pml_width": 40,
+      "shots": 6,
+      "checkpoint_segments": null,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 27623227800,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 35099400,
+      "backward_storage_bytes": 27588128400,
+      "gradient_scratch_bytes": 5014200,
+      "auxiliary_state_bytes": 0,
+      "total_bytes_lower_bound": 27628242000
+    },
+    {
+      "pml_width": 40,
+      "shots": 6,
+      "checkpoint_segments": 4,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 7011518550,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 35099400,
+      "backward_storage_bytes": 6897032100,
+      "gradient_scratch_bytes": 5014200,
+      "auxiliary_state_bytes": 75626400,
+      "total_bytes_lower_bound": 7012772100
+    },
+    {
+      "pml_width": 40,
+      "shots": 6,
+      "checkpoint_segments": 8,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 3639255675,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 35099400,
+      "backward_storage_bytes": 3448516050,
+      "gradient_scratch_bytes": 5014200,
+      "auxiliary_state_bytes": 151252800,
+      "total_bytes_lower_bound": 3639882450
+    },
+    {
+      "pml_width": 40,
+      "shots": 6,
+      "checkpoint_segments": 16,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 2066563837,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 35099400,
+      "backward_storage_bytes": 1724258025,
+      "gradient_scratch_bytes": 5014200,
+      "auxiliary_state_bytes": 302505600,
+      "total_bytes_lower_bound": 2066877225
+    },
+    {
+      "pml_width": 40,
+      "shots": 6,
+      "checkpoint_segments": 32,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 1507097118,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 35099400,
+      "backward_storage_bytes": 862129012,
+      "gradient_scratch_bytes": 5014200,
+      "auxiliary_state_bytes": 605011200,
+      "total_bytes_lower_bound": 1507253812
+    },
+    {
+      "pml_width": 40,
+      "shots": 4,
+      "checkpoint_segments": null,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 18415485200,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 23399600,
+      "backward_storage_bytes": 18392085600,
+      "gradient_scratch_bytes": 3342800,
+      "auxiliary_state_bytes": 0,
+      "total_bytes_lower_bound": 18418828000
+    },
+    {
+      "pml_width": 40,
+      "shots": 4,
+      "checkpoint_segments": 4,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 4674345700,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 23399600,
+      "backward_storage_bytes": 4598021400,
+      "gradient_scratch_bytes": 3342800,
+      "auxiliary_state_bytes": 50417600,
+      "total_bytes_lower_bound": 4675181400
+    },
+    {
+      "pml_width": 40,
+      "shots": 4,
+      "checkpoint_segments": 8,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 2426170450,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 23399600,
+      "backward_storage_bytes": 2299010700,
+      "gradient_scratch_bytes": 3342800,
+      "auxiliary_state_bytes": 100835200,
+      "total_bytes_lower_bound": 2426588300
+    },
+    {
+      "pml_width": 40,
+      "shots": 4,
+      "checkpoint_segments": 16,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 1377709225,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 23399600,
+      "backward_storage_bytes": 1149505350,
+      "gradient_scratch_bytes": 3342800,
+      "auxiliary_state_bytes": 201670400,
+      "total_bytes_lower_bound": 1377918150
+    },
+    {
+      "pml_width": 40,
+      "shots": 4,
+      "checkpoint_segments": 32,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 1004731412,
+      "padded_model_shape": [
+        305,
+        685
+      ],
+      "padded_model_elements": 208925,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 23399600,
+      "backward_storage_bytes": 574752675,
+      "gradient_scratch_bytes": 3342800,
+      "auxiliary_state_bytes": 403340800,
+      "total_bytes_lower_bound": 1004835875
+    },
+    {
+      "pml_width": 64,
+      "shots": 24,
+      "checkpoint_segments": null,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 136843031136,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 173879328,
+      "backward_storage_bytes": 136669151808,
+      "gradient_scratch_bytes": 24839904,
+      "auxiliary_state_bytes": 0,
+      "total_bytes_lower_bound": 136867871040
+    },
+    {
+      "pml_width": 64,
+      "shots": 24,
+      "checkpoint_segments": 4,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 34765485144,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 173879328,
+      "backward_storage_bytes": 34167287952,
+      "gradient_scratch_bytes": 24839904,
+      "auxiliary_state_bytes": 405687936,
+      "total_bytes_lower_bound": 34771695120
+    },
+    {
+      "pml_width": 64,
+      "shots": 24,
+      "checkpoint_segments": 8,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 18090634092,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 173879328,
+      "backward_storage_bytes": 17083643976,
+      "gradient_scratch_bytes": 24839904,
+      "auxiliary_state_bytes": 811375872,
+      "total_bytes_lower_bound": 18093739080
+    },
+    {
+      "pml_width": 64,
+      "shots": 24,
+      "checkpoint_segments": 16,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 10361740470,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 173879328,
+      "backward_storage_bytes": 8541821988,
+      "gradient_scratch_bytes": 24839904,
+      "auxiliary_state_bytes": 1622751744,
+      "total_bytes_lower_bound": 10363292964
+    },
+    {
+      "pml_width": 64,
+      "shots": 24,
+      "checkpoint_segments": 32,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 7714357467,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 173879328,
+      "backward_storage_bytes": 4270910994,
+      "gradient_scratch_bytes": 24839904,
+      "auxiliary_state_bytes": 3245503488,
+      "total_bytes_lower_bound": 7715133714
+    },
+    {
+      "pml_width": 64,
+      "shots": 12,
+      "checkpoint_segments": null,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 68421515568,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 86939664,
+      "backward_storage_bytes": 68334575904,
+      "gradient_scratch_bytes": 12419952,
+      "auxiliary_state_bytes": 0,
+      "total_bytes_lower_bound": 68433935520
+    },
+    {
+      "pml_width": 64,
+      "shots": 12,
+      "checkpoint_segments": 4,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 17382742572,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 86939664,
+      "backward_storage_bytes": 17083643976,
+      "gradient_scratch_bytes": 12419952,
+      "auxiliary_state_bytes": 202843968,
+      "total_bytes_lower_bound": 17385847560
+    },
+    {
+      "pml_width": 64,
+      "shots": 12,
+      "checkpoint_segments": 8,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 9045317046,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 86939664,
+      "backward_storage_bytes": 8541821988,
+      "gradient_scratch_bytes": 12419952,
+      "auxiliary_state_bytes": 405687936,
+      "total_bytes_lower_bound": 9046869540
+    },
+    {
+      "pml_width": 64,
+      "shots": 12,
+      "checkpoint_segments": 16,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 5180870235,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 86939664,
+      "backward_storage_bytes": 4270910994,
+      "gradient_scratch_bytes": 12419952,
+      "auxiliary_state_bytes": 811375872,
+      "total_bytes_lower_bound": 5181646482
+    },
+    {
+      "pml_width": 64,
+      "shots": 12,
+      "checkpoint_segments": 32,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 3857178733,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 86939664,
+      "backward_storage_bytes": 2135455497,
+      "gradient_scratch_bytes": 12419952,
+      "auxiliary_state_bytes": 1622751744,
+      "total_bytes_lower_bound": 3857566857
+    },
+    {
+      "pml_width": 64,
+      "shots": 8,
+      "checkpoint_segments": null,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 45614343712,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 57959776,
+      "backward_storage_bytes": 45556383936,
+      "gradient_scratch_bytes": 8279968,
+      "auxiliary_state_bytes": 0,
+      "total_bytes_lower_bound": 45622623680
+    },
+    {
+      "pml_width": 64,
+      "shots": 8,
+      "checkpoint_segments": 4,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 11588495048,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 57959776,
+      "backward_storage_bytes": 11389095984,
+      "gradient_scratch_bytes": 8279968,
+      "auxiliary_state_bytes": 135229312,
+      "total_bytes_lower_bound": 11590565040
+    },
+    {
+      "pml_width": 64,
+      "shots": 8,
+      "checkpoint_segments": 8,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 6030211364,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 57959776,
+      "backward_storage_bytes": 5694547992,
+      "gradient_scratch_bytes": 8279968,
+      "auxiliary_state_bytes": 270458624,
+      "total_bytes_lower_bound": 6031246360
+    },
+    {
+      "pml_width": 64,
+      "shots": 8,
+      "checkpoint_segments": 16,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 3453913490,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 57959776,
+      "backward_storage_bytes": 2847273996,
+      "gradient_scratch_bytes": 8279968,
+      "auxiliary_state_bytes": 540917248,
+      "total_bytes_lower_bound": 3454430988
+    },
+    {
+      "pml_width": 64,
+      "shots": 8,
+      "checkpoint_segments": 32,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 2571452489,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 57959776,
+      "backward_storage_bytes": 1423636998,
+      "gradient_scratch_bytes": 8279968,
+      "auxiliary_state_bytes": 1081834496,
+      "total_bytes_lower_bound": 2571711238
+    },
+    {
+      "pml_width": 64,
+      "shots": 6,
+      "checkpoint_segments": null,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 34210757784,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 43469832,
+      "backward_storage_bytes": 34167287952,
+      "gradient_scratch_bytes": 6209976,
+      "auxiliary_state_bytes": 0,
+      "total_bytes_lower_bound": 34216967760
+    },
+    {
+      "pml_width": 64,
+      "shots": 6,
+      "checkpoint_segments": 4,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 8691371286,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 43469832,
+      "backward_storage_bytes": 8541821988,
+      "gradient_scratch_bytes": 6209976,
+      "auxiliary_state_bytes": 101421984,
+      "total_bytes_lower_bound": 8692923780
+    },
+    {
+      "pml_width": 64,
+      "shots": 6,
+      "checkpoint_segments": 8,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 4522658523,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 43469832,
+      "backward_storage_bytes": 4270910994,
+      "gradient_scratch_bytes": 6209976,
+      "auxiliary_state_bytes": 202843968,
+      "total_bytes_lower_bound": 4523434770
+    },
+    {
+      "pml_width": 64,
+      "shots": 6,
+      "checkpoint_segments": 16,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 2590435117,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 43469832,
+      "backward_storage_bytes": 2135455497,
+      "gradient_scratch_bytes": 6209976,
+      "auxiliary_state_bytes": 405687936,
+      "total_bytes_lower_bound": 2590823241
+    },
+    {
+      "pml_width": 64,
+      "shots": 6,
+      "checkpoint_segments": 32,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 1928589366,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 43469832,
+      "backward_storage_bytes": 1067727748,
+      "gradient_scratch_bytes": 6209976,
+      "auxiliary_state_bytes": 811375872,
+      "total_bytes_lower_bound": 1928783428
+    },
+    {
+      "pml_width": 64,
+      "shots": 4,
+      "checkpoint_segments": null,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 22807171856,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 28979888,
+      "backward_storage_bytes": 22778191968,
+      "gradient_scratch_bytes": 4139984,
+      "auxiliary_state_bytes": 0,
+      "total_bytes_lower_bound": 22811311840
+    },
+    {
+      "pml_width": 64,
+      "shots": 4,
+      "checkpoint_segments": 4,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 5794247524,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 28979888,
+      "backward_storage_bytes": 5694547992,
+      "gradient_scratch_bytes": 4139984,
+      "auxiliary_state_bytes": 67614656,
+      "total_bytes_lower_bound": 5795282520
+    },
+    {
+      "pml_width": 64,
+      "shots": 4,
+      "checkpoint_segments": 8,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 3015105682,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 28979888,
+      "backward_storage_bytes": 2847273996,
+      "gradient_scratch_bytes": 4139984,
+      "auxiliary_state_bytes": 135229312,
+      "total_bytes_lower_bound": 3015623180
+    },
+    {
+      "pml_width": 64,
+      "shots": 4,
+      "checkpoint_segments": 16,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 1726956745,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 28979888,
+      "backward_storage_bytes": 1423636998,
+      "gradient_scratch_bytes": 4139984,
+      "auxiliary_state_bytes": 270458624,
+      "total_bytes_lower_bound": 1727215494
+    },
+    {
+      "pml_width": 64,
+      "shots": 4,
+      "checkpoint_segments": 32,
+      "nt_nominal": 5501,
+      "nt_engine": 5502,
+      "nominal_nt_total_bytes": 1285726244,
+      "padded_model_shape": [
+        353,
+        733
+      ],
+      "padded_model_elements": 258749,
+      "n_threads": 1,
+      "forward_wavefields_bytes": 28979888,
+      "backward_storage_bytes": 711818499,
+      "gradient_scratch_bytes": 4139984,
+      "auxiliary_state_bytes": 540917248,
+      "total_bytes_lower_bound": 1285855619
+    }
+  ],
+  "estimate_safety_margin_fraction": 0.2
+}

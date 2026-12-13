@@ -1,0 +1,863 @@
+{
+  "boundaries": [
+    {
+      "stage": "stage_2a",
+      "edge": "start",
+      "step": 0,
+      "holdout_relative_l2": 0.1460392224812788,
+      "event_file": "results/formal_memory_fix/ws_to_multiscale_l2/events/stage_2a_start_0000.npz",
+      "broadband_holdout_relative_l2": 0.33122216797844495,
+      "event_matching": {
+        "total": 2425,
+        "high": 390,
+        "unreliable": 1473,
+        "R_low": 0.16082474226804125,
+        "R_upper": 0.7682474226804124,
+        "status_counts": {
+          "reliable": 952,
+          "record_boundary": 0,
+          "no_variance": 0,
+          "search_boundary": 19,
+          "low_correlation": 54,
+          "ambiguous": 1400,
+          "no_band_energy": 0
+        },
+        "reliable": 952,
+        "p50_abs_lag_s": 0.017,
+        "p90_abs_lag_s": 0.378,
+        "by_shot": {
+          "0": {
+            "total": 643,
+            "high": 133,
+            "unreliable": 370,
+            "R_low": 0.20684292379471228,
+            "R_upper": 0.7822706065318819,
+            "status_counts": {
+              "reliable": 273,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 5,
+              "low_correlation": 23,
+              "ambiguous": 342,
+              "no_band_energy": 0
+            }
+          },
+          "1": {
+            "total": 596,
+            "high": 88,
+            "unreliable": 372,
+            "R_low": 0.1476510067114094,
+            "R_upper": 0.7718120805369127,
+            "status_counts": {
+              "reliable": 224,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 6,
+              "low_correlation": 6,
+              "ambiguous": 360,
+              "no_band_energy": 0
+            }
+          },
+          "2": {
+            "total": 600,
+            "high": 83,
+            "unreliable": 354,
+            "R_low": 0.13833333333333334,
+            "R_upper": 0.7283333333333334,
+            "status_counts": {
+              "reliable": 246,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 5,
+              "low_correlation": 11,
+              "ambiguous": 338,
+              "no_band_energy": 0
+            }
+          },
+          "3": {
+            "total": 586,
+            "high": 86,
+            "unreliable": 377,
+            "R_low": 0.14675767918088736,
+            "R_upper": 0.7901023890784983,
+            "status_counts": {
+              "reliable": 209,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 3,
+              "low_correlation": 14,
+              "ambiguous": 360,
+              "no_band_energy": 0
+            }
+          }
+        }
+      },
+      "model_metrics": {
+        "regions": {
+          "sediment": {
+            "rmse_m_s": 302.98798476417664,
+            "bias_m_s": -20.557407728249142,
+            "nodes": 110584
+          },
+          "deep": {
+            "rmse_m_s": 460.7554955997178,
+            "bias_m_s": -50.81881752242037,
+            "nodes": 36661
+          },
+          "core": {
+            "rmse_m_s": 166.77234383589132,
+            "bias_m_s": -13.030110880520109,
+            "nodes": 44403
+          },
+          "deep_left": {
+            "rmse_m_s": 499.0734686258872,
+            "bias_m_s": -3.318898585585297,
+            "nodes": 7320
+          },
+          "deep_right": {
+            "rmse_m_s": 628.3031487878642,
+            "bias_m_s": -266.9286110466295,
+            "nodes": 7320
+          },
+          "deep_corners": {
+            "rmse_m_s": 567.3795792337875,
+            "bias_m_s": -135.1237548161074,
+            "nodes": 14640
+          }
+        },
+        "wavelength_rmse_m_s": {
+          ">800": 164.50665775921894,
+          "400–800": 135.71581320392158,
+          "200–400": 108.01834048595857,
+          "100–200": 125.75075901335109,
+          "50–100": 104.32472454029562,
+          "<50": 89.19435568780922
+        },
+        "parseval_difference_m2_s2": -4.3655745685100555e-11
+      }
+    },
+    {
+      "stage": "stage_2a",
+      "edge": "end",
+      "step": 20,
+      "holdout_relative_l2": 0.10110366132222615,
+      "event_file": "results/formal_memory_fix/ws_to_multiscale_l2/events/stage_2a_end_0020.npz",
+      "broadband_holdout_relative_l2": 0.2988474138819354,
+      "event_matching": {
+        "total": 2425,
+        "high": 389,
+        "unreliable": 1460,
+        "R_low": 0.16041237113402063,
+        "R_upper": 0.7624742268041237,
+        "status_counts": {
+          "reliable": 965,
+          "record_boundary": 0,
+          "no_variance": 0,
+          "search_boundary": 32,
+          "low_correlation": 45,
+          "ambiguous": 1383,
+          "no_band_energy": 0
+        },
+        "reliable": 965,
+        "p50_abs_lag_s": 0.013000000000000001,
+        "p90_abs_lag_s": 0.372,
+        "by_shot": {
+          "0": {
+            "total": 643,
+            "high": 135,
+            "unreliable": 364,
+            "R_low": 0.2099533437013997,
+            "R_upper": 0.776049766718507,
+            "status_counts": {
+              "reliable": 279,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 9,
+              "low_correlation": 17,
+              "ambiguous": 338,
+              "no_band_energy": 0
+            }
+          },
+          "1": {
+            "total": 596,
+            "high": 100,
+            "unreliable": 347,
+            "R_low": 0.16778523489932887,
+            "R_upper": 0.75,
+            "status_counts": {
+              "reliable": 249,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 8,
+              "low_correlation": 6,
+              "ambiguous": 333,
+              "no_band_energy": 0
+            }
+          },
+          "2": {
+            "total": 600,
+            "high": 71,
+            "unreliable": 369,
+            "R_low": 0.11833333333333333,
+            "R_upper": 0.7333333333333333,
+            "status_counts": {
+              "reliable": 231,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 9,
+              "low_correlation": 9,
+              "ambiguous": 351,
+              "no_band_energy": 0
+            }
+          },
+          "3": {
+            "total": 586,
+            "high": 83,
+            "unreliable": 380,
+            "R_low": 0.1416382252559727,
+            "R_upper": 0.7901023890784983,
+            "status_counts": {
+              "reliable": 206,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 6,
+              "low_correlation": 13,
+              "ambiguous": 361,
+              "no_band_energy": 0
+            }
+          }
+        }
+      },
+      "model_metrics": {
+        "regions": {
+          "sediment": {
+            "rmse_m_s": 299.95488135267567,
+            "bias_m_s": -23.331138958006825,
+            "nodes": 110584
+          },
+          "deep": {
+            "rmse_m_s": 457.32577962155096,
+            "bias_m_s": -55.25778270912998,
+            "nodes": 36661
+          },
+          "core": {
+            "rmse_m_s": 163.1232932034414,
+            "bias_m_s": -13.561164203894057,
+            "nodes": 44403
+          },
+          "deep_left": {
+            "rmse_m_s": 499.9722432029086,
+            "bias_m_s": -9.742664674852715,
+            "nodes": 7320
+          },
+          "deep_right": {
+            "rmse_m_s": 621.7217008186491,
+            "bias_m_s": -270.51345223181886,
+            "nodes": 7320
+          },
+          "deep_corners": {
+            "rmse_m_s": 564.1409917929126,
+            "bias_m_s": -140.1280584533358,
+            "nodes": 14640
+          }
+        },
+        "wavelength_rmse_m_s": {
+          ">800": 164.14234383967505,
+          "400–800": 134.17123060695923,
+          "200–400": 104.79442455734848,
+          "100–200": 123.1713901586504,
+          "50–100": 104.48578592013995,
+          "<50": 89.20740133116854
+        },
+        "parseval_difference_m2_s2": -1.4551915228366852e-11
+      }
+    },
+    {
+      "stage": "stage_2b",
+      "edge": "start",
+      "step": 20,
+      "holdout_relative_l2": 0.2122885307392962,
+      "event_file": "results/formal_memory_fix/ws_to_multiscale_l2/events/stage_2b_start_0020.npz",
+      "broadband_holdout_relative_l2": 0.2988474138819354,
+      "event_matching": {
+        "total": 2425,
+        "high": 389,
+        "unreliable": 1460,
+        "R_low": 0.16041237113402063,
+        "R_upper": 0.7624742268041237,
+        "status_counts": {
+          "reliable": 965,
+          "record_boundary": 0,
+          "no_variance": 0,
+          "search_boundary": 32,
+          "low_correlation": 45,
+          "ambiguous": 1383,
+          "no_band_energy": 0
+        },
+        "reliable": 965,
+        "p50_abs_lag_s": 0.013000000000000001,
+        "p90_abs_lag_s": 0.372,
+        "by_shot": {
+          "0": {
+            "total": 643,
+            "high": 135,
+            "unreliable": 364,
+            "R_low": 0.2099533437013997,
+            "R_upper": 0.776049766718507,
+            "status_counts": {
+              "reliable": 279,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 9,
+              "low_correlation": 17,
+              "ambiguous": 338,
+              "no_band_energy": 0
+            }
+          },
+          "1": {
+            "total": 596,
+            "high": 100,
+            "unreliable": 347,
+            "R_low": 0.16778523489932887,
+            "R_upper": 0.75,
+            "status_counts": {
+              "reliable": 249,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 8,
+              "low_correlation": 6,
+              "ambiguous": 333,
+              "no_band_energy": 0
+            }
+          },
+          "2": {
+            "total": 600,
+            "high": 71,
+            "unreliable": 369,
+            "R_low": 0.11833333333333333,
+            "R_upper": 0.7333333333333333,
+            "status_counts": {
+              "reliable": 231,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 9,
+              "low_correlation": 9,
+              "ambiguous": 351,
+              "no_band_energy": 0
+            }
+          },
+          "3": {
+            "total": 586,
+            "high": 83,
+            "unreliable": 380,
+            "R_low": 0.1416382252559727,
+            "R_upper": 0.7901023890784983,
+            "status_counts": {
+              "reliable": 206,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 6,
+              "low_correlation": 13,
+              "ambiguous": 361,
+              "no_band_energy": 0
+            }
+          }
+        }
+      },
+      "model_metrics": {
+        "regions": {
+          "sediment": {
+            "rmse_m_s": 299.95488135267567,
+            "bias_m_s": -23.331138958006825,
+            "nodes": 110584
+          },
+          "deep": {
+            "rmse_m_s": 457.32577962155096,
+            "bias_m_s": -55.25778270912998,
+            "nodes": 36661
+          },
+          "core": {
+            "rmse_m_s": 163.1232932034414,
+            "bias_m_s": -13.561164203894057,
+            "nodes": 44403
+          },
+          "deep_left": {
+            "rmse_m_s": 499.9722432029086,
+            "bias_m_s": -9.742664674852715,
+            "nodes": 7320
+          },
+          "deep_right": {
+            "rmse_m_s": 621.7217008186491,
+            "bias_m_s": -270.51345223181886,
+            "nodes": 7320
+          },
+          "deep_corners": {
+            "rmse_m_s": 564.1409917929126,
+            "bias_m_s": -140.1280584533358,
+            "nodes": 14640
+          }
+        },
+        "wavelength_rmse_m_s": {
+          ">800": 164.14234383967505,
+          "400–800": 134.17123060695923,
+          "200–400": 104.79442455734848,
+          "100–200": 123.1713901586504,
+          "50–100": 104.48578592013995,
+          "<50": 89.20740133116854
+        },
+        "parseval_difference_m2_s2": -1.4551915228366852e-11
+      }
+    },
+    {
+      "stage": "stage_2b",
+      "edge": "end",
+      "step": 60,
+      "holdout_relative_l2": 0.11059442121148998,
+      "event_file": "results/formal_memory_fix/ws_to_multiscale_l2/events/stage_2b_end_0060.npz",
+      "broadband_holdout_relative_l2": 0.1945721702072479,
+      "event_matching": {
+        "total": 2425,
+        "high": 219,
+        "unreliable": 1487,
+        "R_low": 0.09030927835051547,
+        "R_upper": 0.7035051546391753,
+        "status_counts": {
+          "reliable": 938,
+          "record_boundary": 0,
+          "no_variance": 0,
+          "search_boundary": 15,
+          "low_correlation": 33,
+          "ambiguous": 1439,
+          "no_band_energy": 0
+        },
+        "reliable": 938,
+        "p50_abs_lag_s": 0.005,
+        "p90_abs_lag_s": 0.3446000000000002,
+        "by_shot": {
+          "0": {
+            "total": 643,
+            "high": 59,
+            "unreliable": 367,
+            "R_low": 0.09175738724727839,
+            "R_upper": 0.6625194401244168,
+            "status_counts": {
+              "reliable": 276,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 1,
+              "low_correlation": 14,
+              "ambiguous": 352,
+              "no_band_energy": 0
+            }
+          },
+          "1": {
+            "total": 596,
+            "high": 55,
+            "unreliable": 386,
+            "R_low": 0.09228187919463088,
+            "R_upper": 0.7399328859060402,
+            "status_counts": {
+              "reliable": 210,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 7,
+              "low_correlation": 5,
+              "ambiguous": 374,
+              "no_band_energy": 0
+            }
+          },
+          "2": {
+            "total": 600,
+            "high": 45,
+            "unreliable": 361,
+            "R_low": 0.075,
+            "R_upper": 0.6766666666666666,
+            "status_counts": {
+              "reliable": 239,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 4,
+              "low_correlation": 6,
+              "ambiguous": 351,
+              "no_band_energy": 0
+            }
+          },
+          "3": {
+            "total": 586,
+            "high": 60,
+            "unreliable": 373,
+            "R_low": 0.10238907849829351,
+            "R_upper": 0.7389078498293515,
+            "status_counts": {
+              "reliable": 213,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 3,
+              "low_correlation": 8,
+              "ambiguous": 362,
+              "no_band_energy": 0
+            }
+          }
+        }
+      },
+      "model_metrics": {
+        "regions": {
+          "sediment": {
+            "rmse_m_s": 292.81420174309915,
+            "bias_m_s": -25.553216695354322,
+            "nodes": 110584
+          },
+          "deep": {
+            "rmse_m_s": 449.2104193145554,
+            "bias_m_s": -60.49643672625648,
+            "nodes": 36661
+          },
+          "core": {
+            "rmse_m_s": 152.49311938150169,
+            "bias_m_s": -13.586001994956,
+            "nodes": 44403
+          },
+          "deep_left": {
+            "rmse_m_s": 491.0065286061248,
+            "bias_m_s": -16.70916898133325,
+            "nodes": 7320
+          },
+          "deep_right": {
+            "rmse_m_s": 615.8922910308033,
+            "bias_m_s": -278.0291457212688,
+            "nodes": 7320
+          },
+          "deep_corners": {
+            "rmse_m_s": 556.9608268473686,
+            "bias_m_s": -147.36915735130103,
+            "nodes": 14640
+          }
+        },
+        "wavelength_rmse_m_s": {
+          ">800": 163.84769600699389,
+          "400–800": 131.79197419326186,
+          "200–400": 101.26834208446935,
+          "100–200": 110.74891419569752,
+          "50–100": 104.3429120650051,
+          "<50": 90.09396423524831
+        },
+        "parseval_difference_m2_s2": -2.9103830456733704e-11
+      }
+    },
+    {
+      "stage": "stage_2c",
+      "edge": "start",
+      "step": 60,
+      "holdout_relative_l2": 0.1945721702072479,
+      "event_file": "results/formal_memory_fix/ws_to_multiscale_l2/events/stage_2c_start_0060.npz",
+      "broadband_holdout_relative_l2": 0.1945721702072479,
+      "event_matching": {
+        "total": 2425,
+        "high": 219,
+        "unreliable": 1487,
+        "R_low": 0.09030927835051547,
+        "R_upper": 0.7035051546391753,
+        "status_counts": {
+          "reliable": 938,
+          "record_boundary": 0,
+          "no_variance": 0,
+          "search_boundary": 15,
+          "low_correlation": 33,
+          "ambiguous": 1439,
+          "no_band_energy": 0
+        },
+        "reliable": 938,
+        "p50_abs_lag_s": 0.005,
+        "p90_abs_lag_s": 0.3446000000000002,
+        "by_shot": {
+          "0": {
+            "total": 643,
+            "high": 59,
+            "unreliable": 367,
+            "R_low": 0.09175738724727839,
+            "R_upper": 0.6625194401244168,
+            "status_counts": {
+              "reliable": 276,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 1,
+              "low_correlation": 14,
+              "ambiguous": 352,
+              "no_band_energy": 0
+            }
+          },
+          "1": {
+            "total": 596,
+            "high": 55,
+            "unreliable": 386,
+            "R_low": 0.09228187919463088,
+            "R_upper": 0.7399328859060402,
+            "status_counts": {
+              "reliable": 210,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 7,
+              "low_correlation": 5,
+              "ambiguous": 374,
+              "no_band_energy": 0
+            }
+          },
+          "2": {
+            "total": 600,
+            "high": 45,
+            "unreliable": 361,
+            "R_low": 0.075,
+            "R_upper": 0.6766666666666666,
+            "status_counts": {
+              "reliable": 239,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 4,
+              "low_correlation": 6,
+              "ambiguous": 351,
+              "no_band_energy": 0
+            }
+          },
+          "3": {
+            "total": 586,
+            "high": 60,
+            "unreliable": 373,
+            "R_low": 0.10238907849829351,
+            "R_upper": 0.7389078498293515,
+            "status_counts": {
+              "reliable": 213,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 3,
+              "low_correlation": 8,
+              "ambiguous": 362,
+              "no_band_energy": 0
+            }
+          }
+        }
+      },
+      "model_metrics": {
+        "regions": {
+          "sediment": {
+            "rmse_m_s": 292.81420174309915,
+            "bias_m_s": -25.553216695354322,
+            "nodes": 110584
+          },
+          "deep": {
+            "rmse_m_s": 449.2104193145554,
+            "bias_m_s": -60.49643672625648,
+            "nodes": 36661
+          },
+          "core": {
+            "rmse_m_s": 152.49311938150169,
+            "bias_m_s": -13.586001994956,
+            "nodes": 44403
+          },
+          "deep_left": {
+            "rmse_m_s": 491.0065286061248,
+            "bias_m_s": -16.70916898133325,
+            "nodes": 7320
+          },
+          "deep_right": {
+            "rmse_m_s": 615.8922910308033,
+            "bias_m_s": -278.0291457212688,
+            "nodes": 7320
+          },
+          "deep_corners": {
+            "rmse_m_s": 556.9608268473686,
+            "bias_m_s": -147.36915735130103,
+            "nodes": 14640
+          }
+        },
+        "wavelength_rmse_m_s": {
+          ">800": 163.84769600699389,
+          "400–800": 131.79197419326186,
+          "200–400": 101.26834208446935,
+          "100–200": 110.74891419569752,
+          "50–100": 104.3429120650051,
+          "<50": 90.09396423524831
+        },
+        "parseval_difference_m2_s2": -2.9103830456733704e-11
+      }
+    },
+    {
+      "stage": "stage_2c",
+      "edge": "end",
+      "step": 120,
+      "holdout_relative_l2": 0.09994002543310491,
+      "event_file": "results/formal_memory_fix/ws_to_multiscale_l2/events/stage_2c_end_0120.npz",
+      "broadband_holdout_relative_l2": 0.09994002543310491,
+      "event_matching": {
+        "total": 2425,
+        "high": 57,
+        "unreliable": 1431,
+        "R_low": 0.023505154639175258,
+        "R_upper": 0.6136082474226804,
+        "status_counts": {
+          "reliable": 994,
+          "record_boundary": 0,
+          "no_variance": 0,
+          "search_boundary": 5,
+          "low_correlation": 6,
+          "ambiguous": 1420,
+          "no_band_energy": 0
+        },
+        "reliable": 994,
+        "p50_abs_lag_s": 0.002,
+        "p90_abs_lag_s": 0.014,
+        "by_shot": {
+          "0": {
+            "total": 643,
+            "high": 9,
+            "unreliable": 371,
+            "R_low": 0.013996889580093312,
+            "R_upper": 0.5909797822706065,
+            "status_counts": {
+              "reliable": 272,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 0,
+              "low_correlation": 0,
+              "ambiguous": 371,
+              "no_band_energy": 0
+            }
+          },
+          "1": {
+            "total": 596,
+            "high": 13,
+            "unreliable": 361,
+            "R_low": 0.02181208053691275,
+            "R_upper": 0.62751677852349,
+            "status_counts": {
+              "reliable": 235,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 3,
+              "low_correlation": 0,
+              "ambiguous": 358,
+              "no_band_energy": 0
+            }
+          },
+          "2": {
+            "total": 600,
+            "high": 15,
+            "unreliable": 320,
+            "R_low": 0.025,
+            "R_upper": 0.5583333333333333,
+            "status_counts": {
+              "reliable": 280,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 0,
+              "low_correlation": 1,
+              "ambiguous": 319,
+              "no_band_energy": 0
+            }
+          },
+          "3": {
+            "total": 586,
+            "high": 20,
+            "unreliable": 379,
+            "R_low": 0.034129692832764506,
+            "R_upper": 0.6808873720136519,
+            "status_counts": {
+              "reliable": 207,
+              "record_boundary": 0,
+              "no_variance": 0,
+              "search_boundary": 2,
+              "low_correlation": 5,
+              "ambiguous": 372,
+              "no_band_energy": 0
+            }
+          }
+        }
+      },
+      "model_metrics": {
+        "regions": {
+          "sediment": {
+            "rmse_m_s": 283.24908888460027,
+            "bias_m_s": -26.08902419528438,
+            "nodes": 110584
+          },
+          "deep": {
+            "rmse_m_s": 436.6757121211253,
+            "bias_m_s": -63.77497918668041,
+            "nodes": 36661
+          },
+          "core": {
+            "rmse_m_s": 139.42972468985351,
+            "bias_m_s": -11.396874170857684,
+            "nodes": 44403
+          },
+          "deep_left": {
+            "rmse_m_s": 480.9170858991794,
+            "bias_m_s": -22.74338355559469,
+            "nodes": 7320
+          },
+          "deep_right": {
+            "rmse_m_s": 606.5881076280261,
+            "bias_m_s": -275.1154985938567,
+            "nodes": 7320
+          },
+          "deep_corners": {
+            "rmse_m_s": 547.3711610166855,
+            "bias_m_s": -148.9294410747257,
+            "nodes": 14640
+          }
+        },
+        "wavelength_rmse_m_s": {
+          ">800": 159.80253291369704,
+          "400–800": 127.98774698695989,
+          "200–400": 97.96809492587032,
+          "100–200": 98.43673087758664,
+          "50–100": 103.24070922126096,
+          "<50": 91.46667043106551
+        },
+        "parseval_difference_m2_s2": -2.9103830456733704e-11
+      }
+    }
+  ],
+  "model_metrics": {
+    "regions": {
+      "sediment": {
+        "rmse_m_s": 283.24908888460027,
+        "bias_m_s": -26.08902419528438,
+        "nodes": 110584
+      },
+      "deep": {
+        "rmse_m_s": 436.6757121211253,
+        "bias_m_s": -63.77497918668041,
+        "nodes": 36661
+      },
+      "core": {
+        "rmse_m_s": 139.42972468985351,
+        "bias_m_s": -11.396874170857684,
+        "nodes": 44403
+      },
+      "deep_left": {
+        "rmse_m_s": 480.9170858991794,
+        "bias_m_s": -22.74338355559469,
+        "nodes": 7320
+      },
+      "deep_right": {
+        "rmse_m_s": 606.5881076280261,
+        "bias_m_s": -275.1154985938567,
+        "nodes": 7320
+      },
+      "deep_corners": {
+        "rmse_m_s": 547.3711610166855,
+        "bias_m_s": -148.9294410747257,
+        "nodes": 14640
+      }
+    },
+    "wavelength_rmse_m_s": {
+      ">800": 159.80253291369704,
+      "400–800": 127.98774698695989,
+      "200–400": 97.96809492587032,
+      "100–200": 98.43673087758664,
+      "50–100": 103.24070922126096,
+      "<50": 91.46667043106551
+    },
+    "parseval_difference_m2_s2": -2.9103830456733704e-11
+  }
+}

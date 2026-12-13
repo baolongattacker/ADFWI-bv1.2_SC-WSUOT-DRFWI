@@ -1,0 +1,544 @@
+{
+  "runtime": {
+    "gpu_uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+    "gpu": "NVIDIA A10",
+    "total_bytes": 23684841472,
+    "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+    "numpy": "1.24.4",
+    "scipy": "1.10.1",
+    "torch": "2.1.0+cu121",
+    "cuda": "12.1",
+    "tf32": false,
+    "seed": 1234,
+    "host": "titan"
+  },
+  "manifest_sha256": "0cc782d9530795dd7ca99fea3c0fd28ca1f55244dca5f4ce54c5b4067d06c17a",
+  "candidates": [
+    {
+      "batch_size": 12,
+      "checkpoint_segments": 32,
+      "band": "stage_2a",
+      "diagnostics": false,
+      "baseline_bytes": 288358400,
+      "step_seconds": 115.42351362854242,
+      "gradient_seconds": 106.85784708335996,
+      "candidate_seconds": 8.347808535210788,
+      "candidate_evaluated": true,
+      "calibration": {
+        "lr": 6.19757080078125,
+        "eps": 1e-08,
+        "gradient_rms": 5.933763180390826e-06,
+        "target_rms_m_s": 6,
+        "measured_rms_m_s": 6.000010613378225
+      },
+      "objective_before": 2.907331109046936,
+      "objective_candidate": null,
+      "guard_attempt": {
+        "rms_m_s": 6.000010613378225,
+        "p99_m_s": 6.1951904296875,
+        "max_m_s": 6.1961669921875,
+        "clip_ratio": 9.042899515300586e-06,
+        "newly_clipped_ratio": 9.042899515300586e-06,
+        "regional_rms_m_s": {
+          "deep": 5.749519681008507,
+          "core": 6.1552745904339545,
+          "deep_left": 5.456307724656385,
+          "deep_right": 5.74632871020406,
+          "deep_corners": 5.603194965011498
+        },
+        "reasons": [
+          "objective"
+        ],
+        "retry": 0,
+        "lr": 6.19757080078125,
+        "nominal_lr": 6.19757080078125,
+        "objective_candidate": 4.5127928256988525
+      },
+      "peak_reserved_bytes": 6541017088,
+      "peak_allocated_bytes": 6499373568,
+      "total_fraction": 0.2883437280369229,
+      "status": "measured"
+    },
+    {
+      "batch_size": 12,
+      "checkpoint_segments": 64,
+      "band": "stage_2a",
+      "diagnostics": false,
+      "baseline_bytes": 288358400,
+      "step_seconds": 115.39847177825868,
+      "gradient_seconds": 106.84806794766337,
+      "candidate_seconds": 8.342825451865792,
+      "candidate_evaluated": true,
+      "calibration": {
+        "lr": 6.19757080078125,
+        "eps": 1e-08,
+        "gradient_rms": 5.933763186872733e-06,
+        "target_rms_m_s": 6,
+        "measured_rms_m_s": 6.000010589971288
+      },
+      "objective_before": 2.907331109046936,
+      "objective_candidate": null,
+      "guard_attempt": {
+        "rms_m_s": 6.000010589971288,
+        "p99_m_s": 6.1951904296875,
+        "max_m_s": 6.1961669921875,
+        "clip_ratio": 9.042899515300586e-06,
+        "newly_clipped_ratio": 9.042899515300586e-06,
+        "regional_rms_m_s": {
+          "deep": 5.749519713662474,
+          "core": 6.1552745833028,
+          "deep_left": 5.456307731614459,
+          "deep_right": 5.74632872516788,
+          "deep_corners": 5.603194976072367
+        },
+        "reasons": [
+          "objective"
+        ],
+        "retry": 0,
+        "lr": 6.19757080078125,
+        "nominal_lr": 6.19757080078125,
+        "objective_candidate": 4.512793064117432
+      },
+      "peak_reserved_bytes": 5991563264,
+      "peak_allocated_bytes": 5942846976,
+      "total_fraction": 0.26514518458669295,
+      "status": "measured"
+    },
+    {
+      "batch_size": 8,
+      "checkpoint_segments": 32,
+      "band": "stage_2a",
+      "diagnostics": false,
+      "baseline_bytes": 288358400,
+      "step_seconds": 120.0583063820377,
+      "gradient_seconds": 111.15298740752041,
+      "candidate_seconds": 8.680448324419558,
+      "candidate_evaluated": true,
+      "calibration": {
+        "lr": 6.19757080078125,
+        "eps": 1e-08,
+        "gradient_rms": 5.933763178802353e-06,
+        "target_rms_m_s": 6,
+        "measured_rms_m_s": 6.000010619616238
+      },
+      "objective_before": 2.9073312282562256,
+      "objective_candidate": null,
+      "guard_attempt": {
+        "rms_m_s": 6.000010619616238,
+        "p99_m_s": 6.1951904296875,
+        "max_m_s": 6.1961669921875,
+        "clip_ratio": 9.042899515300586e-06,
+        "newly_clipped_ratio": 9.042899515300586e-06,
+        "regional_rms_m_s": {
+          "deep": 5.749519726486982,
+          "core": 6.155274591910126,
+          "deep_left": 5.456307804470151,
+          "deep_right": 5.746328780119533,
+          "deep_corners": 5.603195039722958
+        },
+        "reasons": [
+          "objective"
+        ],
+        "retry": 0,
+        "lr": 6.19757080078125,
+        "nominal_lr": 6.19757080078125,
+        "objective_candidate": 4.512792348861694
+      },
+      "peak_reserved_bytes": 5456789504,
+      "peak_allocated_bytes": 4235259904,
+      "total_fraction": 0.2425664495492554,
+      "status": "measured"
+    },
+    {
+      "batch_size": 8,
+      "checkpoint_segments": 64,
+      "band": "stage_2a",
+      "diagnostics": false,
+      "baseline_bytes": 288358400,
+      "step_seconds": 120.16417897399515,
+      "gradient_seconds": 111.30185458157212,
+      "candidate_seconds": 8.655508793890476,
+      "candidate_evaluated": true,
+      "calibration": {
+        "lr": 6.19757080078125,
+        "eps": 1e-08,
+        "gradient_rms": 5.933763182824259e-06,
+        "target_rms_m_s": 6,
+        "measured_rms_m_s": 6.000010610644102
+      },
+      "objective_before": 2.9073312282562256,
+      "objective_candidate": null,
+      "guard_attempt": {
+        "rms_m_s": 6.000010610644102,
+        "p99_m_s": 6.1951904296875,
+        "max_m_s": 6.1961669921875,
+        "clip_ratio": 9.042899515300586e-06,
+        "newly_clipped_ratio": 9.042899515300586e-06,
+        "regional_rms_m_s": {
+          "deep": 5.749519699347591,
+          "core": 6.155274584479136,
+          "deep_left": 5.456307697259111,
+          "deep_right": 5.746328738223671,
+          "deep_corners": 5.603194966039655
+        },
+        "reasons": [
+          "objective"
+        ],
+        "retry": 0,
+        "lr": 6.19757080078125,
+        "nominal_lr": 6.19757080078125,
+        "objective_candidate": 4.512792706489563
+      },
+      "peak_reserved_bytes": 4993318912,
+      "peak_allocated_bytes": 3898347520,
+      "total_fraction": 0.22299821251680954,
+      "status": "measured"
+    },
+    {
+      "batch_size": 6,
+      "checkpoint_segments": 32,
+      "band": "stage_2a",
+      "diagnostics": false,
+      "baseline_bytes": 288358400,
+      "step_seconds": 124.14340958930552,
+      "gradient_seconds": 114.91917317174375,
+      "candidate_seconds": 9.027010403573513,
+      "candidate_evaluated": true,
+      "calibration": {
+        "lr": 6.19757080078125,
+        "eps": 1e-08,
+        "gradient_rms": 5.933763194569143e-06,
+        "target_rms_m_s": 6,
+        "measured_rms_m_s": 6.000010612032168
+      },
+      "objective_before": 2.907331168651581,
+      "objective_candidate": null,
+      "guard_attempt": {
+        "rms_m_s": 6.000010612032168,
+        "p99_m_s": 6.1951904296875,
+        "max_m_s": 6.1961669921875,
+        "clip_ratio": 9.042899515300586e-06,
+        "newly_clipped_ratio": 9.042899515300586e-06,
+        "regional_rms_m_s": {
+          "deep": 5.749519717560274,
+          "core": 6.155274581585048,
+          "deep_left": 5.456307766142919,
+          "deep_right": 5.74632876071758,
+          "deep_corners": 5.603195011112926
+        },
+        "reasons": [
+          "objective"
+        ],
+        "retry": 0,
+        "lr": 6.19757080078125,
+        "nominal_lr": 6.19757080078125,
+        "objective_candidate": 4.512792706489563
+      },
+      "peak_reserved_bytes": 3726639104,
+      "peak_allocated_bytes": 3228819456,
+      "total_fraction": 0.1695176008987222,
+      "status": "measured"
+    },
+    {
+      "batch_size": 6,
+      "checkpoint_segments": 64,
+      "band": "stage_2a",
+      "diagnostics": false,
+      "baseline_bytes": 288358400,
+      "step_seconds": 123.89091196842492,
+      "gradient_seconds": 114.63120539020747,
+      "candidate_seconds": 9.046075877733529,
+      "candidate_evaluated": true,
+      "calibration": {
+        "lr": 6.19757080078125,
+        "eps": 1e-08,
+        "gradient_rms": 5.9337631738253235e-06,
+        "target_rms_m_s": 6,
+        "measured_rms_m_s": 6.000010609927976
+      },
+      "objective_before": 2.907331168651581,
+      "objective_candidate": null,
+      "guard_attempt": {
+        "rms_m_s": 6.000010609927976,
+        "p99_m_s": 6.1951904296875,
+        "max_m_s": 6.1961669921875,
+        "clip_ratio": 9.042899515300586e-06,
+        "newly_clipped_ratio": 9.042899515300586e-06,
+        "regional_rms_m_s": {
+          "deep": 5.749519740137339,
+          "core": 6.155274583910377,
+          "deep_left": 5.456307804908155,
+          "deep_right": 5.746328824473938,
+          "deep_corners": 5.603195062679939
+        },
+        "reasons": [
+          "objective"
+        ],
+        "retry": 0,
+        "lr": 6.19757080078125,
+        "nominal_lr": 6.19757080078125,
+        "objective_candidate": 4.512792706489563
+      },
+      "peak_reserved_bytes": 3430940672,
+      "peak_allocated_bytes": 2975984640,
+      "total_fraction": 0.1570328885839038,
+      "status": "measured"
+    },
+    {
+      "batch_size": 4,
+      "checkpoint_segments": 32,
+      "band": "stage_2a",
+      "diagnostics": false,
+      "baseline_bytes": 288358400,
+      "step_seconds": 113.15701041463763,
+      "gradient_seconds": 103.64795293752104,
+      "candidate_seconds": 9.301757019013166,
+      "candidate_evaluated": true,
+      "calibration": {
+        "lr": 6.19757080078125,
+        "eps": 1e-08,
+        "gradient_rms": 5.9337631800877404e-06,
+        "target_rms_m_s": 6,
+        "measured_rms_m_s": 6.000010638835386
+      },
+      "objective_before": 2.907331258058548,
+      "objective_candidate": null,
+      "guard_attempt": {
+        "rms_m_s": 6.000010638835386,
+        "p99_m_s": 6.1951904296875,
+        "max_m_s": 6.1961669921875,
+        "clip_ratio": 9.042899515300586e-06,
+        "newly_clipped_ratio": 9.042899515300586e-06,
+        "regional_rms_m_s": {
+          "deep": 5.749519757417847,
+          "core": 6.155274605366619,
+          "deep_left": 5.456307825942803,
+          "deep_right": 5.746328824180613,
+          "deep_corners": 5.603195072771142
+        },
+        "reasons": [
+          "objective"
+        ],
+        "retry": 0,
+        "lr": 6.19757080078125,
+        "nominal_lr": 6.19757080078125,
+        "objective_candidate": 4.512792408466339
+      },
+      "peak_reserved_bytes": 2342518784,
+      "peak_allocated_bytes": 2301002752,
+      "total_fraction": 0.11107852197829564,
+      "status": "measured"
+    },
+    {
+      "batch_size": 4,
+      "checkpoint_segments": 64,
+      "band": "stage_2a",
+      "diagnostics": false,
+      "baseline_bytes": 288358400,
+      "step_seconds": 111.32466850522906,
+      "gradient_seconds": 101.76296603772789,
+      "candidate_seconds": 9.327222518622875,
+      "candidate_evaluated": true,
+      "calibration": {
+        "lr": 6.19757080078125,
+        "eps": 1e-08,
+        "gradient_rms": 5.933763177545016e-06,
+        "target_rms_m_s": 6,
+        "measured_rms_m_s": 6.000010616012206
+      },
+      "objective_before": 2.907331258058548,
+      "objective_candidate": null,
+      "guard_attempt": {
+        "rms_m_s": 6.000010616012206,
+        "p99_m_s": 6.1951904296875,
+        "max_m_s": 6.1961669921875,
+        "clip_ratio": 9.042899515300586e-06,
+        "newly_clipped_ratio": 9.042899515300586e-06,
+        "regional_rms_m_s": {
+          "deep": 5.749519691512969,
+          "core": 6.155274613282843,
+          "deep_left": 5.456307773711363,
+          "deep_right": 5.7463287558713425,
+          "deep_corners": 5.603195012312928
+        },
+        "reasons": [
+          "objective"
+        ],
+        "retry": 0,
+        "lr": 6.19757080078125,
+        "nominal_lr": 6.19757080078125,
+        "objective_candidate": 4.512792587280273
+      },
+      "peak_reserved_bytes": 2166358016,
+      "peak_allocated_bytes": 2115054592,
+      "total_fraction": 0.1036408210247868,
+      "status": "measured"
+    }
+  ],
+  "memory_fraction_limit": 0.75,
+  "passed": true,
+  "status": "passed",
+  "selected": {
+    "batch_size": 4,
+    "checkpoint_segments": 64,
+    "band": "stage_2a",
+    "diagnostics": false,
+    "baseline_bytes": 288358400,
+    "step_seconds": 111.32466850522906,
+    "gradient_seconds": 101.76296603772789,
+    "candidate_seconds": 9.327222518622875,
+    "candidate_evaluated": true,
+    "calibration": {
+      "lr": 6.19757080078125,
+      "eps": 1e-08,
+      "gradient_rms": 5.933763177545016e-06,
+      "target_rms_m_s": 6,
+      "measured_rms_m_s": 6.000010616012206
+    },
+    "objective_before": 2.907331258058548,
+    "objective_candidate": null,
+    "guard_attempt": {
+      "rms_m_s": 6.000010616012206,
+      "p99_m_s": 6.1951904296875,
+      "max_m_s": 6.1961669921875,
+      "clip_ratio": 9.042899515300586e-06,
+      "newly_clipped_ratio": 9.042899515300586e-06,
+      "regional_rms_m_s": {
+        "deep": 5.749519691512969,
+        "core": 6.155274613282843,
+        "deep_left": 5.456307773711363,
+        "deep_right": 5.7463287558713425,
+        "deep_corners": 5.603195012312928
+      },
+      "reasons": [
+        "objective"
+      ],
+      "retry": 0,
+      "lr": 6.19757080078125,
+      "nominal_lr": 6.19757080078125,
+      "objective_candidate": 4.512792587280273
+    },
+    "peak_reserved_bytes": 2166358016,
+    "peak_allocated_bytes": 2115054592,
+    "total_fraction": 0.1036408210247868,
+    "status": "measured"
+  },
+  "diagnostics": {
+    "batch_size": 4,
+    "checkpoint_segments": 64,
+    "band": "stage_2a",
+    "diagnostics": true,
+    "baseline_bytes": 288358400,
+    "step_seconds": 111.75521800108254,
+    "gradient_seconds": 102.24156215786934,
+    "candidate_seconds": 9.294416503980756,
+    "candidate_evaluated": true,
+    "calibration": {
+      "lr": 6.19757080078125,
+      "eps": 1e-08,
+      "gradient_rms": 5.933763177530792e-06,
+      "target_rms_m_s": 6,
+      "measured_rms_m_s": 6.00001061548547
+    },
+    "objective_before": 2.907331258058548,
+    "objective_candidate": null,
+    "guard_attempt": {
+      "rms_m_s": 6.00001061548547,
+      "p99_m_s": 6.1951904296875,
+      "max_m_s": 6.1961669921875,
+      "clip_ratio": 9.042899515300586e-06,
+      "newly_clipped_ratio": 9.042899515300586e-06,
+      "regional_rms_m_s": {
+        "deep": 5.749519682846416,
+        "core": 6.155274613282843,
+        "deep_left": 5.456307773711363,
+        "deep_right": 5.74632872516788,
+        "deep_corners": 5.6031949965690355
+      },
+      "reasons": [
+        "objective"
+      ],
+      "retry": 0,
+      "lr": 6.19757080078125,
+      "nominal_lr": 6.19757080078125,
+      "objective_candidate": 4.512792527675629
+    },
+    "holdout_seconds": 1.5913296416401863,
+    "broadband_holdout_seconds": 1.5807846263051033,
+    "event_catalog_seconds": 0.29032313358038664,
+    "event_matching_seconds": 0.7499032244086266,
+    "checkpoint_seconds": 0.016889252699911594,
+    "peak_reserved_bytes": 2166358016,
+    "peak_allocated_bytes": 2115054592,
+    "total_fraction": 0.1036408210247868,
+    "status": "measured"
+  },
+  "estimate": {
+    "one_arm_base_s": 13358.960220627487,
+    "three_arms_base_s": 40076.88066188246,
+    "one_arm_with_diagnostics_s": 13397.307286522351,
+    "three_arms_with_diagnostics_s": 40191.92185956705,
+    "extra_retry_forward_s": 9.327222518622875,
+    "representative_checkpoint_io_s": 0.016889252699911594,
+    "basis": "One warmed full 24-shot gradient plus one full 24-shot candidate; same FDTD dimensions in all bands."
+  },
+  "step1_revision": {
+    "original_manifest_sha256": "3e1b1766bd39da4daf2aef45287527b1ac925d3dd5e2029b0fc39c594932a325",
+    "archive": "logs/step1_archive",
+    "original_qc_sha256": "f404656e10eb2bc5c227cf939cac0ac6b5b8dc01afb613378f4a95bab86d6614",
+    "original_benchmark_sha256": "106138522ca65e4f00936216ef0a4ed96530108591cfee79f268b6508d617461",
+    "line_search_sha256": "5c9685aa7993e8d552537031bb3e438c146e2ffa71b1a5711890ec4722d02410",
+    "selection": {
+      "stage_2a": {
+        "target_rms_m_s": 2,
+        "common_descent_rms_m_s": [
+          0.25,
+          0.5,
+          1,
+          2,
+          3
+        ],
+        "sampled_minimum_rms_m_s": {
+          "hybrid_to_multiscale_l2": 2,
+          "l2_to_multiscale_l2": 2,
+          "ws_to_multiscale_l2": 3
+        },
+        "measured_arm_count": 3
+      },
+      "stage_2b": {
+        "target_rms_m_s": 2,
+        "common_descent_rms_m_s": [
+          0.25,
+          0.5,
+          1,
+          2,
+          3,
+          4
+        ],
+        "sampled_minimum_rms_m_s": {
+          "hybrid_to_multiscale_l2": 3
+        },
+        "measured_arm_count": 1
+      },
+      "stage_2c": {
+        "target_rms_m_s": 2,
+        "common_descent_rms_m_s": [
+          0.25,
+          0.5,
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "sampled_minimum_rms_m_s": {
+          "hybrid_to_multiscale_l2": 3
+        },
+        "measured_arm_count": 1
+      }
+    },
+    "updated_at": "2026-12-11T15:33:36.392151+08:00"
+  },
+  "measurement_reused": true,
+  "reuse_scope": "Same frozen FP32 operators and GPU workload. Timings were measured before step-1 retuning."
+}

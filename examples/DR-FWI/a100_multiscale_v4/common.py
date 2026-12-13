@@ -60,7 +60,14 @@ def atomic_write(path, write, mode="wb"):
 
 
 def save_json(path, values):
-    atomic_write(path, lambda f: json.dump(values, f, indent=2, ensure_ascii=False, allow_nan=False), "w")
+    payload = (json.dumps(values, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+    atomic_write(path, lambda stream: stream.write(payload))
+
+
+def write_manifest(path, manifest):
+    """原子写入 UTF-8 清单，返回实际落盘字节的 SHA256。"""
+    save_json(path, manifest)
+    return sha(path)
 
 
 def save_npz(path, **values):
@@ -483,7 +490,7 @@ def calibrate(vp, truth, water, guard, target):
 
 
 @torch.no_grad()
-def guarded_update(vp, truth, water, adam, scheduler, guard, previous_loss, evaluate, *, first_target=None):
+def guarded_update(vp, truth, water, adam, scheduler, guard, previous_loss, evaluate, *, first_target=None, first_backoff=False):
     """从同一事务快照试探候选，接受后仅推进一次名义调度。"""
     if not math.isfinite(previous_loss) or previous_loss <= 0:
         raise ValueError("护栏需要正且有限的步前损失")
@@ -501,9 +508,11 @@ def guarded_update(vp, truth, water, adam, scheduler, guard, previous_loss, eval
         adam.load_state_dict(deepcopy(adam_state))
         scheduler.load_state_dict(deepcopy(schedule_state))
 
+    first_step = first_target is not None
+    loss_limit = previous_loss if first_step else OPT["guard"]["max_loss_multiple"] * previous_loss
     attempts = []
     try:
-        retries = 0 if first_target is not None else guard.max_retries
+        retries = 0 if first_step and not first_backoff else guard.max_retries
         for retry in range(retries + 1):
             if retry:
                 restore()
@@ -513,16 +522,22 @@ def guarded_update(vp, truth, water, adam, scheduler, guard, previous_loss, eval
             project(vp, truth, water)
             row = guard.inspect(previous, vp)
             row.update(retry=retry, lr=lr, nominal_lr=nominal, objective_candidate=None)
-            if first_target is not None and "rms_m_s" in row:
-                if abs(row["rms_m_s"] - first_target) > OPT["first_rms_rel_tol"] * first_target:
+            if first_step and "rms_m_s" in row:
+                actual = row["rms_m_s"]
+                if actual <= 0 or (retry == 0 and abs(actual - first_target) > OPT["first_rms_rel_tol"] * first_target):
                     row["reasons"].append("first_update_rms")
             if not row["reasons"]:
                 loss = float(evaluate())
                 row["objective_candidate"] = loss if math.isfinite(loss) else None
-                if not math.isfinite(loss) or loss >= OPT["guard"]["max_loss_multiple"] * previous_loss:
+                if not math.isfinite(loss) or loss >= loss_limit:
                     row["reasons"].append("objective")
             attempts.append(row)
             if not row["reasons"]:
+                if first_step:
+                    # 首步回退后，以实际接受学习率为本阶段余弦预算的起点。
+                    adam.param_groups[0]["initial_lr"] = lr
+                    scheduler.base_lrs[0] = lr
+                    row["accepted_stage_base_lr"] = lr
                 scheduler.step()
                 return (vp - previous).detach().clone(), attempts
     except BaseException:
@@ -608,7 +623,7 @@ def validated_manifest(*, cuda_runtime=None):
         if sha(FROZEN / name) != digest:
             raise ValueError(f"冻结产物哈希不符: {name}")
     if cuda_runtime is not None and any(probe["runtime"][key] != cuda_runtime[key]
-                                        for key in ("gpu_uuid", "total_bytes", "torch", "cuda", "tf32")):
+                                        for key in ("gpu", "total_bytes", "torch", "cuda", "tf32")):
         raise ValueError("当前 CUDA 环境与 GPU 吞吐探测不符")
     return manifest, fingerprint, probe["selected"]
 

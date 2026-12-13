@@ -178,3 +178,39 @@ def test_wavelet_generated_by_frozen_recipe():
         assert stats[band]["ppw"] >= 6
         assert 1e-4 < stats[band]["untapered_first_over_peak"]
         assert stats[band]["taper_change_relative_l2"] < .004
+
+
+def test_manifest_hash_matches_written_utf8_bytes(tmp_path):
+    import hashlib
+
+    manifest = tmp_path / "manifest.json"
+    payload = {"name": "速度", "steps": [20, 40, 60]}
+    digest = c.write_manifest(manifest, payload)
+    assert manifest.read_bytes().endswith(b"\n")
+    assert hashlib.sha256(manifest.read_bytes()).hexdigest() == digest == c.sha(manifest)
+    assert c.read_json(manifest) == payload
+
+
+def test_first_step_strict_descent_and_stage_lr_after_backoff():
+    vp, truth, water, guard = model_fixture()
+    calibration = c.calibrate(vp, truth, water, guard, 2.)
+    lr = calibration["lr"]
+    adam = c.make_adam(vp, lr, calibration["eps"])
+    schedule = c.make_scheduler(adam, 40)
+    original = vp.detach().clone()
+    with pytest.raises(c.StepRejected):
+        c.guarded_update(vp, truth, water, adam, schedule, guard, 1., lambda: 1.01, first_target=2.)
+    assert torch.equal(vp, original)
+    assert not adam.state and schedule.last_epoch == 0
+
+    losses = iter([1.01, .98])
+    delta, attempts = c.guarded_update(vp, truth, water, adam, schedule, guard, 1., lambda: next(losses),
+                                       first_target=2., first_backoff=True)
+    accepted_lr = lr * guard.backoff
+    assert attempts[-1]["accepted_stage_base_lr"] == pytest.approx(accepted_lr)
+    assert attempts[-1]["retry"] == 1
+    assert c.rms(delta[~water].numpy()) == pytest.approx(1., rel=.05)
+    assert torch.equal(delta[water], torch.zeros_like(delta[water]))
+    assert schedule.base_lrs == [accepted_lr] and adam.param_groups[0]["initial_lr"] == accepted_lr
+    assert adam.param_groups[0]["lr"] == pytest.approx(accepted_lr * schedule.lr_lambdas[0](1))
+    assert adam.state[vp]["step"].item() == 1

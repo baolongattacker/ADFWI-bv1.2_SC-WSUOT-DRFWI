@@ -462,8 +462,7 @@ def prepare():
         manifest = dict(**c.provenance(paths), runtime=runtime, wavelets=wave_report, model=model_qc,
                         geometry=geometry_qc, artifacts={str(p.relative_to(c.FROZEN)): c.sha(p) for p in artifacts})
         manifest_path = c.FROZEN / "manifest.json"
-        c.save_json(manifest_path, manifest)
-        fingerprint = c.sha(manifest_path)
+        fingerprint = c.write_manifest(manifest_path, manifest)
         report.values["manifest_sha256"] = fingerprint
         report.state("cuda_microbatch", "running")
         micro = cuda_microbatch(device)

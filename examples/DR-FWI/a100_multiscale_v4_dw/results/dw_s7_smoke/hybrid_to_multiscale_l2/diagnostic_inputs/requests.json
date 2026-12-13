@@ -1,0 +1,32 @@
+{
+  "boundaries": [
+    {
+      "stage": "stage_2a",
+      "edge": "start",
+      "step": 0,
+      "holdout_relative_l2": 0.1014538206991009,
+      "event_file": "results/dw_s7_smoke/hybrid_to_multiscale_l2/events/stage_2a_start_0000.npz",
+      "pending": "results/dw_s7_smoke/hybrid_to_multiscale_l2/diagnostic_inputs/stage_2a_start_0000.npz",
+      "broadband_holdout_relative_l2": 0.28901091925288686
+    },
+    {
+      "stage": "stage_2a",
+      "edge": "sample",
+      "step": 1,
+      "holdout_relative_l2": 0.09257898339694182,
+      "event_file": "results/dw_s7_smoke/hybrid_to_multiscale_l2/events/stage_2a_sample_0001.npz",
+      "pending": "results/dw_s7_smoke/hybrid_to_multiscale_l2/diagnostic_inputs/stage_2a_sample_0001.npz",
+      "broadband_holdout_relative_l2": 0.2831569920088947
+    },
+    {
+      "stage": "stage_2a",
+      "edge": "sample",
+      "step": 10,
+      "holdout_relative_l2": 0.07229522028294916,
+      "event_file": "results/dw_s7_smoke/hybrid_to_multiscale_l2/events/stage_2a_sample_0010.npz",
+      "pending": "results/dw_s7_smoke/hybrid_to_multiscale_l2/diagnostic_inputs/stage_2a_sample_0010.npz",
+      "broadband_holdout_relative_l2": 0.27072215694528845
+    }
+  ],
+  "terminal_file": "vp_latest.npy"
+}

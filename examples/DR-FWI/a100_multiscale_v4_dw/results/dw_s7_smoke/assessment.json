@@ -1,0 +1,168 @@
+{
+  "passed": false,
+  "engineering_passed": true,
+  "figures_passed": true,
+  "figures": [
+    "cycle_skip_history.png",
+    "deep_zoom_comparison.png",
+    "final_velocity_comparison.png",
+    "holdout_residual_history.png",
+    "multiscale_residual_comparison.png",
+    "multiscale_velocity_comparison.png",
+    "optimization_diagnostics.png",
+    "regional_rmse_history.png",
+    "velocity_profiles.png",
+    "wavenumber_error_history.png"
+  ],
+  "manifest_sha256": "b8fd9f0e2684ece1de3ac09477c084d7a2dbf87571a4962924077d0f40f39c3d",
+  "arms": {
+    "hybrid_to_multiscale_l2": {
+      "trajectory": [
+        {
+          "step": 0,
+          "train_loss": 3.060207962989807,
+          "band_holdout_relative_l2": 0.1014538206991009,
+          "broadband_holdout_relative_l2": 0.28901091925288686,
+          "sediment_rmse_m_s": 288.8650566180901,
+          "core_rmse_m_s": 153.16854008649162,
+          "deep_rmse_m_s": 444.1036088626672
+        },
+        {
+          "step": 1,
+          "train_loss": 2.724989652633667,
+          "band_holdout_relative_l2": 0.09257898339694182,
+          "broadband_holdout_relative_l2": 0.2831569920088947,
+          "sediment_rmse_m_s": 288.86800381342255,
+          "core_rmse_m_s": 153.31600458079697,
+          "deep_rmse_m_s": 444.0764186096518
+        },
+        {
+          "step": 10,
+          "train_loss": 1.6368541717529297,
+          "band_holdout_relative_l2": 0.07229522028294916,
+          "broadband_holdout_relative_l2": 0.27072215694528845,
+          "sediment_rmse_m_s": 288.01247938922853,
+          "core_rmse_m_s": 152.38187400558837,
+          "deep_rmse_m_s": 442.90588692315265
+        }
+      ],
+      "accepted_steps": 10,
+      "trends": {
+        "train_loss": {
+          "net_change": -1.4233537912368774,
+          "sampled_monotonic": true
+        },
+        "band_holdout_relative_l2": {
+          "net_change": -0.029158600416151745,
+          "sampled_monotonic": true
+        },
+        "broadband_holdout_relative_l2": {
+          "net_change": -0.018288762307598405,
+          "sampled_monotonic": true
+        },
+        "sediment_rmse_m_s": {
+          "net_change": -0.8525772288615485,
+          "sampled_monotonic": false
+        },
+        "core_rmse_m_s": {
+          "net_change": -0.7866660809032453,
+          "sampled_monotonic": false
+        },
+        "deep_rmse_m_s": {
+          "net_change": -1.1977219395145653,
+          "sampled_monotonic": true
+        }
+      },
+      "first_step": {
+        "lr": 2.06494140625,
+        "eps": 1e-08,
+        "gradient_rms": 6.0203643760316955e-06,
+        "target_rms_m_s": 2,
+        "measured_rms_m_s": 2.000056822131614,
+        "calibrated_lr": 2.06494140625,
+        "accepted_first_rms_m_s": 2.000056822131614,
+        "first_step_retries": 0
+      },
+      "retries": 0,
+      "peak_memory_fraction": 0.553408669570174,
+      "water_max_abs_update_m_s": 0.0,
+      "mean_seconds_per_step": 12.452181966416537,
+      "numerical_passed": true,
+      "scientific_passed": false
+    },
+    "l2_to_multiscale_l2": {
+      "trajectory": [
+        {
+          "step": 0,
+          "train_loss": 4.891624689102173,
+          "band_holdout_relative_l2": 0.13703982869647557,
+          "broadband_holdout_relative_l2": 0.35160847042232735,
+          "sediment_rmse_m_s": 458.0196428022313,
+          "core_rmse_m_s": 259.38957561705735,
+          "deep_rmse_m_s": 623.9314226850743
+        },
+        {
+          "step": 1,
+          "train_loss": 4.61191725730896,
+          "band_holdout_relative_l2": 0.13034047182980474,
+          "broadband_holdout_relative_l2": 0.3445713120826355,
+          "sediment_rmse_m_s": 458.0358566868499,
+          "core_rmse_m_s": 259.4327994505923,
+          "deep_rmse_m_s": 624.093433854767
+        },
+        {
+          "step": 3,
+          "train_loss": 4.150959372520447,
+          "band_holdout_relative_l2": 0.123683759509311,
+          "broadband_holdout_relative_l2": 0.34024428817368124,
+          "sediment_rmse_m_s": 458.16904749071495,
+          "core_rmse_m_s": 259.4098283378729,
+          "deep_rmse_m_s": 624.4404426080505
+        }
+      ],
+      "accepted_steps": 3,
+      "trends": {
+        "train_loss": {
+          "net_change": -0.7406653165817261,
+          "sampled_monotonic": true
+        },
+        "band_holdout_relative_l2": {
+          "net_change": -0.013356069187164574,
+          "sampled_monotonic": true
+        },
+        "broadband_holdout_relative_l2": {
+          "net_change": -0.011364182248646104,
+          "sampled_monotonic": true
+        },
+        "sediment_rmse_m_s": {
+          "net_change": 0.14940468848362798,
+          "sampled_monotonic": false
+        },
+        "core_rmse_m_s": {
+          "net_change": 0.020252720815562952,
+          "sampled_monotonic": false
+        },
+        "deep_rmse_m_s": {
+          "net_change": 0.509019922976222,
+          "sampled_monotonic": false
+        }
+      },
+      "first_step": {
+        "lr": 2.086669921875,
+        "eps": 1e-08,
+        "gradient_rms": 5.342245136811568e-06,
+        "target_rms_m_s": 2,
+        "measured_rms_m_s": 2.000000091832224,
+        "calibrated_lr": 2.086669921875,
+        "accepted_first_rms_m_s": 2.000000091832224,
+        "first_step_retries": 0
+      },
+      "retries": 0,
+      "peak_memory_fraction": 0.553408669570174,
+      "water_max_abs_update_m_s": 0.0,
+      "mean_seconds_per_step": 12.970758562286695,
+      "numerical_passed": true,
+      "scientific_passed": false
+    }
+  }
+}

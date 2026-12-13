@@ -1,0 +1,1942 @@
+{
+  "status": "passed",
+  "pid": 1061139,
+  "physics_audit_sha256": "dae82888ed9079c4a84381f99b479df00028ead7cd48f95f09569a63014e34e3",
+  "runtime": {
+    "host": "titan",
+    "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+    "torch": "2.14.1+cu132",
+    "cuda": "13.2",
+    "numpy": "2.4.6",
+    "deepwave": "0.1.0",
+    "deepwave_path": "/polaris/opt/apps/anaconda3/envs/deepwave/lib/python3.11/site-packages/deepwave/__init__.py",
+    "repo_head": "78b58fd051ae293be5e6f33a344f9a9ec73df2da",
+    "gpu_uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+    "gpu": "NVIDIA A10",
+    "tf32": false,
+    "total_device_bytes": 23684841472
+  },
+  "stages": {
+    "DW-S2": {
+      "status": "passed"
+    },
+    "DW-S3": {
+      "device": "cuda",
+      "derivatives": {
+        "torch.float64": {
+          "loss": 0.01090060832519513,
+          "adjoint": 0.00011078532398500568,
+          "gradient_l2": 6.398250575349105e-05,
+          "samples": [
+            {
+              "step": 0.2,
+              "finite_difference": 0.00011078892354188675,
+              "relative_error": 3.249127909353142e-05
+            },
+            {
+              "step": 0.05,
+              "finite_difference": 0.00011078554895769394,
+              "relative_error": 2.030708402152224e-06
+            },
+            {
+              "step": 0.01,
+              "finite_difference": 0.0001107853329841875,
+              "relative_error": 8.1230811878511e-08
+            },
+            {
+              "step": 0.002,
+              "finite_difference": 0.00011078532434222882,
+              "relative_error": 3.224462611372423e-09
+            }
+          ],
+          "best_relative_error": 3.224462611372423e-09,
+          "limit": 1e-05,
+          "passed": true
+        },
+        "torch.float32": {
+          "loss": 0.010900599882006645,
+          "adjoint": 0.00011078500490419019,
+          "gradient_l2": 6.398250116035342e-05,
+          "samples": [
+            {
+              "step": 2.0,
+              "finite_difference": 0.00011114263907074928,
+              "relative_error": 0.0032281820709254318
+            },
+            {
+              "step": 1.0,
+              "finite_difference": 0.00011086557060480118,
+              "relative_error": 0.0007272256807738855
+            },
+            {
+              "step": 0.5,
+              "finite_difference": 0.00011080317199230194,
+              "relative_error": 0.00016398508198345318
+            },
+            {
+              "step": 0.25,
+              "finite_difference": 0.00011080317199230194,
+              "relative_error": 0.00016398508198345318
+            }
+          ],
+          "best_relative_error": 0.00016398508198345318,
+          "limit": 0.001,
+          "passed": true
+        }
+      },
+      "checkpoint_segments_4": {
+        "pressure": 0.0,
+        "loss": 0.0,
+        "gradient": 1.384591688853201e-07
+      },
+      "microbatch_6_vs_4_plus_2": {
+        "loss": 2.1359433992086756e-08,
+        "gradient": 6.705562414964764e-08
+      },
+      "pressure_shape": [
+        6,
+        400,
+        11
+      ],
+      "contiguous": true,
+      "raw_water_gradient_l2": 5.2880575822200626e-05,
+      "masked_adam_water_update_m_s": 0.0,
+      "step_ratio": 1,
+      "model_gradient_stride": 1,
+      "internal_dt_s": 0.001,
+      "backend": "compiled",
+      "impulse": {
+        "adfwi_first_pa": 0.001,
+        "deepwave_raw_first_pa": 0.0,
+        "deepwave_raw_second_pa": 2250000.0,
+        "raw_to_adfwi_ratio": 2250000000.0,
+        "bulk_pa": 2250000000.0,
+        "source_sample_lag_s": 0.001,
+        "aligned_relative_l2": 1.6783591858877779e-16,
+        "passed": true
+      },
+      "passed": true,
+      "status": "passed"
+    },
+    "DW-S4": {
+      "small_model": {
+        "direct": {
+          "n_traces": 11,
+          "excluded_zero": 0,
+          "zero_lag_ncc": {
+            "min": 0.9999999924160928,
+            "p05": 0.9999999926200808,
+            "median": 0.9999999989467706,
+            "p95": 0.999999999999972,
+            "max": 0.9999999999999757
+          },
+          "best_ncc": {
+            "min": 0.9999999924160928,
+            "p05": 0.9999999926200808,
+            "median": 0.9999999989467706,
+            "p95": 0.999999999999972,
+            "max": 0.9999999999999757
+          },
+          "best_lag_s": {
+            "min": -1.5506037630572647e-08,
+            "p05": -1.0271342009849247e-08,
+            "median": 1.653955579456274e-09,
+            "p95": 1.5355006998248733e-08,
+            "max": 1.706222655032134e-08
+          },
+          "pressure_l2_ratio": {
+            "min": 0.9999984356269955,
+            "p05": 0.9999986766571467,
+            "median": 0.9999997595829112,
+            "p95": 1.0000007065347738,
+            "max": 1.0000007336419705
+          }
+        },
+        "scattered": {
+          "n_traces": 11,
+          "excluded_zero": 0,
+          "zero_lag_ncc": {
+            "min": 0.9890068332680032,
+            "p05": 0.9902321357235968,
+            "median": 0.9929691785832861,
+            "p95": 0.9993802839011701,
+            "max": 0.999675454066007
+          },
+          "best_ncc": {
+            "min": 0.9985945577657157,
+            "p05": 0.9987023733433307,
+            "median": 0.9996350230396023,
+            "p95": 0.9999075490591841,
+            "max": 0.9999197779069916
+          },
+          "best_lag_s": {
+            "min": -0.0011039604654214804,
+            "p05": -0.0009983243578290803,
+            "median": 0.0005987013762075846,
+            "p95": 0.0010918916234231861,
+            "max": 0.0011006391517092318
+          },
+          "pressure_l2_ratio": {
+            "min": 0.963219581733198,
+            "p05": 0.9632198252567528,
+            "median": 0.9811276429424187,
+            "p95": 1.017146827861957,
+            "max": 1.019893770081087
+          }
+        }
+      },
+      "shot_ids": [
+        0,
+        11,
+        12,
+        23
+      ],
+      "source_x_m": [
+        300.0,
+        3600.0,
+        3900.0,
+        7200.0
+      ],
+      "bands": {
+        "band_8p5": {
+          "cross_backend_frozen_adfwi": {
+            "n_traces": 604,
+            "excluded_zero": 0,
+            "zero_lag_ncc": {
+              "min": 0.9433334517736031,
+              "p05": 0.9926209429030042,
+              "median": 0.9980400048994278,
+              "p95": 0.9995483716706538,
+              "max": 0.999765669773613
+            },
+            "best_ncc": {
+              "min": 0.9554288219090812,
+              "p05": 0.9933771898491516,
+              "median": 0.9986912720677406,
+              "p95": 0.9997258583676304,
+              "max": 0.9998935764919907
+            },
+            "best_lag_s": {
+              "min": -0.002061186602565733,
+              "p05": -0.0010491411511113218,
+              "median": 0.0006230740631632205,
+              "p95": 0.0014736257583980608,
+              "max": 0.004249550374086204
+            },
+            "pressure_l2_ratio": {
+              "min": 0.9255461134283299,
+              "p05": 0.9656713439467058,
+              "median": 0.9975825534326331,
+              "p95": 1.0250592921382107,
+              "max": 1.0663258459945717
+            }
+          },
+          "pml": {
+            "20": {
+              "metrics": {
+                "global_domain": {
+                  "relative_l2": 0.0021199914863997945,
+                  "reference_l2_pa": 0.0038366533676567676
+                },
+                "far_offset": {
+                  "relative_l2": 0.004122649800035552,
+                  "reference_l2_pa": 0.00149472261301392
+                },
+                "late": {
+                  "relative_l2": 0.004748367793795864,
+                  "reference_l2_pa": 0.001599759499270621
+                }
+              },
+              "max_error": 0.004748367793795864,
+              "meets_target": true,
+              "meets_hard_gate": true
+            },
+            "30": {
+              "metrics": {
+                "global_domain": {
+                  "relative_l2": 0.001520852463973777,
+                  "reference_l2_pa": 0.0038366533676567676
+                },
+                "far_offset": {
+                  "relative_l2": 0.0029747415200578305,
+                  "reference_l2_pa": 0.00149472261301392
+                },
+                "late": {
+                  "relative_l2": 0.003496201410679931,
+                  "reference_l2_pa": 0.001599759499270621
+                }
+              },
+              "max_error": 0.003496201410679931,
+              "meets_target": true,
+              "meets_hard_gate": true
+            },
+            "40": {
+              "metrics": {
+                "global_domain": {
+                  "relative_l2": 0.0011091964461075593,
+                  "reference_l2_pa": 0.0038366533676567676
+                },
+                "far_offset": {
+                  "relative_l2": 0.0021469099330505433,
+                  "reference_l2_pa": 0.00149472261301392
+                },
+                "late": {
+                  "relative_l2": 0.002592706750360511,
+                  "reference_l2_pa": 0.001599759499270621
+                }
+              },
+              "max_error": 0.002592706750360511,
+              "meets_target": true,
+              "meets_hard_gate": true
+            },
+            "64": {
+              "metrics": {
+                "global_domain": {
+                  "relative_l2": 0.0005953243368416076,
+                  "reference_l2_pa": 0.0038366533676567676
+                },
+                "far_offset": {
+                  "relative_l2": 0.0010741574315803306,
+                  "reference_l2_pa": 0.00149472261301392
+                },
+                "late": {
+                  "relative_l2": 0.0014167657667294345,
+                  "reference_l2_pa": 0.001599759499270621
+                }
+              },
+              "max_error": 0.0014167657667294345,
+              "meets_target": true,
+              "meets_hard_gate": true
+            }
+          }
+        },
+        "band_15": {
+          "cross_backend_frozen_adfwi": {
+            "n_traces": 604,
+            "excluded_zero": 0,
+            "zero_lag_ncc": {
+              "min": 0.9725388087242306,
+              "p05": 0.9822731550222735,
+              "median": 0.9945559455538824,
+              "p95": 0.9977910783611701,
+              "max": 0.9988792916605903
+            },
+            "best_ncc": {
+              "min": 0.9797177965808082,
+              "p05": 0.9846409753773667,
+              "median": 0.9964085445989266,
+              "p95": 0.9991895866170718,
+              "max": 0.9997074554969801
+            },
+            "best_lag_s": {
+              "min": -0.0020348465793797233,
+              "p05": -0.0010663275205477355,
+              "median": 0.0007317443764470525,
+              "p95": 0.0014605242791060633,
+              "max": 0.002951626908119003
+            },
+            "pressure_l2_ratio": {
+              "min": 0.9170545772369751,
+              "p05": 0.9565200442244299,
+              "median": 0.9962703864847571,
+              "p95": 1.0307415624439362,
+              "max": 1.099511501361595
+            }
+          },
+          "pml": {
+            "20": {
+              "metrics": {
+                "global_domain": {
+                  "relative_l2": 0.0020592012195766096,
+                  "reference_l2_pa": 0.00865048244539845
+                },
+                "far_offset": {
+                  "relative_l2": 0.00404200768001531,
+                  "reference_l2_pa": 0.0032372388925144277
+                },
+                "late": {
+                  "relative_l2": 0.004568060270341751,
+                  "reference_l2_pa": 0.0035476860204194474
+                }
+              },
+              "max_error": 0.004568060270341751,
+              "meets_target": true,
+              "meets_hard_gate": true
+            },
+            "30": {
+              "metrics": {
+                "global_domain": {
+                  "relative_l2": 0.0013889589584877566,
+                  "reference_l2_pa": 0.00865048244539845
+                },
+                "far_offset": {
+                  "relative_l2": 0.002729347808006586,
+                  "reference_l2_pa": 0.0032372388925144277
+                },
+                "late": {
+                  "relative_l2": 0.0031761439567947686,
+                  "reference_l2_pa": 0.0035476860204194474
+                }
+              },
+              "max_error": 0.0031761439567947686,
+              "meets_target": true,
+              "meets_hard_gate": true
+            },
+            "40": {
+              "metrics": {
+                "global_domain": {
+                  "relative_l2": 0.000978533588768891,
+                  "reference_l2_pa": 0.00865048244539845
+                },
+                "far_offset": {
+                  "relative_l2": 0.0019223990403963332,
+                  "reference_l2_pa": 0.0032372388925144277
+                },
+                "late": {
+                  "relative_l2": 0.0022819839041207,
+                  "reference_l2_pa": 0.0035476860204194474
+                }
+              },
+              "max_error": 0.0022819839041207,
+              "meets_target": true,
+              "meets_hard_gate": true
+            },
+            "64": {
+              "metrics": {
+                "global_domain": {
+                  "relative_l2": 0.0005066705906991648,
+                  "reference_l2_pa": 0.00865048244539845
+                },
+                "far_offset": {
+                  "relative_l2": 0.0009872043316617807,
+                  "reference_l2_pa": 0.0032372388925144277
+                },
+                "late": {
+                  "relative_l2": 0.0012070756988845528,
+                  "reference_l2_pa": 0.0035476860204194474
+                }
+              },
+              "max_error": 0.0012070756988845528,
+              "meets_target": true,
+              "meets_hard_gate": true
+            }
+          }
+        }
+      },
+      "best_target_width": 20,
+      "best_hard_gate_width": 20,
+      "passed": true,
+      "target": 0.005,
+      "hard_gate": 0.02,
+      "note": "V4 frozen ADFWI observations were filtered from a master record; Deepwave uses the frozen band source. Correlation is diagnostic. Generate synthetic observations and predictions with the same backend.",
+      "status": "passed"
+    },
+    "DW-S5": {
+      "candidates": [
+        {
+          "width": 20,
+          "batch_size": 24,
+          "checkpoint_segments": null,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 90412488000,
+          "host_history_estimate_bytes": 0,
+          "status": "memory_estimate_exceeds_budget"
+        },
+        {
+          "width": 20,
+          "batch_size": 24,
+          "checkpoint_segments": 4,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 22927556880,
+          "host_history_estimate_bytes": 0,
+          "status": "memory_estimate_exceeds_budget"
+        },
+        {
+          "width": 20,
+          "batch_size": 24,
+          "checkpoint_segments": 8,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 11868386760,
+          "host_history_estimate_bytes": 0,
+          "status": "oom",
+          "error": "acoustic propagation ran out of GPU memory for this configuration: padded model shape (264, 644), nt=687, n_shots=24, dtype=torch.float32. deepwave.estimate_memory predicts at least 11.34 GB (forward + backward) for this configuration. To reduce memory use, consider: shot batching (chunk n_shots across calls), storage_mode=\"cpu\" or \"disk\", storage_compression=True, model_gradient_sampling_interval, or checkpointing via torch.utils.checkpoint over deepwave.checkpointing.run_segments."
+        },
+        {
+          "width": 20,
+          "batch_size": 24,
+          "checkpoint_segments": 16,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 6677774820,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": false,
+          "pressure_seconds": 2.1369577078148723,
+          "gradient_l2": 0.006741779390722513,
+          "loss": 3.023484945297241,
+          "runs": [
+            {
+              "gradient_seconds": 9.37807020638138,
+              "guard_forward_seconds": 2.138181023299694,
+              "step_seconds": 11.516251229681075
+            },
+            {
+              "gradient_seconds": 9.379115576855838,
+              "guard_forward_seconds": 2.1379629727452993,
+              "step_seconds": 11.517078549601138
+            }
+          ],
+          "gradient_seconds": 9.37859289161861,
+          "guard_forward_seconds": 2.1380719980224967,
+          "step_seconds": 11.516664889641106,
+          "peak_reserved_bytes": 19539165184,
+          "peak_allocated_bytes": 13962976256,
+          "nonallocator_baseline_bytes": 289603584,
+          "memory_fraction": 0.8371923785701241,
+          "errors": {
+            "gradient": 0.0,
+            "pressure": 0.0,
+            "loss": 0.0,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 20,
+          "batch_size": 24,
+          "checkpoint_segments": 32,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 4760415090,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 2.132045717909932,
+          "gradient_l2": 0.006741779390722513,
+          "loss": 3.023484945297241,
+          "runs": [
+            {
+              "gradient_seconds": 10.01890873722732,
+              "guard_forward_seconds": 2.1333677070215344,
+              "step_seconds": 12.152276444248855
+            },
+            {
+              "gradient_seconds": 10.031276118010283,
+              "guard_forward_seconds": 2.1328686205670238,
+              "step_seconds": 12.164144738577306
+            }
+          ],
+          "gradient_seconds": 10.025092427618802,
+          "guard_forward_seconds": 2.133118163794279,
+          "step_seconds": 12.15821059141308,
+          "peak_reserved_bytes": 16057892864,
+          "peak_allocated_bytes": 10413024768,
+          "nonallocator_baseline_bytes": 289603584,
+          "memory_fraction": 0.6902092406793543,
+          "errors": {
+            "gradient": 1.3643969883450293e-07,
+            "pressure": 0.0,
+            "loss": 0.0,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 20,
+          "batch_size": 12,
+          "checkpoint_segments": null,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 45206244000,
+          "host_history_estimate_bytes": 0,
+          "status": "memory_estimate_exceeds_budget"
+        },
+        {
+          "width": 20,
+          "batch_size": 12,
+          "checkpoint_segments": 4,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 11463778440,
+          "host_history_estimate_bytes": 0,
+          "status": "oom",
+          "error": "acoustic propagation ran out of GPU memory for this configuration: padded model shape (264, 644), nt=1375, n_shots=12, dtype=torch.float32. deepwave.estimate_memory predicts at least 11.29 GB (forward + backward) for this configuration. To reduce memory use, consider: shot batching (chunk n_shots across calls), storage_mode=\"cpu\" or \"disk\", storage_compression=True, model_gradient_sampling_interval, or checkpointing via torch.utils.checkpoint over deepwave.checkpointing.run_segments."
+        },
+        {
+          "width": 20,
+          "batch_size": 12,
+          "checkpoint_segments": 8,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 5934193380,
+          "host_history_estimate_bytes": 0,
+          "status": "oom",
+          "error": "acoustic propagation ran out of GPU memory for this configuration: padded model shape (264, 644), nt=688, n_shots=12, dtype=torch.float32. deepwave.estimate_memory predicts at least 5.68 GB (forward + backward) for this configuration. To reduce memory use, consider: shot batching (chunk n_shots across calls), storage_mode=\"cpu\" or \"disk\", storage_compression=True, model_gradient_sampling_interval, or checkpointing via torch.utils.checkpoint over deepwave.checkpointing.run_segments."
+        },
+        {
+          "width": 20,
+          "batch_size": 12,
+          "checkpoint_segments": 16,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 3338887410,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 2.2490741768851876,
+          "gradient_l2": 0.006741779390722513,
+          "loss": 3.0234848260879517,
+          "runs": [
+            {
+              "gradient_seconds": 9.967165531590581,
+              "guard_forward_seconds": 2.246952287852764,
+              "step_seconds": 12.214117819443345
+            },
+            {
+              "gradient_seconds": 9.964494343847036,
+              "guard_forward_seconds": 2.2499651964753866,
+              "step_seconds": 12.214459540322423
+            }
+          ],
+          "gradient_seconds": 9.965829937718809,
+          "guard_forward_seconds": 2.2484587421640754,
+          "step_seconds": 12.214288679882884,
+          "peak_reserved_bytes": 13581156352,
+          "peak_allocated_bytes": 7842686976,
+          "nonallocator_baseline_bytes": 289603584,
+          "memory_fraction": 0.5856387070353789,
+          "errors": {
+            "gradient": 8.564619484393704e-08,
+            "pressure": 0.0,
+            "loss": 3.942777678989293e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 20,
+          "batch_size": 12,
+          "checkpoint_segments": 32,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 2380207545,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 2.260995470918715,
+          "gradient_l2": 0.006741778925061226,
+          "loss": 3.0234848260879517,
+          "runs": [
+            {
+              "gradient_seconds": 10.96770482789725,
+              "guard_forward_seconds": 2.267766968347132,
+              "step_seconds": 13.235471796244383
+            },
+            {
+              "gradient_seconds": 10.954335529357195,
+              "guard_forward_seconds": 2.265777067281306,
+              "step_seconds": 13.2201125966385
+            }
+          ],
+          "gradient_seconds": 10.961020178627223,
+          "guard_forward_seconds": 2.266772017814219,
+          "step_seconds": 13.227792196441442,
+          "peak_reserved_bytes": 9395240960,
+          "peak_allocated_bytes": 6142838272,
+          "nonallocator_baseline_bytes": 289603584,
+          "memory_fraction": 0.4089047653305737,
+          "errors": {
+            "gradient": 1.330853089145527e-07,
+            "pressure": 0.0,
+            "loss": 3.942777678989293e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 20,
+          "batch_size": 8,
+          "checkpoint_segments": null,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 30137496000,
+          "host_history_estimate_bytes": 0,
+          "status": "memory_estimate_exceeds_budget"
+        },
+        {
+          "width": 20,
+          "batch_size": 8,
+          "checkpoint_segments": 4,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 7642518960,
+          "host_history_estimate_bytes": 0,
+          "status": "oom",
+          "error": "acoustic propagation ran out of GPU memory for this configuration: padded model shape (264, 644), nt=1375, n_shots=8, dtype=torch.float32. deepwave.estimate_memory predicts at least 7.52 GB (forward + backward) for this configuration. To reduce memory use, consider: shot batching (chunk n_shots across calls), storage_mode=\"cpu\" or \"disk\", storage_compression=True, model_gradient_sampling_interval, or checkpointing via torch.utils.checkpoint over deepwave.checkpointing.run_segments."
+        },
+        {
+          "width": 20,
+          "batch_size": 8,
+          "checkpoint_segments": 8,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 3956128920,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 2.3531158389523625,
+          "gradient_l2": 0.006741778925061226,
+          "loss": 3.0234848260879517,
+          "runs": [
+            {
+              "gradient_seconds": 9.774288360960782,
+              "guard_forward_seconds": 2.3611281737685204,
+              "step_seconds": 12.135416534729302
+            },
+            {
+              "gradient_seconds": 9.779057824984193,
+              "guard_forward_seconds": 2.3550825575366616,
+              "step_seconds": 12.134140382520854
+            }
+          ],
+          "gradient_seconds": 9.776673092972487,
+          "guard_forward_seconds": 2.358105365652591,
+          "step_seconds": 12.134778458625078,
+          "peak_reserved_bytes": 17045651456,
+          "peak_allocated_bytes": 9509444096,
+          "nonallocator_baseline_bytes": 289603584,
+          "memory_fraction": 0.731913492454386,
+          "errors": {
+            "gradient": 1.3600882460025586e-07,
+            "pressure": 0.0,
+            "loss": 3.942777678989293e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 20,
+          "batch_size": 8,
+          "checkpoint_segments": 16,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 2225924940,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 2.3547842679545283,
+          "gradient_l2": 0.006741779390722513,
+          "loss": 3.0234848260879517,
+          "runs": [
+            {
+              "gradient_seconds": 10.522759061306715,
+              "guard_forward_seconds": 2.354083233512938,
+              "step_seconds": 12.876842294819653
+            },
+            {
+              "gradient_seconds": 10.525557949207723,
+              "guard_forward_seconds": 2.356098722666502,
+              "step_seconds": 12.881656671874225
+            }
+          ],
+          "gradient_seconds": 10.524158505257219,
+          "guard_forward_seconds": 2.35509097808972,
+          "step_seconds": 12.879249483346939,
+          "peak_reserved_bytes": 10194255872,
+          "peak_allocated_bytes": 6262310912,
+          "nonallocator_baseline_bytes": 289603584,
+          "memory_fraction": 0.4426400517982745,
+          "errors": {
+            "gradient": 8.727547670085101e-08,
+            "pressure": 0.0,
+            "loss": 3.942777678989293e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 20,
+          "batch_size": 8,
+          "checkpoint_segments": 32,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 1586805030,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 2.3534197695553303,
+          "gradient_l2": 0.006741778925061226,
+          "loss": 3.0234848260879517,
+          "runs": [
+            {
+              "gradient_seconds": 11.850161240436137,
+              "guard_forward_seconds": 2.3600321682170033,
+              "step_seconds": 14.21019340865314
+            },
+            {
+              "gradient_seconds": 11.841674827039242,
+              "guard_forward_seconds": 2.356890187598765,
+              "step_seconds": 14.198565014638007
+            }
+          ],
+          "gradient_seconds": 11.84591803373769,
+          "guard_forward_seconds": 2.358461177907884,
+          "step_seconds": 14.204379211645573,
+          "peak_reserved_bytes": 7511998464,
+          "peak_allocated_bytes": 5194188800,
+          "nonallocator_baseline_bytes": 289603584,
+          "memory_fraction": 0.32939220037520545,
+          "errors": {
+            "gradient": 1.3051278390714196e-07,
+            "pressure": 0.0,
+            "loss": 3.942777678989293e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 20,
+          "batch_size": 6,
+          "checkpoint_segments": null,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 22603122000,
+          "host_history_estimate_bytes": 0,
+          "status": "memory_estimate_exceeds_budget"
+        },
+        {
+          "width": 20,
+          "batch_size": 6,
+          "checkpoint_segments": 4,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 5731889220,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": false,
+          "pressure_seconds": 2.4524990264326334,
+          "gradient_l2": 0.006741779390722513,
+          "loss": 3.0234848856925964,
+          "runs": [
+            {
+              "gradient_seconds": 9.497742948122323,
+              "guard_forward_seconds": 2.459704057313502,
+              "step_seconds": 11.957447005435824
+            },
+            {
+              "gradient_seconds": 9.482867514714599,
+              "guard_forward_seconds": 2.4571694349870086,
+              "step_seconds": 11.940036949701607
+            }
+          ],
+          "gradient_seconds": 9.49030523141846,
+          "guard_forward_seconds": 2.458436746150255,
+          "step_seconds": 11.948741977568716,
+          "peak_reserved_bytes": 20130562048,
+          "peak_allocated_bytes": 13659197952,
+          "nonallocator_baseline_bytes": 289603584,
+          "memory_fraction": 0.8621618031997609,
+          "errors": {
+            "gradient": 2.388317423666701e-07,
+            "pressure": 0.0,
+            "loss": 1.9713888394946464e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 20,
+          "batch_size": 6,
+          "checkpoint_segments": 8,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 2967096690,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 2.4607894625514746,
+          "gradient_l2": 0.006741779390722513,
+          "loss": 3.0234848856925964,
+          "runs": [
+            {
+              "gradient_seconds": 10.16202538460493,
+              "guard_forward_seconds": 2.4657418793067336,
+              "step_seconds": 12.627767263911664
+            },
+            {
+              "gradient_seconds": 10.166494524106383,
+              "guard_forward_seconds": 2.463281385600567,
+              "step_seconds": 12.62977590970695
+            }
+          ],
+          "gradient_seconds": 10.164259954355657,
+          "guard_forward_seconds": 2.4645116324536502,
+          "step_seconds": 12.628771586809307,
+          "peak_reserved_bytes": 11706302464,
+          "peak_allocated_bytes": 8348951040,
+          "nonallocator_baseline_bytes": 289603584,
+          "memory_fraction": 0.506480318315892,
+          "errors": {
+            "gradient": 1.3747901061882736e-07,
+            "pressure": 0.0,
+            "loss": 1.9713888394946464e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 20,
+          "batch_size": 6,
+          "checkpoint_segments": 16,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 1669443705,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 2.474130779504776,
+          "gradient_l2": 0.006741778925061226,
+          "loss": 3.0234848856925964,
+          "runs": [
+            {
+              "gradient_seconds": 11.115941553376615,
+              "guard_forward_seconds": 2.476871960796416,
+              "step_seconds": 13.59281351417303
+            },
+            {
+              "gradient_seconds": 11.118195679970086,
+              "guard_forward_seconds": 2.473102470859885,
+              "step_seconds": 13.59129815082997
+            }
+          ],
+          "gradient_seconds": 11.11706861667335,
+          "guard_forward_seconds": 2.4749872158281505,
+          "step_seconds": 13.5920558325015,
+          "peak_reserved_bytes": 7497318400,
+          "peak_allocated_bytes": 5962125312,
+          "nonallocator_baseline_bytes": 289603584,
+          "memory_fraction": 0.32877239196241304,
+          "errors": {
+            "gradient": 8.906697791249248e-08,
+            "pressure": 0.0,
+            "loss": 1.9713888394946464e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 20,
+          "batch_size": 6,
+          "checkpoint_segments": 32,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 1190103772,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 2.4596258606761694,
+          "gradient_l2": 0.006741779390722513,
+          "loss": 3.0234848856925964,
+          "runs": [
+            {
+              "gradient_seconds": 12.739461995661259,
+              "guard_forward_seconds": 2.447629475966096,
+              "step_seconds": 15.187091471627355
+            },
+            {
+              "gradient_seconds": 12.748256117105484,
+              "guard_forward_seconds": 2.461562122218311,
+              "step_seconds": 15.209818239323795
+            }
+          ],
+          "gradient_seconds": 12.743859056383371,
+          "guard_forward_seconds": 2.4545957990922034,
+          "step_seconds": 15.198454855475575,
+          "peak_reserved_bytes": 6509559808,
+          "peak_allocated_bytes": 5222014976,
+          "nonallocator_baseline_bytes": 289603584,
+          "memory_fraction": 0.28706814018738136,
+          "errors": {
+            "gradient": 1.2746400353554433e-07,
+            "pressure": 0.0,
+            "loss": 1.9713888394946464e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 20,
+          "batch_size": 4,
+          "checkpoint_segments": null,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 15068748000,
+          "host_history_estimate_bytes": 0,
+          "status": "memory_estimate_exceeds_budget"
+        },
+        {
+          "width": 20,
+          "batch_size": 4,
+          "checkpoint_segments": 4,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 3821259480,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 2.6405353425070643,
+          "gradient_l2": 0.006741779390722513,
+          "loss": 3.0234848856925964,
+          "runs": [
+            {
+              "gradient_seconds": 10.066414730623364,
+              "guard_forward_seconds": 2.643048315308988,
+              "step_seconds": 12.709463045932353
+            },
+            {
+              "gradient_seconds": 10.066208884119987,
+              "guard_forward_seconds": 2.647195801138878,
+              "step_seconds": 12.713404685258865
+            }
+          ],
+          "gradient_seconds": 10.066311807371676,
+          "guard_forward_seconds": 2.645122058223933,
+          "step_seconds": 12.711433865595609,
+          "peak_reserved_bytes": 15384707072,
+          "peak_allocated_bytes": 10636060672,
+          "nonallocator_baseline_bytes": 289603584,
+          "memory_fraction": 0.6617865977498741,
+          "errors": {
+            "gradient": 2.388111171637252e-07,
+            "pressure": 0.0,
+            "loss": 1.9713888394946464e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 20,
+          "batch_size": 4,
+          "checkpoint_segments": 8,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 1978064460,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 2.6475900895893574,
+          "gradient_l2": 0.006741779390722513,
+          "loss": 3.0234848856925964,
+          "runs": [
+            {
+              "gradient_seconds": 10.974028315395117,
+              "guard_forward_seconds": 2.6535543147474527,
+              "step_seconds": 13.62758263014257
+            },
+            {
+              "gradient_seconds": 10.970176964066923,
+              "guard_forward_seconds": 2.654529652558267,
+              "step_seconds": 13.62470661662519
+            }
+          ],
+          "gradient_seconds": 10.97210263973102,
+          "guard_forward_seconds": 2.65404198365286,
+          "step_seconds": 13.62614462338388,
+          "peak_reserved_bytes": 9772728320,
+          "peak_allocated_bytes": 7158886400,
+          "nonallocator_baseline_bytes": 289603584,
+          "memory_fraction": 0.4248426959452355,
+          "errors": {
+            "gradient": 1.3833474310115444e-07,
+            "pressure": 0.0,
+            "loss": 1.9713888394946464e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 20,
+          "batch_size": 4,
+          "checkpoint_segments": 16,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 1112962470,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 2.651876548305154,
+          "gradient_l2": 0.006741779390722513,
+          "loss": 3.0234848856925964,
+          "runs": [
+            {
+              "gradient_seconds": 12.230230925604701,
+              "guard_forward_seconds": 2.657590593211353,
+              "step_seconds": 14.887821518816054
+            },
+            {
+              "gradient_seconds": 12.23506750445813,
+              "guard_forward_seconds": 2.654213109984994,
+              "step_seconds": 14.889280614443123
+            }
+          ],
+          "gradient_seconds": 12.232649215031415,
+          "guard_forward_seconds": 2.6559018515981734,
+          "step_seconds": 14.888551066629589,
+          "peak_reserved_bytes": 6977224704,
+          "peak_allocated_bytes": 5633791488,
+          "nonallocator_baseline_bytes": 289603584,
+          "memory_fraction": 0.30681346533776793,
+          "errors": {
+            "gradient": 9.087661731195148e-08,
+            "pressure": 0.0,
+            "loss": 1.9713888394946464e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 20,
+          "batch_size": 4,
+          "checkpoint_segments": 32,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 793402515,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 2.6547982674092054,
+          "gradient_l2": 0.006741778925061226,
+          "loss": 3.0234848856925964,
+          "runs": [
+            {
+              "gradient_seconds": 14.606334209442139,
+              "guard_forward_seconds": 2.6585906874388456,
+              "step_seconds": 17.264924896880984
+            },
+            {
+              "gradient_seconds": 14.616856871172786,
+              "guard_forward_seconds": 2.6625242242589593,
+              "step_seconds": 17.279381095431745
+            }
+          ],
+          "gradient_seconds": 14.611595540307462,
+          "guard_forward_seconds": 2.6605574558489025,
+          "step_seconds": 17.272152996156365,
+          "peak_reserved_bytes": 6043992064,
+          "peak_allocated_bytes": 5198572544,
+          "nonallocator_baseline_bytes": 289603584,
+          "memory_fraction": 0.26741135909596514,
+          "errors": {
+            "gradient": 1.2952466913651697e-07,
+            "pressure": 0.0,
+            "loss": 1.9713888394946464e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 20,
+          "batch_size": 24,
+          "checkpoint_segments": null,
+          "storage_mode": "cpu",
+          "gpu_estimate_bytes": 164088000,
+          "host_history_estimate_bytes": 90281217600,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 2.151636525988579,
+          "gradient_l2": 0.006741779390722513,
+          "loss": 3.023484945297241,
+          "runs": [
+            {
+              "gradient_seconds": 16.54729837551713,
+              "guard_forward_seconds": 2.150841936469078,
+              "step_seconds": 18.698140311986208
+            },
+            {
+              "gradient_seconds": 16.396175058558583,
+              "guard_forward_seconds": 2.1529602594673634,
+              "step_seconds": 18.549135318025947
+            }
+          ],
+          "gradient_seconds": 16.471736717037857,
+          "guard_forward_seconds": 2.1519010979682207,
+          "step_seconds": 18.623637815006077,
+          "peak_reserved_bytes": 5096079360,
+          "peak_allocated_bytes": 4143817216,
+          "nonallocator_baseline_bytes": 289603584,
+          "memory_fraction": 0.22738944444137,
+          "errors": {
+            "gradient": 2.8649825956626293e-07,
+            "pressure": 0.0,
+            "loss": 0.0,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 64,
+          "batch_size": 24,
+          "checkpoint_segments": null,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 136867871040,
+          "host_history_estimate_bytes": 0,
+          "status": "memory_estimate_exceeds_budget"
+        },
+        {
+          "width": 64,
+          "batch_size": 24,
+          "checkpoint_segments": 4,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 34771695120,
+          "host_history_estimate_bytes": 0,
+          "status": "memory_estimate_exceeds_budget"
+        },
+        {
+          "width": 64,
+          "batch_size": 24,
+          "checkpoint_segments": 8,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 18093739080,
+          "host_history_estimate_bytes": 0,
+          "status": "memory_estimate_exceeds_budget"
+        },
+        {
+          "width": 64,
+          "batch_size": 24,
+          "checkpoint_segments": 16,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 10363292964,
+          "host_history_estimate_bytes": 0,
+          "status": "oom",
+          "error": "acoustic propagation ran out of GPU memory for this configuration: padded model shape (352, 732), nt=343, n_shots=24, dtype=torch.float32. deepwave.estimate_memory predicts at least 8.68 GB (forward + backward) for this configuration. To reduce memory use, consider: shot batching (chunk n_shots across calls), storage_mode=\"cpu\" or \"disk\", storage_compression=True, model_gradient_sampling_interval, or checkpointing via torch.utils.checkpoint over deepwave.checkpointing.run_segments."
+        },
+        {
+          "width": 64,
+          "batch_size": 24,
+          "checkpoint_segments": 32,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 7715133714,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": false,
+          "pressure_seconds": 3.9235164653509855,
+          "gradient_l2": 0.006663305684924126,
+          "loss": 3.0153794288635254,
+          "runs": [
+            {
+              "gradient_seconds": 16.946431496180594,
+              "guard_forward_seconds": 3.9122218070551753,
+              "step_seconds": 20.85865330323577
+            },
+            {
+              "gradient_seconds": 16.697307324036956,
+              "guard_forward_seconds": 3.927997869439423,
+              "step_seconds": 20.62530519347638
+            }
+          ],
+          "gradient_seconds": 16.821869410108775,
+          "guard_forward_seconds": 3.920109838247299,
+          "step_seconds": 20.741979248356074,
+          "peak_reserved_bytes": 22793945088,
+          "peak_allocated_bytes": 18558042624,
+          "nonallocator_baseline_bytes": 558039040,
+          "memory_fraction": 0.9859463976403008,
+          "errors": {
+            "gradient": 0.0,
+            "pressure": 0.0,
+            "loss": 0.0,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 64,
+          "batch_size": 12,
+          "checkpoint_segments": null,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 68433935520,
+          "host_history_estimate_bytes": 0,
+          "status": "memory_estimate_exceeds_budget"
+        },
+        {
+          "width": 64,
+          "batch_size": 12,
+          "checkpoint_segments": 4,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 17385847560,
+          "host_history_estimate_bytes": 0,
+          "status": "memory_estimate_exceeds_budget"
+        },
+        {
+          "width": 64,
+          "batch_size": 12,
+          "checkpoint_segments": 8,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 9046869540,
+          "host_history_estimate_bytes": 0,
+          "status": "oom",
+          "error": "acoustic propagation ran out of GPU memory for this configuration: padded model shape (352, 732), nt=688, n_shots=12, dtype=torch.float32. deepwave.estimate_memory predicts at least 8.61 GB (forward + backward) for this configuration. To reduce memory use, consider: shot batching (chunk n_shots across calls), storage_mode=\"cpu\" or \"disk\", storage_compression=True, model_gradient_sampling_interval, or checkpointing via torch.utils.checkpoint over deepwave.checkpointing.run_segments."
+        },
+        {
+          "width": 64,
+          "batch_size": 12,
+          "checkpoint_segments": 16,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 5181646482,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": false,
+          "pressure_seconds": 3.9504266465082765,
+          "gradient_l2": 0.006663305684924126,
+          "loss": 3.015379548072815,
+          "runs": [
+            {
+              "gradient_seconds": 16.989149047993124,
+              "guard_forward_seconds": 3.973240775987506,
+              "step_seconds": 20.96238982398063
+            },
+            {
+              "gradient_seconds": 16.5982072269544,
+              "guard_forward_seconds": 3.953741781413555,
+              "step_seconds": 20.551949008367956
+            }
+          ],
+          "gradient_seconds": 16.793678137473762,
+          "guard_forward_seconds": 3.9634912787005305,
+          "step_seconds": 20.757169416174293,
+          "peak_reserved_bytes": 22991077376,
+          "peak_allocated_bytes": 14616479744,
+          "nonallocator_baseline_bytes": 558039040,
+          "memory_fraction": 0.9942695391835131,
+          "errors": {
+            "gradient": 1.4318072846810766e-07,
+            "pressure": 0.0,
+            "loss": 3.953376096211891e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 64,
+          "batch_size": 12,
+          "checkpoint_segments": 32,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 3857566857,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 3.9496522741392255,
+          "gradient_l2": 0.006663305684924126,
+          "loss": 3.015379548072815,
+          "runs": [
+            {
+              "gradient_seconds": 17.48677638079971,
+              "guard_forward_seconds": 3.9245712934061885,
+              "step_seconds": 21.4113476742059
+            },
+            {
+              "gradient_seconds": 18.053373561240733,
+              "guard_forward_seconds": 3.9487444814294577,
+              "step_seconds": 22.00211804267019
+            }
+          ],
+          "gradient_seconds": 17.77007497102022,
+          "guard_forward_seconds": 3.936657887417823,
+          "step_seconds": 21.706732858438045,
+          "peak_reserved_bytes": 16187916288,
+          "peak_allocated_bytes": 12069952512,
+          "nonallocator_baseline_bytes": 558039040,
+          "memory_fraction": 0.7070326118837195,
+          "errors": {
+            "gradient": 1.0247797752190745e-07,
+            "pressure": 0.0,
+            "loss": 3.953376096211891e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 64,
+          "batch_size": 8,
+          "checkpoint_segments": null,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 45622623680,
+          "host_history_estimate_bytes": 0,
+          "status": "memory_estimate_exceeds_budget"
+        },
+        {
+          "width": 64,
+          "batch_size": 8,
+          "checkpoint_segments": 4,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 11590565040,
+          "host_history_estimate_bytes": 0,
+          "status": "oom",
+          "error": "acoustic propagation ran out of GPU memory for this configuration: padded model shape (352, 732), nt=1375, n_shots=8, dtype=torch.float32. deepwave.estimate_memory predicts at least 11.40 GB (forward + backward) for this configuration. To reduce memory use, consider: shot batching (chunk n_shots across calls), storage_mode=\"cpu\" or \"disk\", storage_compression=True, model_gradient_sampling_interval, or checkpointing via torch.utils.checkpoint over deepwave.checkpointing.run_segments."
+        },
+        {
+          "width": 64,
+          "batch_size": 8,
+          "checkpoint_segments": 8,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 6031246360,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": false,
+          "pressure_seconds": 4.027321823872626,
+          "gradient_l2": 0.006663305684924126,
+          "loss": 3.0153796076774597,
+          "runs": [
+            {
+              "gradient_seconds": 16.457018247805536,
+              "guard_forward_seconds": 4.01342692039907,
+              "step_seconds": 20.470445168204606
+            },
+            {
+              "gradient_seconds": 16.218161575496197,
+              "guard_forward_seconds": 4.029202952980995,
+              "step_seconds": 20.247364528477192
+            }
+          ],
+          "gradient_seconds": 16.337589911650866,
+          "guard_forward_seconds": 4.0213149366900325,
+          "step_seconds": 20.3589048483409,
+          "peak_reserved_bytes": 22814916608,
+          "peak_allocated_bytes": 17086212608,
+          "nonallocator_baseline_bytes": 558039040,
+          "memory_fraction": 0.9868318382300043,
+          "errors": {
+            "gradient": 1.7099496598031203e-07,
+            "pressure": 0.0,
+            "loss": 5.930064144317836e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 64,
+          "batch_size": 8,
+          "checkpoint_segments": 16,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 3454430988,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": false,
+          "pressure_seconds": 4.0144639909267426,
+          "gradient_l2": 0.006663305684924126,
+          "loss": 3.0153796076774597,
+          "runs": [
+            {
+              "gradient_seconds": 17.7430210551247,
+              "guard_forward_seconds": 4.03116225078702,
+              "step_seconds": 21.77418330591172
+            },
+            {
+              "gradient_seconds": 17.756425209343433,
+              "guard_forward_seconds": 4.016327525489032,
+              "step_seconds": 21.772752734832466
+            }
+          ],
+          "gradient_seconds": 17.749723132234067,
+          "guard_forward_seconds": 4.023744888138026,
+          "step_seconds": 21.773468020372093,
+          "peak_reserved_bytes": 17796431872,
+          "peak_allocated_bytes": 12169547264,
+          "nonallocator_baseline_bytes": 558039040,
+          "memory_fraction": 0.7749459051139728,
+          "errors": {
+            "gradient": 1.419757209659568e-07,
+            "pressure": 0.0,
+            "loss": 5.930064144317836e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 64,
+          "batch_size": 8,
+          "checkpoint_segments": 32,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 2571711238,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 4.057551212608814,
+          "gradient_l2": 0.006663305684924126,
+          "loss": 3.0153796076774597,
+          "runs": [
+            {
+              "gradient_seconds": 19.745136947371066,
+              "guard_forward_seconds": 4.087927650660276,
+              "step_seconds": 23.833064598031342
+            },
+            {
+              "gradient_seconds": 19.955282809212804,
+              "guard_forward_seconds": 4.049663993529975,
+              "step_seconds": 24.00494680274278
+            }
+          ],
+          "gradient_seconds": 19.850209878291935,
+          "guard_forward_seconds": 4.068795822095126,
+          "step_seconds": 23.91900570038706,
+          "peak_reserved_bytes": 13709082624,
+          "peak_allocated_bytes": 10550708224,
+          "nonallocator_baseline_bytes": 558039040,
+          "memory_fraction": 0.6023735341807738,
+          "errors": {
+            "gradient": 1.0386432857967247e-07,
+            "pressure": 0.0,
+            "loss": 5.930064144317836e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 64,
+          "batch_size": 6,
+          "checkpoint_segments": null,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 34216967760,
+          "host_history_estimate_bytes": 0,
+          "status": "memory_estimate_exceeds_budget"
+        },
+        {
+          "width": 64,
+          "batch_size": 6,
+          "checkpoint_segments": 4,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 8692923780,
+          "host_history_estimate_bytes": 0,
+          "status": "oom",
+          "error": "acoustic propagation ran out of GPU memory for this configuration: padded model shape (352, 732), nt=1375, n_shots=6, dtype=torch.float32. deepwave.estimate_memory predicts at least 8.55 GB (forward + backward) for this configuration. To reduce memory use, consider: shot batching (chunk n_shots across calls), storage_mode=\"cpu\" or \"disk\", storage_compression=True, model_gradient_sampling_interval, or checkpointing via torch.utils.checkpoint over deepwave.checkpointing.run_segments."
+        },
+        {
+          "width": 64,
+          "batch_size": 6,
+          "checkpoint_segments": 8,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 4523434770,
+          "host_history_estimate_bytes": 0,
+          "status": "oom",
+          "error": "acoustic propagation ran out of GPU memory for this configuration: padded model shape (352, 732), nt=688, n_shots=6, dtype=torch.float32. deepwave.estimate_memory predicts at least 4.30 GB (forward + backward) for this configuration. To reduce memory use, consider: shot batching (chunk n_shots across calls), storage_mode=\"cpu\" or \"disk\", storage_compression=True, model_gradient_sampling_interval, or checkpointing via torch.utils.checkpoint over deepwave.checkpointing.run_segments."
+        },
+        {
+          "width": 64,
+          "batch_size": 6,
+          "checkpoint_segments": 16,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 2590823241,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 4.166294385679066,
+          "gradient_l2": 0.006663305684924126,
+          "loss": 3.0153796076774597,
+          "runs": [
+            {
+              "gradient_seconds": 18.380904742516577,
+              "guard_forward_seconds": 4.170691661536694,
+              "step_seconds": 22.55159640405327
+            },
+            {
+              "gradient_seconds": 18.536887113004923,
+              "guard_forward_seconds": 4.176825744099915,
+              "step_seconds": 22.713712857104838
+            }
+          ],
+          "gradient_seconds": 18.45889592776075,
+          "guard_forward_seconds": 4.173758702818304,
+          "step_seconds": 22.632654630579054,
+          "peak_reserved_bytes": 15479078912,
+          "peak_allocated_bytes": 11201052672,
+          "nonallocator_baseline_bytes": 558039040,
+          "memory_fraction": 0.6771047199517435,
+          "errors": {
+            "gradient": 1.4112050568494527e-07,
+            "pressure": 0.0,
+            "loss": 5.930064144317836e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 64,
+          "batch_size": 6,
+          "checkpoint_segments": 32,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 1928783428,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 4.172624014317989,
+          "gradient_l2": 0.006663305684924126,
+          "loss": 3.0153796076774597,
+          "runs": [
+            {
+              "gradient_seconds": 19.28905416186899,
+              "guard_forward_seconds": 4.16645525675267,
+              "step_seconds": 23.45550941862166
+            },
+            {
+              "gradient_seconds": 19.305554090067744,
+              "guard_forward_seconds": 4.179813033901155,
+              "step_seconds": 23.4853671239689
+            }
+          ],
+          "gradient_seconds": 19.297304125968367,
+          "guard_forward_seconds": 4.173134145326912,
+          "step_seconds": 23.47043827129528,
+          "peak_reserved_bytes": 13306429440,
+          "peak_allocated_bytes": 10061323264,
+          "nonallocator_baseline_bytes": 558039040,
+          "memory_fraction": 0.5853730748584679,
+          "errors": {
+            "gradient": 1.0404839551348906e-07,
+            "pressure": 0.0,
+            "loss": 5.930064144317836e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 64,
+          "batch_size": 4,
+          "checkpoint_segments": null,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 22811311840,
+          "host_history_estimate_bytes": 0,
+          "status": "memory_estimate_exceeds_budget"
+        },
+        {
+          "width": 64,
+          "batch_size": 4,
+          "checkpoint_segments": 4,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 5795282520,
+          "host_history_estimate_bytes": 0,
+          "status": "oom",
+          "error": "acoustic propagation ran out of GPU memory for this configuration: padded model shape (352, 732), nt=1375, n_shots=4, dtype=torch.float32. deepwave.estimate_memory predicts at least 5.70 GB (forward + backward) for this configuration. To reduce memory use, consider: shot batching (chunk n_shots across calls), storage_mode=\"cpu\" or \"disk\", storage_compression=True, model_gradient_sampling_interval, or checkpointing via torch.utils.checkpoint over deepwave.checkpointing.run_segments."
+        },
+        {
+          "width": 64,
+          "batch_size": 4,
+          "checkpoint_segments": 8,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 3015623180,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": false,
+          "pressure_seconds": 4.388636666350067,
+          "gradient_l2": 0.006663305684924126,
+          "loss": 3.0153794288635254,
+          "runs": [
+            {
+              "gradient_seconds": 17.26035354938358,
+              "guard_forward_seconds": 4.3577074417844415,
+              "step_seconds": 21.618060991168022
+            },
+            {
+              "gradient_seconds": 17.605484851635993,
+              "guard_forward_seconds": 4.39475978910923,
+              "step_seconds": 22.000244640745223
+            }
+          ],
+          "gradient_seconds": 17.432919200509787,
+          "guard_forward_seconds": 4.376233615446836,
+          "step_seconds": 21.809152815956622,
+          "peak_reserved_bytes": 21781020672,
+          "peak_allocated_bytes": 12744504832,
+          "nonallocator_baseline_bytes": 558039040,
+          "memory_fraction": 0.943179617157625,
+          "errors": {
+            "gradient": 1.7069814693408365e-07,
+            "pressure": 0.0,
+            "loss": 0.0,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 64,
+          "batch_size": 4,
+          "checkpoint_segments": 16,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 1727215494,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 4.34846949018538,
+          "gradient_l2": 0.006663305684924126,
+          "loss": 3.0153794288635254,
+          "runs": [
+            {
+              "gradient_seconds": 19.726906843483448,
+              "guard_forward_seconds": 4.353163310326636,
+              "step_seconds": 24.080070153810084
+            },
+            {
+              "gradient_seconds": 18.631207431666553,
+              "guard_forward_seconds": 4.3489326890558,
+              "step_seconds": 22.980140120722353
+            }
+          ],
+          "gradient_seconds": 19.179057137575,
+          "guard_forward_seconds": 4.351047999691218,
+          "step_seconds": 23.53010513726622,
+          "peak_reserved_bytes": 16127098880,
+          "peak_allocated_bytes": 10433866752,
+          "nonallocator_baseline_bytes": 558039040,
+          "memory_fraction": 0.7044648341735795,
+          "errors": {
+            "gradient": 1.4220380344943928e-07,
+            "pressure": 0.0,
+            "loss": 0.0,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 64,
+          "batch_size": 4,
+          "checkpoint_segments": 32,
+          "storage_mode": "device",
+          "gpu_estimate_bytes": 1285855619,
+          "host_history_estimate_bytes": 0,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 4.396311587654054,
+          "gradient_l2": 0.006663305684924126,
+          "loss": 3.0153794288635254,
+          "runs": [
+            {
+              "gradient_seconds": 23.03321203403175,
+              "guard_forward_seconds": 4.394020453095436,
+              "step_seconds": 27.427232487127185
+            },
+            {
+              "gradient_seconds": 24.268953979946673,
+              "guard_forward_seconds": 4.4081989377737045,
+              "step_seconds": 28.677152917720377
+            }
+          ],
+          "gradient_seconds": 23.65108300698921,
+          "guard_forward_seconds": 4.40110969543457,
+          "step_seconds": 28.05219270242378,
+          "peak_reserved_bytes": 13291749376,
+          "peak_allocated_bytes": 9775779328,
+          "nonallocator_baseline_bytes": 558039040,
+          "memory_fraction": 0.5847532664456755,
+          "errors": {
+            "gradient": 1.0393292334062146e-07,
+            "pressure": 0.0,
+            "loss": 0.0,
+            "forward_vs_gradient_loss": 0.0
+          }
+        },
+        {
+          "width": 64,
+          "batch_size": 24,
+          "checkpoint_segments": null,
+          "storage_mode": "cpu",
+          "gpu_estimate_bytes": 248399040,
+          "host_history_estimate_bytes": 136669151808,
+          "status": "host_memory_estimate_exceeds_budget"
+        },
+        {
+          "width": 64,
+          "batch_size": 12,
+          "checkpoint_segments": null,
+          "storage_mode": "cpu",
+          "gpu_estimate_bytes": 124199520,
+          "host_history_estimate_bytes": 68334575904,
+          "status": "measured",
+          "eligible": true,
+          "pressure_seconds": 3.9798083873465657,
+          "gradient_l2": 0.006663305684924126,
+          "loss": 3.015379548072815,
+          "runs": [
+            {
+              "gradient_seconds": 23.577430192381144,
+              "guard_forward_seconds": 3.9621366020292044,
+              "step_seconds": 27.539566794410348
+            },
+            {
+              "gradient_seconds": 23.229892377741635,
+              "guard_forward_seconds": 3.9786301786080003,
+              "step_seconds": 27.208522556349635
+            }
+          ],
+          "gradient_seconds": 23.40366128506139,
+          "guard_forward_seconds": 3.9703833903186023,
+          "step_seconds": 27.37404467537999,
+          "peak_reserved_bytes": 13274972160,
+          "peak_allocated_bytes": 7713273344,
+          "nonallocator_baseline_bytes": 558039040,
+          "memory_fraction": 0.5840449139739127,
+          "errors": {
+            "gradient": 3.0170737046434553e-07,
+            "pressure": 0.0,
+            "loss": 3.953376096211891e-08,
+            "forward_vs_gradient_loss": 0.0
+          }
+        }
+      ],
+      "attempted_widths": [
+        20,
+        64
+      ],
+      "selected_width": 20,
+      "measurement_repeats": 2,
+      "historical_adfwi": {
+        "batch_size": 4,
+        "checkpoint_segments": 64,
+        "band": "stage_2a",
+        "diagnostics": false,
+        "baseline_bytes": 288358400,
+        "step_seconds": 111.32466850522906,
+        "gradient_seconds": 101.76296603772789,
+        "candidate_seconds": 9.327222518622875,
+        "candidate_evaluated": true,
+        "calibration": {
+          "lr": 6.19757080078125,
+          "eps": 1e-08,
+          "gradient_rms": 5.933763177545016e-06,
+          "target_rms_m_s": 6,
+          "measured_rms_m_s": 6.000010616012206
+        },
+        "objective_before": 2.907331258058548,
+        "objective_candidate": null,
+        "guard_attempt": {
+          "rms_m_s": 6.000010616012206,
+          "p99_m_s": 6.1951904296875,
+          "max_m_s": 6.1961669921875,
+          "clip_ratio": 9.042899515300586e-06,
+          "newly_clipped_ratio": 9.042899515300586e-06,
+          "regional_rms_m_s": {
+            "deep": 5.749519691512969,
+            "core": 6.155274613282843,
+            "deep_left": 5.456307773711363,
+            "deep_right": 5.7463287558713425,
+            "deep_corners": 5.603195012312928
+          },
+          "reasons": [
+            "objective"
+          ],
+          "retry": 0,
+          "lr": 6.19757080078125,
+          "nominal_lr": 6.19757080078125,
+          "objective_candidate": 4.512792587280273
+        },
+        "peak_reserved_bytes": 2166358016,
+        "peak_allocated_bytes": 2115054592,
+        "total_fraction": 0.1036408210247868,
+        "status": "measured"
+      },
+      "historical_runtime": {
+        "gpu_uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+        "gpu": "NVIDIA A10",
+        "total_bytes": 23684841472,
+        "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+        "numpy": "1.24.4",
+        "scipy": "1.10.1",
+        "torch": "2.1.0+cu121",
+        "cuda": "12.1",
+        "tf32": false,
+        "seed": 1234,
+        "host": "titan"
+      },
+      "historical_baseline_kind": "different torch/CUDA runtime",
+      "workload": {
+        "shape_zx": [
+          221,
+          601
+        ],
+        "nt": 5501,
+        "engine_nt": 5502,
+        "shots": 24,
+        "receivers": 151,
+        "band": "band_8p5",
+        "start": "hybrid_to_multiscale_l2"
+      },
+      "passed": true,
+      "note": "Step = gradient + one loss/guard forward at the fixed V4 starting model. Retries, diagnostics, optimizer and I/O are excluded from Deepwave projections.",
+      "best": {
+        "width": 20,
+        "batch_size": 8,
+        "checkpoint_segments": 8,
+        "storage_mode": "device",
+        "gpu_estimate_bytes": 3956128920,
+        "host_history_estimate_bytes": 0,
+        "status": "measured",
+        "eligible": true,
+        "pressure_seconds": 2.3531158389523625,
+        "gradient_l2": 0.006741778925061226,
+        "loss": 3.0234848260879517,
+        "runs": [
+          {
+            "gradient_seconds": 9.774288360960782,
+            "guard_forward_seconds": 2.3611281737685204,
+            "step_seconds": 12.135416534729302
+          },
+          {
+            "gradient_seconds": 9.779057824984193,
+            "guard_forward_seconds": 2.3550825575366616,
+            "step_seconds": 12.134140382520854
+          }
+        ],
+        "gradient_seconds": 9.776673092972487,
+        "guard_forward_seconds": 2.358105365652591,
+        "step_seconds": 12.134778458625078,
+        "peak_reserved_bytes": 17045651456,
+        "peak_allocated_bytes": 9509444096,
+        "nonallocator_baseline_bytes": 289603584,
+        "memory_fraction": 0.731913492454386,
+        "errors": {
+          "gradient": 1.3600882460025586e-07,
+          "pressure": 0.0,
+          "loss": 3.942777678989293e-08,
+          "forward_vs_gradient_loss": 0.0
+        }
+      },
+      "speedups": {
+        "pressure_proxy": 3.963775333209042,
+        "gradient": 10.408752043767887,
+        "matched_guard_forward": 3.955388361555093,
+        "step": 9.174017381924466
+      },
+      "projections_seconds": {
+        "one_arm_120_one_gpu": 1456.1734150350094,
+        "three_arms_360_one_gpu": 4368.520245105028,
+        "three_independent_arms_two_gpus_wall": 2912.3468300700188
+      },
+      "status": "passed"
+    },
+    "DW-S6": {
+      "ws_duot": {
+        "loss": 4.8283141717488435e-11,
+        "adjoint": 1.2162587058536262e-12,
+        "gradient_l2": 1.0905884049016403e-11,
+        "samples": [
+          {
+            "step": 0.1,
+            "finite_difference": 1.2162275602115755e-12,
+            "relative_error": 2.5607744389209135e-05
+          },
+          {
+            "step": 0.02,
+            "finite_difference": 1.2162288111292863e-12,
+            "relative_error": 2.457924798072404e-05
+          },
+          {
+            "step": 0.005,
+            "finite_difference": 1.2162288607040622e-12,
+            "relative_error": 2.4538487922324425e-05
+          },
+          {
+            "step": 0.001,
+            "finite_difference": 1.2162289387918507e-12,
+            "relative_error": 2.4474284650311863e-05
+          }
+        ],
+        "best_relative_error": 2.4474284650311863e-05,
+        "settings": {
+          "dt": 0.001,
+          "frequencies": [
+            12.0,
+            16.0,
+            20.0
+          ],
+          "J": 2,
+          "time_bin": 10,
+          "tolerance": 1e-09,
+          "max_iter": 1024,
+          "chunk_size": 6
+        },
+        "limit": 0.001,
+        "last_sinkhorn_iterations": 192,
+        "last_sinkhorn_residual": 6.590507792281208e-10,
+        "passed": true
+      },
+      "cnn": {
+        "L2": {
+          "loss": 1.2474513984379132e-05,
+          "parameter_gradient_l2": {
+            "FNN_in.0.weight": 2.27181489860649e-06,
+            "CNN_Blocks.0.1.weight": 6.564691440052062e-06,
+            "CNN_Blocks.1.1.weight": 1.6352872291919755e-05,
+            "CNN_out.0.weight": 1.3622247191226943e-05
+          },
+          "passed": true
+        },
+        "WS-dUOT": {
+          "loss": 4.602931733772468e-11,
+          "parameter_gradient_l2": {
+            "FNN_in.0.weight": 1.4319031521056737e-11,
+            "CNN_Blocks.0.1.weight": 4.311387876809012e-11,
+            "CNN_Blocks.1.1.weight": 9.49457758521801e-11,
+            "CNN_out.0.weight": 8.167945548296727e-11
+          },
+          "passed": true
+        }
+      },
+      "passed": true,
+      "status": "passed"
+    }
+  },
+  "started_utc": "2026-12-11T08:34:02.444467+00:00",
+  "updated_utc": "2026-12-11T09:08:38.650888+00:00",
+  "finished_utc": "2026-12-11T09:08:38.658969+00:00",
+  "dw_s7": "awaiting_user_authorization"
+}

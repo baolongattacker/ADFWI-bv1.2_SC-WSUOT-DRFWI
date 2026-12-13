@@ -1,5 +1,5 @@
 {
-  "repo_head": "b50d00b8da8b5aa9e7e685dcaf024025458bda13",
+  "repo_head": "78b58fd051ae293be5e6f33a344f9a9ec73df2da",
   "inputs": {
     "ADFWI/model/model_geometry/rho_00221_00601_12.5m.bin": "8a8e936aaf7935ae2cdc61341a676a51066d475fef531b689866170de6fcce0e",
     "ADFWI/model/model_geometry/vp_00221_00601_12.5m.bin": "d39a8c5b044598104da7dd45e9e7be32f927e63a98b809b88b3e47e335e0eaf6",
@@ -25,14 +25,16 @@
     "ADFWI/model/acoustic_model.py": "87fa0e437776bc645bad02f776ef7462036c5dd39b42dd33e8362ca7e71c0803",
     "ADFWI/propagator/acoustic_propagator.py": "d921be7b33e1a0245d74b9774cee79c4ea83a2974b7b5358cf915dd9e2b0eceb",
     "ADFWI/propagator/acoustic_split_pml.py": "77974f47db8fde470f97a3feff5c88779bbac29cd0e6370d88a161a7f6cfe009",
-    "examples/DR-FWI/a100_multiscale_v4/common.py": "78de7637d2f168339a3ba804fe3c2f6e150f2c66a4159babe0664732c1b22a92",
+    "examples/DR-FWI/a100_multiscale_v4/common.py": "236b1a4c0bbc9192353bcb77a863ad14e36f3ef4f3ffd79523a2a195d458b62f",
     "examples/DR-FWI/a100_multiscale_v4/compare_v4.py": "9b11d4aeac1c611fc99b30031715ea32be9f81d55941b2c81ad1463d0f7220ba",
-    "examples/DR-FWI/a100_multiscale_v4/config.json": "534ace4dfcb8b27141aefce8abce1d23e21a6e7499e251e9bc45d6b9e054da7d",
+    "examples/DR-FWI/a100_multiscale_v4/config.json": "3a036178b5c107e252768a668eacbba6b3ae89b4211721ea34b2e4f592caf005",
+    "examples/DR-FWI/a100_multiscale_v4/diagnose_step1.py": "698119b6fa1ed3688fa65a8dce140bc9abb4d4accd48854c5849c6f8aab375f8",
     "examples/DR-FWI/a100_multiscale_v4/event_diagnostics.py": "81a9afff4436d4ed38eb171d48efec27c354dcf1f8d2dcfa1672ebaffe1fb3ae",
-    "examples/DR-FWI/a100_multiscale_v4/launch.sh": "6deb2f084709f8edc02b140a601f49c9bb1d393b60e5265e9ea9ea4a62f8b903",
-    "examples/DR-FWI/a100_multiscale_v4/prepare_v4.py": "bc2794ff424efde9b6ba75b578f483c2e6c1edf8bafcdfeda983c58c6f898eb8",
-    "examples/DR-FWI/a100_multiscale_v4/run_v4.py": "89c1ec2a0cc99c25dbc8bdb523f134ca04055c429631409eedf18ca365a00dee",
-    "examples/DR-FWI/a100_multiscale_v4/test_v4_checks.py": "2918542a68aa3e265823a245d1aa298da9adaa21faf5e3a4d6e97d3d830df577",
+    "examples/DR-FWI/a100_multiscale_v4/launch.sh": "7b4704a94612ffaade8354e04bd7b19c0b03e33eae67c130447232e2190a0bf2",
+    "examples/DR-FWI/a100_multiscale_v4/prepare_v4.py": "66c7366c6cdad7214114fa03d6cd9b4389af3c4a975e915d14e3abb6f1b60684",
+    "examples/DR-FWI/a100_multiscale_v4/refresh_v4_manifest.py": "2fe2cfbdeff9b6316f64908d08384f3ff49e6c55bd973d6c76191a9bd4643694",
+    "examples/DR-FWI/a100_multiscale_v4/run_v4.py": "2e0cf9f851afca5339261635bd4d71034af80e46a8a186cdd3526be5da1dd75f",
+    "examples/DR-FWI/a100_multiscale_v4/test_v4_checks.py": "3eaab864d1af82564983d01046bad98f5151b2d81636e04d244eeadb8647d000",
     "examples/DR-FWI/workflow/_step_guard.py": "f9615b23c0781f54698b07a7821e4f053099149510a7291e425026c6ac752906"
   },
   "v2_historical_code_differences": {
@@ -341,5 +343,62 @@
     "bands/band_8p5.npz": "17de06f1d96bdfc80cbfeaea83d9df4bac09c85a9b3f21fbb15c482aefec4b9c",
     "bands/band_11.npz": "e86255eeaa1bb5c5fba83731a75c1890471ceee50bcb598d0212e900b92b2507",
     "bands/band_15.npz": "ed85d89cda2d15aa998e30af6203f785afc23a53fd8eb1c6c79b7717aa32263f"
+  },
+  "step1_revision": {
+    "original_manifest_sha256": "3e1b1766bd39da4daf2aef45287527b1ac925d3dd5e2029b0fc39c594932a325",
+    "archive": "logs/step1_archive",
+    "original_qc_sha256": "f404656e10eb2bc5c227cf939cac0ac6b5b8dc01afb613378f4a95bab86d6614",
+    "original_benchmark_sha256": "106138522ca65e4f00936216ef0a4ed96530108591cfee79f268b6508d617461",
+    "line_search_sha256": "5c9685aa7993e8d552537031bb3e438c146e2ffa71b1a5711890ec4722d02410",
+    "selection": {
+      "stage_2a": {
+        "target_rms_m_s": 2,
+        "common_descent_rms_m_s": [
+          0.25,
+          0.5,
+          1,
+          2,
+          3
+        ],
+        "sampled_minimum_rms_m_s": {
+          "hybrid_to_multiscale_l2": 2,
+          "l2_to_multiscale_l2": 2,
+          "ws_to_multiscale_l2": 3
+        },
+        "measured_arm_count": 3
+      },
+      "stage_2b": {
+        "target_rms_m_s": 2,
+        "common_descent_rms_m_s": [
+          0.25,
+          0.5,
+          1,
+          2,
+          3,
+          4
+        ],
+        "sampled_minimum_rms_m_s": {
+          "hybrid_to_multiscale_l2": 3
+        },
+        "measured_arm_count": 1
+      },
+      "stage_2c": {
+        "target_rms_m_s": 2,
+        "common_descent_rms_m_s": [
+          0.25,
+          0.5,
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "sampled_minimum_rms_m_s": {
+          "hybrid_to_multiscale_l2": 3
+        },
+        "measured_arm_count": 1
+      }
+    },
+    "updated_at": "2026-12-11T15:33:36.392151+08:00"
   }
 }

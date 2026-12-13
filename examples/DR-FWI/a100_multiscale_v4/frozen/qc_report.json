@@ -1,6 +1,6 @@
 {
-  "passed": false,
-  "status": "running",
+  "passed": true,
+  "status": "passed",
   "runtime": {
     "gpu_uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
     "gpu": "NVIDIA A10",
@@ -19,13 +19,13 @@
     "unit_tests": {
       "status": "passed",
       "counts": {
-        "tests": 9,
+        "tests": 11,
         "errors": 0,
         "failures": 0,
         "skipped": 0
       },
-      "sha256": "b4b5d60077d80694bf903295d1697d24ea0855e100b76e28f32d7e3e701a7780",
-      "file": "logs/unit_tests.xml"
+      "sha256": "4170ff11f05e1c27ae4516cbd250dee44b1d425e297210c72172042613a95718",
+      "file": "logs/unit_tests_step1_revision.xml"
     },
     "model": {
       "status": "passed",
@@ -8320,12 +8320,143 @@
       "threshold": 0.01
     },
     "cuda_microbatch": {
-      "status": "running"
+      "status": "passed",
+      "shot_indices": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20
+      ],
+      "batches": [
+        6,
+        4
+      ],
+      "checkpoint_segments": 64,
+      "loss_values": [
+        0.6914430856704712,
+        0.6914430558681488
+      ],
+      "loss_relative_error": 4.310162760366157e-08,
+      "gradient_relative_error": 1.6042000858767483e-07,
+      "threshold": 1e-05
     },
     "gpu_probe": {
-      "status": "not_run"
+      "status": "passed",
+      "selected": {
+        "batch_size": 4,
+        "checkpoint_segments": 64,
+        "band": "stage_2a",
+        "diagnostics": false,
+        "baseline_bytes": 288358400,
+        "step_seconds": 111.32466850522906,
+        "gradient_seconds": 101.76296603772789,
+        "candidate_seconds": 9.327222518622875,
+        "candidate_evaluated": true,
+        "calibration": {
+          "lr": 6.19757080078125,
+          "eps": 1e-08,
+          "gradient_rms": 5.933763177545016e-06,
+          "target_rms_m_s": 6,
+          "measured_rms_m_s": 6.000010616012206
+        },
+        "objective_before": 2.907331258058548,
+        "objective_candidate": null,
+        "guard_attempt": {
+          "rms_m_s": 6.000010616012206,
+          "p99_m_s": 6.1951904296875,
+          "max_m_s": 6.1961669921875,
+          "clip_ratio": 9.042899515300586e-06,
+          "newly_clipped_ratio": 9.042899515300586e-06,
+          "regional_rms_m_s": {
+            "deep": 5.749519691512969,
+            "core": 6.155274613282843,
+            "deep_left": 5.456307773711363,
+            "deep_right": 5.7463287558713425,
+            "deep_corners": 5.603195012312928
+          },
+          "reasons": [
+            "objective"
+          ],
+          "retry": 0,
+          "lr": 6.19757080078125,
+          "nominal_lr": 6.19757080078125,
+          "objective_candidate": 4.512792587280273
+        },
+        "peak_reserved_bytes": 2166358016,
+        "peak_allocated_bytes": 2115054592,
+        "total_fraction": 0.1036408210247868,
+        "status": "measured"
+      },
+      "estimate": {
+        "one_arm_base_s": 13358.960220627487,
+        "three_arms_base_s": 40076.88066188246,
+        "one_arm_with_diagnostics_s": 13397.307286522351,
+        "three_arms_with_diagnostics_s": 40191.92185956705,
+        "extra_retry_forward_s": 9.327222518622875,
+        "representative_checkpoint_io_s": 0.016889252699911594,
+        "basis": "One warmed full 24-shot gradient plus one full 24-shot candidate; same FDTD dimensions in all bands."
+      }
     }
   },
-  "manifest_sha256": "3e1b1766bd39da4daf2aef45287527b1ac925d3dd5e2029b0fc39c594932a325",
-  "updated_at": "2026-12-11T14:47:39.971672+08:00"
+  "manifest_sha256": "0cc782d9530795dd7ca99fea3c0fd28ca1f55244dca5f4ce54c5b4067d06c17a",
+  "updated_at": "2026-12-11T15:33:36.392151+08:00",
+  "step1_revision": {
+    "original_manifest_sha256": "3e1b1766bd39da4daf2aef45287527b1ac925d3dd5e2029b0fc39c594932a325",
+    "archive": "logs/step1_archive",
+    "original_qc_sha256": "f404656e10eb2bc5c227cf939cac0ac6b5b8dc01afb613378f4a95bab86d6614",
+    "original_benchmark_sha256": "106138522ca65e4f00936216ef0a4ed96530108591cfee79f268b6508d617461",
+    "line_search_sha256": "5c9685aa7993e8d552537031bb3e438c146e2ffa71b1a5711890ec4722d02410",
+    "selection": {
+      "stage_2a": {
+        "target_rms_m_s": 2,
+        "common_descent_rms_m_s": [
+          0.25,
+          0.5,
+          1,
+          2,
+          3
+        ],
+        "sampled_minimum_rms_m_s": {
+          "hybrid_to_multiscale_l2": 2,
+          "l2_to_multiscale_l2": 2,
+          "ws_to_multiscale_l2": 3
+        },
+        "measured_arm_count": 3
+      },
+      "stage_2b": {
+        "target_rms_m_s": 2,
+        "common_descent_rms_m_s": [
+          0.25,
+          0.5,
+          1,
+          2,
+          3,
+          4
+        ],
+        "sampled_minimum_rms_m_s": {
+          "hybrid_to_multiscale_l2": 3
+        },
+        "measured_arm_count": 1
+      },
+      "stage_2c": {
+        "target_rms_m_s": 2,
+        "common_descent_rms_m_s": [
+          0.25,
+          0.5,
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "sampled_minimum_rms_m_s": {
+          "hybrid_to_multiscale_l2": 3
+        },
+        "measured_arm_count": 1
+      }
+    },
+    "updated_at": "2026-12-11T15:33:36.392151+08:00"
+  }
 }

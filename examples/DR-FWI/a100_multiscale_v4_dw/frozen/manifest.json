@@ -1,0 +1,492 @@
+{
+  "config": {
+    "seed": 1234,
+    "v2_directory": "../a100_misfit_v2_20261211_002002",
+    "arm_sources": {
+      "l2_to_multiscale_l2": "l2",
+      "ws_to_multiscale_l2": "ws_rho040",
+      "hybrid_to_multiscale_l2": "ws_hybrid_2d"
+    },
+    "shape_zx": [
+      221,
+      601
+    ],
+    "spacing_m": 12.5,
+    "vp_bounds_m_s": [
+      1400,
+      4800
+    ],
+    "dt_s": 0.001,
+    "nt": 5501,
+    "wavelet": {
+      "ricker_hz": 10.0,
+      "delay_s": 0.8,
+      "order": 4,
+      "padding_s": 2.0,
+      "source_taper_s": 0.25,
+      "record_taper_s": 0.25
+    },
+    "pml": {
+      "reference_cells": 160,
+      "inversion_cells": 20,
+      "reference_speed_m_s": 4800,
+      "frequency_hz": 10.0
+    },
+    "stages": [
+      {
+        "name": "stage_2a",
+        "file": "band_8p5",
+        "band_hz": [
+          2.5,
+          8.5
+        ],
+        "steps": 20,
+        "first_rms_m_s": 2,
+        "sigma_zx": [
+          1.6,
+          2.4
+        ]
+      },
+      {
+        "name": "stage_2b",
+        "file": "band_11",
+        "band_hz": [
+          2.5,
+          11.0
+        ],
+        "steps": 40,
+        "first_rms_m_s": 2,
+        "sigma_zx": [
+          1.0,
+          1.5
+        ]
+      },
+      {
+        "name": "stage_2c",
+        "file": "band_15",
+        "band_hz": [
+          2.5,
+          15.0
+        ],
+        "steps": 60,
+        "first_rms_m_s": 2,
+        "sigma_zx": [
+          0.8,
+          1.2
+        ]
+      }
+    ],
+    "optimization": {
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "adam_eps": 1e-08,
+      "eps_rms_factor": 0.0001,
+      "eta_min_fraction": 0.5,
+      "first_rms_rel_tol": 0.05,
+      "checkpoint_interval": 10,
+      "guard": {
+        "max_rms": 35,
+        "max_p99": 100,
+        "max_clip": 0.05,
+        "max_retries": 5,
+        "backoff": 0.5,
+        "max_loss_multiple": 1.25
+      }
+    },
+    "qc": {
+      "pml_limit": 0.02,
+      "replay_limit": 0.01,
+      "source_first_sample_limit": 0.0001,
+      "ppw_min": 6,
+      "uniform_correlation_min": 0.99,
+      "microbatch_rel_tol": 1e-05
+    },
+    "probe": {
+      "batch_sizes": [
+        12,
+        8,
+        6,
+        4
+      ],
+      "checkpoint_segments": [
+        32,
+        64
+      ],
+      "memory_fraction_limit": 0.75
+    },
+    "plot": {
+      "vp_limits_m_s": [
+        1400,
+        4800
+      ],
+      "error_limits_m_s": [
+        -800,
+        800
+      ],
+      "deep_x_km": [
+        1.5,
+        6
+      ],
+      "deep_z_km": [
+        1.8,
+        2.75
+      ],
+      "profiles_x_km": [
+        1.5,
+        3.75,
+        6.0
+      ]
+    },
+    "backend": {
+      "batch_size": 12,
+      "checkpoint_segments": 16,
+      "memory_fraction_limit": 0.75,
+      "deepwave_version": "0.1.0"
+    }
+  },
+  "runtime": {
+    "gpu_uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+    "gpu": "NVIDIA A10",
+    "total_bytes": 23684841472,
+    "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu132",
+    "cuda": "13.2",
+    "tf32": false,
+    "seed": 1234,
+    "host": "titan",
+    "deepwave": "0.1.0",
+    "nonallocator_baseline_bytes": 247660544
+  },
+  "source_v4": {
+    "models_and_geometry.npz": "b5c5f2b7e931a0f6970b7644a9c193b34355c3c18d8a0b4c2d1a09430e29f7c7",
+    "master_wavelet.npz": "0b167058dca446d7ac5e2f50cf29fb0ca164dd9c05dc574fc8136a22dad828f8",
+    "observed_master.npz": "ef38a46df8b37ebe0cce9b30ede9f3f353e1d0a979249ad62cf1fe499e324995",
+    "bands/band_8p5.npz": "17de06f1d96bdfc80cbfeaea83d9df4bac09c85a9b3f21fbb15c482aefec4b9c",
+    "bands/band_11.npz": "e86255eeaa1bb5c5fba83731a75c1890471ceee50bcb598d0212e900b92b2507",
+    "bands/band_15.npz": "ed85d89cda2d15aa998e30af6203f785afc23a53fd8eb1c6c79b7717aa32263f"
+  },
+  "source_reports": {
+    "examples/DR-FWI/a100_multiscale_v4/frozen/manifest.json": "0cc782d9530795dd7ca99fea3c0fd28ca1f55244dca5f4ce54c5b4067d06c17a",
+    "examples/DR-FWI/deepwave_backend/reports/eval_report.json": "b7ee50caa1f92829def13877df0f7791fc0e23d8767fe9e765a146aefa10be23",
+    "examples/DR-FWI/deepwave_backend/reports/physics_audit.json": "dae82888ed9079c4a84381f99b479df00028ead7cd48f95f09569a63014e34e3"
+  },
+  "execution": {
+    "examples/DR-FWI/a100_multiscale_v4/common.py": "236b1a4c0bbc9192353bcb77a863ad14e36f3ef4f3ffd79523a2a195d458b62f",
+    "examples/DR-FWI/a100_multiscale_v4/compare_v4.py": "9b11d4aeac1c611fc99b30031715ea32be9f81d55941b2c81ad1463d0f7220ba",
+    "examples/DR-FWI/a100_multiscale_v4/event_diagnostics.py": "81a9afff4436d4ed38eb171d48efec27c354dcf1f8d2dcfa1672ebaffe1fb3ae",
+    "examples/DR-FWI/a100_multiscale_v4/prepare_v4.py": "66c7366c6cdad7214114fa03d6cd9b4389af3c4a975e915d14e3abb6f1b60684",
+    "examples/DR-FWI/a100_multiscale_v4_dw/assess_s7.py": "6c5df43a76ef97d93a1144768292bdeaa9a6687dd4d7fa451591a9cc64d833f4",
+    "examples/DR-FWI/a100_multiscale_v4_dw/aux_v4_dw.py": "14d7c3bef3acb1e445402e833d16d01cffe92d453a5479b7dd1e94dd3392f456",
+    "examples/DR-FWI/a100_multiscale_v4_dw/common.py": "16edeb9de3558c96368a3e9c81a9355b7a337ac398bd8d095d6607f6be7a07da",
+    "examples/DR-FWI/a100_multiscale_v4_dw/compare_v4_dw.py": "cdff75e56f3a3a41ae48efb0a4349e09925f00ae81e2769a0d23161612a085e4",
+    "examples/DR-FWI/a100_multiscale_v4_dw/config.json": "ac1ddb52f228faf3a3b36b0960d1ffbdf0dba219487a7228ae84e5cb2a93915a",
+    "examples/DR-FWI/a100_multiscale_v4_dw/launch_dual_gpu.sh": "20d840ce324349a3660cb746518657e99c8432e9c4f1817684670eb15eb828cd",
+    "examples/DR-FWI/a100_multiscale_v4_dw/launch_s7.sh": "ead308e1a643abda48e6bdf8f6ebe0ebb02dbcd7aba309023e0468b97accffaa",
+    "examples/DR-FWI/a100_multiscale_v4_dw/prepare_v4_dw.py": "8e4f17028b793da2efb235035209665617e8504370574c8c5a86d295ec8a3e51",
+    "examples/DR-FWI/a100_multiscale_v4_dw/run_v4_dw.py": "ae8ec135219d1acf81f409f00243b9e1002272e28fde61d3c349ce9f1212b7de",
+    "examples/DR-FWI/a100_multiscale_v4_dw/test_v4_dw.py": "7f1cdb48bca2c7424f2213511a192ad90253624331e6e4c0c2f9ceb12da042ca",
+    "examples/DR-FWI/deepwave_backend/backend.py": "35bc329746975b5c46539b986c9699436fe4cbeda89ffee00b1a20419c90ec62",
+    "examples/DR-FWI/workflow/_step_guard.py": "f9615b23c0781f54698b07a7821e4f053099149510a7291e425026c6ac752906"
+  },
+  "artifacts": {
+    "bands/band_11.npz": "34b50a24e78f7191d98c4ec4be9b80817468d845f7625bc57e235e5c44f9ca79",
+    "bands/band_15.npz": "506e6c6aa39b2df3da9602e0ac7e8ab65ea2cd8dd193d7605623295843fb9d9e",
+    "bands/band_8p5.npz": "3196b32051d01cd9189d78666c3327199ceb9822d07c25703103b139695900a6",
+    "master_wavelet.npz": "0b167058dca446d7ac5e2f50cf29fb0ca164dd9c05dc574fc8136a22dad828f8",
+    "models_and_geometry.npz": "b5c5f2b7e931a0f6970b7644a9c193b34355c3c18d8a0b4c2d1a09430e29f7c7",
+    "observed_master.npz": "b5abe9f4b846e9be4e547551354992c9347c51dddb28dc4a460ae6463efb6191"
+  },
+  "wavelets": {
+    "band_8p5": {
+      "f_peak_hz": 7.14111328125,
+      "f95_hz": 8.575439453125,
+      "f99_hz": 9.33837890625,
+      "ppw": 11.99351633986928,
+      "peak_amplitude": 0.30722329020500183,
+      "first_over_peak": 0.0,
+      "untapered_first_over_peak": 0.0014298545429483056,
+      "early_max_over_peak": 0.004274811459671503,
+      "early_energy_fraction": 1.7252381489614397e-05,
+      "taper_change_relative_l2": 0.0029329786708163223
+    },
+    "band_11": {
+      "f_peak_hz": 8.6669921875,
+      "f95_hz": 10.833740234375,
+      "f99_hz": 11.871337890625,
+      "ppw": 9.434488431876607,
+      "peak_amplitude": 0.5095366835594177,
+      "first_over_peak": 0.0,
+      "untapered_first_over_peak": 0.0006745514110662043,
+      "early_max_over_peak": 0.0018457053834545793,
+      "early_energy_fraction": 5.011787703340312e-06,
+      "taper_change_relative_l2": 0.0016498729629577222
+    },
+    "band_15": {
+      "f_peak_hz": 9.857177734375,
+      "f95_hz": 13.702392578125,
+      "f99_hz": 15.167236328125,
+      "ppw": 7.384338028169014,
+      "peak_amplitude": 0.7669317126274109,
+      "first_over_peak": 0.0,
+      "untapered_first_over_peak": 0.00033236172748729587,
+      "early_max_over_peak": 0.0010217671638871099,
+      "early_energy_fraction": 2.005067596975727e-06,
+      "taper_change_relative_l2": 0.00099926674173145
+    }
+  },
+  "model": {
+    "water_rows": 37,
+    "coarse_water_rows": 19,
+    "last_water_sample_m": [
+      450.0,
+      450.0
+    ],
+    "first_sediment_sample_m": [
+      462.5,
+      462.5
+    ],
+    "coarse_first_sediment_m": 475.0,
+    "vp_true_range_m_s": [
+      1500.0,
+      4670.0
+    ],
+    "rho_range_kg_m3": [
+      1009.999267578125,
+      2622.999267578125
+    ],
+    "starts": {
+      "l2_to_multiscale_l2": {
+        "water_max_difference_m_s": 0.0,
+        "sediment_interface_difference_min_max_m_s": [
+          -50.0,
+          88.18280029296875
+        ],
+        "first_sediment_rmse_m_s": 56.365061385894876,
+        "first_sediment_bias_m_s": 26.24888186843542,
+        "inherited_first_sediment_below_water": 48,
+        "regions": {
+          "sediment": {
+            "rmse_m_s": 458.0196428022313,
+            "bias_m_s": 14.87054097296265,
+            "nodes": 110584
+          },
+          "deep": {
+            "rmse_m_s": 623.9314226850743,
+            "bias_m_s": -43.59296132941959,
+            "nodes": 36661
+          },
+          "core": {
+            "rmse_m_s": 259.38957561705735,
+            "bias_m_s": -18.836212414560954,
+            "nodes": 44403
+          },
+          "deep_left": {
+            "rmse_m_s": 755.08132094172,
+            "bias_m_s": 273.19510077804813,
+            "nodes": 7320
+          },
+          "deep_right": {
+            "rmse_m_s": 715.7479582022726,
+            "bias_m_s": -285.1467447249616,
+            "nodes": 7320
+          },
+          "deep_corners": {
+            "rmse_m_s": 735.6775587530909,
+            "bias_m_s": -5.975821973456711,
+            "nodes": 14640
+          }
+        },
+        "wavelength_rmse_m_s": {
+          ">800": 291.6876718587053,
+          "400–800": 197.36460790660914,
+          "200–400": 212.34404681908342,
+          "100–200": 146.66349327263973,
+          "50–100": 106.19140841228474,
+          "<50": 88.71706219876106
+        },
+        "parseval_difference_m2_s2": -5.820766091346741e-11
+      },
+      "ws_to_multiscale_l2": {
+        "water_max_difference_m_s": 0.0,
+        "sediment_interface_difference_min_max_m_s": [
+          1.78826904296875,
+          86.0106201171875
+        ],
+        "first_sediment_rmse_m_s": 48.59011648677534,
+        "first_sediment_bias_m_s": 39.34738245502288,
+        "inherited_first_sediment_below_water": 0,
+        "regions": {
+          "sediment": {
+            "rmse_m_s": 302.98798476417664,
+            "bias_m_s": -20.557407728249142,
+            "nodes": 110584
+          },
+          "deep": {
+            "rmse_m_s": 460.7554955997178,
+            "bias_m_s": -50.81881752242037,
+            "nodes": 36661
+          },
+          "core": {
+            "rmse_m_s": 166.77234383589132,
+            "bias_m_s": -13.030110880520109,
+            "nodes": 44403
+          },
+          "deep_left": {
+            "rmse_m_s": 499.0734686258872,
+            "bias_m_s": -3.318898585585297,
+            "nodes": 7320
+          },
+          "deep_right": {
+            "rmse_m_s": 628.3031487878642,
+            "bias_m_s": -266.9286110466295,
+            "nodes": 7320
+          },
+          "deep_corners": {
+            "rmse_m_s": 567.3795792337875,
+            "bias_m_s": -135.1237548161074,
+            "nodes": 14640
+          }
+        },
+        "wavelength_rmse_m_s": {
+          ">800": 164.50665775921894,
+          "400–800": 135.71581320392158,
+          "200–400": 108.01834048595857,
+          "100–200": 125.75075901335109,
+          "50–100": 104.32472454029562,
+          "<50": 89.19435568780922
+        },
+        "parseval_difference_m2_s2": -4.3655745685100555e-11
+      },
+      "hybrid_to_multiscale_l2": {
+        "water_max_difference_m_s": 0.0,
+        "sediment_interface_difference_min_max_m_s": [
+          20.3582763671875,
+          85.159912109375
+        ],
+        "first_sediment_rmse_m_s": 48.11348920139425,
+        "first_sediment_bias_m_s": 44.942626953125,
+        "inherited_first_sediment_below_water": 0,
+        "regions": {
+          "sediment": {
+            "rmse_m_s": 288.8650566180901,
+            "bias_m_s": -24.461625014253165,
+            "nodes": 110584
+          },
+          "deep": {
+            "rmse_m_s": 444.1036088626672,
+            "bias_m_s": -57.27848564233897,
+            "nodes": 36661
+          },
+          "core": {
+            "rmse_m_s": 153.16854008649162,
+            "bias_m_s": -14.372957558008292,
+            "nodes": 44403
+          },
+          "deep_left": {
+            "rmse_m_s": 500.1270965054097,
+            "bias_m_s": -37.19982066336877,
+            "nodes": 7320
+          },
+          "deep_right": {
+            "rmse_m_s": 603.6985182945859,
+            "bias_m_s": -293.21145388076866,
+            "nodes": 7320
+          },
+          "deep_corners": {
+            "rmse_m_s": 554.3369975249758,
+            "bias_m_s": -165.2056372720687,
+            "nodes": 14640
+          }
+        },
+        "wavelength_rmse_m_s": {
+          ">800": 159.28191367758765,
+          "400–800": 125.67051221382827,
+          "200–400": 92.83400685596564,
+          "100–200": 122.66812547364539,
+          "50–100": 103.37892616373765,
+          "<50": 89.03028169770629
+        },
+        "parseval_difference_m2_s2": 0.0
+      },
+      "init_linear_fine": {
+        "water_max_difference_m_s": 0.0,
+        "sediment_interface_difference_min_max_m_s": [
+          32.73626708984375,
+          32.73626708984375
+        ],
+        "first_sediment_rmse_m_s": 25.4725341796875,
+        "first_sediment_bias_m_s": 25.4725341796875,
+        "inherited_first_sediment_below_water": 0,
+        "regions": {
+          "sediment": {
+            "rmse_m_s": 414.2080597985137,
+            "bias_m_s": 0.2837823860760683,
+            "nodes": 110584
+          },
+          "deep": {
+            "rmse_m_s": 565.5027792635078,
+            "bias_m_s": -3.298171780223279,
+            "nodes": 36661
+          },
+          "core": {
+            "rmse_m_s": 321.2388501043433,
+            "bias_m_s": -55.170004453835816,
+            "nodes": 44403
+          },
+          "deep_left": {
+            "rmse_m_s": 553.1007263759359,
+            "bias_m_s": 21.23245416026298,
+            "nodes": 7320
+          },
+          "deep_right": {
+            "rmse_m_s": 701.9439148252605,
+            "bias_m_s": -272.9185875064037,
+            "nodes": 7320
+          },
+          "deep_corners": {
+            "rmse_m_s": 631.9199605479323,
+            "bias_m_s": -125.84306667307035,
+            "nodes": 14640
+          }
+        },
+        "wavelength_rmse_m_s": {
+          ">800": 230.0869296325232,
+          "400–800": 224.95324300741726,
+          "200–400": 178.77901273532106,
+          "100–200": 135.21192875450294,
+          "50–100": 100.37623602189673,
+          "<50": 87.77682065739715
+        },
+        "parseval_difference_m2_s2": -5.820766091346741e-11
+      }
+    }
+  },
+  "geometry": {
+    "max_error_m": 0.0,
+    "by_array_m": {
+      "source_x_train": 0.0,
+      "source_x_holdout": 0.0,
+      "source_x": 0.0,
+      "source_z": 0.0,
+      "receiver_x": 0.0,
+      "receiver_z": 0.0
+    },
+    "ntrain": 24,
+    "nholdout": 4,
+    "nreceiver": 151
+  },
+  "repo_head": "78b58fd051ae293be5e6f33a344f9a9ec73df2da",
+  "model_units": {
+    "vp": "m/s",
+    "density": "kg/m3",
+    "geometry": "integer z/x grid indices"
+  },
+  "auxiliary": {
+    "python": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+    "numpy": "1.24.4",
+    "scipy": "1.10.1"
+  }
+}
