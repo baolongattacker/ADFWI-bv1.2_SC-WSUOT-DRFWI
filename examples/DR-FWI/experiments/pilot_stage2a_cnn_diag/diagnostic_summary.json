@@ -1,0 +1,2057 @@
+{
+  "grid_ws_20": {
+    "selected_rows": [
+      {
+        "step": 0,
+        "train_loss": 146.9779281616211,
+        "holdout_relative_l2": 0.7996754193724337,
+        "update_rms_m_s": null,
+        "direction_cosine": null,
+        "lr": null,
+        "retries": null,
+        "water_max_delta_m_s": null,
+        "memory": null,
+        "mean_sediment_change_m_s": 0.0,
+        "rmse_m_s": {
+          "sediment": 414.2080597985137,
+          "core": 321.23885010434327,
+          "deep": 565.5027792635078,
+          "deep_corners": 631.9199605479323
+        }
+      },
+      {
+        "step": 1,
+        "train_loss": 140.01519775390625,
+        "holdout_relative_l2": 0.7972004315449159,
+        "update_rms_m_s": 1.9943921006804843,
+        "direction_cosine": 0.16862437331700444,
+        "lr": 2.0,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7870924800,
+          "peak_reserved_bytes": 11253317632,
+          "post_allocated_bytes": 165897728,
+          "post_reserved_bytes": 11253317632,
+          "peak_memory_fraction": 0.485583920398891,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.03435500627280508,
+        "rmse_m_s": {
+          "sediment": 413.87642537087606,
+          "core": 320.8150265363941,
+          "deep": 565.1459027682769,
+          "deep_corners": 631.8011351090897
+        }
+      },
+      {
+        "step": 5,
+        "train_loss": 116.13350296020508,
+        "holdout_relative_l2": 0.790018193521454,
+        "update_rms_m_s": 1.7448580029971354,
+        "direction_cosine": 0.1724442638582524,
+        "lr": 1.9045084971874737,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.14914798909051885,
+        "rmse_m_s": {
+          "sediment": 412.63623067110296,
+          "core": 319.25077379125105,
+          "deep": 563.7532294730795,
+          "deep_corners": 631.3390776013114
+        }
+      },
+      {
+        "step": 10,
+        "train_loss": 98.01328659057617,
+        "holdout_relative_l2": 0.784279961388409,
+        "update_rms_m_s": 1.3548615054092075,
+        "direction_cosine": 0.17371952448691896,
+        "lr": 1.5782172325201156,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.25194399379091914,
+        "rmse_m_s": {
+          "sediment": 411.332829958301,
+          "core": 317.6425027130712,
+          "deep": 562.2808110942603,
+          "deep_corners": 630.8704708040834
+        }
+      },
+      {
+        "step": 15,
+        "train_loss": 87.5972671508789,
+        "holdout_relative_l2": 0.7802109605102866,
+        "update_rms_m_s": 0.9813852696575951,
+        "direction_cosine": 0.17184027087762815,
+        "lr": 1.2061073738537635,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.3320456764714069,
+        "rmse_m_s": {
+          "sediment": 410.3712003233463,
+          "core": 316.4511846476429,
+          "deep": 561.206630268291,
+          "deep_corners": 630.549001575653
+        }
+      },
+      {
+        "step": 20,
+        "train_loss": 80.79830551147461,
+        "holdout_relative_l2": 0.7769266003037312,
+        "update_rms_m_s": 0.789328341154562,
+        "direction_cosine": 0.16853815227012803,
+        "lr": 1.0061558297024311,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.39960057340637267,
+        "rmse_m_s": {
+          "sediment": 409.65512068498896,
+          "core": 315.546140536382,
+          "deep": 560.4190009532891,
+          "deep_corners": 630.3306962104109
+        }
+      }
+    ],
+    "all_rows": [
+      {
+        "step": 0,
+        "train_loss": 146.9779281616211,
+        "holdout_relative_l2": 0.7996754193724337,
+        "update_rms_m_s": null,
+        "direction_cosine": null,
+        "lr": null,
+        "retries": null,
+        "water_max_delta_m_s": null,
+        "memory": null,
+        "mean_sediment_change_m_s": 0.0,
+        "rmse_m_s": {
+          "sediment": 414.2080597985137,
+          "core": 321.23885010434327,
+          "deep": 565.5027792635078,
+          "deep_corners": 631.9199605479323
+        }
+      },
+      {
+        "step": 1,
+        "train_loss": 140.01519775390625,
+        "holdout_relative_l2": 0.7972004315449159,
+        "update_rms_m_s": 1.9943921006804843,
+        "direction_cosine": 0.16862437331700444,
+        "lr": 2.0,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7870924800,
+          "peak_reserved_bytes": 11253317632,
+          "post_allocated_bytes": 165897728,
+          "post_reserved_bytes": 11253317632,
+          "peak_memory_fraction": 0.485583920398891,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.03435500627280508,
+        "rmse_m_s": {
+          "sediment": 413.87642537087606,
+          "core": 320.8150265363941,
+          "deep": 565.1459027682769,
+          "deep_corners": 631.8011351090897
+        }
+      },
+      {
+        "step": 2,
+        "train_loss": 133.1766128540039,
+        "holdout_relative_l2": 0.7950673521621577,
+        "update_rms_m_s": 1.8974741549983314,
+        "direction_cosine": 0.17208933505047402,
+        "lr": 1.9938441702975689,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11255414784,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11255414784,
+          "peak_memory_fraction": 0.48567246445786133,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.06578373048323277,
+        "rmse_m_s": {
+          "sediment": 413.55411442097653,
+          "core": 320.404790158568,
+          "deep": 564.7884810165898,
+          "deep_corners": 631.6798615436958
+        }
+      },
+      {
+        "step": 3,
+        "train_loss": 126.87739181518555,
+        "holdout_relative_l2": 0.7931919769628895,
+        "update_rms_m_s": 1.8565466271064075,
+        "direction_cosine": 0.17143096995177853,
+        "lr": 1.9755282581475768,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11255414784,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11255414784,
+          "peak_memory_fraction": 0.48567246445786133,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.09587750437980119,
+        "rmse_m_s": {
+          "sediment": 413.23989270617017,
+          "core": 320.0068914017188,
+          "deep": 564.4356073732358,
+          "deep_corners": 631.5623126604612
+        }
+      },
+      {
+        "step": 4,
+        "train_loss": 121.20304870605469,
+        "holdout_relative_l2": 0.7915204417063638,
+        "update_rms_m_s": 1.8056669738275624,
+        "direction_cosine": 0.17178257540647618,
+        "lr": 1.945503262094184,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.1236900026577647,
+        "rmse_m_s": {
+          "sediment": 412.9335419925303,
+          "core": 319.62178935657056,
+          "deep": 564.0896907460913,
+          "deep_corners": 631.4486691538091
+        }
+      },
+      {
+        "step": 5,
+        "train_loss": 116.13350296020508,
+        "holdout_relative_l2": 0.790018193521454,
+        "update_rms_m_s": 1.7448580029971354,
+        "direction_cosine": 0.1724442638582524,
+        "lr": 1.9045084971874737,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.14914798909051885,
+        "rmse_m_s": {
+          "sediment": 412.63623067110296,
+          "core": 319.25077379125105,
+          "deep": 563.7532294730795,
+          "deep_corners": 631.3390776013114
+        }
+      },
+      {
+        "step": 6,
+        "train_loss": 111.61984634399414,
+        "holdout_relative_l2": 0.7886608083255469,
+        "update_rms_m_s": 1.6758509076403942,
+        "direction_cosine": 0.17303230087514732,
+        "lr": 1.8535533905932737,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.17253596950162037,
+        "rmse_m_s": {
+          "sediment": 412.3495578415696,
+          "core": 318.8951925386388,
+          "deep": 563.4286625205456,
+          "deep_corners": 631.2340894660026
+        }
+      },
+      {
+        "step": 7,
+        "train_loss": 107.60525894165039,
+        "holdout_relative_l2": 0.7874265852927522,
+        "update_rms_m_s": 1.6005262992760843,
+        "direction_cosine": 0.17345754426021154,
+        "lr": 1.7938926261462367,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.19422559800941758,
+        "rmse_m_s": {
+          "sediment": 412.074949245809,
+          "core": 318.55602849312004,
+          "deep": 563.1179427834604,
+          "deep_corners": 631.1342941843902
+        }
+      },
+      {
+        "step": 8,
+        "train_loss": 104.03339385986328,
+        "holdout_relative_l2": 0.7862957229195772,
+        "update_rms_m_s": 1.5206995518069357,
+        "direction_cosine": 0.17369890647569255,
+        "lr": 1.7269952498697734,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.2145431817703341,
+        "rmse_m_s": {
+          "sediment": 411.81352842826254,
+          "core": 318.2339976630144,
+          "deep": 562.8225157061568,
+          "deep_corners": 631.0402181148519
+        }
+      },
+      {
+        "step": 9,
+        "train_loss": 100.85195922851562,
+        "holdout_relative_l2": 0.7852514003909196,
+        "update_rms_m_s": 1.438207394258507,
+        "direction_cosine": 0.17378132906833485,
+        "lr": 1.6545084971874737,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.23372695901878038,
+        "rmse_m_s": {
+          "sediment": 411.56603184408334,
+          "core": 317.92947656905073,
+          "deep": 562.5433181272042,
+          "deep_corners": 630.952223509341
+        }
+      },
+      {
+        "step": 10,
+        "train_loss": 98.01328659057617,
+        "holdout_relative_l2": 0.784279961388409,
+        "update_rms_m_s": 1.3548615054092075,
+        "direction_cosine": 0.17371952448691896,
+        "lr": 1.5782172325201156,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.25194399379091914,
+        "rmse_m_s": {
+          "sediment": 411.332829958301,
+          "core": 317.6425027130712,
+          "deep": 562.2808110942603,
+          "deep_corners": 630.8704708040834
+        }
+      },
+      {
+        "step": 11,
+        "train_loss": 95.47437286376953,
+        "holdout_relative_l2": 0.7833706182487913,
+        "update_rms_m_s": 1.2723770822668956,
+        "direction_cosine": 0.1735259783435559,
+        "lr": 1.5,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.26932438815423965,
+        "rmse_m_s": {
+          "sediment": 411.11394916815766,
+          "core": 317.3727999805151,
+          "deep": 562.035026851245,
+          "deep_corners": 630.7949295847895
+        }
+      },
+      {
+        "step": 12,
+        "train_loss": 93.1964340209961,
+        "holdout_relative_l2": 0.7825150779675197,
+        "update_rms_m_s": 1.1923643538582553,
+        "direction_cosine": 0.17322187045443918,
+        "lr": 1.4217827674798846,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.2859654890544886,
+        "rmse_m_s": {
+          "sediment": 410.9090836629204,
+          "core": 317.1197938679259,
+          "deep": 561.8055944453879,
+          "deep_corners": 630.7253994442514
+        }
+      },
+      {
+        "step": 13,
+        "train_loss": 91.14462280273438,
+        "holdout_relative_l2": 0.7817069008922947,
+        "update_rms_m_s": 1.1163094088386034,
+        "direction_cosine": 0.1728262753224487,
+        "lr": 1.3454915028125263,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.3019339415130693,
+        "rmse_m_s": {
+          "sediment": 410.7176277919044,
+          "core": 316.88263900487055,
+          "deep": 561.59178746714,
+          "deep_corners": 630.6615414080637
+        }
+      },
+      {
+        "step": 14,
+        "train_loss": 89.28767013549805,
+        "holdout_relative_l2": 0.7809405639877888,
+        "update_rms_m_s": 1.0455764994468228,
+        "direction_cosine": 0.17236106923542183,
+        "lr": 1.2730047501302266,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.31727859396618185,
+        "rmse_m_s": {
+          "sediment": 410.5387030132804,
+          "core": 316.66022215268566,
+          "deep": 561.392564625098,
+          "deep_corners": 630.6029094237307
+        }
+      },
+      {
+        "step": 15,
+        "train_loss": 87.5972671508789,
+        "holdout_relative_l2": 0.7802109605102866,
+        "update_rms_m_s": 0.9813852696575951,
+        "direction_cosine": 0.17184027087762815,
+        "lr": 1.2061073738537635,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.3320456764714069,
+        "rmse_m_s": {
+          "sediment": 410.3712003233463,
+          "core": 316.4511846476429,
+          "deep": 561.206630268291,
+          "deep_corners": 630.549001575653
+        }
+      },
+      {
+        "step": 16,
+        "train_loss": 86.04738235473633,
+        "holdout_relative_l2": 0.7795130569735255,
+        "update_rms_m_s": 0.924795341758459,
+        "direction_cosine": 0.1712721242010811,
+        "lr": 1.1464466094067263,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.34628719894739235,
+        "rmse_m_s": {
+          "sediment": 410.21382052268217,
+          "core": 316.25395470149823,
+          "deep": 561.0324798215939,
+          "deep_corners": 630.4992719944021
+        }
+      },
+      {
+        "step": 17,
+        "train_loss": 84.6140251159668,
+        "holdout_relative_l2": 0.7788415619580906,
+        "update_rms_m_s": 0.8766905034702295,
+        "direction_cosine": 0.1706592087620792,
+        "lr": 1.0954915028125263,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.36006942558054,
+        "rmse_m_s": {
+          "sediment": 410.06511507336666,
+          "core": 316.0667804049509,
+          "deep": 560.8684503120613,
+          "deep_corners": 630.4531520849631
+        }
+      },
+      {
+        "step": 18,
+        "train_loss": 83.27492141723633,
+        "holdout_relative_l2": 0.7781907832419901,
+        "update_rms_m_s": 0.8377715032866567,
+        "direction_cosine": 0.1700024128001709,
+        "lr": 1.054496737905816,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.3734787253337254,
+        "rmse_m_s": {
+          "sediment": 409.9235232434802,
+          "core": 315.8877641976635,
+          "deep": 560.7127626141204,
+          "deep_corners": 630.4100610665939
+        }
+      },
+      {
+        "step": 19,
+        "train_loss": 82.00941467285156,
+        "holdout_relative_l2": 0.7775546120770866,
+        "update_rms_m_s": 0.8085482514446791,
+        "direction_cosine": 0.16929635357354278,
+        "lr": 1.0244717418524232,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.3866166862195819,
+        "rmse_m_s": {
+          "sediment": 409.78741378135766,
+          "core": 315.71490599467984,
+          "deep": 560.563569904307,
+          "deep_corners": 630.3694267501817
+        }
+      },
+      {
+        "step": 20,
+        "train_loss": 80.79830551147461,
+        "holdout_relative_l2": 0.7769266003037312,
+        "update_rms_m_s": 0.789328341154562,
+        "direction_cosine": 0.16853815227012803,
+        "lr": 1.0061558297024311,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7882235904,
+          "peak_reserved_bytes": 11257511936,
+          "post_allocated_bytes": 176275968,
+          "post_reserved_bytes": 11257511936,
+          "peak_memory_fraction": 0.4857610085168317,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.39960057340637267,
+        "rmse_m_s": {
+          "sediment": 409.65512068498896,
+          "core": 315.546140536382,
+          "deep": 560.4190009532891,
+          "deep_corners": 630.3306962104109
+        }
+      }
+    ],
+    "first_step": {
+      "target_rms_m_s": 2.0,
+      "lr": 2.0,
+      "rms_m_s": 1.9943921006804843,
+      "calibration": [
+        {
+          "lr": 2.0,
+          "rms_m_s": 1.9943921006804843
+        }
+      ],
+      "loss_before": 146.9779281616211,
+      "loss_after": 140.01519775390625,
+      "accepted": true
+    }
+  },
+  "cnn_ws_centered_20": {
+    "selected_rows": [
+      {
+        "step": 0,
+        "train_loss": 146.9779281616211,
+        "holdout_relative_l2": 0.7996754193724337,
+        "update_rms_m_s": null,
+        "direction_cosine": null,
+        "lr": null,
+        "retries": null,
+        "water_max_delta_m_s": null,
+        "memory": null,
+        "mean_sediment_change_m_s": 0.0,
+        "rmse_m_s": {
+          "sediment": 414.2080597985137,
+          "core": 321.23885010434327,
+          "deep": 565.5027792635078,
+          "deep_corners": 631.9199605479323
+        }
+      },
+      {
+        "step": 1,
+        "train_loss": 145.818603515625,
+        "holdout_relative_l2": 0.7950232212703474,
+        "update_rms_m_s": 0.987814373098328,
+        "direction_cosine": -0.03275074382077549,
+        "lr": 0.00034047789858862083,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7969968640,
+          "peak_reserved_bytes": 11330912256,
+          "post_allocated_bytes": 241823744,
+          "post_reserved_bytes": 11330912256,
+          "peak_memory_fraction": 0.4888600505807937,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 1.534378701872896e-07,
+        "rmse_m_s": {
+          "sediment": 414.2415879799814,
+          "core": 321.22260107916117,
+          "deep": 565.5477096266308,
+          "deep_corners": 632.0803054915599
+        }
+      },
+      {
+        "step": 5,
+        "train_loss": 130.5047378540039,
+        "holdout_relative_l2": 0.7326738906446535,
+        "update_rms_m_s": 7.062915798065879,
+        "direction_cosine": 0.01956997597139532,
+        "lr": 0.00032422152548328164,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": -8.632260035668082e-07,
+        "rmse_m_s": {
+          "sediment": 414.24567561166344,
+          "core": 321.13854133717007,
+          "deep": 566.0615401442717,
+          "deep_corners": 634.1212869788959
+        }
+      },
+      {
+        "step": 10,
+        "train_loss": 113.67732620239258,
+        "holdout_relative_l2": 0.7881701391068876,
+        "update_rms_m_s": 13.578170723115852,
+        "direction_cosine": 0.00653575602233045,
+        "lr": 0.00026867404342239886,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 5.176044412469327e-06,
+        "rmse_m_s": {
+          "sediment": 414.5390847760659,
+          "core": 320.1859413655397,
+          "deep": 566.1238551110621,
+          "deep_corners": 632.3430496341964
+        }
+      },
+      {
+        "step": 15,
+        "train_loss": 92.14166641235352,
+        "holdout_relative_l2": 0.8169150525476822,
+        "update_rms_m_s": 26.00589503926517,
+        "direction_cosine": -0.1277989850584083,
+        "lr": 0.00020532645206098473,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.05651118966973068,
+        "rmse_m_s": {
+          "sediment": 425.17742888680755,
+          "core": 324.8803194820734,
+          "deep": 577.2473843242097,
+          "deep_corners": 636.6584133521651
+        }
+      },
+      {
+        "step": 20,
+        "train_loss": 70.53217315673828,
+        "holdout_relative_l2": 0.7392469035315132,
+        "update_rms_m_s": 29.558782512510817,
+        "direction_cosine": -0.24511921444925572,
+        "lr": 0.000171286911274887,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 1.0916616542893158,
+        "rmse_m_s": {
+          "sediment": 450.00136518803004,
+          "core": 334.5226608848322,
+          "deep": 615.5912652564734,
+          "deep_corners": 652.6162795417224
+        }
+      }
+    ],
+    "all_rows": [
+      {
+        "step": 0,
+        "train_loss": 146.9779281616211,
+        "holdout_relative_l2": 0.7996754193724337,
+        "update_rms_m_s": null,
+        "direction_cosine": null,
+        "lr": null,
+        "retries": null,
+        "water_max_delta_m_s": null,
+        "memory": null,
+        "mean_sediment_change_m_s": 0.0,
+        "rmse_m_s": {
+          "sediment": 414.2080597985137,
+          "core": 321.23885010434327,
+          "deep": 565.5027792635078,
+          "deep_corners": 631.9199605479323
+        }
+      },
+      {
+        "step": 1,
+        "train_loss": 145.818603515625,
+        "holdout_relative_l2": 0.7950232212703474,
+        "update_rms_m_s": 0.987814373098328,
+        "direction_cosine": -0.03275074382077549,
+        "lr": 0.00034047789858862083,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7969968640,
+          "peak_reserved_bytes": 11330912256,
+          "post_allocated_bytes": 241823744,
+          "post_reserved_bytes": 11330912256,
+          "peak_memory_fraction": 0.4888600505807937,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 1.534378701872896e-07,
+        "rmse_m_s": {
+          "sediment": 414.2415879799814,
+          "core": 321.22260107916117,
+          "deep": 565.5477096266308,
+          "deep_corners": 632.0803054915599
+        }
+      },
+      {
+        "step": 2,
+        "train_loss": 143.96131134033203,
+        "holdout_relative_l2": 0.7864892547941453,
+        "update_rms_m_s": 1.4814600046971282,
+        "direction_cosine": 0.016598359441302904,
+        "lr": 0.00033942993660804425,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": -8.168634818561671e-08,
+        "rmse_m_s": {
+          "sediment": 414.219646679918,
+          "core": 321.0774502455685,
+          "deep": 565.6318720448116,
+          "deep_corners": 632.2140849115684
+        }
+      },
+      {
+        "step": 3,
+        "train_loss": 140.3883056640625,
+        "holdout_relative_l2": 0.771014959861917,
+        "update_rms_m_s": 2.9723484804105067,
+        "direction_cosine": -0.01713308401442837,
+        "lr": 0.0003363118549682627,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": -3.731079145641303e-07,
+        "rmse_m_s": {
+          "sediment": 414.28123205527925,
+          "core": 321.0516293548236,
+          "deep": 565.8233028066095,
+          "deep_corners": 632.8486496444849
+        }
+      },
+      {
+        "step": 4,
+        "train_loss": 135.75924682617188,
+        "holdout_relative_l2": 0.7505052801600055,
+        "update_rms_m_s": 4.44754950623028,
+        "direction_cosine": -0.004182170949429749,
+        "lr": 0.0003312004311875673,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": -3.377840883667105e-07,
+        "rmse_m_s": {
+          "sediment": 414.3237038033586,
+          "core": 321.0658554627638,
+          "deep": 566.0329040463905,
+          "deep_corners": 633.6024935820357
+        }
+      },
+      {
+        "step": 5,
+        "train_loss": 130.5047378540039,
+        "holdout_relative_l2": 0.7326738906446535,
+        "update_rms_m_s": 7.062915798065879,
+        "direction_cosine": 0.01956997597139532,
+        "lr": 0.00032422152548328164,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": -8.632260035668082e-07,
+        "rmse_m_s": {
+          "sediment": 414.24567561166344,
+          "core": 321.13854133717007,
+          "deep": 566.0615401442717,
+          "deep_corners": 634.1212869788959
+        }
+      },
+      {
+        "step": 6,
+        "train_loss": 126.67762756347656,
+        "holdout_relative_l2": 0.748138426926318,
+        "update_rms_m_s": 10.138556144131018,
+        "direction_cosine": 0.010456392508628874,
+        "lr": 0.00031554698167550547,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 2.483706531553054e-07,
+        "rmse_m_s": {
+          "sediment": 414.2637317699063,
+          "core": 321.5137387736028,
+          "deep": 566.0617604756607,
+          "deep_corners": 634.7412178355593
+        }
+      },
+      {
+        "step": 7,
+        "train_loss": 124.28512954711914,
+        "holdout_relative_l2": 0.7887246269146841,
+        "update_rms_m_s": 13.51470239643181,
+        "direction_cosine": 0.0001349415663702892,
+        "lr": 0.0003053903958219465,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": -1.3798369624673512e-07,
+        "rmse_m_s": {
+          "sediment": 414.4822983666599,
+          "core": 322.3094106500201,
+          "deep": 566.096900453865,
+          "deep_corners": 635.6649473083215
+        }
+      },
+      {
+        "step": 8,
+        "train_loss": 120.95699310302734,
+        "holdout_relative_l2": 0.8024363240361981,
+        "update_rms_m_s": 11.601539150228984,
+        "direction_cosine": 0.0113533703026532,
+        "lr": 0.0002940018567740953,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": -2.574223836648848e-06,
+        "rmse_m_s": {
+          "sediment": 414.5129467176941,
+          "core": 322.24181771014514,
+          "deep": 565.9527522385386,
+          "deep_corners": 635.1554196890622
+        }
+      },
+      {
+        "step": 9,
+        "train_loss": 116.95862197875977,
+        "holdout_relative_l2": 0.7946218608243113,
+        "update_rms_m_s": 12.084035631580438,
+        "direction_cosine": 0.023474712456654924,
+        "lr": 0.00028166178815970406,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": -1.064351039142819e-05,
+        "rmse_m_s": {
+          "sediment": 414.4054026560879,
+          "core": 321.17773959827366,
+          "deep": 565.9163827403634,
+          "deep_corners": 633.4807735867785
+        }
+      },
+      {
+        "step": 10,
+        "train_loss": 113.67732620239258,
+        "holdout_relative_l2": 0.7881701391068876,
+        "update_rms_m_s": 13.578170723115852,
+        "direction_cosine": 0.00653575602233045,
+        "lr": 0.00026867404342239886,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 5.176044412469327e-06,
+        "rmse_m_s": {
+          "sediment": 414.5390847760659,
+          "core": 320.1859413655397,
+          "deep": 566.1238551110621,
+          "deep_corners": 632.3430496341964
+        }
+      },
+      {
+        "step": 11,
+        "train_loss": 110.2536735534668,
+        "holdout_relative_l2": 0.8148156326562799,
+        "update_rms_m_s": 21.803914544871592,
+        "direction_cosine": -0.02024383371101749,
+        "lr": 0.0002553584239414656,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 5.100981281758177e-06,
+        "rmse_m_s": {
+          "sediment": 415.5526612911039,
+          "core": 320.7173965585556,
+          "deep": 566.9766419667139,
+          "deep_corners": 633.7357725395638
+        }
+      },
+      {
+        "step": 12,
+        "train_loss": 106.95827865600586,
+        "holdout_relative_l2": 0.8224584967294251,
+        "update_rms_m_s": 21.85904995348536,
+        "direction_cosine": -0.05558142407744762,
+        "lr": 0.0002420428044605324,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 2.307087400732488e-06,
+        "rmse_m_s": {
+          "sediment": 417.3386990258783,
+          "core": 321.6015302826289,
+          "deep": 568.5659733980614,
+          "deep_corners": 634.9499882927503
+        }
+      },
+      {
+        "step": 13,
+        "train_loss": 102.4686508178711,
+        "holdout_relative_l2": 0.8010702871679,
+        "update_rms_m_s": 19.465365295071006,
+        "direction_cosine": -0.05736078435414865,
+        "lr": 0.00022905505972322719,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": -1.0040797606358787e-05,
+        "rmse_m_s": {
+          "sediment": 418.906252100052,
+          "core": 321.62247964890565,
+          "deep": 570.3028477712919,
+          "deep_corners": 634.5277390521861
+        }
+      },
+      {
+        "step": 14,
+        "train_loss": 97.5765495300293,
+        "holdout_relative_l2": 0.7951584071831753,
+        "update_rms_m_s": 21.772893037543426,
+        "direction_cosine": -0.07368606550173014,
+        "lr": 0.00021671499110883594,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.0053961008112328734,
+        "rmse_m_s": {
+          "sediment": 421.0708477233649,
+          "core": 321.79007877941655,
+          "deep": 573.0177209030059,
+          "deep_corners": 634.3988136952887
+        }
+      },
+      {
+        "step": 15,
+        "train_loss": 92.14166641235352,
+        "holdout_relative_l2": 0.8169150525476822,
+        "update_rms_m_s": 26.00589503926517,
+        "direction_cosine": -0.1277989850584083,
+        "lr": 0.00020532645206098473,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.05651118966973068,
+        "rmse_m_s": {
+          "sediment": 425.17742888680755,
+          "core": 324.8803194820734,
+          "deep": 577.2473843242097,
+          "deep_corners": 636.6584133521651
+        }
+      },
+      {
+        "step": 16,
+        "train_loss": 86.60234451293945,
+        "holdout_relative_l2": 0.815599372913284,
+        "update_rms_m_s": 25.0499133350764,
+        "direction_cosine": -0.1456186992050645,
+        "lr": 0.00019516986620742578,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.17334779823411955,
+        "rmse_m_s": {
+          "sediment": 429.54070126833096,
+          "core": 328.04416788677526,
+          "deep": 582.3260352898835,
+          "deep_corners": 638.9235692633547
+        }
+      },
+      {
+        "step": 17,
+        "train_loss": 80.3082046508789,
+        "holdout_relative_l2": 0.772620501554033,
+        "update_rms_m_s": 25.73705416228445,
+        "direction_cosine": -0.08767670405114228,
+        "lr": 0.00018649532239964958,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.3345398476868404,
+        "rmse_m_s": {
+          "sediment": 432.5576974470014,
+          "core": 327.81299875612984,
+          "deep": 587.8366412335342,
+          "deep_corners": 640.136783081955
+        }
+      },
+      {
+        "step": 18,
+        "train_loss": 74.982666015625,
+        "holdout_relative_l2": 0.7184440234761451,
+        "update_rms_m_s": 31.146627472454238,
+        "direction_cosine": -0.07660384960107484,
+        "lr": 0.00017951641669536396,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.5582296220643781,
+        "rmse_m_s": {
+          "sediment": 436.0509115403765,
+          "core": 326.0826497932272,
+          "deep": 595.2076847888034,
+          "deep_corners": 642.0766156949385
+        }
+      },
+      {
+        "step": 19,
+        "train_loss": 72.5358657836914,
+        "holdout_relative_l2": 0.6941858358936596,
+        "update_rms_m_s": 32.09002393565495,
+        "direction_cosine": -0.1448831207976345,
+        "lr": 0.00017440499291466853,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.8442285859635689,
+        "rmse_m_s": {
+          "sediment": 441.84254271376153,
+          "core": 326.86662972667875,
+          "deep": 605.1332966943706,
+          "deep_corners": 646.3167614040235
+        }
+      },
+      {
+        "step": 20,
+        "train_loss": 70.53217315673828,
+        "holdout_relative_l2": 0.7392469035315132,
+        "update_rms_m_s": 29.558782512510817,
+        "direction_cosine": -0.24511921444925572,
+        "lr": 0.000171286911274887,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 1.0916616542893158,
+        "rmse_m_s": {
+          "sediment": 450.00136518803004,
+          "core": 334.5226608848322,
+          "deep": 615.5912652564734,
+          "deep_corners": 652.6162795417224
+        }
+      }
+    ],
+    "first_step": {
+      "target_rms_m_s": 1.0,
+      "lr": 0.00034047789858862083,
+      "rms_m_s": 0.987814373098328,
+      "calibration": [
+        {
+          "lr": 0.0001,
+          "rms_m_s": 0.3286432121810439
+        },
+        {
+          "lr": 0.0003042813491760533,
+          "rms_m_s": 0.8936889896154416
+        },
+        {
+          "lr": 0.00034047789858862083,
+          "rms_m_s": 0.987814373098328
+        }
+      ],
+      "loss_before": 146.9779281616211,
+      "loss_after": 145.818603515625,
+      "accepted": true
+    }
+  },
+  "cnn_ws_nocenter_20": {
+    "selected_rows": [
+      {
+        "step": 0,
+        "train_loss": 146.9779281616211,
+        "holdout_relative_l2": 0.7996754193724337,
+        "update_rms_m_s": null,
+        "direction_cosine": null,
+        "lr": null,
+        "retries": null,
+        "water_max_delta_m_s": null,
+        "memory": null,
+        "mean_sediment_change_m_s": 0.0,
+        "rmse_m_s": {
+          "sediment": 414.2080597985137,
+          "core": 321.23885010434327,
+          "deep": 565.5027792635078,
+          "deep_corners": 631.9199605479323
+        }
+      },
+      {
+        "step": 1,
+        "train_loss": 146.477783203125,
+        "holdout_relative_l2": 0.7964177044810122,
+        "update_rms_m_s": 0.9834417894822515,
+        "direction_cosine": 0.010666389058802968,
+        "lr": 7.460944697999627e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7969968640,
+          "peak_reserved_bytes": 11330912256,
+          "post_allocated_bytes": 241823744,
+          "post_reserved_bytes": 11330912256,
+          "peak_memory_fraction": 0.4888600505807937,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.9382647575263064,
+        "rmse_m_s": {
+          "sediment": 414.19873739905455,
+          "core": 321.0811964174211,
+          "deep": 565.4940017577895,
+          "deep_corners": 631.7656966545674
+        }
+      },
+      {
+        "step": 5,
+        "train_loss": 143.6593475341797,
+        "holdout_relative_l2": 0.7777729647975385,
+        "update_rms_m_s": 1.8662512727321323,
+        "direction_cosine": -0.011707463379260883,
+        "lr": 7.10471628719306e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 6.629509585367515,
+        "rmse_m_s": {
+          "sediment": 414.2582791585838,
+          "core": 320.1615206857082,
+          "deep": 565.530194469807,
+          "deep_corners": 630.9492142412142
+        }
+      },
+      {
+        "step": 10,
+        "train_loss": 138.2769775390625,
+        "holdout_relative_l2": 0.75006759323464,
+        "update_rms_m_s": 3.12098345947828,
+        "direction_cosine": -0.03777284745428216,
+        "lr": 5.887495746631301e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 19.541896910309696,
+        "rmse_m_s": {
+          "sediment": 414.65908242279113,
+          "core": 318.44272985681124,
+          "deep": 565.7189677933495,
+          "deep_corners": 629.1988077655292
+        }
+      },
+      {
+        "step": 15,
+        "train_loss": 134.15948486328125,
+        "holdout_relative_l2": 0.7580526365371255,
+        "update_rms_m_s": 3.880873754968721,
+        "direction_cosine": -0.07758580761744331,
+        "lr": 4.4993502080862455e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 37.35927269667989,
+        "rmse_m_s": {
+          "sediment": 415.8624429840648,
+          "core": 317.04933279397886,
+          "deep": 566.3560830705525,
+          "deep_corners": 627.1786411093052
+        }
+      },
+      {
+        "step": 20,
+        "train_loss": 133.68364715576172,
+        "holdout_relative_l2": 0.7985682289920588,
+        "update_rms_m_s": 2.0605556557742686,
+        "direction_cosine": -0.10835082064823609,
+        "lr": 3.7534365014898844e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 52.32585819059211,
+        "rmse_m_s": {
+          "sediment": 417.43661429162717,
+          "core": 316.74290357295354,
+          "deep": 567.2080471182767,
+          "deep_corners": 625.8872346640896
+        }
+      }
+    ],
+    "all_rows": [
+      {
+        "step": 0,
+        "train_loss": 146.9779281616211,
+        "holdout_relative_l2": 0.7996754193724337,
+        "update_rms_m_s": null,
+        "direction_cosine": null,
+        "lr": null,
+        "retries": null,
+        "water_max_delta_m_s": null,
+        "memory": null,
+        "mean_sediment_change_m_s": 0.0,
+        "rmse_m_s": {
+          "sediment": 414.2080597985137,
+          "core": 321.23885010434327,
+          "deep": 565.5027792635078,
+          "deep_corners": 631.9199605479323
+        }
+      },
+      {
+        "step": 1,
+        "train_loss": 146.477783203125,
+        "holdout_relative_l2": 0.7964177044810122,
+        "update_rms_m_s": 0.9834417894822515,
+        "direction_cosine": 0.010666389058802968,
+        "lr": 7.460944697999627e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 7969968640,
+          "peak_reserved_bytes": 11330912256,
+          "post_allocated_bytes": 241823744,
+          "post_reserved_bytes": 11330912256,
+          "peak_memory_fraction": 0.4888600505807937,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 0.9382647575263064,
+        "rmse_m_s": {
+          "sediment": 414.19873739905455,
+          "core": 321.0811964174211,
+          "deep": 565.4940017577895,
+          "deep_corners": 631.7656966545674
+        }
+      },
+      {
+        "step": 2,
+        "train_loss": 145.92782592773438,
+        "holdout_relative_l2": 0.7927042884185286,
+        "update_rms_m_s": 1.10630441238621,
+        "direction_cosine": -0.002080066183009312,
+        "lr": 7.437980545509557e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 2.007720174556926,
+        "rmse_m_s": {
+          "sediment": 414.20251601049404,
+          "core": 320.90156972243875,
+          "deep": 565.4994522323647,
+          "deep_corners": 631.6055962515397
+        }
+      },
+      {
+        "step": 3,
+        "train_loss": 145.2865447998047,
+        "holdout_relative_l2": 0.7883673808217739,
+        "update_rms_m_s": 1.3130159235714058,
+        "direction_cosine": -0.007038689263098072,
+        "lr": 7.369653541687301e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 3.2812720387559597,
+        "rmse_m_s": {
+          "sediment": 414.2138388874594,
+          "core": 320.6928164578432,
+          "deep": 565.5090000407992,
+          "deep_corners": 631.4251717978148
+        }
+      },
+      {
+        "step": 4,
+        "train_loss": 144.53838348388672,
+        "holdout_relative_l2": 0.7834107897944868,
+        "update_rms_m_s": 1.574898024373019,
+        "direction_cosine": -0.009774858449939895,
+        "lr": 7.25764612413129e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 4.811800692004353,
+        "rmse_m_s": {
+          "sediment": 414.23222687409867,
+          "core": 320.4460580541233,
+          "deep": 565.5193975690142,
+          "deep_corners": 631.2089291408911
+        }
+      },
+      {
+        "step": 5,
+        "train_loss": 143.6593475341797,
+        "holdout_relative_l2": 0.7777729647975385,
+        "update_rms_m_s": 1.8662512727321323,
+        "direction_cosine": -0.011707463379260883,
+        "lr": 7.10471628719306e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 6.629509585367515,
+        "rmse_m_s": {
+          "sediment": 414.2582791585838,
+          "core": 320.1615206857082,
+          "deep": 565.530194469807,
+          "deep_corners": 630.9492142412142
+        }
+      },
+      {
+        "step": 6,
+        "train_loss": 142.67801666259766,
+        "holdout_relative_l2": 0.7716670326891379,
+        "update_rms_m_s": 2.146160791079328,
+        "direction_cosine": -0.01552326970680361,
+        "lr": 6.914629671003059e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 8.723049996963917,
+        "rmse_m_s": {
+          "sediment": 414.2971521085919,
+          "core": 319.8452472186279,
+          "deep": 565.5464270291133,
+          "deep_corners": 630.6510957056165
+        }
+      },
+      {
+        "step": 7,
+        "train_loss": 141.62979125976562,
+        "holdout_relative_l2": 0.7654445561119376,
+        "update_rms_m_s": 2.4081215393721913,
+        "direction_cosine": -0.019991495390385212,
+        "lr": 6.692066838913195e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 11.07392396935849,
+        "rmse_m_s": {
+          "sediment": 414.3522890497213,
+          "core": 319.50593523635087,
+          "deep": 565.570952835292,
+          "deep_corners": 630.3223386999326
+        }
+      },
+      {
+        "step": 8,
+        "train_loss": 140.52581787109375,
+        "holdout_relative_l2": 0.7595109295251978,
+        "update_rms_m_s": 2.6557750711490575,
+        "direction_cosine": -0.02558819427559402,
+        "lr": 6.442508026493213e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 13.667758482716618,
+        "rmse_m_s": {
+          "sediment": 414.42874952768585,
+          "core": 319.1537851339434,
+          "deep": 565.6067045154449,
+          "deep_corners": 629.9682942032196
+        }
+      },
+      {
+        "step": 9,
+        "train_loss": 139.3988037109375,
+        "holdout_relative_l2": 0.7542454864985125,
+        "update_rms_m_s": 2.8919577973380712,
+        "direction_cosine": -0.03134131424114164,
+        "lr": 6.172098199943107e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 16.493007966511883,
+        "rmse_m_s": {
+          "sediment": 414.5294653465305,
+          "core": 318.7968289168889,
+          "deep": 565.6546319989642,
+          "deep_corners": 629.5918454437024
+        }
+      },
+      {
+        "step": 10,
+        "train_loss": 138.2769775390625,
+        "holdout_relative_l2": 0.75006759323464,
+        "update_rms_m_s": 3.12098345947828,
+        "direction_cosine": -0.03777284745428216,
+        "lr": 5.887495746631301e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 19.541896910309696,
+        "rmse_m_s": {
+          "sediment": 414.65908242279113,
+          "core": 318.44272985681124,
+          "deep": 565.7189677933495,
+          "deep_corners": 629.1988077655292
+        }
+      },
+      {
+        "step": 11,
+        "train_loss": 137.20318603515625,
+        "holdout_relative_l2": 0.7474126149102911,
+        "update_rms_m_s": 3.3353804894380725,
+        "direction_cosine": -0.04478846451435854,
+        "lr": 5.595708523499721e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 22.799836439204302,
+        "rmse_m_s": {
+          "sediment": 414.82185139572886,
+          "core": 318.10141832834915,
+          "deep": 565.8014725969063,
+          "deep_corners": 628.7940229791698
+        }
+      },
+      {
+        "step": 12,
+        "train_loss": 136.21502685546875,
+        "holdout_relative_l2": 0.746670171630198,
+        "update_rms_m_s": 3.5298001532122774,
+        "direction_cosine": -0.05250062614893103,
+        "lr": 5.303921300368141e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 26.246353953031107,
+        "rmse_m_s": {
+          "sediment": 415.02213764183534,
+          "core": 317.7832856830762,
+          "deep": 565.9048735434985,
+          "deep_corners": 628.3827297950338
+        }
+      },
+      {
+        "step": 13,
+        "train_loss": 135.3531951904297,
+        "holdout_relative_l2": 0.7481353436691801,
+        "update_rms_m_s": 3.696788762808688,
+        "direction_cosine": -0.060591110863312043,
+        "lr": 5.019318847056334e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 29.853552858520587,
+        "rmse_m_s": {
+          "sediment": 415.262525041249,
+          "core": 317.49611110373206,
+          "deep": 566.0318726707183,
+          "deep_corners": 627.9716786980601
+        }
+      },
+      {
+        "step": 14,
+        "train_loss": 134.6593780517578,
+        "holdout_relative_l2": 0.7519646044811805,
+        "update_rms_m_s": 3.821246914453222,
+        "direction_cosine": -0.06891228381039588,
+        "lr": 4.748909020506227e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 33.57930913854937,
+        "rmse_m_s": {
+          "sediment": 415.5433425053995,
+          "core": 317.24849914589873,
+          "deep": 566.182303717064,
+          "deep_corners": 627.5667378348636
+        }
+      },
+      {
+        "step": 15,
+        "train_loss": 134.15948486328125,
+        "holdout_relative_l2": 0.7580526365371255,
+        "update_rms_m_s": 3.880873754968721,
+        "direction_cosine": -0.07758580761744331,
+        "lr": 4.4993502080862455e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 37.35927269667989,
+        "rmse_m_s": {
+          "sediment": 415.8624429840648,
+          "core": 317.04933279397886,
+          "deep": 566.3560830705525,
+          "deep_corners": 627.1786411093052
+        }
+      },
+      {
+        "step": 16,
+        "train_loss": 133.8456573486328,
+        "holdout_relative_l2": 0.7659767205295032,
+        "update_rms_m_s": 3.828958933619463,
+        "direction_cosine": -0.0860753029504448,
+        "lr": 4.276787375996382e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 41.08320675187386,
+        "rmse_m_s": {
+          "sediment": 416.2095040976365,
+          "core": 316.9032671293163,
+          "deep": 566.5460400745884,
+          "deep_corners": 626.818395123397
+        }
+      },
+      {
+        "step": 17,
+        "train_loss": 133.69523239135742,
+        "holdout_relative_l2": 0.7749669951472428,
+        "update_rms_m_s": 3.633018569937029,
+        "direction_cosine": -0.09417073468426541,
+        "lr": 4.086700759806381e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 44.6088083020635,
+        "rmse_m_s": {
+          "sediment": 416.5673302949654,
+          "core": 316.81033436556646,
+          "deep": 566.7417660921128,
+          "deep_corners": 626.4983145955686
+        }
+      },
+      {
+        "step": 18,
+        "train_loss": 133.6576690673828,
+        "holdout_relative_l2": 0.7840182972787584,
+        "update_rms_m_s": 3.2579845067958053,
+        "direction_cosine": -0.1012728434453045,
+        "lr": 3.933770922868151e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 47.759041337539855,
+        "rmse_m_s": {
+          "sediment": 416.9098752049326,
+          "core": 316.7624215869242,
+          "deep": 566.9288356847944,
+          "deep_corners": 626.2317997921095
+        }
+      },
+      {
+        "step": 19,
+        "train_loss": 133.6728172302246,
+        "holdout_relative_l2": 0.7921415038541004,
+        "update_rms_m_s": 2.718871066775632,
+        "direction_cosine": -0.10654844458091202,
+        "lr": 3.82176350531214e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 50.371412840057175,
+        "rmse_m_s": {
+          "sediment": 417.20832540047905,
+          "core": 316.74607621719275,
+          "deep": 567.0894770576176,
+          "deep_corners": 626.0272071736524
+        }
+      },
+      {
+        "step": 20,
+        "train_loss": 133.68364715576172,
+        "holdout_relative_l2": 0.7985682289920588,
+        "update_rms_m_s": 2.0605556557742686,
+        "direction_cosine": -0.10835082064823609,
+        "lr": 3.7534365014898844e-05,
+        "retries": 0,
+        "water_max_delta_m_s": 0.0,
+        "memory": {
+          "peak_allocated_bytes": 8001435648,
+          "peak_reserved_bytes": 11335106560,
+          "post_allocated_bytes": 243682304,
+          "post_reserved_bytes": 11335106560,
+          "peak_memory_fraction": 0.4890371386987344,
+          "effective_checkpoint_segments": 16
+        },
+        "mean_sediment_change_m_s": 52.32585819059211,
+        "rmse_m_s": {
+          "sediment": 417.43661429162717,
+          "core": 316.74290357295354,
+          "deep": 567.2080471182767,
+          "deep_corners": 625.8872346640896
+        }
+      }
+    ],
+    "first_step": {
+      "target_rms_m_s": 1.0,
+      "lr": 7.460944697999627e-05,
+      "rms_m_s": 0.9834417894822515,
+      "calibration": [
+        {
+          "lr": 0.0001,
+          "rms_m_s": 1.3403128430480291
+        },
+        {
+          "lr": 7.460944697999627e-05,
+          "rms_m_s": 0.9834417894822515
+        }
+      ],
+      "loss_before": 146.9779281616211,
+      "loss_after": 146.477783203125,
+      "accepted": true
+    }
+  }
+}

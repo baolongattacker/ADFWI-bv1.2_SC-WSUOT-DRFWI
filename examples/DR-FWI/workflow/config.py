@@ -167,6 +167,32 @@ def _validate_grad_sigma(sigma_zx):
         raise ValueError("grad_sigma_zx 须为二元正数列表 [sigma_z, sigma_x]")
 
 
+def _validate_hybrid(options, loss_type, *, required=True):
+    weight = options.get("hybrid_weight")
+    calibration = options.get("hybrid_calibration")
+    if "hybrid_weight" in options and not positive(weight):
+        raise ValueError("hybrid_weight 须为正数")
+    if "hybrid_calibration" in options:
+        fields(calibration, ("mode", "target_ratio"), ("schedule",))
+        if loss_type != "hybrid" or weight is not None:
+            raise ValueError("hybrid_calibration 仅用于 hybrid，且与 hybrid_weight 互斥")
+        if calibration["mode"] != "grad_norm_ratio" or not positive(calibration["target_ratio"]):
+            raise ValueError("标定要求 grad_norm_ratio 模式和正的 target_ratio")
+        schedule = calibration.get("schedule", [1.0, 1.0])
+        if not isinstance(schedule, list) or len(schedule) != 2 or not all(positive(v) for v in schedule):
+            raise ValueError("hybrid_calibration.schedule 须为两个正的乘子")
+    if required and loss_type == "hybrid" and weight is None and calibration is None:
+        raise ValueError("hybrid 须显式配置 hybrid_weight 或 hybrid_calibration")
+
+
+def _stage_hybrid(stage, training, loss_type):
+    keys = ("hybrid_weight", "hybrid_calibration")
+    if any(key in stage for key in keys):
+        return {key: deepcopy(stage[key]) for key in keys if key in stage}
+    return {key: deepcopy(training[key]) for key in keys
+            if key in training and (key == "hybrid_weight" or loss_type == "hybrid")}
+
+
 def _validate_training(tr, *, dataset, backend, has_stages):
     small = dataset == "marmousi_221x601"
     is_25m = dataset == "marmousi_25m"
@@ -174,7 +200,7 @@ def _validate_training(tr, *, dataset, backend, has_stages):
                 "checkpoint_segments", "lr", "adam_eps", "decay_every", "decay")
     optional = ("updates", "first_step_rms_targets_m_s", "subsequent_guard", "guard_config",
                 "grad_sigma_zx", "betas", "scheduler_type", "eta_min_fraction",
-                "hybrid_weight", "ws_config", "cnn_channels", "cnn_unit", "cnn_random_state_num",
+                "hybrid_weight", "hybrid_calibration", "ws_config", "cnn_channels", "cnn_unit", "cnn_random_state_num",
                 "grid_sigma", "memory_soft_limit_fraction", "memory_hard_limit_fraction",
                 "allow_segment_fallback", "depth_taper")
     if not has_stages:
@@ -218,11 +244,7 @@ def _validate_training(tr, *, dataset, backend, has_stages):
     if "eta_min_fraction" in tr:
         if not nonnegative(tr["eta_min_fraction"]) or tr["eta_min_fraction"] > 1:
             raise ValueError("eta_min_fraction 须位于 [0, 1]")
-    if tr["loss_type"] == "hybrid":
-        if "hybrid_weight" not in tr or not positive(tr["hybrid_weight"]):
-            raise ValueError("hybrid 失配必须显式提供正的 hybrid_weight")
-    elif "hybrid_weight" in tr and not positive(tr["hybrid_weight"]):
-        raise ValueError("hybrid_weight 须为正数")
+    _validate_hybrid(tr, tr["loss_type"], required=not has_stages)
     if "ws_config" in tr:
         _validate_ws_config(tr["ws_config"])
     if "cnn_channels" in tr:
@@ -254,7 +276,7 @@ def _validate_stages(stages, *, dataset, backend, tr):
         fields(stage, ("name", "band_hz", "updates"),
                ("file", "loss_type", "first_step_rms_targets_m_s", "grad_sigma_zx",
                 "lr", "adam_eps", "decay_every", "decay", "scheduler_type",
-                "eta_min_fraction", "hybrid_weight", "ws_config", "pml_freq_hz"))
+                "eta_min_fraction", "hybrid_weight", "hybrid_calibration", "ws_config", "pml_freq_hz"))
         name = stage["name"]
         if not isinstance(name, str) or not name or name in seen_names:
             raise ValueError(f"阶段名无效或重复：{name!r}")
@@ -268,12 +290,7 @@ def _validate_stages(stages, *, dataset, backend, tr):
         stage_loss = stage.get("loss_type", tr["loss_type"] if tr else None)
         if "loss_type" in stage and stage["loss_type"] not in VALIDATED_LOSSES:
             raise ValueError(f"阶段 {name} 的 loss_type 无效：{stage['loss_type']!r}")
-        if stage_loss == "hybrid":
-            weight = stage.get("hybrid_weight", tr.get("hybrid_weight") if tr else None)
-            if not positive(weight):
-                raise ValueError(f"阶段 {name} 使用 hybrid 失配时必须提供正的 hybrid_weight")
-        elif "hybrid_weight" in stage and not positive(stage["hybrid_weight"]):
-            raise ValueError(f"阶段 {name} 的 hybrid_weight 须为正数")
+        _validate_hybrid(_stage_hybrid(stage, tr or {}, stage_loss), stage_loss, required=tr is not None)
         if "first_step_rms_targets_m_s" in stage:
             _validate_targets(stage["first_step_rms_targets_m_s"])
         if "grad_sigma_zx" in stage:
@@ -316,6 +333,7 @@ def resolve_stages(cfg):
             hybrid_weight=tr.get("hybrid_weight"),
             ws_config=deepcopy(tr.get("ws_config")),
             pml_freq_hz=cfg["pml"].get("pml_freq_hz"),
+            **{k: deepcopy(tr[k]) for k in ("hybrid_calibration",) if k in tr},
         )]
     resolved = []
     for stage in cfg["stages"]:
@@ -333,10 +351,11 @@ def resolve_stages(cfg):
             decay=stage.get("decay", tr["decay"]),
             scheduler_type=stage.get("scheduler_type", tr.get("scheduler_type", "step_lr")),
             eta_min_fraction=stage.get("eta_min_fraction", tr.get("eta_min_fraction", 0.5)),
-            hybrid_weight=stage.get("hybrid_weight", tr.get("hybrid_weight")),
             ws_config=deepcopy(stage.get("ws_config", tr.get("ws_config"))),
             pml_freq_hz=stage.get("pml_freq_hz", cfg["pml"].get("pml_freq_hz")),
         )
+        merged["hybrid_weight"] = None
+        merged.update(_stage_hybrid(stage, tr, merged["loss_type"]))
         if "file" in stage:
             merged["file"] = stage["file"]
         resolved.append(merged)
@@ -348,12 +367,14 @@ def load_config(path, *, training):
     cfg = read_yaml(path)
     fields(cfg, ("dataset", "observations", "pml"),
            ("backend", "band_hz", "stages", "preprocessing", "event_reference",
-            "training", "train_shots", "holdout_band_hz"))
+            "training", "train_shots", "holdout_band_hz", "initial_vp"))
     dataset = cfg["dataset"]
     if dataset not in ("marmousi_221x601", "marmousi_25m", "custom_acoustic"):
         raise ValueError("未知数据集")
     if not isinstance(cfg["observations"], str) or not cfg["observations"]:
         raise ValueError("observations 必须为观测归档路径")
+    if "initial_vp" in cfg and (not isinstance(cfg["initial_vp"], str) or not cfg["initial_vp"]):
+        raise ValueError("initial_vp 必须为 [z,x] 的 FP32 .npy 速度文件")
     backend = resolve_backend(cfg)
     has_stages = "stages" in cfg
     if not has_stages and "band_hz" not in cfg:

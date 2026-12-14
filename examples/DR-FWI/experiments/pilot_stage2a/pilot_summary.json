@@ -1,0 +1,1404 @@
+{
+  "jobs": [
+    {
+      "job": "deep_cnn_hybrid",
+      "state": "completed",
+      "gpu": "1",
+      "pid": 1134731,
+      "started_at": "2026-12-14T13:32:10+08:00",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/pilot_stage2a/logs/deep_cnn_hybrid.log",
+      "exit_code": 0,
+      "ended_at": "2026-12-14T13:36:57+08:00"
+    },
+    {
+      "job": "deep_cnn_l2_peak",
+      "state": "completed",
+      "gpu": "1",
+      "pid": 1146817,
+      "started_at": "2026-12-14T13:38:58+08:00",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/pilot_stage2a/logs/deep_cnn_l2_peak.log",
+      "exit_code": 0,
+      "ended_at": "2026-12-14T13:39:32+08:00"
+    },
+    {
+      "job": "deep_cnn_l2_peak_15hz",
+      "state": "completed",
+      "gpu": "0",
+      "pid": 1144930,
+      "started_at": "2026-12-14T13:37:46+08:00",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/pilot_stage2a/logs/deep_cnn_l2_peak_15hz.log",
+      "exit_code": 0,
+      "ended_at": "2026-12-14T13:38:22+08:00"
+    },
+    {
+      "job": "deep_cnn_ws_duot",
+      "state": "completed",
+      "gpu": "0",
+      "pid": 1134882,
+      "started_at": "2026-12-14T13:32:15+08:00",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/pilot_stage2a/logs/deep_cnn_ws_duot.log",
+      "exit_code": 0,
+      "ended_at": "2026-12-14T13:36:07+08:00"
+    },
+    {
+      "job": "grid_hybrid",
+      "state": "completed",
+      "gpu": "0",
+      "pid": 1141707,
+      "started_at": "2026-12-14T13:36:07+08:00",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/pilot_stage2a/logs/grid_hybrid.log",
+      "exit_code": 0,
+      "ended_at": "2026-12-14T13:37:46+08:00"
+    },
+    {
+      "job": "grid_l2_peak",
+      "state": "completed",
+      "gpu": "1",
+      "pid": 1145969,
+      "started_at": "2026-12-14T13:38:23+08:00",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/pilot_stage2a/logs/grid_l2_peak.log",
+      "exit_code": 0,
+      "ended_at": "2026-12-14T13:38:58+08:00"
+    },
+    {
+      "job": "grid_ws_duot",
+      "state": "completed",
+      "gpu": "1",
+      "pid": 1143768,
+      "started_at": "2026-12-14T13:36:57+08:00",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/pilot_stage2a/logs/grid_ws_duot.log",
+      "exit_code": 0,
+      "ended_at": "2026-12-14T13:38:23+08:00"
+    },
+    {
+      "job": "hybrid_ext",
+      "state": "completed",
+      "gpu": "1",
+      "pid": 1113340,
+      "started_at": "2026-12-14T13:19:20+08:00",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/pilot_stage2a/logs/hybrid_ext.log",
+      "exit_code": 0,
+      "ended_at": "2026-12-14T13:32:10+08:00"
+    },
+    {
+      "job": "ws_ext",
+      "state": "completed",
+      "gpu": "0",
+      "pid": 1113339,
+      "started_at": "2026-12-14T13:19:20+08:00",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/pilot_stage2a/logs/ws_ext.log",
+      "exit_code": 0,
+      "ended_at": "2026-12-14T13:32:15+08:00"
+    }
+  ],
+  "extensions": {
+    "ws_ext": {
+      "samples": [
+        {
+          "update": 0,
+          "stage_update": 60,
+          "rmse_m_s": {
+            "sediment": 283.24908888460027,
+            "core": 139.42972468985351,
+            "deep": 436.67571212112523
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 98.43673087758664,
+            "50–100": 103.24070922126096,
+            "<50": 91.46667043106551
+          },
+          "holdout_relative_l2": 0.09994002543310491,
+          "direction_cosine": null,
+          "objective_before_update": null,
+          "objective_after_update": null,
+          "retries": null,
+          "water_max_delta_m_s": null,
+          "rms_update_m_s": null,
+          "memory": null
+        },
+        {
+          "update": 10,
+          "stage_update": 70,
+          "rmse_m_s": {
+            "sediment": 282.6662219505581,
+            "core": 138.72422803204626,
+            "deep": 435.950883914127
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 97.92745941835625,
+            "50–100": 103.22811628397808,
+            "<50": 91.55017820892614
+          },
+          "holdout_relative_l2": 0.09631195311094244,
+          "direction_cosine": 0.15105272168767006,
+          "objective_before_update": 1.4431373476982117,
+          "objective_after_update": 1.4317268133163452,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 0.36654532251757477,
+          "memory": {
+            "peak_allocated_bytes": 6526888448,
+            "peak_reserved_bytes": 9447669760,
+            "post_allocated_bytes": 176286720,
+            "post_reserved_bytes": 9447669760,
+            "peak_memory_fraction": 0.40934748562542544,
+            "effective_checkpoint_segments": 16
+          }
+        },
+        {
+          "update": 20,
+          "stage_update": 80,
+          "rmse_m_s": {
+            "sediment": 282.14885658574644,
+            "core": 138.07823178022846,
+            "deep": 435.30376724100546
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 97.48114249436834,
+            "50–100": 103.23442048481607,
+            "<50": 91.63083629406336
+          },
+          "holdout_relative_l2": 0.09319891215471747,
+          "direction_cosine": 0.14925382225669662,
+          "objective_before_update": 1.3464491963386536,
+          "objective_after_update": 1.3378387689590454,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 0.33029114031415235,
+          "memory": {
+            "peak_allocated_bytes": 6526888448,
+            "peak_reserved_bytes": 9447669760,
+            "post_allocated_bytes": 176286720,
+            "post_reserved_bytes": 9447669760,
+            "peak_memory_fraction": 0.40934748562542544,
+            "effective_checkpoint_segments": 16
+          }
+        },
+        {
+          "update": 30,
+          "stage_update": 90,
+          "rmse_m_s": {
+            "sediment": 281.695514499661,
+            "core": 137.49556942800808,
+            "deep": 434.75500441202735
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 97.1041518058797,
+            "50–100": 103.24304934654548,
+            "<50": 91.70151838378405
+          },
+          "holdout_relative_l2": 0.09028118513191144,
+          "direction_cosine": 0.14777462292737165,
+          "objective_before_update": 1.2675040364265442,
+          "objective_after_update": 1.2606110572814941,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 0.28374336761500485,
+          "memory": {
+            "peak_allocated_bytes": 6526888448,
+            "peak_reserved_bytes": 9447669760,
+            "post_allocated_bytes": 176286720,
+            "post_reserved_bytes": 9447669760,
+            "peak_memory_fraction": 0.40934748562542544,
+            "effective_checkpoint_segments": 16
+          }
+        },
+        {
+          "update": 40,
+          "stage_update": 100,
+          "rmse_m_s": {
+            "sediment": 281.3158875479604,
+            "core": 136.99117809958364,
+            "deep": 434.3067327429664
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 96.79745967250537,
+            "50–100": 103.24932749366985,
+            "<50": 91.75954203149405
+          },
+          "holdout_relative_l2": 0.08803324808752236,
+          "direction_cosine": 0.14882077110355355,
+          "objective_before_update": 1.205399990081787,
+          "objective_after_update": 1.1999699473381042,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 0.23516826632302157,
+          "memory": {
+            "peak_allocated_bytes": 6526888448,
+            "peak_reserved_bytes": 9447669760,
+            "post_allocated_bytes": 176286720,
+            "post_reserved_bytes": 9447669760,
+            "peak_memory_fraction": 0.40934748562542544,
+            "effective_checkpoint_segments": 16
+          }
+        },
+        {
+          "update": 50,
+          "stage_update": 110,
+          "rmse_m_s": {
+            "sediment": 280.99854452546543,
+            "core": 136.55799052482826,
+            "deep": 433.94087298977564
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 96.54651708746205,
+            "50–100": 103.25320571385853,
+            "<50": 91.80693184279896
+          },
+          "holdout_relative_l2": 0.08619796347278291,
+          "direction_cosine": 0.14877044426517066,
+          "objective_before_update": 1.1563575267791748,
+          "objective_after_update": 1.1519774794578552,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 0.19991112683951873,
+          "memory": {
+            "peak_allocated_bytes": 6526888448,
+            "peak_reserved_bytes": 9447669760,
+            "post_allocated_bytes": 176286720,
+            "post_reserved_bytes": 9447669760,
+            "peak_memory_fraction": 0.40934748562542544,
+            "effective_checkpoint_segments": 16
+          }
+        },
+        {
+          "update": 60,
+          "stage_update": 120,
+          "rmse_m_s": {
+            "sediment": 280.7176275772642,
+            "core": 136.1671590099796,
+            "deep": 433.6239534791209
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 96.32909233352527,
+            "50–100": 103.25579301156196,
+            "<50": 91.84812544679073
+          },
+          "holdout_relative_l2": 0.08460289631612151,
+          "direction_cosine": 0.14776751184616818,
+          "objective_before_update": 1.1153058409690857,
+          "objective_after_update": 1.111423671245575,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 0.18578421048970487,
+          "memory": {
+            "peak_allocated_bytes": 6526888448,
+            "peak_reserved_bytes": 9447669760,
+            "post_allocated_bytes": 176286720,
+            "post_reserved_bytes": 9447669760,
+            "peak_memory_fraction": 0.40934748562542544,
+            "effective_checkpoint_segments": 16
+          }
+        }
+      ],
+      "lowest_rmse_15hz_step": {
+        "sediment": 120,
+        "core": 120,
+        "deep": 120
+      },
+      "lowest_under_50m_error_15hz_step": 60,
+      "final_under_50m_rmse_increase_from_min_m_s": 0.3814550157252228
+    },
+    "hybrid_ext": {
+      "samples": [
+        {
+          "update": 0,
+          "stage_update": 60,
+          "rmse_m_s": {
+            "sediment": 274.25409461478984,
+            "core": 127.97236663157751,
+            "deep": 427.4648560244534
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 100.53405183881758,
+            "50–100": 101.70849642787618,
+            "<50": 90.93609233332023
+          },
+          "holdout_relative_l2": 0.0795826644918389,
+          "direction_cosine": null,
+          "objective_before_update": null,
+          "objective_after_update": null,
+          "retries": null,
+          "water_max_delta_m_s": null,
+          "rms_update_m_s": null,
+          "memory": null
+        },
+        {
+          "update": 10,
+          "stage_update": 70,
+          "rmse_m_s": {
+            "sediment": 273.8290305045952,
+            "core": 127.25365351844948,
+            "deep": 426.98731763035096
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 100.14556951495936,
+            "50–100": 101.70202202313469,
+            "<50": 90.99627959137595
+          },
+          "holdout_relative_l2": 0.07650930213154856,
+          "direction_cosine": 0.11607764053504789,
+          "objective_before_update": 0.9518254697322845,
+          "objective_after_update": 0.9433659315109253,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 0.3409509927710222,
+          "memory": {
+            "peak_allocated_bytes": 6526888448,
+            "peak_reserved_bytes": 9447669760,
+            "post_allocated_bytes": 176286720,
+            "post_reserved_bytes": 9447669760,
+            "peak_memory_fraction": 0.40934748562542544,
+            "effective_checkpoint_segments": 16
+          }
+        },
+        {
+          "update": 20,
+          "stage_update": 80,
+          "rmse_m_s": {
+            "sediment": 273.4643839881365,
+            "core": 126.63616010830054,
+            "deep": 426.57260511624366
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 99.81762518231996,
+            "50–100": 101.71024499552874,
+            "<50": 91.05395303555663
+          },
+          "holdout_relative_l2": 0.07336770507021048,
+          "direction_cosine": 0.11530409251697012,
+          "objective_before_update": 0.8812527656555176,
+          "objective_after_update": 0.8751327991485596,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 0.30669496884770314,
+          "memory": {
+            "peak_allocated_bytes": 6526888448,
+            "peak_reserved_bytes": 9447669760,
+            "post_allocated_bytes": 176286720,
+            "post_reserved_bytes": 9447669760,
+            "peak_memory_fraction": 0.40934748562542544,
+            "effective_checkpoint_segments": 16
+          }
+        },
+        {
+          "update": 30,
+          "stage_update": 90,
+          "rmse_m_s": {
+            "sediment": 273.14050991718057,
+            "core": 126.06847508594967,
+            "deep": 426.22551289359666
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 99.53474289074977,
+            "50–100": 101.71558470903132,
+            "<50": 91.10684019054848
+          },
+          "holdout_relative_l2": 0.07092623573846843,
+          "direction_cosine": 0.1140961678526077,
+          "objective_before_update": 0.8247652947902679,
+          "objective_after_update": 0.8197456300258636,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 0.26356854147039,
+          "memory": {
+            "peak_allocated_bytes": 6526888448,
+            "peak_reserved_bytes": 9447669760,
+            "post_allocated_bytes": 176286720,
+            "post_reserved_bytes": 9447669760,
+            "peak_memory_fraction": 0.40934748562542544,
+            "effective_checkpoint_segments": 16
+          }
+        },
+        {
+          "update": 40,
+          "stage_update": 100,
+          "rmse_m_s": {
+            "sediment": 272.8666421395647,
+            "core": 125.57336648733381,
+            "deep": 425.9456971304655
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 99.30228975621567,
+            "50–100": 101.71750114525702,
+            "<50": 91.15245615167838
+          },
+          "holdout_relative_l2": 0.06896560646541712,
+          "direction_cosine": 0.11591951833726871,
+          "objective_before_update": 0.7805206179618835,
+          "objective_after_update": 0.776664137840271,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 0.21832846008344117,
+          "memory": {
+            "peak_allocated_bytes": 6526888448,
+            "peak_reserved_bytes": 9447669760,
+            "post_allocated_bytes": 176286720,
+            "post_reserved_bytes": 9447669760,
+            "peak_memory_fraction": 0.40934748562542544,
+            "effective_checkpoint_segments": 16
+          }
+        },
+        {
+          "update": 50,
+          "stage_update": 110,
+          "rmse_m_s": {
+            "sediment": 272.63771602255434,
+            "core": 125.14541378980346,
+            "deep": 425.71961346769916
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 99.11219549081011,
+            "50–100": 101.71494284553347,
+            "<50": 91.191168337066
+          },
+          "holdout_relative_l2": 0.06732783701009226,
+          "direction_cosine": 0.11610714492030949,
+          "objective_before_update": 0.7458001375198364,
+          "objective_after_update": 0.7427199482917786,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 0.18587638993387146,
+          "memory": {
+            "peak_allocated_bytes": 6526888448,
+            "peak_reserved_bytes": 9447669760,
+            "post_allocated_bytes": 176286720,
+            "post_reserved_bytes": 9447669760,
+            "peak_memory_fraction": 0.40934748562542544,
+            "effective_checkpoint_segments": 16
+          }
+        },
+        {
+          "update": 60,
+          "stage_update": 120,
+          "rmse_m_s": {
+            "sediment": 272.4324061929291,
+            "core": 124.75257393380369,
+            "deep": 425.52613502521547
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 98.94875254944866,
+            "50–100": 101.70965999188257,
+            "<50": 91.2259927445704
+          },
+          "holdout_relative_l2": 0.0659754647837173,
+          "direction_cosine": 0.11584823999938078,
+          "objective_before_update": 0.7168799638748169,
+          "objective_after_update": 0.7141567766666412,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 0.1733497552743572,
+          "memory": {
+            "peak_allocated_bytes": 6526888448,
+            "peak_reserved_bytes": 9447669760,
+            "post_allocated_bytes": 176286720,
+            "post_reserved_bytes": 9447669760,
+            "peak_memory_fraction": 0.40934748562542544,
+            "effective_checkpoint_segments": 16
+          }
+        }
+      ],
+      "lowest_rmse_15hz_step": {
+        "sediment": 120,
+        "core": 120,
+        "deep": 120
+      },
+      "lowest_under_50m_error_15hz_step": 60,
+      "final_under_50m_rmse_increase_from_min_m_s": 0.28990041125017285
+    }
+  },
+  "line_searches": {
+    "deep_cnn_ws_duot": {
+      "band_hz": [
+        2.5,
+        8.5
+      ],
+      "baseline": {
+        "training_loss": 146.9779281616211,
+        "holdout_relative_l2": 0.7996754193724337,
+        "rmse_m_s": {
+          "sediment": 414.2080597985137,
+          "core": 321.23885010434327
+        }
+      },
+      "candidates": [
+        {
+          "target_rms_m_s": 0.25,
+          "rms_m_s": 0.24994535710382557,
+          "training_loss_ratio": 0.9991006863281637,
+          "holdout_relative_l2_ratio": 0.9989773838963916,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 0.5,
+          "rms_m_s": 0.4970016927592457,
+          "training_loss_ratio": 0.9982363070344601,
+          "holdout_relative_l2_ratio": 0.9979547793865533,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 1.0,
+          "rms_m_s": 0.9834417669986141,
+          "training_loss_ratio": 0.9965971424093956,
+          "holdout_relative_l2_ratio": 0.9959262139905775,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 1.5,
+          "rms_m_s": 1.5125674030768048,
+          "training_loss_ratio": 0.994850475411207,
+          "holdout_relative_l2_ratio": 0.993706086696677,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 2.0,
+          "rms_m_s": 1.9613829427280773,
+          "training_loss_ratio": 0.9933828681705821,
+          "holdout_relative_l2_ratio": 0.9918230992383031,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 3.0,
+          "rms_m_s": 2.940121374738191,
+          "training_loss_ratio": 0.9902142214479329,
+          "holdout_relative_l2_ratio": 0.9877237450856023,
+          "within_target_tolerance": true
+        }
+      ]
+    },
+    "grid_hybrid": {
+      "band_hz": [
+        2.5,
+        8.5
+      ],
+      "baseline": {
+        "training_loss": 176.51821160272942,
+        "holdout_relative_l2": 0.7996754193724337,
+        "rmse_m_s": {
+          "sediment": 414.2080597985137,
+          "core": 321.23885010434327
+        }
+      },
+      "candidates": [
+        {
+          "target_rms_m_s": 0.25,
+          "rms_m_s": 0.24999471697830275,
+          "training_loss_ratio": 0.9951316072636838,
+          "holdout_relative_l2_ratio": 0.9994334194863775,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 0.5,
+          "rms_m_s": 0.49999841855032146,
+          "training_loss_ratio": 0.9901363605627675,
+          "holdout_relative_l2_ratio": 0.9988679982577672,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 1.0,
+          "rms_m_s": 0.9999999830558984,
+          "training_loss_ratio": 0.9799186513587433,
+          "holdout_relative_l2_ratio": 0.9977410255712731,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 1.5,
+          "rms_m_s": 1.4999997073448164,
+          "training_loss_ratio": 0.9695814345090924,
+          "holdout_relative_l2_ratio": 0.9966192839016175,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 2.0,
+          "rms_m_s": 1.9944815349055585,
+          "training_loss_ratio": 0.9593796308434374,
+          "holdout_relative_l2_ratio": 0.995515016197743,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 3.0,
+          "rms_m_s": 2.999999677732884,
+          "training_loss_ratio": 0.9389965537586635,
+          "holdout_relative_l2_ratio": 0.9932860215342927,
+          "within_target_tolerance": true
+        }
+      ]
+    },
+    "deep_cnn_l2_peak_15hz": {
+      "band_hz": [
+        2.5,
+        15.0
+      ],
+      "baseline": {
+        "training_loss": 13.537986755371094,
+        "holdout_relative_l2": 0.28901091925288686,
+        "rmse_m_s": {
+          "sediment": 288.86505661809014,
+          "core": 153.16854008649162
+        }
+      },
+      "candidates": [
+        {
+          "target_rms_m_s": 0.25,
+          "rms_m_s": 0.2501168475466519,
+          "training_loss_ratio": 0.9943956961899765,
+          "holdout_relative_l2_ratio": 0.9953909597137143,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 0.5,
+          "rms_m_s": 0.5001279484104934,
+          "training_loss_ratio": 0.9898563696602498,
+          "holdout_relative_l2_ratio": 0.9914366900503171,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 1.0,
+          "rms_m_s": 1.0158213831339278,
+          "training_loss_ratio": 0.9837416967276076,
+          "holdout_relative_l2_ratio": 0.985389785142797,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 1.5,
+          "rms_m_s": 1.4958756428993292,
+          "training_loss_ratio": 0.9820326822211489,
+          "holdout_relative_l2_ratio": 0.9823244030524209,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 2.0,
+          "rms_m_s": 1.9942985960840007,
+          "training_loss_ratio": 0.9845991450313365,
+          "holdout_relative_l2_ratio": 0.9819751315529552,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 3.0,
+          "rms_m_s": 2.9833432323681737,
+          "training_loss_ratio": 1.0033124329722263,
+          "holdout_relative_l2_ratio": 0.9907635423907067,
+          "within_target_tolerance": true
+        }
+      ]
+    },
+    "deep_cnn_hybrid": {
+      "band_hz": [
+        2.5,
+        8.5
+      ],
+      "baseline": {
+        "training_loss": 176.51821172525092,
+        "holdout_relative_l2": 0.7996754193724337,
+        "rmse_m_s": {
+          "sediment": 414.2080597985137,
+          "core": 321.23885010434327
+        }
+      },
+      "candidates": [
+        {
+          "target_rms_m_s": 0.25,
+          "rms_m_s": 0.249906960053949,
+          "training_loss_ratio": 0.9989412855607291,
+          "holdout_relative_l2_ratio": 0.9989804215454091,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 0.5,
+          "rms_m_s": 0.5014016258755166,
+          "training_loss_ratio": 0.9978903098250888,
+          "holdout_relative_l2_ratio": 0.9979414404077481,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 1.0,
+          "rms_m_s": 0.9848558469887587,
+          "training_loss_ratio": 0.9959049269324813,
+          "holdout_relative_l2_ratio": 0.9959295572866497,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 1.5,
+          "rms_m_s": 1.5079364754055553,
+          "training_loss_ratio": 0.9937511095752501,
+          "holdout_relative_l2_ratio": 0.9937384415573056,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 2.0,
+          "rms_m_s": 2.009910745239875,
+          "training_loss_ratio": 0.9916957509581814,
+          "holdout_relative_l2_ratio": 0.9916355987600566,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 3.0,
+          "rms_m_s": 3.0165476708361463,
+          "training_loss_ratio": 0.9876145108358922,
+          "holdout_relative_l2_ratio": 0.9874255273904815,
+          "within_target_tolerance": true
+        }
+      ]
+    },
+    "grid_ws_duot": {
+      "band_hz": [
+        2.5,
+        8.5
+      ],
+      "baseline": {
+        "training_loss": 146.9779281616211,
+        "holdout_relative_l2": 0.7996754193724337,
+        "rmse_m_s": {
+          "sediment": 414.2080597985137,
+          "core": 321.23885010434327
+        }
+      },
+      "candidates": [
+        {
+          "target_rms_m_s": 0.25,
+          "rms_m_s": 0.24999868616025966,
+          "training_loss_ratio": 0.9943654948838785,
+          "holdout_relative_l2_ratio": 0.9996079040224288,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 0.5,
+          "rms_m_s": 0.4999968188423303,
+          "training_loss_ratio": 0.9885603667351841,
+          "holdout_relative_l2_ratio": 0.9992169893975515,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 1.0,
+          "rms_m_s": 1.0000004956190554,
+          "training_loss_ratio": 0.9766414109626778,
+          "holdout_relative_l2_ratio": 0.9984386550008696,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 1.5,
+          "rms_m_s": 1.499999889768585,
+          "training_loss_ratio": 0.9645566596422439,
+          "holdout_relative_l2_ratio": 0.9976651434528045,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 2.0,
+          "rms_m_s": 1.9943921210828417,
+          "training_loss_ratio": 0.9526274779076395,
+          "holdout_relative_l2_ratio": 0.9969050117818706,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 3.0,
+          "rms_m_s": 3.0000004477862117,
+          "training_loss_ratio": 0.928810796913379,
+          "holdout_relative_l2_ratio": 0.9953737733063097,
+          "within_target_tolerance": true
+        }
+      ]
+    },
+    "grid_l2_peak": {
+      "band_hz": [
+        2.5,
+        8.5
+      ],
+      "baseline": {
+        "training_loss": 171.42467498779297,
+        "holdout_relative_l2": 0.7996754193724337,
+        "rmse_m_s": {
+          "sediment": 414.2080597985137,
+          "core": 321.23885010434327
+        }
+      },
+      "candidates": [
+        {
+          "target_rms_m_s": 0.25,
+          "rms_m_s": 0.24999943518034945,
+          "training_loss_ratio": 0.9971508713681866,
+          "holdout_relative_l2_ratio": 0.9987186157381319,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 0.5,
+          "rms_m_s": 0.4999993389000009,
+          "training_loss_ratio": 0.9943092642187727,
+          "holdout_relative_l2_ratio": 0.9974405351963151,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 1.0,
+          "rms_m_s": 0.9999992077534932,
+          "training_loss_ratio": 0.9886470566636885,
+          "holdout_relative_l2_ratio": 0.9948933086246041,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 1.5,
+          "rms_m_s": 1.4999997833099297,
+          "training_loss_ratio": 0.9830141784393814,
+          "holdout_relative_l2_ratio": 0.9923588575952108,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 2.0,
+          "rms_m_s": 1.9771144853597047,
+          "training_loss_ratio": 0.977667472592764,
+          "holdout_relative_l2_ratio": 0.9899529492447395,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 3.0,
+          "rms_m_s": 3.000000305796447,
+          "training_loss_ratio": 0.9663020231229952,
+          "holdout_relative_l2_ratio": 0.9848384003236429,
+          "within_target_tolerance": true
+        }
+      ]
+    },
+    "deep_cnn_l2_peak": {
+      "band_hz": [
+        2.5,
+        8.5
+      ],
+      "baseline": {
+        "training_loss": 171.42467498779297,
+        "holdout_relative_l2": 0.7996754193724337,
+        "rmse_m_s": {
+          "sediment": 414.2080597985137,
+          "core": 321.23885010434327
+        }
+      },
+      "candidates": [
+        {
+          "target_rms_m_s": 0.25,
+          "rms_m_s": 0.25004155792294125,
+          "training_loss_ratio": 0.9979481930083594,
+          "holdout_relative_l2_ratio": 0.9989912920410823,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 0.5,
+          "rms_m_s": 0.4929394392440222,
+          "training_loss_ratio": 0.9959450753761576,
+          "holdout_relative_l2_ratio": 0.9979950856221637,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 1.0,
+          "rms_m_s": 0.9891592359888978,
+          "training_loss_ratio": 0.9918569049099926,
+          "holdout_relative_l2_ratio": 0.9959367905400003,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 1.5,
+          "rms_m_s": 1.504351516575253,
+          "training_loss_ratio": 0.9875715291863558,
+          "holdout_relative_l2_ratio": 0.9937840111126606,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 2.0,
+          "rms_m_s": 2.002309725936842,
+          "training_loss_ratio": 0.9834030702335109,
+          "holdout_relative_l2_ratio": 0.9917014793107152,
+          "within_target_tolerance": true
+        },
+        {
+          "target_rms_m_s": 3.0,
+          "rms_m_s": 3.0047305128718844,
+          "training_loss_ratio": 0.9749739362832528,
+          "holdout_relative_l2_ratio": 0.9875102921872895,
+          "within_target_tolerance": true
+        }
+      ]
+    }
+  },
+  "cnn_smoke": {
+    "deep_cnn_ws_duot": {
+      "gate": {
+        "state": "passed",
+        "selected_target_rms_m_s": 3.0,
+        "selection": "minimum holdout L2 among safe first steps",
+        "first_step": {
+          "target_rms_m_s": 3.0,
+          "lr": 0.00020238377413098302,
+          "rms_m_s": 2.940121374738191,
+          "calibration": [
+            {
+              "lr": 0.0001,
+              "rms_m_s": 1.3403128453366309
+            },
+            {
+              "lr": 0.000223828340557799,
+              "rms_m_s": 3.3144528565684013
+            },
+            {
+              "lr": 0.0001496089370852554,
+              "rms_m_s": 2.0797932171794264
+            },
+            {
+              "lr": 0.00018299377071476743,
+              "rms_m_s": 2.6142624385626143
+            },
+            {
+              "lr": 0.00020238377413098302,
+              "rms_m_s": 2.940121374738191
+            }
+          ],
+          "within_target_tolerance": true,
+          "training_loss": 145.53963470458984,
+          "training_loss_ratio": 0.9902142214479329,
+          "holdout_relative_l2": 0.7898584000754398,
+          "holdout_relative_l2_ratio": 0.9877237450856023,
+          "rmse_m_s": {
+            "sediment": 414.2104090221349,
+            "core": 320.76794670188684
+          },
+          "rmse_change_m_s": {
+            "sediment": 0.0023492236211950512,
+            "core": -0.4709034024564289
+          },
+          "water_max_delta_m_s": 0.0,
+          "peak_gpu_memory": {
+            "allocated_bytes": 1592889344,
+            "reserved_bytes": 11330912256
+          },
+          "physical_guard": {
+            "rms_m_s": 2.940121374738191,
+            "p99_m_s": 4.515625,
+            "max_m_s": 5.3642578125,
+            "clip_ratio": 0.0,
+            "newly_clipped_ratio": 0.0,
+            "regional_rms_m_s": {
+              "sediment": 2.940121374738191,
+              "center_shallow": 3.0772550128738554,
+              "center_middle": 2.9731393640248234,
+              "center_deep": 2.871004745365702,
+              "left_deep": 2.948710593134279,
+              "right_deep": 2.6166498551183293
+            },
+            "reasons": []
+          }
+        }
+      },
+      "samples": [
+        {
+          "update": 0,
+          "stage_update": 0,
+          "rmse_m_s": {
+            "sediment": 414.2080597985137,
+            "core": 321.23885010434327,
+            "deep": 565.5027792635078
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 135.21192875450294,
+            "50–100": 100.37623602189673,
+            "<50": 87.77682065739715
+          },
+          "holdout_relative_l2": 0.7996754193724337,
+          "direction_cosine": null,
+          "objective_before_update": null,
+          "objective_after_update": null,
+          "retries": null,
+          "water_max_delta_m_s": null,
+          "rms_update_m_s": null,
+          "memory": null
+        },
+        {
+          "update": 1,
+          "stage_update": 1,
+          "rmse_m_s": {
+            "sediment": 414.21040907734965,
+            "core": 320.76794679098805,
+            "deep": 565.5056446450004
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 135.21138969729313,
+            "50–100": 100.37493568394241,
+            "<50": 87.7769001469449
+          },
+          "holdout_relative_l2": 0.7898584085856469,
+          "direction_cosine": 0.00275004398047486,
+          "objective_before_update": 146.9779281616211,
+          "objective_after_update": 145.53963470458984,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 2.9401214399616644,
+          "memory": {
+            "peak_allocated_bytes": 7971723776,
+            "peak_reserved_bytes": 11349786624,
+            "post_allocated_bytes": 241823744,
+            "post_reserved_bytes": 11349786624,
+            "peak_memory_fraction": 0.49284453323445915,
+            "effective_checkpoint_segments": 16
+          }
+        },
+        {
+          "update": 2,
+          "stage_update": 2,
+          "rmse_m_s": {
+            "sediment": 414.2649403627418,
+            "core": 320.1015079707245,
+            "deep": 565.5302702633727
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 135.2086556825675,
+            "50–100": 100.37436682164603,
+            "<50": 87.7765868841073
+          },
+          "holdout_relative_l2": 0.7765984327796897,
+          "direction_cosine": -0.007425908800404881,
+          "objective_before_update": 145.53963470458984,
+          "objective_after_update": 143.510009765625,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 4.31592547688964,
+          "memory": {
+            "peak_allocated_bytes": 8000683520,
+            "peak_reserved_bytes": 11353980928,
+            "post_allocated_bytes": 243682304,
+            "post_reserved_bytes": 11353980928,
+            "peak_memory_fraction": 0.4930216213523998,
+            "effective_checkpoint_segments": 16
+          }
+        },
+        {
+          "update": 3,
+          "stage_update": 3,
+          "rmse_m_s": {
+            "sediment": 414.38979536086845,
+            "core": 319.321176066095,
+            "deep": 565.5841406297445
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 135.20664586584735,
+            "50–100": 100.37365918827128,
+            "<50": 87.77641164901823
+          },
+          "holdout_relative_l2": 0.7622527799244112,
+          "direction_cosine": -0.015928458176607263,
+          "objective_before_update": 143.510009765625,
+          "objective_after_update": 141.0849609375,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 5.525887114999981,
+          "memory": {
+            "peak_allocated_bytes": 8000683520,
+            "peak_reserved_bytes": 11353980928,
+            "post_allocated_bytes": 243682304,
+            "post_reserved_bytes": 11353980928,
+            "peak_memory_fraction": 0.4930216213523998,
+            "effective_checkpoint_segments": 16
+          }
+        },
+        {
+          "update": 4,
+          "stage_update": 4,
+          "rmse_m_s": {
+            "sediment": 414.6061320586003,
+            "core": 318.5818829991712,
+            "deep": 565.6832650900693
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 135.20394252280948,
+            "50–100": 100.37238227101044,
+            "<50": 87.77607717064753
+          },
+          "holdout_relative_l2": 0.7515613845943669,
+          "direction_cosine": -0.028400122040470543,
+          "objective_before_update": 141.0849609375,
+          "objective_after_update": 138.7441635131836,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 6.059488058918487,
+          "memory": {
+            "peak_allocated_bytes": 8000683520,
+            "peak_reserved_bytes": 11353980928,
+            "post_allocated_bytes": 243682304,
+            "post_reserved_bytes": 11353980928,
+            "peak_memory_fraction": 0.4930216213523998,
+            "effective_checkpoint_segments": 16
+          }
+        },
+        {
+          "update": 5,
+          "stage_update": 5,
+          "rmse_m_s": {
+            "sediment": 414.9206543115232,
+            "core": 317.94571974352107,
+            "deep": 565.8358529426062
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 135.20129087657904,
+            "50–100": 100.37133309800775,
+            "<50": 87.7759099773637
+          },
+          "holdout_relative_l2": 0.7468424860300811,
+          "direction_cosine": -0.0422352702584438,
+          "objective_before_update": 138.7441635131836,
+          "objective_after_update": 136.7232208251953,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 6.312092347073117,
+          "memory": {
+            "peak_allocated_bytes": 8000683520,
+            "peak_reserved_bytes": 11353980928,
+            "post_allocated_bytes": 243682304,
+            "post_reserved_bytes": 11353980928,
+            "peak_memory_fraction": 0.4930216213523998,
+            "effective_checkpoint_segments": 16
+          }
+        }
+      ],
+      "holdout_rebound_steps": []
+    },
+    "deep_cnn_hybrid": {
+      "gate": {
+        "state": "passed",
+        "selected_target_rms_m_s": 3.0,
+        "selection": "minimum holdout L2 among safe first steps",
+        "first_step": {
+          "target_rms_m_s": 3.0,
+          "lr": 0.00020176667080244536,
+          "rms_m_s": 3.0165476708361463,
+          "calibration": [
+            {
+              "lr": 0.0001,
+              "rms_m_s": 1.3827245664468748
+            },
+            {
+              "lr": 0.00021696294929574915,
+              "rms_m_s": 3.2891604669763694
+            },
+            {
+              "lr": 0.00014729662226125527,
+              "rms_m_s": 2.1039798486372523
+            },
+            {
+              "lr": 0.00017876775320818864,
+              "rms_m_s": 2.619342787607843
+            },
+            {
+              "lr": 0.00019694156233518415,
+              "rms_m_s": 2.9316948514792744
+            },
+            {
+              "lr": 0.00020670999541181888,
+              "rms_m_s": 3.104306881896443
+            },
+            {
+              "lr": 0.00020176667080244536,
+              "rms_m_s": 3.0165476708361463
+            }
+          ],
+          "within_target_tolerance": true,
+          "training_loss": 174.33194732666016,
+          "training_loss_ratio": 0.9876145108358922,
+          "holdout_relative_l2": 0.7896199227150298,
+          "holdout_relative_l2_ratio": 0.9874255273904815,
+          "rmse_m_s": {
+            "sediment": 414.21231315270796,
+            "core": 320.7565935942364
+          },
+          "rmse_change_m_s": {
+            "sediment": 0.0042533541942475495,
+            "core": -0.482256510106879
+          },
+          "water_max_delta_m_s": 0.0,
+          "peak_gpu_memory": {
+            "allocated_bytes": 1592904192,
+            "reserved_bytes": 11270094848
+          },
+          "physical_guard": {
+            "rms_m_s": 3.0165476708361463,
+            "p99_m_s": 4.63330078125,
+            "max_m_s": 5.424072265625,
+            "clip_ratio": 0.0,
+            "newly_clipped_ratio": 0.0,
+            "regional_rms_m_s": {
+              "sediment": 3.0165476708361463,
+              "center_shallow": 3.1522382007242236,
+              "center_middle": 3.0731066936347005,
+              "center_deep": 2.944846295757391,
+              "left_deep": 2.997551862435089,
+              "right_deep": 2.683694260018316
+            },
+            "reasons": []
+          }
+        }
+      },
+      "samples": [
+        {
+          "update": 0,
+          "stage_update": 0,
+          "rmse_m_s": {
+            "sediment": 414.2080597985137,
+            "core": 321.23885010434327,
+            "deep": 565.5027792635078
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 135.21192875450294,
+            "50–100": 100.37623602189673,
+            "<50": 87.77682065739715
+          },
+          "holdout_relative_l2": 0.7996754193724337,
+          "direction_cosine": null,
+          "objective_before_update": null,
+          "objective_after_update": null,
+          "retries": null,
+          "water_max_delta_m_s": null,
+          "rms_update_m_s": null,
+          "memory": null
+        },
+        {
+          "update": 1,
+          "stage_update": 1,
+          "rmse_m_s": {
+            "sediment": 414.2123132019914,
+            "core": 320.7565934731084,
+            "deep": 565.5067067754159
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 135.21123222993478,
+            "50–100": 100.37507176400013,
+            "<50": 87.7768653320666
+          },
+          "holdout_relative_l2": 0.7896199162075972,
+          "direction_cosine": 0.002231312227564364,
+          "objective_before_update": 176.51821170958533,
+          "objective_after_update": 174.33194732666016,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 3.016547413167058,
+          "memory": {
+            "peak_allocated_bytes": 7906565120,
+            "peak_reserved_bytes": 11272192000,
+            "post_allocated_bytes": 241838592,
+            "post_reserved_bytes": 11272192000,
+            "peak_memory_fraction": 0.48956840305255644,
+            "effective_checkpoint_segments": 16
+          }
+        },
+        {
+          "update": 2,
+          "stage_update": 2,
+          "rmse_m_s": {
+            "sediment": 414.2677146201131,
+            "core": 320.0769622972828,
+            "deep": 565.5293698053526
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 135.20867654169862,
+            "50–100": 100.37457238661936,
+            "<50": 87.7766189939612
+          },
+          "holdout_relative_l2": 0.7761324718828962,
+          "direction_cosine": -0.007254422635390778,
+          "objective_before_update": 203.1228256225586,
+          "objective_after_update": 198.96694946289062,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 4.406486268447235,
+          "memory": {
+            "peak_allocated_bytes": 8000275456,
+            "peak_reserved_bytes": 11274289152,
+            "post_allocated_bytes": 243697152,
+            "post_reserved_bytes": 11274289152,
+            "peak_memory_fraction": 0.4896569471115268,
+            "effective_checkpoint_segments": 16
+          }
+        },
+        {
+          "update": 3,
+          "stage_update": 3,
+          "rmse_m_s": {
+            "sediment": 414.3954073098239,
+            "core": 319.30123174790066,
+            "deep": 565.5859095542124
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 135.2051603626953,
+            "50–100": 100.37377474449704,
+            "<50": 87.77635577517368
+          },
+          "holdout_relative_l2": 0.7619853141085122,
+          "direction_cosine": -0.016495877775792662,
+          "objective_before_update": 226.68563079833984,
+          "objective_after_update": 220.52848052978516,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 5.515938570931401,
+          "memory": {
+            "peak_allocated_bytes": 8000275456,
+            "peak_reserved_bytes": 11274289152,
+            "post_allocated_bytes": 243697152,
+            "post_reserved_bytes": 11274289152,
+            "peak_memory_fraction": 0.4896569471115268,
+            "effective_checkpoint_segments": 16
+          }
+        },
+        {
+          "update": 4,
+          "stage_update": 4,
+          "rmse_m_s": {
+            "sediment": 414.6163055177676,
+            "core": 318.58124181846694,
+            "deep": 565.6879707912889
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 135.20232795976435,
+            "50–100": 100.37227825628925,
+            "<50": 87.77609205665561
+          },
+          "holdout_relative_l2": 0.7516965303210695,
+          "direction_cosine": -0.02950613423213531,
+          "objective_before_update": 246.9779052734375,
+          "objective_after_update": 239.96344757080078,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 6.010989144366021,
+          "memory": {
+            "peak_allocated_bytes": 8000275456,
+            "peak_reserved_bytes": 11274289152,
+            "post_allocated_bytes": 243697152,
+            "post_reserved_bytes": 11274289152,
+            "peak_memory_fraction": 0.4896569471115268,
+            "effective_checkpoint_segments": 16
+          }
+        },
+        {
+          "update": 5,
+          "stage_update": 5,
+          "rmse_m_s": {
+            "sediment": 414.9353199919369,
+            "core": 317.96857164561015,
+            "deep": 565.8447592851704
+          },
+          "wavelength_rmse_m_s": {
+            "100–200": 135.19989507027086,
+            "50–100": 100.37131770581676,
+            "<50": 87.77597551919362
+          },
+          "holdout_relative_l2": 0.7474234281585747,
+          "direction_cosine": -0.04341546090575318,
+          "objective_before_update": 265.22039794921875,
+          "objective_after_update": 258.44715881347656,
+          "retries": 0,
+          "water_max_delta_m_s": 0.0,
+          "rms_update_m_s": 6.261687551593045,
+          "memory": {
+            "peak_allocated_bytes": 8000275456,
+            "peak_reserved_bytes": 11276386304,
+            "post_allocated_bytes": 243697152,
+            "post_reserved_bytes": 11276386304,
+            "peak_memory_fraction": 0.4897454911704971,
+            "effective_checkpoint_segments": 16
+          }
+        }
+      ],
+      "holdout_rebound_steps": []
+    }
+  }
+}

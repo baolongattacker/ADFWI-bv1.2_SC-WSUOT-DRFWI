@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 import hashlib
+from importlib.util import find_spec
 import json
 import os
 from pathlib import Path
@@ -19,7 +20,6 @@ from workflow.config import load_config
 from workflow.data_io import atomic_checkpoint
 from workflow.engine import _load_start
 from workflow.model_loss import DT, ScaledLoss
-from run_marmousi_working_inversion import WindowedMisfit
 
 
 class WorkflowContractTest(unittest.TestCase):
@@ -75,19 +75,21 @@ class WorkflowContractTest(unittest.TestCase):
         case = dict(config={"dt_s": DT}, taper=taper, mask=mask,
                     weight=np.ones_like(mask, dtype=np.float32), support_nt=2)
         quadratic = ScaledLoss("l2", 6, taper, mask, "cpu", 1.)
-        trace_norm = WindowedMisfit(case, 3, "l2", "cpu")
         syn = torch.tensor([[[3., 100., 0.], [4., 100., 0.]]], dtype=torch.float64, requires_grad=True)
         obs = torch.zeros_like(syn)
         ids = np.array([0])
         squared = quadratic.forward(syn, obs, ids)
-        norm = trace_norm.forward(syn, obs, ids)
         gradient_squared, = torch.autograd.grad(squared, syn)
-        gradient_norm, = torch.autograd.grad(norm, syn)
         active = syn.detach() * torch.from_numpy(mask[:, None, :])
         torch.testing.assert_close(squared, torch.tensor(.5 * DT * 25, dtype=syn.dtype))
-        torch.testing.assert_close(norm, torch.tensor((DT * 25)**.5, dtype=syn.dtype))
         torch.testing.assert_close(gradient_squared, DT * active)
-        torch.testing.assert_close(gradient_norm, DT * active / norm.detach())
+        if all(find_spec(module) for module in ("scipy", "matplotlib", "skimage")):
+            from run_marmousi_working_inversion import WindowedMisfit
+
+            norm = WindowedMisfit(case, 3, "l2", "cpu").forward(syn, obs, ids)
+            gradient_norm, = torch.autograd.grad(norm, syn)
+            torch.testing.assert_close(norm, torch.tensor((DT * 25)**.5, dtype=syn.dtype))
+            torch.testing.assert_close(gradient_norm, DT * active / norm.detach())
 
     def test_resume_keeps_state_and_relay_only_inherits_vp(self):
         start, vp = torch.tensor([[1500.], [2000.]]), torch.tensor([[1500.], [2005.]])

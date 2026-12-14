@@ -1,0 +1,12 @@
+{
+  "python": "3.11.18",
+  "torch": "2.14.1+cu132",
+  "cuda_build": "13.2",
+  "deepwave": "0.1.0",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "matplotlib": "3.11.2",
+  "pytest": "9.2.0",
+  "git_commit": "b3a785923d09bd1b708dd847410d6b0a0a700826",
+  "git_worktree_dirty": true
+}

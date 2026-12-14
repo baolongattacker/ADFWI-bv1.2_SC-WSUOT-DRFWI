@@ -1,0 +1,93 @@
+{
+  "created": "2026-12-14T13:19:17+08:00",
+  "git_sha": "b3a785923d09bd1b708dd847410d6b0a0a700826",
+  "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+  "packages": {
+    "torch": "2.14.1+cu132",
+    "deepwave": "0.1.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "seed": 1234,
+  "devices": [
+    {
+      "index": "0",
+      "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+      "name": "NVIDIA A10",
+      "memory_mib": "0",
+      "utilization_percent": "0"
+    },
+    {
+      "index": "1",
+      "uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+      "name": "NVIDIA A10",
+      "memory_mib": "0",
+      "utilization_percent": "0"
+    }
+  ],
+  "lanes": [
+    [
+      "ws_ext",
+      "deep_cnn_ws_duot",
+      "grid_hybrid",
+      "deep_cnn_l2_peak_15hz"
+    ],
+    [
+      "hybrid_ext",
+      "deep_cnn_hybrid",
+      "grid_ws_duot",
+      "grid_l2_peak",
+      "deep_cnn_l2_peak"
+    ]
+  ],
+  "target_rms_m_s": [
+    0.25,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "references": {
+    "ws_ext": {
+      "file": "examples/DR-FWI/a100_multiscale_v4_dw/results/formal_memory_fix/ws_to_multiscale_l2/vp_final.npy",
+      "sha256": "5fd678d7866bd594424a3354561ae33efed233dc672142acf85948a6898e3ce4",
+      "v4_last_update_rms_m_s": 0.5773865714635731
+    },
+    "hybrid_ext": {
+      "file": "examples/DR-FWI/a100_multiscale_v4_dw/results/formal_memory_fix/hybrid_to_multiscale_l2/vp_final.npy",
+      "sha256": "d8edac6bc4fc7bd76e3ccaad6ba345ba2e30eb7d4faa8356229c736b084562f4",
+      "v4_last_update_rms_m_s": 0.5275106561506997
+    }
+  },
+  "observation_manifest_sha256": "b8fd9f0e2684ece1de3ac09477c084d7a2dbf87571a4962924077d0f40f39c3d",
+  "hybrid_v2_model_sha256": "d9317925b50af0f7d131b5efd80119d510c20f3816bb33ef78ab17d0b89f701f",
+  "configs": {
+    "deep_cnn_hybrid.yaml": "12879098e7c3c8eae94c3f37ae96652b314a74bf9cbdaa09d0cf7c5e4a1a0068",
+    "deep_cnn_l2_peak.yaml": "4743c3d47be6e4db43e861480eb9da833adc93af5be5d2d773e15ef44aacac5e",
+    "deep_cnn_l2_peak_15hz.yaml": "e8c121241d677abd834e2a67fa2fb6e9ad5c58ca07868983f36d654a3926d36b",
+    "deep_cnn_ws_duot.yaml": "18553d97da0bec195f50d74802f1325e44a3ca2981f6de37ecd4e8ac6a70b74d",
+    "grid_hybrid.yaml": "030595f1f60d3cf2703c0bab7a549acc0d9c43abc1a72199e1b727b0efa81c41",
+    "grid_l2_peak.yaml": "b214433ec4a20ecb8d8a1ecc70c08acda0a448e2ad52f34c5e8efb3965a1d3b6",
+    "grid_ws_duot.yaml": "00410435caeb564a57f0e1b7ed6f890525d30dfb5d643dd223e8c506bd4529f0",
+    "hybrid_ext.yaml": "88285898f6e3484ded409805350374940a54f57e55d7780f773a62d9a99c2641",
+    "ws_ext.yaml": "6ee50c198963355b6356634f80e52d296c77f0453d4bd4aac9b43555d517f645"
+  },
+  "workflow_source_sha256": {
+    "examples/DR-FWI/cli/pilot_stage2a.py": "28f98805ee6e391a4d9fc068fa7a622478ca50d27f2e2b697b6e49b09342ff54",
+    "examples/DR-FWI/cli/step1_line_search.py": "bb9e809b27e5d3cd280b4914231af65348fd85723f40d0d484f0d823a6fd9d54",
+    "examples/DR-FWI/workflow/__init__.py": "f36bdabdb578b37b0ec39f3849048b084eda0257be25b67d9d2cdc7c833b4db7",
+    "examples/DR-FWI/workflow/_comparison.py": "c4fdfa59d6a4762f91a9a9d5d862bdf60a18d3bf211b7489c5f0aa84d130b08b",
+    "examples/DR-FWI/workflow/_comparison_plots.py": "6cfea947bc108d4d515d4d5d0daf4f7d7666ab38654d1c19b2cb0f5104a22fe8",
+    "examples/DR-FWI/workflow/_event_matching.py": "56c2065059d3a09e60ac1e651aef6ef26a8447419b2640f4e68f674f87098837",
+    "examples/DR-FWI/workflow/_step_guard.py": "f9615b23c0781f54698b07a7821e4f053099149510a7291e425026c6ac752906",
+    "examples/DR-FWI/workflow/config.py": "9a2745750069daaa79fd273b94d4fbfbf82607d77e0d4d6074ba6ce5b30a5a36",
+    "examples/DR-FWI/workflow/data_io.py": "b185262a73b8a4953db8b04b277609cd41e24c6bb2f1647c6feb750179e93824",
+    "examples/DR-FWI/workflow/engine.py": "923e126603439f2ece31c8c9f7ca646631ccc318f4f80c27e54d4ffb1672a0b3",
+    "examples/DR-FWI/workflow/evaluate.py": "82428148edf9a57f5812d458c8058c23104d26582736a8dabc7f8a43c83f7412",
+    "examples/DR-FWI/workflow/model_loss.py": "ca4ae305ce4619305b9545806b8aafac0a356a51c402b8ccf2e38d8cc0a2a3ef",
+    "ADFWI/propagator/acoustic_deepwave.py": "507b6ad1b86fa098075908ba3cc983cde6277c3c2346bdf3dabd7a6dd4e6fbc3",
+    "ADFWI/dip/model/CNN.py": "5e004efe7ff927b53e75b87ad2296cb5d4c70150b3249afa4203f21d957d644a",
+    "ADFWI/fwi/misfit/ws_duot.py": "24f8647fa9e53a8b3c8e4b37f049c860577db7dd07b00145e3fc1856e84a7f2b"
+  }
+}

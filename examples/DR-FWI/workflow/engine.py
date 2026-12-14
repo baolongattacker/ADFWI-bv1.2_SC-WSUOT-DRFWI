@@ -33,8 +33,16 @@ from .data_io import (
     save_npz,
     sha256,
 )
-from .evaluate import evaluate, region_masks, regional_metrics
-from .model_loss import build_stage, objective
+from .evaluate import evaluate, holdout_fields, paper_model_metrics, region_masks, regional_metrics, rel_l2_fp64
+from .model_loss import (
+    backward_hybrid_start,
+    build_stage,
+    calibrate_hybrid,
+    hybrid_gradient_metrics,
+    hybrid_multiplier,
+    hybrid_physical_gradients,
+    objective,
+)
 
 
 def _is_cuda_device(device):
@@ -226,6 +234,34 @@ def _make_guard(cfg, bundle, device):
     return guard
 
 
+def adam_rms_candidate(optimizer, restore, velocity, previous, mask, target, initial_lr):
+    """试探空 Adam 的同一方向，返回使沉积层 ΔVp RMS (m/s) 接近目标的真实候选。"""
+    lr, lower, upper = initial_lr, None, None
+    trials = []
+    for _ in range(18):
+        restore()
+        optimizer.param_groups[0]["lr"] = lr
+        optimizer.step()
+        delta = (velocity() - previous)[mask].double()
+        rms = float(delta.square().mean().sqrt())
+        if not np.isfinite(rms):
+            raise ValueError("首步 ΔVp RMS 非有限")
+        trials.append(dict(lr=lr, rms_m_s=rms))
+        if abs(rms / target - 1.) <= .02:
+            break
+        if rms < target:
+            lower = lr
+        else:
+            upper = lr
+        lr = float(np.sqrt(lower * upper) if lower is not None and upper is not None
+                   else lr * np.clip(target / max(rms, 1.e-12), .2, 30.))
+    best = min(trials, key=lambda row: abs(row["rms_m_s"] - target))
+    restore()
+    optimizer.param_groups[0]["lr"] = best["lr"]
+    optimizer.step()
+    return velocity(), best, trials
+
+
 def _first_step(network, optimizer, scheduler, velocity, cost, mask, previous, before, targets, out,
                 *, gate_filename="first_step_gate.json"):
     """按实际沉积层 ΔVp RMS 标定空 Adam（适用于 grid / smooth_grid / deep_cnn），严格降低失配。"""
@@ -250,33 +286,12 @@ def _first_step(network, optimizer, scheduler, velocity, cost, mask, previous, b
 
     try:
         for target in targets:
-            lr, lower, upper = float(adam["param_groups"][0]["lr"]), None, None
-            trials = []
-            for _ in range(18):
-                restore()
-                optimizer.param_groups[0]["lr"] = lr
-                optimizer.step()
-                delta = (velocity() - previous)[mask].double()
-                rms = float(delta.square().mean().sqrt())
-                if not np.isfinite(rms):
-                    raise ValueError("首步 ΔVp RMS 非有限")
-                trials.append(dict(lr=lr, rms_m_s=rms))
-                if abs(rms / target - 1.) <= .02:
-                    break
-                if rms < target:
-                    lower = lr
-                else:
-                    upper = lr
-                lr = float(np.sqrt(lower * upper) if lower is not None and upper is not None
-                           else lr * np.clip(target / max(rms, 1.e-12), .2, 30.))
-            best = min(trials, key=lambda row: abs(row["rms_m_s"] - target))
-            restore()
+            candidate, best, trials = adam_rms_candidate(
+                optimizer, restore, velocity, previous, mask, target, adam["param_groups"][0]["lr"])
             rate = best["lr"]
             optimizer.param_groups[0].update(lr=rate, initial_lr=rate)
             scheduler.base_lrs = [rate]
             scheduler._last_lr = [rate]
-            optimizer.step()
-            candidate = velocity()
             after = cost() if abs(best["rms_m_s"] / target - 1.) <= .05 else None
             accepted = after is not None and after < before
             attempts.append(dict(target_rms_m_s=target, **best, calibration=trials,
@@ -290,6 +305,7 @@ def _first_step(network, optimizer, scheduler, velocity, cost, mask, previous, b
                     measured_rms_m_s=float(best["rms_m_s"]),
                     loss_before=float(before),
                     loss_after=float(after),
+                    retries=len(attempts) - 1,
                 )
     except BaseException:
         restore()
@@ -359,13 +375,19 @@ def _extract_loss_diagnostics(loss):
     return list(loss.sinkhorn if hasattr(loss, "sinkhorn") else getattr(loss, "residuals", []))
 
 
-def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates=None):
+def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates=None, diagnostic_every=None):
     """在独占目录执行单阶段或多阶段反演，逐步保存物理模型、完整状态与显存遥测。"""
     if seed != 1234:
         raise ValueError("接入的冻结配方和参数化种子是 1234")
     out = Path(out)
     (out / "report").mkdir(parents=True, exist_ok=True)
     (out / "artifacts").mkdir(parents=True, exist_ok=True)
+    if not (out / "config.yaml").exists():
+        with (out / "config.yaml").open("x", encoding="utf-8") as config_file:
+            json.dump(cfg, config_file, ensure_ascii=False, indent=2)
+            config_file.write("\n")
+    if diagnostic_every is not None and (type(diagnostic_every) is not int or diagnostic_every < 1):
+        raise ValueError("diagnostic_every 须为正整数")
 
     random.seed(seed)
     np.random.seed(seed)
@@ -401,6 +423,8 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
     global_completed = 0
     history = []
     calibrations = {}
+    hybrid_bases = {}
+    run_initial = start_initial
     if saved is not None:
         global_completed = int(saved["update"])
         if not 0 < global_completed < target_updates:
@@ -409,6 +433,11 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
             )
         history = list(saved.get("history", []))
         calibrations = dict(saved.get("calibrations", {}))
+        hybrid_bases = dict(saved.get("hybrid_lambda_bases", {}))
+        if "run_initial_vp" in saved:
+            run_initial = saved["run_initial_vp"].numpy()
+        elif "stages" in cfg:
+            run_initial = first_bundle["data"]["start"]
         if saved.get("format") == 1:
             if "torch_rng" in saved and saved["torch_rng"] is not None:
                 torch.set_rng_state(saved["torch_rng"])
@@ -480,6 +509,24 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
         nt_stage = int(len(bundle["pulse"]))
         max_segments = max(1, nt_stage // 2)
         effective_segments = int(tr["checkpoint_segments"])
+        truth = torch.as_tensor(bundle["data"]["truth"], device=device)
+        x, z, _ = bundle["coords"]
+        total_rms = history[-1].get("cumulative_update_rms_m_s", 0.) if history else 0.
+        run_start = torch.as_tensor(run_initial, device=device)
+        if diagnostic_every:
+            holdout_ref, predict_holdout = holdout_fields(cfg, bundle, device, stage=stage)
+            if not resuming_mid_stage:
+                _append_jsonl(out / "report/diagnostic_history.jsonl", dict(
+                    update=global_completed, stage=stage["name"], stage_step=0,
+                    holdout_relative_l2=rel_l2_fp64(predict_holdout(stage_initial), holdout_ref),
+                    model_error=paper_model_metrics(stage_initial, bundle["data"]["truth"], x, z, bundle["sediment"]),
+                ))
+        is_hybrid = stage["loss_type"] == "hybrid"
+        auto_hybrid = stage.get("hybrid_calibration") is not None
+        lambda_base = hybrid_bases.get(stage["name"]) if auto_hybrid else stage["hybrid_weight"]
+        if auto_hybrid and resuming_mid_stage and (
+                lambda_base is None or not math.isfinite(lambda_base) or lambda_base <= 0):
+            raise ValueError("Hybrid 续跑缺少锁定的 lambda_0")
 
         def cost(backward=False, *, segs=None):
             return objective(
@@ -500,15 +547,35 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
                 break
             global_step = global_completed + 1
             memory_fallback_event = None
+            hybrid_row = {}
 
             if is_cuda:
                 torch.cuda.reset_peak_memory_stats(dev_obj)
+            nominal_lr = optimizer.param_groups[0]["lr"]
 
             # 前向 + 反传（若 OOM 且允许应急分段降级，记录日志并加倍分段后重试）
             while True:
                 optimizer.zero_grad(set_to_none=True)
                 try:
-                    before = cost(backward=True)
+                    if auto_hybrid and stage_step == 1:
+                        lambda_base, terms, physical = calibrate_hybrid(
+                            cfg, bundle, stage, previous, loss, obs, mask, device, effective_segments)
+                        before = backward_hybrid_start(
+                            prop, loss, stage, network, water_rows, lambda_base, terms, physical)
+                        hybrid_bases[stage["name"]] = lambda_base
+                        hybrid_row["hybrid_step0"] = hybrid_gradient_metrics(physical, mask, lambda_base)
+                        del physical
+                    else:
+                        if is_hybrid:
+                            loss.hybrid_weight = lambda_base * hybrid_multiplier(stage, stage_step)
+                        if is_hybrid and stage_step == 1:
+                            _, physical = hybrid_physical_gradients(
+                                cfg, bundle, stage, previous, loss, obs, device, effective_segments)
+                            hybrid_row["hybrid_step0"] = hybrid_gradient_metrics(physical, mask, lambda_base)
+                            del physical
+                        before = cost(backward=True)
+                        if is_hybrid:
+                            terms = [sum(row[key] for row in loss.components) for key in ("j_ws", "j_l2")]
                     break
                 except torch.cuda.OutOfMemoryError:
                     if not (is_cuda and allow_fallback and effective_segments < max_segments):
@@ -534,6 +601,11 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
 
             gradients = _gradients(network)
             misfit_diagnostics = _extract_loss_diagnostics(loss)
+            if is_hybrid:
+                hybrid_row.update(hybrid_lambda_base=lambda_base,
+                                  hybrid_schedule_multiplier=hybrid_multiplier(stage, stage_step),
+                                  hybrid_weight_effective=loss.hybrid_weight, loss_ws=terms[0],
+                                  loss_l2_peak_weighted=loss.hybrid_weight * terms[1])
             attempts = []
             if stage_step == 1 and stage.get("first_step_rms_targets_m_s"):
                 gate_name = "first_step_gate.json" if len(stages) == 1 else f"first_step_gate_{stage['name']}.json"
@@ -577,6 +649,11 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
                 candidate = _velocity(prop)
 
             vp = checked_vp({"vp": candidate.cpu()}, bundle)
+            if is_hybrid and stage_step == stage["updates"]:
+                _, physical = hybrid_physical_gradients(
+                    cfg, bundle, stage, candidate, loss, obs, device, effective_segments)
+                hybrid_row["hybrid_final"] = hybrid_gradient_metrics(physical, mask, loss.hybrid_weight)
+                del physical
             mem_info = None
             if is_cuda:
                 snap = cuda_memory_snapshot(dev_obj)
@@ -617,18 +694,37 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
                         flush=True,
                     )
 
+            step_delta = (candidate - previous)[mask].double()
+            truth_delta = (truth - previous)[mask].double()
+            cosine_denominator = float(step_delta.norm() * truth_delta.norm())
+            step_rms = float(step_delta.square().mean().sqrt())
+            total_rms += step_rms
+            water_delta = (candidate - previous)[~mask]
             row = dict(
                 update=global_step,
                 stage=stage["name"],
                 stage_step=stage_step,
                 objective_before_update=before,
                 gradient_l2=gradients,
-                rms_update_m_s=float((candidate - previous)[mask].double().square().mean().sqrt()),
+                rms_update_m_s=step_rms,
+                water_max_delta_m_s=float(water_delta.abs().max()) if water_delta.numel() else 0.,
+                direction_cosine=float(torch.dot(step_delta, truth_delta)) / cosine_denominator
+                if cosine_denominator else None,
+                cumulative_update_rms_m_s=total_rms,
+                net_displacement_rms_m_s=float((candidate - run_start)[mask].double().square().mean().sqrt()),
+                nominal_lr=nominal_lr,
+                effective_lr=(calibrations[stage["name"]]["calibrated_lr"]
+                              if stage_step == 1 and stage.get("first_step_rms_targets_m_s")
+                              else attempts[-1]["lr"][0] if attempts else nominal_lr),
                 model_error=regional_metrics(cfg, bundle, vp, stage_initial),
                 objective_diagnostics=misfit_diagnostics,
                 guard_attempts=attempts,
+                retries=(cal_info["retries"]
+                         if stage_step == 1 and stage.get("first_step_rms_targets_m_s")
+                         else max(0, len(attempts) - 1)),
                 memory=mem_info,
                 memory_fallback=memory_fallback_event,
+                **hybrid_row,
             )
             history.append(row)
             global_completed = global_step
@@ -639,11 +735,13 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
                 vp=candidate.cpu(),
                 rho=torch.as_tensor(bundle["data"]["rho"]),
                 initial_vp=torch.as_tensor(stage_initial),
+                run_initial_vp=torch.as_tensor(run_initial),
                 network=network.state_dict(),
                 adam=optimizer.state_dict(),
                 scheduler=scheduler.state_dict(),
                 history=history,
                 calibrations=calibrations,
+                hybrid_lambda_bases=hybrid_bases,
                 update=global_completed,
                 stage_index=stage_idx,
                 stage_name=stage["name"],
@@ -653,6 +751,18 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
             )
             atomic_checkpoint(out / "artifacts/checkpoint.pt", **ckpt_payload)
             _write_metrics(out / "report/metrics.jsonl", history)
+            if diagnostic_every and (stage_step % diagnostic_every == 0 or global_step == target_updates):
+                if stage_step == 1 and stage.get("first_step_rms_targets_m_s"):
+                    accepted_loss = cal_info["loss_after"]
+                elif attempts:
+                    accepted_loss = attempts[-1]["objective_candidate"]
+                else:
+                    accepted_loss = cost()
+                _append_jsonl(out / "report/diagnostic_history.jsonl", dict(
+                    row, objective_after_update=accepted_loss, band_hz=stage["band_hz"],
+                    holdout_relative_l2=rel_l2_fp64(predict_holdout(vp), holdout_ref),
+                    model_error=paper_model_metrics(vp, bundle["data"]["truth"], x, z, bundle["sediment"]),
+                ))
             print(
                 f"{global_completed}/{target_updates} [{stage['name']} {stage_step}/{stage['updates']}] "
                 f"objective={before:.12g} ΔVp RMS={row['rms_update_m_s']:.6g} m/s",
@@ -674,6 +784,8 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
         last_stage = stage
         last_stage_initial = stage_initial
         del prop, network, optimizer, scheduler, obs, loss
+        if diagnostic_every:
+            del holdout_ref, predict_holdout
         if is_cuda:
             release_cuda_cache()
 

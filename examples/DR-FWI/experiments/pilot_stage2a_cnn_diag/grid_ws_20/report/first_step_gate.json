@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "attempts": [
+    {
+      "target_rms_m_s": 2.0,
+      "lr": 2.0,
+      "rms_m_s": 1.9943921006804843,
+      "calibration": [
+        {
+          "lr": 2.0,
+          "rms_m_s": 1.9943921006804843
+        }
+      ],
+      "loss_before": 146.9779281616211,
+      "loss_after": 140.01519775390625,
+      "accepted": true
+    }
+  ]
+}

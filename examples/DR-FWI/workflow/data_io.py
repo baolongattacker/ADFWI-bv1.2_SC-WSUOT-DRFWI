@@ -266,6 +266,25 @@ def _band_file_key(band_hz, stage=None):
     return f"band_{str(band_hz).replace('.', 'p')}hz"
 
 
+def v4_dw_metadata(manifest):
+    """将已验收 V4-DW 观测清单映射到工作流字段；读取原始归档且复用其 SHA256。"""
+    if manifest.get("runtime", {}).get("deepwave") != "0.1.0" or "artifacts" not in manifest:
+        return manifest
+    cfg = manifest["config"]
+    pml = cfg["pml"]
+    fingerprint = dict(backend="deepwave", pml_type="deepwave_cpml",
+                       inversion_pml_cells=pml["inversion_cells"], reference_pml_cells=pml["reference_cells"],
+                       max_vel_m_s=pml["reference_speed_m_s"], pml_freq_hz=pml["frequency_hz"],
+                       accuracy=4, strict_step_ratio_one=True, free_surface=False)
+    bands = {_band_file_key(stage["band_hz"]): dict(file=f'bands/{stage["file"]}.npz',
+                                                  band_hz=stage["band_hz"], obs_preprocessed=True)
+             for stage in cfg["stages"]}
+    return dict(manifest, format="dual_backend_observation_v1", v4_dw=True, backend_fingerprint=fingerprint,
+                files=manifest["artifacts"], bands=bands, water_rows=manifest["model"]["water_rows"],
+                dx_m=cfg["spacing_m"], dz_m=cfg["spacing_m"], dt_s=cfg["dt_s"],
+                vp_bounds_m_s=cfg["vp_bounds_m_s"])
+
+
 def write_observation_bundle(
     root,
     *,
@@ -349,8 +368,12 @@ def load_custom_bundle(root, cfg, *, stage=None):
     """加载带后端指纹锁定的自包含观测归档（支持 Deepwave/ADFWI 与多阶段）。"""
     root = Path(root)
     manifest_file = root / "manifest.json"
-    manifest = read_json(manifest_file)
+    manifest = v4_dw_metadata(read_json(manifest_file))
     verify_observation_backend(manifest, cfg)
+    manifest_hash = sha256(manifest_file)
+    if manifest.get("v4_dw"):
+        qc = read_json(root / "qc_report.json")
+        require(qc["passed"] is True and qc["manifest_sha256"] == manifest_hash, "V4-DW 观测清单未通过冻结 QC")
 
     files = manifest.get("files", {})
     model_path = root / "models_and_geometry.npz"
@@ -358,14 +381,20 @@ def load_custom_bundle(root, cfg, *, stage=None):
         require(sha256(model_path) == files["models_and_geometry.npz"], "模型与几何文件指纹不匹配")
     with np.load(model_path, allow_pickle=False) as m:
         vp_true = m["vp_true"].astype(np.float32).copy()
-        vp_start = m["vp_start"].astype(np.float32).copy()
+        v4_dw = manifest.get("v4_dw", False)
+        vp_start = m["init_linear_fine" if v4_dw else "vp_start"].astype(np.float32).copy()
         rho = m["rho"].astype(np.float32).copy()
         source_x = m["source_x"].astype(np.int64).copy()
         source_z = m["source_z"].astype(np.int64).copy()
         receiver_x = m["receiver_x"].astype(np.int64).copy()
         receiver_z = m["receiver_z"].astype(np.int64).copy()
-        train_idx = m["train_indices"].astype(np.int64).copy()
-        holdout_idx = m["holdout_indices"].astype(np.int64).copy()
+        if v4_dw:
+            split = m["source_x_train"].size
+            np.testing.assert_array_equal(source_x, np.r_[m["source_x_train"], m["source_x_holdout"]])
+            train_idx, holdout_idx = np.arange(split), np.arange(split, source_x.size)
+        else:
+            train_idx = m["train_indices"].astype(np.int64).copy()
+            holdout_idx = m["holdout_indices"].astype(np.int64).copy()
 
     require(not np.isin(train_idx, holdout_idx).any(), "训练炮与留出炮存在重叠")
     nz, nx = vp_true.shape
@@ -400,6 +429,8 @@ def load_custom_bundle(root, cfg, *, stage=None):
     if "record_taper_s" in prep:
         taper_1d = cosine_record_taper(nt, dt_s, prep["record_taper_s"])
         taper = taper_1d[None, :, None]
+    elif v4_dw:
+        taper = cosine_record_taper(nt, dt_s, manifest["config"]["wavelet"]["record_taper_s"])[None, :, None]
     elif taper_saved is not None:
         taper = taper_saved.reshape(1, nt, 1) if taper_saved.ndim == 1 else taper_saved
     else:
@@ -445,7 +476,7 @@ def load_custom_bundle(root, cfg, *, stage=None):
         water_rows=water_rows,
     )
     fingerprints = {
-        "manifest.json": sha256(manifest_file),
+        "manifest.json": manifest_hash,
         "models_and_geometry.npz": sha256(model_path),
         band_rel: sha256(band_path),
     }
@@ -479,11 +510,21 @@ def load_data(cfg, *, stage=None):
     """以配置选择已经验证的观测归档，强制校验后端指纹，返回训练与留出信息。"""
     root = resolve(cfg["observations"])
     manifest_path = root / "manifest.json"
-    manifest = read_json(manifest_path)
+    manifest = v4_dw_metadata(read_json(manifest_path))
     verify_observation_backend(manifest, cfg)
 
     if cfg["dataset"] == "custom_acoustic" or manifest.get("format") == "dual_backend_observation_v1":
-        return load_custom_bundle(root, cfg, stage=stage)
+        bundle = load_custom_bundle(root, cfg, stage=stage)
+        if "initial_vp" in cfg:
+            path = resolve(cfg["initial_vp"])
+            digest = sha256(path)
+            vp = np.load(path, allow_pickle=False)
+            require(vp.dtype == np.float32 and sha256(path) == digest, "初模须为稳定的 FP32 .npy 文件")
+            bundle["data"]["start"] = checked_vp(dict(vp=torch.from_numpy(vp)), bundle)
+            bundle["fingerprints"]["initial_vp"] = digest
+        return bundle
+    if "initial_vp" in cfg:
+        raise ValueError("initial_vp 需要双后端观测归档；历史 Split-PML 入口使用 --relay-from")
 
     band = stage["band_hz"] if stage is not None else cfg["band_hz"]
     if cfg["dataset"] == "marmousi_221x601":

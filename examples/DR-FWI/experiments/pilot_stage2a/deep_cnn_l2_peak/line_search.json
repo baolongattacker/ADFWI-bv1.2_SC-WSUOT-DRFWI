@@ -1,0 +1,397 @@
+{
+  "stage": "stage_1",
+  "band_hz": [
+    2.5,
+    8.5
+  ],
+  "backend": "deepwave",
+  "loss_type": "l2_peak",
+  "parameterization": "deep_cnn",
+  "seed": 1234,
+  "train_shots": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "holdout_shots": [
+    25,
+    26,
+    27,
+    28
+  ],
+  "input_fingerprints": {
+    "manifest.json": "b8fd9f0e2684ece1de3ac09477c084d7a2dbf87571a4962924077d0f40f39c3d",
+    "models_and_geometry.npz": "b5c5f2b7e931a0f6970b7644a9c193b34355c3c18d8a0b4c2d1a09430e29f7c7",
+    "bands/band_8p5.npz": "3196b32051d01cd9189d78666c3327199ceb9822d07c25703103b139695900a6"
+  },
+  "hybrid": null,
+  "gradient_peak_gpu_memory": {
+    "allocated_bytes": 6612647424,
+    "reserved_bytes": 9539944448
+  },
+  "baseline": {
+    "training_loss": 171.42467498779297,
+    "holdout_relative_l2": 0.7996754193724337,
+    "rmse_m_s": {
+      "sediment": 414.2080597985137,
+      "core": 321.23885010434327
+    }
+  },
+  "candidates": [
+    {
+      "target_rms_m_s": 0.25,
+      "lr": 1.7893361007935913e-05,
+      "rms_m_s": 0.25004155792294125,
+      "calibration": [
+        {
+          "lr": 0.0001,
+          "rms_m_s": 1.416977819661109
+        },
+        {
+          "lr": 2e-05,
+          "rms_m_s": 0.2794332488894871
+        },
+        {
+          "lr": 1.7893361007935913e-05,
+          "rms_m_s": 0.25004155792294125
+        }
+      ],
+      "within_target_tolerance": true,
+      "training_loss": 171.07294464111328,
+      "training_loss_ratio": 0.9979481930083594,
+      "holdout_relative_l2": 0.7988687804123619,
+      "holdout_relative_l2_ratio": 0.9989912920410823,
+      "rmse_m_s": {
+        "sediment": 414.20552303511414,
+        "core": 321.2006460282841
+      },
+      "rmse_change_m_s": {
+        "sediment": -0.0025367633995756478,
+        "core": -0.03820407605917353
+      },
+      "water_max_delta_m_s": 0.0,
+      "peak_gpu_memory": {
+        "allocated_bytes": 466726912,
+        "reserved_bytes": 9539944448
+      },
+      "physical_guard": {
+        "rms_m_s": 0.25004155792294125,
+        "p99_m_s": 0.4932861328125,
+        "max_m_s": 0.67578125,
+        "clip_ratio": 0.0,
+        "newly_clipped_ratio": 0.0,
+        "regional_rms_m_s": {
+          "sediment": 0.25004155792294125,
+          "center_shallow": 0.2614975620108567,
+          "center_middle": 0.25575866408426023,
+          "center_deep": 0.24694699920776753,
+          "left_deep": 0.22684925741199066,
+          "right_deep": 0.21792657366703103
+        },
+        "reasons": []
+      }
+    },
+    {
+      "target_rms_m_s": 0.5,
+      "lr": 3.5286367440781984e-05,
+      "rms_m_s": 0.4929394392440222,
+      "calibration": [
+        {
+          "lr": 0.0001,
+          "rms_m_s": 1.416977819661109
+        },
+        {
+          "lr": 3.5286367440781984e-05,
+          "rms_m_s": 0.4929394392440222
+        }
+      ],
+      "within_target_tolerance": true,
+      "training_loss": 170.72956085205078,
+      "training_loss_ratio": 0.9959450753761576,
+      "holdout_relative_l2": 0.7980721386265316,
+      "holdout_relative_l2_ratio": 0.9979950856221637,
+      "rmse_m_s": {
+        "sediment": 414.20372285752325,
+        "core": 321.1635985603172
+      },
+      "rmse_change_m_s": {
+        "sediment": -0.004336940990469884,
+        "core": -0.07525154402605949
+      },
+      "water_max_delta_m_s": 0.0,
+      "peak_gpu_memory": {
+        "allocated_bytes": 466726912,
+        "reserved_bytes": 9539944448
+      },
+      "physical_guard": {
+        "rms_m_s": 0.4929394392440222,
+        "p99_m_s": 0.9518029785156248,
+        "max_m_s": 1.2789306640625,
+        "clip_ratio": 0.0,
+        "newly_clipped_ratio": 0.0,
+        "regional_rms_m_s": {
+          "sediment": 0.4929394392440222,
+          "center_shallow": 0.5111866420903008,
+          "center_middle": 0.5034356999603038,
+          "center_deep": 0.4897250256548731,
+          "left_deep": 0.451386534042633,
+          "right_deep": 0.42873285835250763
+        },
+        "reasons": []
+      }
+    },
+    {
+      "target_rms_m_s": 1.0,
+      "lr": 7.057273488156397e-05,
+      "rms_m_s": 0.9891592359888978,
+      "calibration": [
+        {
+          "lr": 0.0001,
+          "rms_m_s": 1.416977819661109
+        },
+        {
+          "lr": 7.057273488156397e-05,
+          "rms_m_s": 0.9891592359888978
+        }
+      ],
+      "within_target_tolerance": true,
+      "training_loss": 170.02874755859375,
+      "training_loss_ratio": 0.9918569049099926,
+      "holdout_relative_l2": 0.7964261706435104,
+      "holdout_relative_l2_ratio": 0.9959367905400003,
+      "rmse_m_s": {
+        "sediment": 414.2023631327032,
+        "core": 321.084317755244
+      },
+      "rmse_change_m_s": {
+        "sediment": -0.005696665810489776,
+        "core": -0.15453234909927005
+      },
+      "water_max_delta_m_s": 0.0,
+      "peak_gpu_memory": {
+        "allocated_bytes": 466726912,
+        "reserved_bytes": 9539944448
+      },
+      "physical_guard": {
+        "rms_m_s": 0.9891592359888978,
+        "p99_m_s": 1.7961633300781248,
+        "max_m_s": 2.2542724609375,
+        "clip_ratio": 0.0,
+        "newly_clipped_ratio": 0.0,
+        "regional_rms_m_s": {
+          "sediment": 0.9891592359888978,
+          "center_shallow": 1.0125597022108594,
+          "center_middle": 1.0120603830538635,
+          "center_deep": 0.9888674233927974,
+          "left_deep": 0.9214086197704617,
+          "right_deep": 0.8515435912736027
+        },
+        "reasons": []
+      }
+    },
+    {
+      "target_rms_m_s": 1.5,
+      "lr": 0.00010585910232234595,
+      "rms_m_s": 1.504351516575253,
+      "calibration": [
+        {
+          "lr": 0.0001,
+          "rms_m_s": 1.416977819661109
+        },
+        {
+          "lr": 0.00010585910232234595,
+          "rms_m_s": 1.504351516575253
+        }
+      ],
+      "within_target_tolerance": true,
+      "training_loss": 169.29412841796875,
+      "training_loss_ratio": 0.9875715291863558,
+      "holdout_relative_l2": 0.7947046458521362,
+      "holdout_relative_l2_ratio": 0.9937840111126606,
+      "rmse_m_s": {
+        "sediment": 414.20472375422537,
+        "core": 321.00247565069077
+      },
+      "rmse_change_m_s": {
+        "sediment": -0.0033360442883463293,
+        "core": -0.23637445365250187
+      },
+      "water_max_delta_m_s": 0.0,
+      "peak_gpu_memory": {
+        "allocated_bytes": 466726912,
+        "reserved_bytes": 9539944448
+      },
+      "physical_guard": {
+        "rms_m_s": 1.504351516575253,
+        "p99_m_s": 2.595235595703125,
+        "max_m_s": 3.2427978515625,
+        "clip_ratio": 0.0,
+        "newly_clipped_ratio": 0.0,
+        "regional_rms_m_s": {
+          "sediment": 1.504351516575253,
+          "center_shallow": 1.5399224665968823,
+          "center_middle": 1.5450673087208169,
+          "center_deep": 1.501620019197309,
+          "left_deep": 1.4128521672756729,
+          "right_deep": 1.2938023613444845
+        },
+        "reasons": []
+      }
+    },
+    {
+      "target_rms_m_s": 2.0,
+      "lr": 0.00013813787138472925,
+      "rms_m_s": 2.002309725936842,
+      "calibration": [
+        {
+          "lr": 0.0001,
+          "rms_m_s": 1.416977819661109
+        },
+        {
+          "lr": 0.00014114546976312794,
+          "rms_m_s": 2.0502500211866246
+        },
+        {
+          "lr": 0.000118804658899863,
+          "rms_m_s": 1.7005812317621807
+        },
+        {
+          "lr": 0.00012949416739942127,
+          "rms_m_s": 1.8660906438378648
+        },
+        {
+          "lr": 0.00013519436041927358,
+          "rms_m_s": 1.9556756415668632
+        },
+        {
+          "lr": 0.00013813787138472925,
+          "rms_m_s": 2.002309725936842
+        }
+      ],
+      "within_target_tolerance": true,
+      "training_loss": 168.57955169677734,
+      "training_loss_ratio": 0.9834030702335109,
+      "holdout_relative_l2": 0.793039296360059,
+      "holdout_relative_l2_ratio": 0.9917014793107152,
+      "rmse_m_s": {
+        "sediment": 414.209495193597,
+        "core": 320.92466741358385
+      },
+      "rmse_change_m_s": {
+        "sediment": 0.001435395083262847,
+        "core": -0.3141826907594236
+      },
+      "water_max_delta_m_s": 0.0,
+      "peak_gpu_memory": {
+        "allocated_bytes": 466726912,
+        "reserved_bytes": 9539944448
+      },
+      "physical_guard": {
+        "rms_m_s": 2.002309725936842,
+        "p99_m_s": 3.298726806640625,
+        "max_m_s": 3.951904296875,
+        "clip_ratio": 0.0,
+        "newly_clipped_ratio": 0.0,
+        "regional_rms_m_s": {
+          "sediment": 2.002309725936842,
+          "center_shallow": 2.059811251869038,
+          "center_middle": 2.0639914259563668,
+          "center_deep": 1.992509268311898,
+          "left_deep": 1.887118198806586,
+          "right_deep": 1.7196684377797735
+        },
+        "reasons": []
+      }
+    },
+    {
+      "target_rms_m_s": 3.0,
+      "lr": 0.0001973414755046457,
+      "rms_m_s": 3.0047305128718844,
+      "calibration": [
+        {
+          "lr": 0.0001,
+          "rms_m_s": 1.416977819661109
+        },
+        {
+          "lr": 0.0002117182046446919,
+          "rms_m_s": 3.268600671981054
+        },
+        {
+          "lr": 0.0001455053966850343,
+          "rms_m_s": 2.120246835729773
+        },
+        {
+          "lr": 0.0001755167836768586,
+          "rms_m_s": 2.6199343578288494
+        },
+        {
+          "lr": 0.00019276954719321012,
+          "rms_m_s": 2.9225534995760487
+        },
+        {
+          "lr": 0.00020202183654723232,
+          "rms_m_s": 3.0897179528645373
+        },
+        {
+          "lr": 0.0001973414755046457,
+          "rms_m_s": 3.0047305128718844
+        }
+      ],
+      "within_target_tolerance": true,
+      "training_loss": 167.13459014892578,
+      "training_loss_ratio": 0.9749739362832528,
+      "holdout_relative_l2": 0.7896877070394652,
+      "holdout_relative_l2_ratio": 0.9875102921872895,
+      "rmse_m_s": {
+        "sediment": 414.2195879272863,
+        "core": 320.7686873303842
+      },
+      "rmse_change_m_s": {
+        "sediment": 0.011528128772567925,
+        "core": -0.470162773959089
+      },
+      "water_max_delta_m_s": 0.0,
+      "peak_gpu_memory": {
+        "allocated_bytes": 466726912,
+        "reserved_bytes": 9539944448
+      },
+      "physical_guard": {
+        "rms_m_s": 3.0047305128718844,
+        "p99_m_s": 4.63383056640625,
+        "max_m_s": 5.966552734375,
+        "clip_ratio": 0.0,
+        "newly_clipped_ratio": 0.0,
+        "regional_rms_m_s": {
+          "sediment": 3.0047305128718844,
+          "center_shallow": 3.126376577499684,
+          "center_middle": 3.1125222799732843,
+          "center_deep": 2.973204905726235,
+          "left_deep": 2.8349355248187273,
+          "right_deep": 2.5807793299591357
+        },
+        "reasons": []
+      }
+    }
+  ]
+}

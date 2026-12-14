@@ -181,7 +181,9 @@ class M3ConfigSchemaTests(unittest.TestCase):
         )
 
     def test_legacy_configs_remain_valid(self):
-        for path in sorted((DRFWI / "configs").rglob("*.yaml")):
+        templates = DRFWI / "configs"
+        legacy = [*templates.glob("marmousi_221x601/*.yaml"), *templates.glob("marmousi_25m/*.yaml")]
+        for path in sorted(legacy):
             with self.subTest(config=path.name):
                 cfg = load_config(path, training=True)
                 self.assertEqual(cfg.get("backend", "adfwi"), "adfwi")

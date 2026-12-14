@@ -64,6 +64,14 @@ class GridDelta(torch.nn.Module):
         return self.pixels
 
 
+class PhysicalGrid(torch.nn.Module):
+    """V4-DW 的原位 FP32 Adam 速度参数 [z,x] (m/s)。"""
+
+    def __init__(self, vp):
+        super().__init__()
+        self.vp = vp
+
+
 class SmoothGrid(torch.nn.Module):
     """将沉积层自由像素 [z,x] 以可微高斯卷积映射为 m/s 增量。"""
 
@@ -377,6 +385,7 @@ class StageLoss(Misfit):
         l2_scale=1.0,
         hybrid_weight=None,
         ws_config=None,
+        v4_peak_reduction=False,
     ):
         super().__init__()
         if loss_type not in ("l2_squared", "l2_peak", "ws_duot", "hybrid"):
@@ -389,6 +398,7 @@ class StageLoss(Misfit):
         self.subtract_direct = bool(subtract_direct)
         self.l2_scale = float(l2_scale)
         self.hybrid_weight = float(hybrid_weight) if hybrid_weight is not None else 0.0
+        self.v4_peak_reduction = v4_peak_reduction
         taper_arr = np.asarray(taper, dtype=np.float32)
         if taper_arr.ndim == 1:
             taper_arr = taper_arr[None, :, None]
@@ -426,21 +436,28 @@ class StageLoss(Misfit):
         obs_eff = obs if self.obs_preprocessed else (obs * self.taper)
         return syn_eff, obs_eff, idx
 
-    def forward(self, syn, obs, shot_index):
+    def _peak_l2(self, syn, obs, idx, active_mask):
+        peak = self.obs_peak.index_select(0, idx) if self.obs_peak is not None else observation_peak(obs)
+        if self.v4_peak_reduction:
+            # V4-DW 在全有效炮道上直接归约，保留 FP32 求和顺序以便逐比特复核。
+            return .5 * self.dt_s * ((syn - obs) / peak).square().sum()
+        return peak_normalized_l2(syn, obs, dt=self.dt_s, peak=peak, mask=active_mask)
+
+    def forward(self, syn, obs, shot_index, *, component=None):
         syn_eff, obs_eff, idx = self._preprocess(syn, obs, shot_index)
         active_mask = self.mask.index_select(0, idx)
+        kind = self.loss_type if component is None else component
         j_ws = None
         j_l2 = None
 
-        if self.loss_type == "l2_squared":
+        if kind == "l2_squared":
             per_trace = 0.5 * self.dt_s * (syn_eff - obs_eff).square().sum(dim=1) * active_mask
             j_l2 = self.l2_scale * per_trace.sum()
             total = j_l2
-        elif self.loss_type == "l2_peak":
-            peak = self.obs_peak.index_select(0, idx) if self.obs_peak is not None else observation_peak(obs_eff)
-            j_l2 = peak_normalized_l2(syn_eff, obs_eff, dt=self.dt_s, peak=peak, mask=active_mask)
+        elif kind == "l2_peak":
+            j_l2 = self._peak_l2(syn_eff, obs_eff, idx, active_mask)
             total = j_l2
-        elif self.loss_type == "ws_duot":
+        elif kind == "ws_duot":
             values = self.ws.trace_losses(syn_eff, obs_eff, shot_index=shot_index)
             self.sinkhorn.append((self.ws.last_iterations, self.ws.last_residual))
             j_ws = values.sum()
@@ -449,8 +466,7 @@ class StageLoss(Misfit):
             values = self.ws.trace_losses(syn_eff, obs_eff, shot_index=shot_index)
             self.sinkhorn.append((self.ws.last_iterations, self.ws.last_residual))
             j_ws = values.sum()
-            peak = self.obs_peak.index_select(0, idx) if self.obs_peak is not None else observation_peak(obs_eff)
-            j_l2 = peak_normalized_l2(syn_eff, obs_eff, dt=self.dt_s, peak=peak, mask=active_mask)
+            j_l2 = self._peak_l2(syn_eff, obs_eff, idx, active_mask)
             total = j_ws + self.hybrid_weight * j_l2
 
         require(bool(torch.isfinite(total)), "失配出现非有限值")
@@ -479,7 +495,9 @@ def build_stage(cfg, bundle, initial, device, *, stage=None):
     shape = tuple(initial.shape)
     water_rows = int(bundle.get("water_rows", WATER_ROWS))
     method = tr["parameterization"]
-    network = make_network(
+    v4_dw = bool(bundle.get("manifest", {}).get("v4_dw"))
+    physical_grid = v4_dw and method == "grid" and not tr["center_sediment"]
+    network = None if physical_grid else make_network(
         method,
         device,
         shape=shape,
@@ -520,6 +538,7 @@ def build_stage(cfg, bundle, initial, device, *, stage=None):
                 raise ValueError("冻结压力 RMS 无效")
             l2_scale = rms ** -2
         hybrid_weight = stage["hybrid_weight"] if stage is not None else tr.get("hybrid_weight")
+        calibration = (stage if stage is not None else tr).get("hybrid_calibration")
         ws_cfg = stage["ws_config"] if stage is not None else tr.get("ws_config")
         loss = StageLoss(
             loss_type,
@@ -534,8 +553,9 @@ def build_stage(cfg, bundle, initial, device, *, stage=None):
             subtract_direct=subtract_direct,
             obs_preprocessed=obs_preprocessed,
             l2_scale=l2_scale,
-            hybrid_weight=hybrid_weight,
+            hybrid_weight=1.0 if calibration is not None else hybrid_weight,
             ws_config=ws_cfg,
+            v4_peak_reduction=bool(v4_dw and bundle["mask"].all()),
         )
 
     prop, _ = operator(
@@ -548,12 +568,21 @@ def build_stage(cfg, bundle, initial, device, *, stage=None):
         cfg=cfg,
         stage=stage,
         bounds=bundle["bounds"],
+        trainable=physical_grid,
     )
+    if physical_grid:
+        network = PhysicalGrid(prop.model.vp)
     return prop, network, loss
 
 
 def _apply_grid_gradient_smoothing(network, water_rows, sigma_zx):
     """对 grid 参数化的沉积层像素梯度执行 V4-DW 反射高斯平滑。"""
+    if isinstance(network, PhysicalGrid) and network.vp.grad is not None:
+        with torch.no_grad():
+            if sigma_zx is not None:
+                network.vp.grad.copy_(smooth_sediment_gradient(network.vp.grad, water_rows, sigma_zx))
+            network.vp.grad[:water_rows].zero_()
+        return
     if sigma_zx is None:
         return
     base = getattr(network, "network", network)
@@ -573,6 +602,7 @@ def objective(
     grad_sigma_zx=None,
     water_rows=0,
     network=None,
+    component=None,
 ):
     """按冻结炮顺序累加失配；需要时把梯度累加到同一参数网络。"""
     if hasattr(loss, "sinkhorn"):
@@ -592,12 +622,79 @@ def objective(
                 shot_index=indices,
                 checkpoint_segments=segs if backward else 0,
             )["p"]
-            value = loss.forward(pred, obs[indices], indices)
+            value = (loss.forward(pred, obs[indices], indices) if component is None
+                     else loss.forward(pred, obs[indices], indices, component=component))
             if backward:
                 value.backward()
             total += float(value.detach())
-    if backward and grad_sigma_zx is not None and network is not None:
+    if backward and network is not None:
         _apply_grid_gradient_smoothing(network, water_rows, grad_sigma_zx)
     if not np.isfinite(total):
         raise ValueError("目标函数非有限")
     return total
+
+
+def hybrid_physical_gradients(cfg, bundle, stage, vp, loss, obs, device, segments):
+    """在物理 Vp (m/s, [z,x]) 上累加全训练炮的两项独立梯度，不做平滑或参数化变换。"""
+    prop, _ = operator(
+        bundle["case"], vp.detach().cpu().numpy(), bundle["pulse"], cfg["pml"]["cells"],
+        device, trainable=True, cfg=cfg, stage=stage, bounds=bundle["bounds"],
+    )
+    terms, gradients, component_rows = [], [], []
+    sinkhorn = []
+    for component in ("ws_duot", "l2_peak"):
+        prop.model.vp.grad = None
+        terms.append(objective(prop, loss, obs, cfg["training"], backward=True,
+                               checkpoint_segments=segments, component=component))
+        gradients.append(prop.model.vp.grad.detach())
+        component_rows.append(list(loss.components))
+        sinkhorn.extend(loss.sinkhorn)
+    loss.components[:] = [dict(j_ws=ws["j_ws"], j_l2=l2["j_l2"])
+                          for ws, l2 in zip(*component_rows)]
+    loss.sinkhorn[:] = sinkhorn
+    return terms, gradients
+
+
+def hybrid_gradient_metrics(gradients, sediment, weight):
+    """以相同沉积掩码计算 V2 原始梯度范数、比例和夹角（FP64 规约）。"""
+    ws, l2 = (gradient[sediment].double() for gradient in gradients)
+    a, b = float(ws.norm()), float(l2.norm())
+    if not (math.isfinite(a) and math.isfinite(b)):
+        raise FloatingPointError("Hybrid 沉积层物理梯度非有限")
+    return dict(gradient_norm_ws=a, gradient_norm_l2=b,
+                gradient_norm_ratio_ws_over_l2=a / b if b else None,
+                weighted_gradient_ratio_l2_over_ws=weight * b / a if a else None,
+                gradient_cosine=float(torch.dot(ws, l2) / (a * b)) if a and b else None)
+
+
+def hybrid_multiplier(stage, step):
+    """阶段内 1 到 N 步线性插值；单步阶段取首端乘子。"""
+    calibration = stage.get("hybrid_calibration") or {}
+    first, last = calibration.get("schedule", (1., 1.))
+    return first + (last - first) * (step - 1) / max(1, stage["updates"] - 1)
+
+
+def calibrate_hybrid(cfg, bundle, stage, vp, loss, obs, sediment, device, segments):
+    terms, gradients = hybrid_physical_gradients(cfg, bundle, stage, vp, loss, obs, device, segments)
+    stats = hybrid_gradient_metrics(gradients, sediment, 1.)
+    ratio = stats["gradient_norm_ratio_ws_over_l2"]
+    if not ratio:
+        raise FloatingPointError("标定 lambda_0 需要两项非零的沉积层物理梯度")
+    base = stage["hybrid_calibration"]["target_ratio"] * ratio
+    if not math.isfinite(base) or base <= 0:
+        raise FloatingPointError("标定的 lambda_0 须为有限正数")
+    return base, terms, gradients
+
+
+def backward_hybrid_start(prop, loss, stage, network, water_rows, base, terms, gradients):
+    """用锁定权重合成物理梯度，经 Vp Jacobian 一次回传至当前参数网络。"""
+    loss.hybrid_weight = base * hybrid_multiplier(stage, 1)
+    for row in loss.components:
+        row["total"] = row["j_ws"] + loss.hybrid_weight * row["j_l2"]
+    prop.model.forward()
+    prop.model.vp.backward(gradients[0] + loss.hybrid_weight * gradients[1])
+    _apply_grid_gradient_smoothing(network, water_rows, stage.get("grad_sigma_zx"))
+    value = terms[0] + loss.hybrid_weight * terms[1]
+    if not math.isfinite(value):
+        raise FloatingPointError("Hybrid 标定后的目标函数非有限")
+    return value

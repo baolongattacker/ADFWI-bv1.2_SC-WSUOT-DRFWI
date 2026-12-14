@@ -1,0 +1,71 @@
+{
+  "model_error": {
+    "sediment": {
+      "update_rms_m_s": 16.628747760963154,
+      "initial_rmse_m_s": 283.24908888460027,
+      "updated_rmse_m_s": 280.7176275772642,
+      "initial_bias_m_s": -26.08902419528438,
+      "updated_bias_m_s": -26.03400176138727
+    },
+    "center_shallow": {
+      "update_rms_m_s": 4.8984009559503,
+      "initial_rmse_m_s": 42.76680571687388,
+      "updated_rmse_m_s": 41.53544385942379,
+      "initial_bias_m_s": -3.763994415368497,
+      "updated_bias_m_s": -3.7554328402266917
+    },
+    "center_middle": {
+      "update_rms_m_s": 14.711161813967854,
+      "initial_rmse_m_s": 141.83262070790457,
+      "updated_rmse_m_s": 137.84984509014177,
+      "initial_bias_m_s": 7.1618067077498315,
+      "updated_bias_m_s": 7.568767491381725
+    },
+    "center_deep": {
+      "update_rms_m_s": 21.418011147759863,
+      "initial_rmse_m_s": 349.86543634844406,
+      "updated_rmse_m_s": 345.4830476648793,
+      "initial_bias_m_s": -29.789737555262906,
+      "updated_bias_m_s": -28.829982458858815
+    },
+    "left_deep": {
+      "update_rms_m_s": 20.19828053788249,
+      "initial_rmse_m_s": 447.30467742102064,
+      "updated_rmse_m_s": 445.48184049301574,
+      "initial_bias_m_s": -37.82466192864752,
+      "updated_bias_m_s": -41.70932712307224
+    },
+    "right_deep": {
+      "update_rms_m_s": 21.2650188317216,
+      "initial_rmse_m_s": 625.4356684985864,
+      "updated_rmse_m_s": 626.0764925333781,
+      "initial_bias_m_s": -323.9125117512492,
+      "updated_bias_m_s": -325.0843755944983
+    }
+  },
+  "input_fingerprints": {
+    "manifest.json": "b8fd9f0e2684ece1de3ac09477c084d7a2dbf87571a4962924077d0f40f39c3d",
+    "models_and_geometry.npz": "b5c5f2b7e931a0f6970b7644a9c193b34355c3c18d8a0b4c2d1a09430e29f7c7",
+    "bands/band_15.npz": "506e6c6aa39b2df3da9602e0ac7e8ab65ea2cd8dd193d7605623295843fb9d9e",
+    "initial_vp": "5fd678d7866bd594424a3354561ae33efed233dc672142acf85948a6898e3ce4"
+  },
+  "holdout_shots": [
+    25,
+    26,
+    27,
+    28
+  ],
+  "holdout": {
+    "backend": "deepwave",
+    "shot_ids": [
+      25,
+      26,
+      27,
+      28
+    ],
+    "pressure_relative_l2": {
+      "initial": 0.09994002543310491,
+      "final": 0.08460289631612151
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "created": "2026-12-14T14:01:43+08:00",
+  "seed": 1234,
+  "lanes": [
+    [
+      "grid_ws_20"
+    ],
+    [
+      "cnn_ws_centered_20",
+      "cnn_ws_nocenter_20"
+    ]
+  ],
+  "gpu": [
+    [
+      "0",
+      "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+      "NVIDIA A10",
+      "0",
+      "0"
+    ],
+    [
+      "1",
+      "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+      "NVIDIA A10",
+      "0",
+      "0"
+    ]
+  ],
+  "git_commit": "b3a785923d09bd1b708dd847410d6b0a0a700826",
+  "inputs": {
+    "examples/DR-FWI/workflow/config.py": "9a2745750069daaa79fd273b94d4fbfbf82607d77e0d4d6074ba6ce5b30a5a36",
+    "examples/DR-FWI/workflow/data_io.py": "b185262a73b8a4953db8b04b277609cd41e24c6bb2f1647c6feb750179e93824",
+    "examples/DR-FWI/workflow/model_loss.py": "ca4ae305ce4619305b9545806b8aafac0a356a51c402b8ccf2e38d8cc0a2a3ef",
+    "examples/DR-FWI/workflow/evaluate.py": "82428148edf9a57f5812d458c8058c23104d26582736a8dabc7f8a43c83f7412",
+    "examples/DR-FWI/workflow/engine.py": "923e126603439f2ece31c8c9f7ca646631ccc318f4f80c27e54d4ffb1672a0b3",
+    "examples/DR-FWI/workflow/_step_guard.py": "f9615b23c0781f54698b07a7821e4f053099149510a7291e425026c6ac752906",
+    "examples/DR-FWI/workflow/__init__.py": "f36bdabdb578b37b0ec39f3849048b084eda0257be25b67d9d2cdc7c833b4db7",
+    "examples/DR-FWI/workflow/_event_matching.py": "56c2065059d3a09e60ac1e651aef6ef26a8447419b2640f4e68f674f87098837",
+    "examples/DR-FWI/workflow/_comparison.py": "c4fdfa59d6a4762f91a9a9d5d862bdf60a18d3bf211b7489c5f0aa84d130b08b",
+    "examples/DR-FWI/workflow/_comparison_plots.py": "6cfea947bc108d4d515d4d5d0daf4f7d7666ab38654d1c19b2cb0f5104a22fe8",
+    "ADFWI/dip/model/CNN.py": "5e004efe7ff927b53e75b87ad2296cb5d4c70150b3249afa4203f21d957d644a",
+    "examples/DR-FWI/experiments/pilot_stage2a_cnn_diag/run_diagnostic.py": "03edb9e21868d256e5c8e71d3540aa8480268e576433e0d3e1b1e9162a1dc8f8",
+    "examples/DR-FWI/experiments/pilot_stage2a_cnn_diag/configs/grid_ws_20.yaml": "8864f1bc5b6c07b95c32b2276c47ed0223c8df9f1b37fa5c99a562daae142550",
+    "examples/DR-FWI/experiments/pilot_stage2a_cnn_diag/configs/cnn_ws_centered_20.yaml": "5a2047061cb81de2b0b738805eb1f21ea92e72334f11fda64aa48d3c38ac9067",
+    "examples/DR-FWI/experiments/pilot_stage2a_cnn_diag/configs/cnn_ws_nocenter_20.yaml": "6757ae1a564adcb57fad96b76f5b36cd0c86bdf30afffb28665de1945be34cf6"
+  }
+}

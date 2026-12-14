@@ -12,6 +12,44 @@
 
 既有冻结配置、QC、指标与代表性图件保存在 [归档分支](https://github.com/baolongattacker/ADFWI-bv1.2_SC-WSUOT-DRFWI/tree/archive/sc-wsuot-20261203)。main 同时保留各实验目录的轻量科研证据和两份 representative_models.npz。代表模型速度单位为 m/s，坐标单位为 m，速度数组为 [深度,横向]。
 
+## 双后端声学工作流
+
+SC-WSUOT-DRFWI 基于原作者 Liu Feng 等的 ADFWI，迁移范围为二维各向同性变密度声波。工作流用 `backend: "deepwave"` 与 `pml.type: "deepwave_cpml"` 选择 Deepwave 0.1.0，用 `backend: "adfwi"` 与 `pml.type: "split_pml"` 选择历史 ADFWI。观测清单校验后端、PML 和采样配方。声学模板直接读取 V4-DW 冻结的 221×601 原生网格、24 训练炮和 4 留出炮，默认使用 20 格 CPML、12 炮微批与 16 段检查点。
+
+配置在 `examples/DR-FWI/configs/marmousi_12p5m_dw/`。六份单阶段模板从 1D 线性初模起步。多阶段 L2 模板支持把 `training.parameterization` 设为 `grid` 或 `deep_cnn`，并按 20/40/60 步依次使用 2.5–8.5、2.5–11、2.5–15 Hz。可用 `initial_vp` 读取配套网格上的 FP32 `.npy` 热起点，工作流核验水层与速度界限并保存输入指纹。
+
+Hybrid 可使用历史常值 `hybrid_weight`，也可选 `hybrid_calibration`。自动标定以阶段初模上的原始沉积层物理梯度计算 λ₀ = `target_ratio` × ‖∇Vp WS‖₂ / ‖∇Vp L2‖₂。两端乘子在第 1 到第 N 个接受步间线性插值。单步阶段取首端。检查点保存阶段 λ₀，阶段内续跑直接恢复。每步记录有效权重和两项损失，第 1 条记录带步 0 梯度诊断，最后一条记录带末步模型的梯度诊断。
+
+从仓库根目录执行下列命令。常规测试默认跳过全尺寸 GPU 用例。没有 SciPy 或 Matplotlib 的环境可运行传播、训练和线搜索，出图与 DCT 复算需要在有相应包的环境运行。当前公共 Deepwave 与旧 adfwi 使用标准库 unittest。
+
+```bash
+export PYTHONDONTWRITEBYTECODE=1
+dw01=/home1/jiangdx/.conda/envs/deepwave01/bin/python
+public_dw=/opt/apps/anaconda3/envs/deepwave/bin/python
+legacy_adfwi=/home1/jiangdx/.conda/envs/adfwi/bin/python
+"$dw01" -B -m pytest -q -p no:cacheprovider
+"$public_dw" -B -m unittest discover -s tests -v
+"$legacy_adfwi" -B -m unittest discover -s tests -v
+CUDA_VISIBLE_DEVICES=0 RUN_SLOW_GPU_TESTS=1 "$dw01" -B -m pytest -s -p no:cacheprovider -m slow
+```
+
+```bash
+root=examples/DR-FWI
+cfg="$root/configs/marmousi_12p5m_dw/deep_cnn_stage1_hybrid.yaml"
+CUDA_VISIBLE_DEVICES=0 "$dw01" -B "$root/cli/step1_line_search.py" \
+  --config "$cfg" --target-rms 0.25 0.5 1 1.5 2 3 --out /tmp/marmousi-first-step.json
+CUDA_VISIBLE_DEVICES=0 "$dw01" -B "$root/cli/launch_experiment.py" \
+  --config "$cfg" --seed 1234 --out /tmp/marmousi_low_band -- "$root/cli/run_stage.py"
+PYTHONPATH="$root" "$dw01" -B -m workflow.evaluate \
+  --input-dirs "$root/a100_multiscale_v4_dw/results" --output-dir /tmp/marmousi-v4dw-replay
+```
+
+比较入口也接收多个同观测归档的 workflow 输出目录。用 `--partial` 显式允许中途检查点，用 `--device cuda:0` 重算工作流的阶段边界观测，用 `--broadband-hz 2.5 15` 显式锁定共同宽频。结果包含当前频带和固定宽频两套留出 L2、按总目录和可靠匹配集分别计算的跳周比例，以及 11 张共用物理色标的图。线搜索固定一组训练梯度试探全部目标。自动 Hybrid 在该梯度中包含 WS 与 L2 的两项必要物理伴随，合成后仅回传一次参数化网络。
+
+阶段 2A 的两条 A10 队列记录在 `experiments/pilot_stage2a/manifest.json`。用 `supervisor.json` 查询总状态，用 `logs/*.json` 查每项 PID、设备和日志。15 Hz 接续及 CNN 烟测分别保存 `report/diagnostic_history.jsonl`，线搜索保存 `line_search.json`。两条队列结束后生成 `pilot_summary.json` 与 Grid/CNN 线搜索对照图。
+
+精确环境版本见 [environment-deepwave01.json](environment-deepwave01.json)。Deepwave 0.1.0 的 checkpoint 补丁校验 `checkpointing.py` 的 SHA256 与唯一替换位置。自由面分段反传的末步补丁分别校验 `_engine.py` 和 `acoustic.py` 的 SHA256。两者在进程内幂等加载，源文件不匹配会中止对应路径。历史 `ADFWI/utils/velocityDemo.py` 用 `interp2d` 进行 Marmousi 重采样，在 SciPy 1.17 下无法执行。原生 12.5 m 冻结数据不经过这条重采样路径。
+
 ## 元数据暂存与本地运行文件
 
 在 VS Code 暂存时，`research-metadata` 将实验元数据内的服务器项目路径转换为项目相对路径，已识别的服务器 Conda Python 路径转换为 `python`。凭据特征或未识别的服务器路径会阻止该文件暂存。`nbstripout` 过滤器从暂存版本清除 Notebook 执行输出、执行计数和 widget 状态，保留服务器磁盘上的 Notebook。文本统一使用 LF 入库。

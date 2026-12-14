@@ -1,0 +1,21 @@
+ M README.md
+ M REPRODUCIBILITY.md
+ M examples/DR-FWI/workflow/config.py
+ M examples/DR-FWI/workflow/data_io.py
+ M examples/DR-FWI/workflow/engine.py
+ M examples/DR-FWI/workflow/evaluate.py
+ M examples/DR-FWI/workflow/model_loss.py
+ M tests/test_drfwi_workflow.py
+ M tests/test_m3_workflow_dual_backend.py
+ M tests/test_marmousi_step_guard.py
+?? environment-deepwave01.json
+?? examples/DR-FWI/cli/pilot_stage2a.py
+?? examples/DR-FWI/cli/step1_line_search.py
+?? examples/DR-FWI/configs/marmousi_12p5m_dw/
+?? examples/DR-FWI/experiments/
+?? examples/DR-FWI/workflow/_comparison.py
+?? examples/DR-FWI/workflow/_comparison_plots.py
+?? examples/DR-FWI/workflow/_event_matching.py
+?? pytest.ini
+?? tests/test_m4_deepwave_regression.py
+?? tests/test_workflow_research_platform.py

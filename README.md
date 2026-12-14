@@ -81,6 +81,12 @@ The detailed document can be found at [http://www.adfwi.cn/](http://www.adfwi.cn
 
 ## ⚡️ Installation
 
+### SC-WSUOT-DRFWI acoustic workflow
+
+This research checkout includes a Deepwave 0.1.0 backend for 2-D isotropic variable-density acoustic propagation. The workflow can select `backend: "deepwave"` with `deepwave_cpml`, or `backend: "adfwi"` with the legacy Split-PML configurations. Each run uses observations prepared with its own backend. This migration covers acoustic propagation and inversion. The upstream ADFWI installation, elastic examples and author credits follow below.
+
+The [reproduction guide](REPRODUCIBILITY.md) documents the 12.5 m Marmousi templates, the three environment checks, the two SHA256-validated runtime patches and the known SciPy 1.17 boundary in the legacy `velocityDemo.py` resampler.
+
 To install ADFWI, please follow these steps:
 
 1. **Ensure Prerequisites**  

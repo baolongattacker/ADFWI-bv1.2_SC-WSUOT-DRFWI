@@ -2,6 +2,7 @@
 
 from datetime import datetime
 import json
+import math
 import os
 import socket
 
@@ -15,6 +16,51 @@ from marmousi_working_window_common import make_taper_10s, rel_l2_fp64, rms_fp64
 
 QC_SHOTS = (1, 15, 30)
 FORWARD_BATCH = 3
+
+
+def paper_masks(x, z, sediment):
+    """V4-DW 同口径区域掩码 [z,x]，坐标单位 m。"""
+    x, z = x[None, :], z[:, None]
+    deep = sediment & (z >= 2000.) & (z <= 2750.)
+    return dict(sediment=sediment, deep=deep,
+                core=sediment & (z >= 475.) & (z <= 2000.) & (x >= 1500.) & (x <= 6000.),
+                deep_left=deep & (x < 1500.), deep_right=deep & (x > 6000.),
+                deep_corners=deep & ((x < 1500.) | (x > 6000.)))
+
+
+def paper_model_metrics(vp, truth, x, z, sediment, *, spectrum=True):
+    """计算模型误差 (m/s)。正交 DCT-II 使用物理波数 (cycles/m)，谱能量单位 m²/s²。"""
+    error = vp.astype(np.float64) - truth
+    regions = {name: dict(rmse_m_s=rms_fp64(error[mask]), bias_m_s=float(error[mask].mean()),
+                          nodes=int(mask.sum())) for name, mask in paper_masks(x, z, sediment).items()
+               if mask.any()}
+    result = dict(regions=regions)
+    if not spectrum:
+        return result
+
+    from scipy.fft import dctn
+
+    rows = np.flatnonzero(sediment.all(axis=1))
+    if not rows.size or sediment.sum() != rows.size * error.shape[1] or np.any(np.diff(rows) != 1):
+        raise ValueError("DCT 波数分解要求连续矩形沉积域")
+    dx, dz = np.diff(x), np.diff(z)
+    if not dx.size or not dz.size or min(dx[0], dz[0]) <= 0 or not (
+            np.allclose(dx, dx[0]) and np.allclose(dz, dz[0])):
+        raise ValueError("DCT 波数分解要求规则物理网格")
+    rectangle = error[rows]
+    power = dctn(rectangle, type=2, norm="ortho") ** 2
+    nz, nx = rectangle.shape
+    radial = np.hypot(np.arange(nz)[:, None] / (2 * nz * dz[0]),
+                      np.arange(nx)[None, :] / (2 * nx * dx[0]))
+    edges = [0, 1/800, 1/400, 1/200, 1/100, 1/50, np.inf]
+    labels = [">800", "400–800", "200–400", "100–200", "50–100", "<50"]
+    energies = [float(power[(radial >= lo) & (radial < hi)].sum() / rectangle.size)
+                for lo, hi in zip(edges, edges[1:])]
+    difference = sum(energies) - regions["sediment"]["rmse_m_s"] ** 2
+    if not abs(difference) < 1e-8:
+        raise AssertionError(f"DCT Parseval 误差 {difference:g} m²/s²")
+    return dict(result, wavelength_rmse_m_s=dict(zip(labels, map(math.sqrt, energies))),
+                parseval_difference_m2_s2=difference)
 
 
 def region_masks(x, z, sediment):
@@ -339,42 +385,75 @@ def model_figure(out, bundle, vp, initial):
     plt.close(fig)
 
 
-def _evaluate_custom_holdout(cfg, bundle, out, vp, device, *, stage=None):
-    """双后端自定义归档的留出炮相对 L2 评估（支持直达波扣除与末端窗）。"""
+def holdout_fields(cfg, bundle, device, *, stage=None):
+    """返回固定参考压力和 Vp (m/s) 到同频带留出压力 [炮,时间,道] 的预测函数。"""
     holdout_case = bundle.get("holdout")
-    if holdout_case is None or len(holdout_case.get("source_x", [])) == 0:
-        return None
+    if holdout_case is None:
+        import run_marmousi_working_inversion as legacy
+
+        band = stage["band_hz"] if stage else cfg["band_hz"]
+        case = legacy.load_band(bundle["root"], bundle["manifest"], band, bundle["holdout_ids"] - 1)
+        weight = case["taper"] * case["mask"][:, None, :]
+
+        def predict(vp):
+            survey = legacy.imaging.make_survey(case, case["config"], case["pulse"])
+            model = legacy.imaging.make_model(vp, case["rho"], case["config"], device)
+            prop = legacy.coarse.make_fast_propagator(model, survey, device, case["config"])
+            import torch
+            with torch.no_grad():
+                pieces = [prop.forward(shot_index=ids, checkpoint_segments=0)["p"].cpu().numpy()
+                          for ids in np.array_split(np.arange(len(weight)), (len(weight) + 1) // 2)]
+            return np.concatenate(pieces) * weight
+
+        return case["obs"] * weight, predict
+    if not len(holdout_case["source_x"]):
+        raise ValueError("观测归档没有独立留出炮")
+
     cells = int(cfg["pml"]["cells"])
     prep = cfg.get("preprocessing", {})
-    subtract_direct = bool(prep.get("subtract_direct", False))
+    direct = bundle.get("holdout_direct") if prep.get("subtract_direct") else None
     taper = bundle["taper"]
-    pred_init = pressure(holdout_case, bundle["data"]["start"], bundle["pulse"], cells, device,
-                         cfg=cfg, stage=stage, bounds=bundle["bounds"])
-    pred_final = pressure(holdout_case, vp, bundle["pulse"], cells, device,
-                          cfg=cfg, stage=stage, bounds=bundle["bounds"])
+    legacy = cfg["dataset"] == "marmousi_221x601" and "manifest" not in bundle
+
+    def raw(vp, width=cells):
+        return pressure(holdout_case, vp, bundle["pulse"], width, device,
+                        cfg=cfg, stage=stage, bounds=bundle["bounds"])
+
     ref = bundle.get("holdout_obs")
-    if ref is None:
-        ref_raw = pressure(holdout_case, bundle["data"]["truth"], bundle["pulse"], cells, device,
-                           cfg=cfg, stage=stage, bounds=bundle["bounds"])
-        if subtract_direct and bundle.get("holdout_direct") is not None:
-            ref = (ref_raw - bundle["holdout_direct"]) * taper
-        else:
-            ref = ref_raw * taper
+    if legacy:
+        ref = raw(bundle["data"]["truth"], REFERENCE_CELLS)
+        offsets = 12.5 * np.abs(holdout_case["source_x"][:, None] - holdout_case["receiver_x"][None, :])
+        taper = make_taper_10s(bundle["coords"][2], offsets[:1, :1], begin_s=5.75, end_s=6.)
+        peak = np.max(np.abs(ref * taper), axis=1)
+        geometry = offsets > 0
+        floor = np.array([.01 * np.median(row[keep]) for row, keep in zip(peak, geometry)])
+        taper = taper * (geometry & (peak > floor[:, None]))[:, None, :]
+        ref = ref * taper
+    elif ref is None:
+        ref = raw(bundle["data"]["truth"])
+        ref = (ref if direct is None else ref - direct) * taper
     elif not bundle.get("obs_preprocessed", False):
         ref = ref * taper
-    if subtract_direct and bundle.get("holdout_direct") is not None:
-        direct = bundle["holdout_direct"]
-        pred_init_eff = (pred_init - direct) * taper
-        pred_final_eff = (pred_final - direct) * taper
-    else:
-        pred_init_eff = pred_init * taper
-        pred_final_eff = pred_final * taper
+
+    def predict(vp):
+        prediction = raw(vp)
+        return (prediction if direct is None else prediction - direct) * taper
+
+    return ref, predict
+
+
+def _evaluate_custom_holdout(cfg, bundle, out, vp, device, *, stage=None, initial=None):
+    """双后端自定义归档的留出炮相对 L2 评估。"""
+    if not len(bundle["holdout_ids"]):
+        return None
+    ref, predict = holdout_fields(cfg, bundle, device, stage=stage)
+    start = bundle["data"]["start"] if initial is None else initial
     metrics = dict(
         backend=resolve_backend(cfg),
         shot_ids=bundle["holdout_ids"].tolist(),
         pressure_relative_l2=dict(
-            initial=rel_l2_fp64(pred_init_eff, ref),
-            final=rel_l2_fp64(pred_final_eff, ref),
+            initial=rel_l2_fp64(predict(start), ref),
+            final=rel_l2_fp64(predict(vp), ref),
         ),
     )
     save_json(out / "holdout_metrics.json", metrics)
@@ -392,7 +471,7 @@ def evaluate(cfg, bundle, out, vp, device, *, initial=None, events_only=False, s
     if not events_only:
         if cfg["dataset"] == "custom_acoustic" or (
                 resolve_backend(cfg) == "deepwave" and bundle.get("manifest", {}).get("format") == "dual_backend_observation_v1"):
-            holdout_res = _evaluate_custom_holdout(cfg, bundle, out, vp, device, stage=stage)
+            holdout_res = _evaluate_custom_holdout(cfg, bundle, out, vp, device, stage=stage, initial=initial)
             if holdout_res is not None:
                 summary["holdout"] = holdout_res
         elif cfg["dataset"] == "marmousi_221x601":
@@ -419,3 +498,29 @@ def evaluate(cfg, bundle, out, vp, device, *, initial=None, events_only=False, s
             summary["figure_skipped"] = "matplotlib not installed"
     save_json(out / "evaluation.json", summary)
     return summary
+
+
+def compare_runs(input_dirs, output_dir, **kwargs):
+    """从工作流或 V4-DW 归档重算科研指标和标准图件。"""
+    from ._comparison import compare_runs as compare
+    return compare(input_dirs, output_dir, **kwargs)
+
+
+def main():
+    import argparse
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser(description="按统一科研口径比较 DR-FWI 实验目录")
+    parser.add_argument("--input-dirs", nargs="+", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--partial", action="store_true")
+    parser.add_argument("--device", default="cpu")
+    parser.add_argument("--broadband-hz", type=float, nargs=2, metavar=("LOW", "HIGH"))
+    parser.add_argument("--v4-frozen", type=Path)
+    args = parser.parse_args()
+    compare_runs(args.input_dirs, args.output_dir, partial=args.partial, device=args.device,
+                 broadband_hz=args.broadband_hz, v4_frozen=args.v4_frozen)
+
+
+if __name__ == "__main__":
+    main()

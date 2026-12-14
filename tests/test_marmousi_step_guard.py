@@ -1,6 +1,7 @@
 """CPU 回归验证，覆盖物理步保护的完整回退及固定切频分母。"""
 
 from copy import deepcopy
+from importlib.util import find_spec
 from pathlib import Path
 import sys
 import unittest
@@ -8,7 +9,6 @@ import unittest
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "examples/DR-FWI/validation_next"))
-from diagnose_10hz_relay_readiness import cutover_gates, event_stats
 from step_guard import PhysicalStepGuard, StepRejected
 
 
@@ -111,8 +111,11 @@ class StepGuardTest(unittest.TestCase):
         torch.testing.assert_close(self.model.vp.grad, gradient, rtol=0, atol=0)
 
 
+@unittest.skipUnless(find_spec("scipy") and find_spec("matplotlib"), "archived readiness script needs SciPy/Matplotlib")
 class ReadinessTest(unittest.TestCase):
     def test_unmatched_event_is_a_failure_on_fixed_denominator(self):
+        from diagnose_10hz_relay_readiness import cutover_gates, event_stats
+
         rows = [dict(event="first", offset_m=4500., matched=False),
                 dict(event="first", offset_m=4500., matched=True, chi=1.),
                 dict(event="first", offset_m=4500., matched=True, chi=.2),

@@ -1,0 +1,107 @@
+{
+  "state": "completed",
+  "pid": 1113274,
+  "ended_at": "2026-12-14T13:39:33+08:00",
+  "jobs": [
+    {
+      "job": "deep_cnn_hybrid",
+      "state": "completed",
+      "gpu": "1",
+      "pid": 1134731,
+      "started_at": "2026-12-14T13:32:10+08:00",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/pilot_stage2a/logs/deep_cnn_hybrid.log",
+      "exit_code": 0,
+      "ended_at": "2026-12-14T13:36:57+08:00"
+    },
+    {
+      "job": "deep_cnn_l2_peak",
+      "state": "completed",
+      "gpu": "1",
+      "pid": 1146817,
+      "started_at": "2026-12-14T13:38:58+08:00",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/pilot_stage2a/logs/deep_cnn_l2_peak.log",
+      "exit_code": 0,
+      "ended_at": "2026-12-14T13:39:32+08:00"
+    },
+    {
+      "job": "deep_cnn_l2_peak_15hz",
+      "state": "completed",
+      "gpu": "0",
+      "pid": 1144930,
+      "started_at": "2026-12-14T13:37:46+08:00",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/pilot_stage2a/logs/deep_cnn_l2_peak_15hz.log",
+      "exit_code": 0,
+      "ended_at": "2026-12-14T13:38:22+08:00"
+    },
+    {
+      "job": "deep_cnn_ws_duot",
+      "state": "completed",
+      "gpu": "0",
+      "pid": 1134882,
+      "started_at": "2026-12-14T13:32:15+08:00",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/pilot_stage2a/logs/deep_cnn_ws_duot.log",
+      "exit_code": 0,
+      "ended_at": "2026-12-14T13:36:07+08:00"
+    },
+    {
+      "job": "grid_hybrid",
+      "state": "completed",
+      "gpu": "0",
+      "pid": 1141707,
+      "started_at": "2026-12-14T13:36:07+08:00",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/pilot_stage2a/logs/grid_hybrid.log",
+      "exit_code": 0,
+      "ended_at": "2026-12-14T13:37:46+08:00"
+    },
+    {
+      "job": "grid_l2_peak",
+      "state": "completed",
+      "gpu": "1",
+      "pid": 1145969,
+      "started_at": "2026-12-14T13:38:23+08:00",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/pilot_stage2a/logs/grid_l2_peak.log",
+      "exit_code": 0,
+      "ended_at": "2026-12-14T13:38:58+08:00"
+    },
+    {
+      "job": "grid_ws_duot",
+      "state": "completed",
+      "gpu": "1",
+      "pid": 1143768,
+      "started_at": "2026-12-14T13:36:57+08:00",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/pilot_stage2a/logs/grid_ws_duot.log",
+      "exit_code": 0,
+      "ended_at": "2026-12-14T13:38:23+08:00"
+    },
+    {
+      "job": "hybrid_ext",
+      "state": "completed",
+      "gpu": "1",
+      "pid": 1113340,
+      "started_at": "2026-12-14T13:19:20+08:00",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/pilot_stage2a/logs/hybrid_ext.log",
+      "exit_code": 0,
+      "ended_at": "2026-12-14T13:32:10+08:00"
+    },
+    {
+      "job": "ws_ext",
+      "state": "completed",
+      "gpu": "0",
+      "pid": 1113339,
+      "started_at": "2026-12-14T13:19:20+08:00",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/pilot_stage2a/logs/ws_ext.log",
+      "exit_code": 0,
+      "ended_at": "2026-12-14T13:32:15+08:00"
+    }
+  ],
+  "cnn_smoke": {
+    "deep_cnn_ws_duot": {
+      "gate": "passed",
+      "accepted_steps": 5
+    },
+    "deep_cnn_hybrid": {
+      "gate": "passed",
+      "accepted_steps": 5
+    }
+  }
+}
