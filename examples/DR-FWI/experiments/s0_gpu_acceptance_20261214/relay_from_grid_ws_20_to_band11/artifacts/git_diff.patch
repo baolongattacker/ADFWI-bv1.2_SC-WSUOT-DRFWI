@@ -1,0 +1,1234 @@
+diff --git a/examples/DR-FWI/cli/eval_run.py b/examples/DR-FWI/cli/eval_run.py
+index 0bb06ce..d14aa4c 100644
+--- a/examples/DR-FWI/cli/eval_run.py
++++ b/examples/DR-FWI/cli/eval_run.py
+@@ -8,28 +8,44 @@ import torch
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ 
+-from workflow.config import load_config
++from workflow.config import load_config, resolve_stages
+ from workflow.data_io import checked_vp, load_data, read_checkpoint, save_json, sha256
+ from workflow.evaluate import evaluate
+ 
+ 
++def evaluation_stage(cfg, saved, name=None):
++    """按显式阶段名或检查点选择评测频带(Hz)，裸 NPZ 不猜测多阶段归属。"""
++    if "stages" not in cfg:
++        if name:
++            raise ValueError("单阶段配置不需要 --stage")
++        return None
++    stages = resolve_stages(cfg) if "training" in cfg else cfg["stages"]
++    selected = name or saved.get("stage_name")
++    for stage in stages:
++        if stage["name"] == selected:
++            return stage
++    raise ValueError("无法确定评测频带，请指定有效 --stage")
++
++
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--config", type=Path, required=True)
+     parser.add_argument("--ckpt", type=Path, required=True)
+     parser.add_argument("--out", type=Path, required=True)
+     parser.add_argument("--events-only", action="store_true", help="仅重放提供了参考事件的 10 Hz 诊断")
++    parser.add_argument("--stage", help="指定评测阶段名，默认采用检查点记录的阶段")
+     args = parser.parse_args()
+     cfg = load_config(args.config, training=False)
+     if args.events_only and not cfg.get("event_reference"):
+         parser.error("--events-only 需要显式 event_reference")
+     if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
+         parser.error("通过 CUDA_VISIBLE_DEVICES 显式绑定一张 GPU")
+-    bundle = load_data(cfg)
+     digest = sha256(args.ckpt)
+     saved = read_checkpoint(args.ckpt)
+     if sha256(args.ckpt) != digest:
+         raise ValueError("检查点在读取过程中发生变化")
++    stage = evaluation_stage(cfg, saved, args.stage)
++    bundle = load_data(cfg, stage=stage)
+     if saved.get("format") == 1:
+         recipe = saved["recipe"]
+         if (recipe["dataset"] != cfg["dataset"] or
+@@ -38,8 +54,10 @@ def main():
+     vp = checked_vp(saved, bundle)
+     args.out.mkdir(parents=True)
+     save_json(args.out / "evaluation_inputs.json", dict(checkpoint=str(args.ckpt.resolve()), sha256=digest,
+-                                                        config=cfg, config_sha256=sha256(args.config)))
+-    evaluate(cfg, bundle, args.out, vp, "cuda:0", events_only=args.events_only)
++                                                        stage=stage, config=cfg, config_sha256=sha256(args.config)))
++    start = saved.get("run_initial_vp", saved.get("initial_vp"))
++    initial = checked_vp({"vp": start}, bundle) if start is not None else None
++    evaluate(cfg, bundle, args.out, vp, "cuda:0", initial=initial, stage=stage, events_only=args.events_only)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/examples/DR-FWI/cli/run_batch.py b/examples/DR-FWI/cli/run_batch.py
+index fa2fc45..adf6977 100644
+--- a/examples/DR-FWI/cli/run_batch.py
++++ b/examples/DR-FWI/cli/run_batch.py
+@@ -45,7 +45,7 @@ def main():
+     parser.add_argument("--report", type=Path, required=True)
+     args = parser.parse_args()
+     table = read_yaml(args.jobs)
+-    fields(table, ("gpu_uuids", "jobs"))
++    fields(table, ("gpu_uuids", "jobs"), ("controls",))
+     devices, pending = table["gpu_uuids"], table["jobs"]
+     if (not isinstance(devices, list) or not 1 <= len(devices) <= 2
+             or not all(isinstance(uuid, str) and uuid.startswith("GPU-")
+@@ -68,6 +68,9 @@ def main():
+             if key in row and not resolve(row[key]).is_file():
+                 parser.error(f"任务源文件尚不存在：{row[key]}")
+ 
++    if "controls" in table:
++        from workflow.experiment_checks import verify_matrix
++        verify_matrix(table["controls"], pending)
+     args.report.parent.mkdir(parents=True, exist_ok=True)
+     running, results = {}, []
+     with args.report.open("x", encoding="utf-8") as report:
+@@ -99,7 +102,10 @@ def main():
+                     if key in row:
+                         command.extend([f"--{key.replace('_', '-')}", str(resolve(row[key]))])
+                 try:
+-                    process = subprocess.Popen(command, cwd=REPO, env=dict(os.environ, CUDA_VISIBLE_DEVICES=uuid))
++                    env = dict(os.environ, CUDA_VISIBLE_DEVICES=uuid)
++                    if "controls" in table:
++                        env["ADFWI_ABLATION_CONTROLS"] = str(resolve(table["controls"]))
++                    process = subprocess.Popen(command, cwd=REPO, env=env)
+                 except OSError as error:
+                     record(out=path, gpu=uuid, state="launch_failed", error=str(error))
+                     results.append(1)
+diff --git a/examples/DR-FWI/configs/README.md b/examples/DR-FWI/configs/README.md
+index 8c61851..bea39c7 100644
+--- a/examples/DR-FWI/configs/README.md
++++ b/examples/DR-FWI/configs/README.md
+@@ -69,3 +69,65 @@ python examples/DR-FWI/cli/launch_experiment.py \
+ - 新增数据集时，把炮号、物理坐标、单位、训练掩码和留出炮校验集中在数据适配器。只复用含义相同的计算。
+ - 用原子检查点恢复状态。遇到失败先看 `logs/run.log`、首步试探与门禁输出，从可复现的检查点排除问题。
+ - 准入继续沿用对应研究方案的固定指标。准备替换旧线时，先重放归档检查点及最小反演，再办理迁移。
++
++## 新实验开发和验证
++
++新增二维声学实验沿用 `cli/run_stage.py → workflow.engine.run`。优先更换数据归档、初模和配置。新模型只扩展 `workflow/data_prepare.py`，新目标函数或参数化只扩展相应数学实现和构造接口。统一报告通过 `evaluation/workflow_adapter.py` 进入根目录 `fwi_eval`。保留既有阶段质控、事件诊断和 V4-DW 归档入口。冻结清单包含 `workflow/_step_guard.py`，维护新策略时保留该文件。
++
++### 层状模型与外部数组
++
++以下示例均从仓库根目录运行，使用已有 deepwave01 环境。数据准备默认在 CPU 上完成。示例为小规模接口验证，正式研究的边界反射、频散、子波频谱和记录长度须按实际模型验收。每次选择新输出目录。
++
++```bash
++root=examples/DR-FWI
++py=/home1/jiangdx/.conda/envs/deepwave01/bin/python
++"$py" -B "$root/cli/prepare_data.py" --config "$root/configs/layered/prepare.yaml" \
++  --out "$root/data/layered_demo"
++```
++
++- `model.type=layered` 使用从零开始的层顶深度（m），层顶节点归入下层。也可将整个 `model` 换成 `{"type":"npz","file":"path/to/models.npz"}`。三个同格数组为 `vp_true`、`vp_start`（m/s）和 `rho`（kg/m³），均为 [z,x]。坐标从零开始，不插值、不转置，`water_rows` 指顶部冻结行数。
++- 炮、检索引和训练、留出索引均从 0 开始，工作流日志中的炮号从 1 开始。每炮一个震源，共享接收排列。修改几何、密度、子波、网格或后端时重新准备对应观测。仅改变初模可在反演配置中指定 `initial_vp` 指向 FP32 .npy。
++- 单值 `band_hz` 默认生成对应主频的 Ricker 子波。区间频带必须提供已经处理的 `wavelet_npy`，长度为 nt，时间采样由 dt_s 指定。新准备入口直接按给定子波和同一 PML 生成全波场。可选 `direct_reference` 生成均匀介质参考场。V4-DW 的 160/20 格双边界、母记录带通和专门 QC 继续使用已冻结的归档。
++- 新数据归档保存原始压力。训练和留出都对原始预测、观测按相同顺序扣参考场、加窗。已处理的冻结观测不重复处理。自定义预处理归档应在频带元数据声明 `obs_preprocessed=true` 和 `preprocessing` 中的 `subtract_direct`、`record_taper_s`，并保存对应参考场或窗。
++- 生成清单记录数据准备配置、外部输入哈希、源码指纹、版本与设备。归档生成成功只说明基础检查通过。
++
++获分配单张 GPU 后可按以下方式运行两步示例，沿用前文的启动器。长作业交给调度器或独立后台运行。
++
++```bash
++"$py" -B "$root/cli/launch_experiment.py" --seed 1234 \
++  --config "$root/configs/layered/grid_l2.yaml" --out "$root/experiments/layered_demo" \
++  -- "$root/cli/run_stage.py"
++```
++
++### 反演参数与恢复边界
++
++- `training.ws_config` 先按记录长度和频率标定，再覆盖显式字段。阶段的 `ws_config` 按字段覆盖全局参数。ε、ρ 单位为 s²。原基准仍将高端频率取整后标定（8.5 Hz 对应 8 Hz），显式 `frequencies` 则直接用给定的 Hz 值标定。实际值保存到 `report/ws_params_<阶段>.json`。
++- 旧版显式 frequencies 分支曾缺省使用 J=3、time_bin=8、epsilon=0.002、rho=0.1、chunk_size=64、pre_trace_normalize=false。若需要这套参数，应明确写出这些值。新默认沿用自动标定基准的 pre_trace_normalize=true。
++- `subsequent_guard=true` 时，首步同时要求实际更新 RMS 达标、物理检查通过且目标严格下降。后续候选必须低于 `guard_config.max_loss_multiple` 倍步前目标，默认 1.25。拒步回滚网络、Adam、调度与梯度。日志 `update_seconds` 统计更新段耗时，不含写盘和后续留出诊断。
++- 多阶段可省略 `training.updates`，显式给定时必须等于阶段总和。PML 频率与冻结清单一致。独立 `cli/eval_run.py` 按检查点阶段复测，裸 NPZ 请用 `--stage 阶段名`。该入口需要传播，离线比较使用下节命令。
++- 新 custom_acoustic 配方记录 policy_version=2。旧检查点仍可只读评价，原程序负责原配方续跑。跨阶段接力只传入物理速度，同阶段恢复校验配方。续跑请保留原检查点相邻的诊断目录和快照。阶段末总报告的 initial 指整次反演起点，单步区域更新仍以本阶段初始模型为准。
++
++### 统一离线评价
++
++```bash
++"$py" -B "$root/evaluation/evaluate_workflow.py" \
++  --input-dir "$root/experiments/layered_demo" --config "$root/evaluation/layered.json" \
++  --output-dir "$root/experiments/layered_demo_report" \
++  --figures velocity error profiles waveform convergence depth_error wavenumber gradient
++```
++
++同一冻结归档的多个目录可一起传入 `--input-dir`，方法名取唯一目录名。仅对未完成结果显式使用 `--partial`。默认读取完整运行的 config.yaml、checkpoint.pt、终模及报告。缺失量不重算、不填零。报告记录输入指纹、统一评价域及跳过原因。波数分析需要连续全宽矩形评价域。
++
++- 可选顶层 `diagnostics` 支持 `save_waveforms`（复用终模留出预测）、`gradient_step`（全局接受步号，保存平滑及参数化回传前的物理 dJ/dVp 和相邻 Vp）、`every`（按阶段间隔追加诊断，会增加留出正演及 SciPy DCT 开销）。
++- `evaluation/marmousi_stage1.json` 使用当带历史。固定 2.5–15 Hz 的比较使用 `evaluation/marmousi_v4.json`。仅相同频带的实测值进入固定频带曲线。深部论文指标取 2000–2750 m，训练保护用的 1800 m 分界单独保留。其他模型可用 `regions.boxes` 定义以米为单位的 x_m、z_m 闭区间。未保存逐步场时不推算新区域的中间误差。
++
++### 六组消融
++
++```bash
++"$py" -B "$root/cli/prepare_ablation.py" \
++  --config "$root/configs/ablation/marmousi_six.yaml" --out /path/to/new_suite
++```
++
++此命令只展开配置。若准备时另传 `--gpu-uuids` 和已分配的一至两张完整 UUID，会同时生成可由 `cli/run_batch.py --jobs .../jobs.yaml --report .../dispatch.jsonl` 使用的任务表。派发前核对 controls.json 与输入，启动后再次检查实际冻结的配置与数据。输出路径写入清单，生成后请勿移动任务目录。
++
++单频消融以一份公共配置为基准，只显式展开列出的参数化与目标组合。原独立 Grid 模板含高斯平滑且用于回归，纯参数化比较请使用六组表。该表禁用额外 Grid 平滑，Grid 与 CNN 使用各自名义学习率及相同物理首步目标序列。报告仍需检查实际 RMS、回退、累计更新量、净位移和模型误差。用于选参的留出炮属于验证集。新增试验先检查控制变量，再做小规模验证，程序完成与科学验收分别记录。
+diff --git a/examples/DR-FWI/launch_experiment.py b/examples/DR-FWI/launch_experiment.py
+index 90fd757..5cd2882 100644
+--- a/examples/DR-FWI/launch_experiment.py
++++ b/examples/DR-FWI/launch_experiment.py
+@@ -27,7 +27,7 @@ def startup_manifest(command, seed, config, script):
+     if head != subprocess.check_output([*git, "rev-parse", "HEAD"], cwd=REPO, text=True).strip():
+         raise RuntimeError("读取启动清单期间 HEAD 发生变化")
+     packages = {}
+-    for name in ("torch", "numpy", "scipy", "geomloss", "obspy"):
++    for name in ("torch", "numpy", "scipy", "geomloss", "obspy", "deepwave"):
+         try:
+             packages[name] = metadata.version(name)
+         except metadata.PackageNotFoundError:
+diff --git a/examples/DR-FWI/workflow/_comparison.py b/examples/DR-FWI/workflow/_comparison.py
+index 81c713a..1406590 100644
+--- a/examples/DR-FWI/workflow/_comparison.py
++++ b/examples/DR-FWI/workflow/_comparison.py
+@@ -132,7 +132,7 @@ def _workflow_runs(directories, partial, device, broadband_hz):
+         require(digest == saved["recipe"]["fingerprints"]["manifest.json"], f"{name} 配置与检查点观测不同")
+         if reference is None:
+             reference, fingerprint = (truth, x, z, sediment, initial), digest
+-            available = [b["band_hz"] for b in first.get("manifest", {}).get("bands", {}).values() if "band_hz" in b]
++            available = [b["band_hz"] for b in first.get("manifest", {}).get("bands", {}).values() if isinstance(b.get("band_hz"), list)]
+             broad = broadband_hz if broadband_hz is not None else (
+                 max(available, key=lambda band: band[1] - band[0]) if available else stages[-1]["band_hz"])
+         else:
+diff --git a/examples/DR-FWI/workflow/config.py b/examples/DR-FWI/workflow/config.py
+index 10dc94c..eb2b445 100644
+--- a/examples/DR-FWI/workflow/config.py
++++ b/examples/DR-FWI/workflow/config.py
+@@ -122,7 +122,9 @@ def _validate_preprocessing(prep):
+ 
+ def _validate_ws_config(ws_cfg):
+     fields(ws_cfg, (), ("frequencies", "J", "epsilon", "rho", "time_bin", "chunk_size",
+-                        "amplitude_floor", "mass_floor", "tolerance", "max_iter", "cache_observed"))
++                        "amplitude_floor", "mass_floor", "tolerance", "max_iter", "cache_observed", "pre_trace_normalize"))
++    if "pre_trace_normalize" in ws_cfg and type(ws_cfg["pre_trace_normalize"]) is not bool:
++        raise ValueError("ws_config.pre_trace_normalize 须为布尔值")
+     if "frequencies" in ws_cfg:
+         freqs = ws_cfg["frequencies"]
+         if not isinstance(freqs, list) or not freqs or not all(positive(v) for v in freqs):
+@@ -278,7 +280,7 @@ def _validate_stages(stages, *, dataset, backend, tr):
+                 "lr", "adam_eps", "decay_every", "decay", "scheduler_type",
+                 "eta_min_fraction", "hybrid_weight", "hybrid_calibration", "ws_config", "pml_freq_hz"))
+         name = stage["name"]
+-        if not isinstance(name, str) or not name or name in seen_names:
++        if not isinstance(name, str) or not name or Path(name).name != name or name in (".", "..") or name in seen_names:
+             raise ValueError(f"阶段名无效或重复：{name!r}")
+         seen_names.add(name)
+         _validate_band(stage["band_hz"], dataset=dataset, backend=backend)
+@@ -351,7 +353,7 @@ def resolve_stages(cfg):
+             decay=stage.get("decay", tr["decay"]),
+             scheduler_type=stage.get("scheduler_type", tr.get("scheduler_type", "step_lr")),
+             eta_min_fraction=stage.get("eta_min_fraction", tr.get("eta_min_fraction", 0.5)),
+-            ws_config=deepcopy(stage.get("ws_config", tr.get("ws_config"))),
++            ws_config={**tr.get("ws_config", {}), **stage.get("ws_config", {})} or None,
+             pml_freq_hz=stage.get("pml_freq_hz", cfg["pml"].get("pml_freq_hz")),
+         )
+         merged["hybrid_weight"] = None
+@@ -367,7 +369,7 @@ def load_config(path, *, training):
+     cfg = read_yaml(path)
+     fields(cfg, ("dataset", "observations", "pml"),
+            ("backend", "band_hz", "stages", "preprocessing", "event_reference",
+-            "training", "train_shots", "holdout_band_hz", "initial_vp"))
++            "training", "train_shots", "holdout_band_hz", "initial_vp", "diagnostics"))
+     dataset = cfg["dataset"]
+     if dataset not in ("marmousi_221x601", "marmousi_25m", "custom_acoustic"):
+         raise ValueError("未知数据集")
+@@ -382,6 +384,11 @@ def load_config(path, *, training):
+     if "band_hz" in cfg:
+         _validate_band(cfg["band_hz"], dataset=dataset, backend=backend)
+     _validate_pml(cfg["pml"], dataset=dataset, backend=backend, band_hz=cfg.get("band_hz"))
++    if has_stages and isinstance(cfg["stages"], list):
++        for stage in cfg["stages"]:
++            if isinstance(stage, dict) and "pml_freq_hz" in stage and (
++                    backend != "deepwave" or stage["pml_freq_hz"] != cfg["pml"]["pml_freq_hz"]):
++                raise ValueError("阶段 pml_freq_hz 必须与冻结后端一致")
+     if "preprocessing" in cfg:
+         _validate_preprocessing(cfg["preprocessing"])
+ 
+@@ -400,6 +407,16 @@ def load_config(path, *, training):
+     elif "train_shots" in cfg:
+         raise ValueError("221×601 或 custom_acoustic 炮集由观测归档定义")
+ 
++    if "diagnostics" in cfg:
++        if dataset != "custom_acoustic":
++            raise ValueError("新诊断选项仅用于 custom_acoustic")
++        diag = cfg["diagnostics"]
++        fields(diag, (), ("every", "save_waveforms", "gradient_step"))
++        for key in ("every", "gradient_step"):
++            if key in diag and not positive(diag[key], integer=True):
++                raise ValueError(f"diagnostics.{key} 须为正整数")
++        if "save_waveforms" in diag and type(diag["save_waveforms"]) is not bool:
++            raise ValueError("save_waveforms 须为布尔值")
+     if "training" not in cfg and not training:
+         if has_stages:
+             _validate_stages(cfg["stages"], dataset=dataset, backend=backend, tr=None)
+@@ -408,6 +425,9 @@ def load_config(path, *, training):
+     _validate_training(tr, dataset=dataset, backend=backend, has_stages=has_stages)
+     if has_stages:
+         _validate_stages(cfg["stages"], dataset=dataset, backend=backend, tr=tr)
++        tr.setdefault("updates", sum(s["updates"] for s in cfg["stages"]))
++    if cfg.get("diagnostics", {}).get("gradient_step", 0) > tr["updates"]:
++        raise ValueError("梯度快照步超过反演总步数")
+     return cfg
+ 
+ 
+diff --git a/examples/DR-FWI/workflow/data_io.py b/examples/DR-FWI/workflow/data_io.py
+index 5d28f7d..4965d9b 100644
+--- a/examples/DR-FWI/workflow/data_io.py
++++ b/examples/DR-FWI/workflow/data_io.py
+@@ -304,6 +304,7 @@ def write_observation_bundle(
+     train_indices,
+     holdout_indices,
+     bands,
++    provenance=None,
+ ):
+     """写出带后端与边界指纹及 SHA-256 的自包含观测归档（供双后端与多阶段统一加载）。"""
+     root = Path(root)
+@@ -346,6 +347,8 @@ def write_observation_bundle(
+             nt=int(arrays["wavelet"].shape[-1]),
+             obs_preprocessed=bool(payload.get("obs_preprocessed", False)),
+             has_direct=payload.get("direct") is not None,
++            band_hz=payload.get("band_hz"),
++            preprocessing=payload.get("preprocessing"),
+         )
+     manifest = dict(
+         format="dual_backend_observation_v1",
+@@ -359,6 +362,8 @@ def write_observation_bundle(
+         bands=band_entries,
+         files=file_hashes,
+     )
++    if provenance is not None:
++        manifest["preparation"] = provenance
+     manifest_file = root / "manifest.json"
+     save_json(manifest_file, manifest)
+     return manifest
+@@ -377,8 +382,8 @@ def load_custom_bundle(root, cfg, *, stage=None):
+ 
+     files = manifest.get("files", {})
+     model_path = root / "models_and_geometry.npz"
+-    if "models_and_geometry.npz" in files:
+-        require(sha256(model_path) == files["models_and_geometry.npz"], "模型与几何文件指纹不匹配")
++    model_hash = sha256(model_path)
++    require(model_hash == files.get("models_and_geometry.npz"), "模型与几何文件指纹不匹配")
+     with np.load(model_path, allow_pickle=False) as m:
+         vp_true = m["vp_true"].astype(np.float32).copy()
+         v4_dw = manifest.get("v4_dw", False)
+@@ -396,7 +401,9 @@ def load_custom_bundle(root, cfg, *, stage=None):
+             train_idx = m["train_indices"].astype(np.int64).copy()
+             holdout_idx = m["holdout_indices"].astype(np.int64).copy()
+ 
+-    require(not np.isin(train_idx, holdout_idx).any(), "训练炮与留出炮存在重叠")
++    all_ids = np.r_[train_idx, holdout_idx]
++    require(train_idx.size and np.unique(all_ids).size == all_ids.size
++            and all_ids.min() >= 0 and all_ids.max() < source_x.size, "训练、留出炮为空、重复或越界")
+     nz, nx = vp_true.shape
+     dx_m = float(manifest["dx_m"])
+     dz_m = float(manifest["dz_m"])
+@@ -405,15 +412,23 @@ def load_custom_bundle(root, cfg, *, stage=None):
+     bounds = tuple(float(v) for v in manifest["vp_bounds_m_s"])
+ 
+     band_hz = stage["band_hz"] if stage is not None else cfg["band_hz"]
++    if stage and stage.get("pml_freq_hz") is not None and stage["pml_freq_hz"] != cfg["pml"].get("pml_freq_hz"):
++        raise ValueError("阶段 PML 频率与已校验指纹不同")
+     band_key = _band_file_key(band_hz, stage)
+     bands_meta = manifest.get("bands", {})
++    if band_key not in bands_meta and not (stage and stage.get("file")):
++        matches = [key for key, meta in bands_meta.items() if meta.get("band_hz") == band_hz]
++        if len(matches) == 1:
++            band_key = matches[0]
+     if band_key not in bands_meta:
+         raise ValueError(f"观测归档中缺少频带键 {band_key!r}（可用：{sorted(bands_meta.keys())}）")
+     bmeta = bands_meta[band_key]
++    if bmeta.get("band_hz") is not None and bmeta["band_hz"] != band_hz:
++        raise ValueError("阶段指定文件与声明频带不一致")
+     band_rel = bmeta["file"]
+     band_path = root / band_rel
+-    if band_rel in files:
+-        require(sha256(band_path) == files[band_rel], f"频带观测文件指纹不匹配：{band_rel}")
++    band_hash = sha256(band_path)
++    require(band_hash == files.get(band_rel), f"频带观测文件指纹不匹配：{band_rel}")
+     with np.load(band_path, allow_pickle=False) as b:
+         obs_all = b["obs"].astype(np.float32).copy()
+         wavelet = b["wavelet"].astype(np.float32).copy()
+@@ -422,20 +437,41 @@ def load_custom_bundle(root, cfg, *, stage=None):
+         taper_saved = b["taper"].astype(np.float32).copy() if "taper" in b else None
+ 
+     nt = int(wavelet.shape[-1])
++    expected = (source_x.size, nt, receiver_x.size)
++    require(wavelet.ndim == 1 and obs_all.shape == expected and
++            (direct_all is None or direct_all.shape == expected), "子波或压力数组维度不一致")
+     prep = cfg.get("preprocessing", {})
+     subtract_direct = bool(prep.get("subtract_direct", False))
++    locked = bmeta.get("preprocessing")
++    if v4_dw:
++        locked = dict(subtract_direct=True, record_taper_s=manifest["config"]["wavelet"]["record_taper_s"])
++    if bmeta.get("obs_preprocessed"):
++        # 冻结散射场不可恢复为全波场，已施加的窗也不能由新配置替换。
++        if locked is not None:
++            duration = prep.get("record_taper_s", locked["record_taper_s"])
++            if subtract_direct != locked["subtract_direct"] or duration != locked["record_taper_s"]:
++                raise ValueError("配置与冻结观测预处理不一致")
++        elif direct_all is not None and not subtract_direct:
++            raise ValueError("已处理归档含直达波参考场，需要明确扣除直达波")
+     if subtract_direct and direct_all is None:
+         raise ValueError("配置要求 subtract_direct=True，但观测归档未提供 direct 场")
+     if "record_taper_s" in prep:
+         taper_1d = cosine_record_taper(nt, dt_s, prep["record_taper_s"])
+         taper = taper_1d[None, :, None]
+-    elif v4_dw:
+-        taper = cosine_record_taper(nt, dt_s, manifest["config"]["wavelet"]["record_taper_s"])[None, :, None]
++    elif locked is not None:
++        taper = cosine_record_taper(nt, dt_s, locked["record_taper_s"])[None, :, None]
+     elif taper_saved is not None:
+         taper = taper_saved.reshape(1, nt, 1) if taper_saved.ndim == 1 else taper_saved
+     else:
+         taper = np.ones((1, nt, 1), dtype=np.float32)
+ 
++    if bmeta.get("obs_preprocessed") and taper_saved is not None:
++        frozen = taper_saved.reshape(1, nt, 1) if taper_saved.ndim == 1 else taper_saved
++        require(np.array_equal(taper, frozen), "时间窗与已处理观测不一致")
++    require(taper.ndim == 3 and taper.shape[0] in (1, source_x.size) and taper.shape[1] == nt
++            and taper.shape[2] in (1, receiver_x.size), "时间窗须可广播至全炮记录")
++    holdout_taper = taper if taper.shape[0] == 1 else taper[holdout_idx]
++    taper = taper if taper.shape[0] == 1 else taper[train_idx]
+     obs_train = obs_all[train_idx]
+     direct_train = direct_all[train_idx] if direct_all is not None else None
+     obs_holdout = obs_all[holdout_idx] if holdout_idx.size else None
+@@ -448,6 +484,8 @@ def load_custom_bundle(root, cfg, *, stage=None):
+     else:
+         mask = mask_saved
+ 
++    require(mask.shape == (train_idx.size, receiver_x.size) and mask.any(), "训练道掩码无效")
++    holdout_mask = mask_saved[holdout_idx] if mask_saved is not None and mask_saved.shape[0] == source_x.size else None
+     sediment = np.broadcast_to(np.arange(nz)[:, None] >= water_rows, (nz, nx)).copy()
+     x = np.arange(nx, dtype=np.float64) * dx_m
+     z = np.arange(nz, dtype=np.float64) * dz_m
+@@ -492,6 +530,8 @@ def load_custom_bundle(root, cfg, *, stage=None):
+         direct=direct_train,
+         holdout_obs=obs_holdout,
+         holdout_direct=direct_holdout,
++        holdout_taper=holdout_taper,
++        holdout_mask=holdout_mask,
+         obs_preprocessed=bool(bmeta.get("obs_preprocessed", False)),
+         pulse=wavelet,
+         case=case,
+@@ -520,6 +560,7 @@ def load_data(cfg, *, stage=None):
+             digest = sha256(path)
+             vp = np.load(path, allow_pickle=False)
+             require(vp.dtype == np.float32 and sha256(path) == digest, "初模须为稳定的 FP32 .npy 文件")
++            bundle["data"]["reference_start"] = bundle["data"]["start"]
+             bundle["data"]["start"] = checked_vp(dict(vp=torch.from_numpy(vp)), bundle)
+             bundle["fingerprints"]["initial_vp"] = digest
+         return bundle
+diff --git a/examples/DR-FWI/workflow/engine.py b/examples/DR-FWI/workflow/engine.py
+index c66ac50..6e7e0fb 100644
+--- a/examples/DR-FWI/workflow/engine.py
++++ b/examples/DR-FWI/workflow/engine.py
+@@ -14,6 +14,8 @@ import math
+ import os
+ from pathlib import Path
+ import random
++import shutil
++from time import perf_counter
+ 
+ import numpy as np
+ import torch
+@@ -42,6 +44,7 @@ from .model_loss import (
+     hybrid_multiplier,
+     hybrid_physical_gradients,
+     objective,
++    resolve_ws_params,
+ )
+ 
+ 
+@@ -85,6 +88,9 @@ def _recipe(cfg, bundle, seed, out):
+         seed=seed,
+         environment=_identity(out),
+     )
++    if cfg["dataset"] == "custom_acoustic":
++        # 阻止未使用启动器的旧检查点在预处理、WS 和步长语义改变后静默续跑。
++        recipe["policy_version"] = 2
+     if "preprocessing" in cfg:
+         recipe["preprocessing"] = cfg["preprocessing"]
+     if "stages" in cfg:
+@@ -158,11 +164,15 @@ def _load_start(cfg, bundle, recipe, resume, relay):
+     provenance = {"source_checkpoint": str(source.resolve()), "source_sha256": digest,
+                   "source_update": state.get("update")}
+     if relay is not None:
+-        if not cfg["training"].get("first_step_rms_targets_m_s"):
++        first = recipe["stages"][0] if "stages" in recipe else cfg["training"]
++        if not first.get("first_step_rms_targets_m_s"):
+             raise ValueError("接力须明确设置首步实际 ΔVp RMS 回溯目标")
+-        if state.get("format") == 1 and (parent.get("band_hz"), parent.get("training", {}).get("loss_type")) == (
+-                recipe.get("band_hz"), recipe.get("training", {}).get("loss_type")):
+-            raise ValueError("同频同目标请使用 --resume")
++        if state.get("format") == 1:
++            origin = parent["stages"][state["stage_index"]] if "stages" in parent else parent["training"]
++            target = recipe["stages"][0] if "stages" in recipe else recipe["training"]
++            if (origin.get("band_hz", parent.get("band_hz")), origin["loss_type"]) == (
++                    target.get("band_hz", recipe.get("band_hz")), target["loss_type"]):
++                raise ValueError("同频同目标请使用 --resume")
+         return vp, None, vp, provenance
+     if state.get("format") == 1:
+         if parent != recipe:
+@@ -216,7 +226,7 @@ def _make_optimizer_and_scheduler(network, stage, tr):
+ 
+ def _make_guard(cfg, bundle, device):
+     tr = cfg["training"]
+-    if not tr.get("subsequent_guard"):
++    if not tr.get("subsequent_guard") and not tr.get("guard_config"):
+         return None
+     x, z, _ = bundle["coords"]
+     mask = torch.as_tensor(bundle["sediment"], device=device)
+@@ -226,11 +236,12 @@ def _make_guard(cfg, bundle, device):
+         if bool(value.any())
+     }
+     gcfg = dict(tr.get("guard_config", {}))
+-    gcfg.pop("max_loss_multiple", None)
++    max_loss_multiple = float(gcfg.pop("max_loss_multiple", 1.25))
+     requested_max_rms = gcfg.pop("max_rms", 15.0)
+     # _step_guard.py 为只读文件且构造器限制 max_rms <= 20，采用与 V4-DW 一致的后置赋值方式。
+     guard = PhysicalStepGuard(mask, regions, bundle["bounds"], max_rms=min(20.0, float(requested_max_rms)), **gcfg)
+     guard.max_rms = float(requested_max_rms)
++    guard.max_loss_multiple = max_loss_multiple
+     return guard
+ 
+ 
+@@ -263,9 +274,9 @@ def adam_rms_candidate(optimizer, restore, velocity, previous, mask, target, ini
+ 
+ 
+ def _first_step(network, optimizer, scheduler, velocity, cost, mask, previous, before, targets, out,
+-                *, gate_filename="first_step_gate.json"):
++                *, guard=None, gate_filename="first_step_gate.json"):
+     """按实际沉积层 ΔVp RMS 标定空 Adam（适用于 grid / smooth_grid / deep_cnn），严格降低失配。"""
+-    if before <= 0. or optimizer.state or scheduler.last_epoch != 0:
++    if not math.isfinite(before) or before <= 0. or optimizer.state or scheduler.last_epoch != 0:
+         raise ValueError("首步标定要求正目标和空优化器")
+     parameters = list(network.parameters())
+     if any(p.grad is None or not bool(torch.isfinite(p.grad).all()) for p in parameters):
+@@ -292,9 +303,11 @@ def _first_step(network, optimizer, scheduler, velocity, cost, mask, previous, b
+             optimizer.param_groups[0].update(lr=rate, initial_lr=rate)
+             scheduler.base_lrs = [rate]
+             scheduler._last_lr = [rate]
+-            after = cost() if abs(best["rms_m_s"] / target - 1.) <= .05 else None
+-            accepted = after is not None and after < before
+-            attempts.append(dict(target_rms_m_s=target, **best, calibration=trials,
++            physical = guard.inspect(previous, candidate) if guard is not None else None
++            valid = physical is None or not physical["reasons"]
++            after = cost() if valid and abs(best["rms_m_s"] / target - 1.) <= .05 else None
++            accepted = after is not None and math.isfinite(after) and after < before
++            attempts.append(dict(target_rms_m_s=target, **best, calibration=trials, physical_guard=physical,
+                                  loss_before=before, loss_after=after, accepted=accepted))
+             save_json(Path(out) / gate_filename, dict(passed=accepted, attempts=attempts))
+             if accepted:
+@@ -318,6 +331,7 @@ def _first_step(network, optimizer, scheduler, velocity, cost, mask, previous, b
+     raise RuntimeError("未通过首步物理步长及严格失配下降门槛")
+ 
+ 
++@torch.no_grad()
+ def guarded_step(guard, network, optimizer, scheduler, previous, velocity, *, evaluate, current_loss):
+     """对只读 PhysicalStepGuard.step 封装外层事务快照，任何拒步或异常均完整回滚所有状态。"""
+     parameters = list(network.parameters())
+@@ -334,16 +348,37 @@ def guarded_step(guard, network, optimizer, scheduler, previous, velocity, *, ev
+             p.grad = None if g is None else g.clone()
+         velocity()
+ 
++    if not math.isfinite(current_loss) or current_loss <= 0:
++        raise ValueError("损失保护需要正且有限的当前目标")
++    if any(g is None or not bool(torch.isfinite(g).all()) for g in grads):
++        raise ValueError("物理步长保护需要有限梯度")
++    # 沿用冻结保护器的物理判据。每次试探从同一快照出发，按配置比较原始目标。
++    limit = current_loss * getattr(guard, "max_loss_multiple", 1.25)
++    attempts = []
+     try:
+-        return guard.step(
+-            network,
+-            optimizer,
+-            scheduler,
+-            previous,
+-            velocity,
+-            evaluate=evaluate,
+-            current_loss=current_loss,
+-        )
++        for retry in range(guard.max_retries + 1):
++            if retry:
++                rollback()
++                factor = guard.backoff ** retry
++                for group in optimizer.param_groups:
++                    group["lr"] *= factor
++                scheduler.base_lrs = [lr * factor for lr in schedule["base_lrs"]]
++                scheduler._last_lr = [group["lr"] for group in optimizer.param_groups]
++            rates = [group["lr"] for group in optimizer.param_groups]
++            optimizer.step()
++            candidate = velocity()
++            row = guard.inspect(previous, candidate)
++            row.update(retry=retry, lr=rates, objective_limit=limit)
++            if not row["reasons"] and evaluate is not None:
++                loss = float(evaluate())
++                row["objective_candidate"] = loss if math.isfinite(loss) else None
++                if not math.isfinite(loss) or loss >= limit:
++                    row["reasons"].append("objective")
++            attempts.append(row)
++            if not row["reasons"]:
++                scheduler.step()
++                return candidate.detach().clone(), attempts
++        raise StepRejected(attempts)
+     except BaseException:
+         rollback()
+         raise
+@@ -366,6 +401,28 @@ def _append_jsonl(path, payload):
+         stream.write(json.dumps(payload, ensure_ascii=False, allow_nan=False) + "\n")
+ 
+ 
++def _restore_diagnostics(source, out, history):
++    """同配方续跑时复制已接受步的诊断和已校验梯度快照，缺失数据不插值。"""
++    previous = Path(source).resolve().parent.parent
++    path = previous / "report/diagnostic_history.jsonl"
++    if path.is_file():
++        rows = []
++        for line in path.read_text(encoding="utf-8").splitlines():
++            row = json.loads(line)
++            step = row["update"]
++            if 0 <= step <= len(history):
++                if row["stage_step"] and (step == 0 or history[step - 1]["stage"] != row["stage"]):
++                    raise ValueError("续跑诊断与检查点阶段不符")
++                rows.append(row)
++        _write_metrics(out / "report/diagnostic_history.jsonl", rows)
++    snapshot = previous / "artifacts/gradient_snapshot.npz"
++    hashes = [row["gradient_snapshot_sha256"] for row in history if "gradient_snapshot_sha256" in row]
++    if hashes and snapshot.is_file():
++        if sha256(snapshot) != hashes[-1]:
++            raise ValueError("续跑梯度快照指纹不匹配")
++        shutil.copyfile(snapshot, out / "artifacts/gradient_snapshot.npz")
++
++
+ def _extract_loss_diagnostics(loss):
+     if hasattr(loss, "components") and loss.components:
+         info = dict(components=list(loss.components))
+@@ -386,6 +443,9 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
+         with (out / "config.yaml").open("x", encoding="utf-8") as config_file:
+             json.dump(cfg, config_file, ensure_ascii=False, indent=2)
+             config_file.write("\n")
++    diagnostics = cfg.get("diagnostics", {})
++    if diagnostic_every is None:
++        diagnostic_every = diagnostics.get("every")
+     if diagnostic_every is not None and (type(diagnostic_every) is not int or diagnostic_every < 1):
+         raise ValueError("diagnostic_every 须为正整数")
+ 
+@@ -417,6 +477,15 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
+     # 加载首阶段归档用于构造 recipe 与检查点校验
+     first_stage = stages[0]
+     first_bundle = load_data(cfg, stage=first_stage if "stages" in cfg else None)
++    controls = os.environ.get("ADFWI_ABLATION_CONTROLS")
++    if controls:
++        # 等待派发期间输入可能改变，使用实际冻结副本和已读入的观测再次核对。
++        audit = json.loads(Path(controls).read_text(encoding="utf-8"))
++        job = next((job for job in audit["jobs"] if Path(job["out"]) == out.resolve()), None)
++        if (job is None or seed != job["seed"] or resume or relay
++                or sha256(out / "config.yaml") != audit["configs"][job["config"]]
++                or first_bundle["fingerprints"] != audit["inputs"]):
++            raise ValueError("派发后消融配置、种子或输入发生变化")
+     recipe = _recipe(cfg, first_bundle, seed, out)
+     start_initial, saved, expected_vp, provenance = _load_start(cfg, first_bundle, recipe, resume, relay)
+ 
+@@ -432,6 +501,8 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
+                 f"续跑检查点步数 ({global_completed}) 必须小于本次目标步数 ({target_updates})"
+             )
+         history = list(saved.get("history", []))
++        if saved.get("format") == 1 and cfg["dataset"] == "custom_acoustic":
++            _restore_diagnostics(resume, out, history)
+         calibrations = dict(saved.get("calibrations", {}))
+         hybrid_bases = dict(saved.get("hybrid_lambda_bases", {}))
+         if "run_initial_vp" in saved:
+@@ -461,7 +532,6 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
+ 
+     last_bundle = first_bundle
+     last_stage = first_stage
+-    last_stage_initial = current_vp.copy()
+     vp = current_vp.copy()
+ 
+     for stage_idx in range(start_stage_idx, len(stages)):
+@@ -475,6 +545,8 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
+             release_cuda_cache()
+ 
+         bundle = first_bundle if (stage_idx == 0 and "stages" not in cfg) else load_data(cfg, stage=stage)
++        if cfg["dataset"] == "custom_acoustic" and bundle["fingerprints"]["manifest.json"] != recipe["fingerprints"]["manifest.json"]:
++            raise ValueError("阶段切换时冻结观测清单已变化")
+         stage_initial = start_initial.copy() if resuming_mid_stage else current_vp.copy()
+         prop, network, loss = build_stage(cfg, bundle, stage_initial, device, stage=stage)
+         optimizer, scheduler = _make_optimizer_and_scheduler(network, stage, tr)
+@@ -502,6 +574,9 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
+         if difference != 0.0:
+             raise ValueError(f"阶段 {stage['name']} Vp 交接不连续：{difference} m/s")
+ 
++        if stage["loss_type"] in ("ws_duot", "hybrid") and cfg["dataset"] == "custom_acoustic":
++            params = resolve_ws_params(bundle["dt_s"], len(bundle["pulse"]), stage["band_hz"], stage["ws_config"])
++            save_json(out / "report" / f"ws_params_{stage['name']}.json", params)
+         obs = torch.as_tensor(bundle["obs"], device=device)
+         mask = torch.as_tensor(bundle["sediment"], device=device)
+         guard = _make_guard(cfg, bundle, device)
+@@ -539,12 +614,14 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
+                 grad_sigma_zx=stage.get("grad_sigma_zx"),
+                 water_rows=water_rows,
+                 network=network,
++                gradient_vp=gradient_vp if backward else None,
+             )
+ 
+         completed_in_stage = local_done
+         for stage_step in range(local_done + 1, int(stage["updates"]) + 1):
+             if global_completed >= target_updates:
+                 break
++            step_start = perf_counter()
+             global_step = global_completed + 1
+             memory_fallback_event = None
+             hybrid_row = {}
+@@ -556,12 +633,15 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
+             # 前向 + 反传（若 OOM 且允许应急分段降级，记录日志并加倍分段后重试）
+             while True:
+                 optimizer.zero_grad(set_to_none=True)
++                gradient_vp = torch.zeros_like(previous) if diagnostics.get("gradient_step") == global_step else None
+                 try:
+                     if auto_hybrid and stage_step == 1:
+                         lambda_base, terms, physical = calibrate_hybrid(
+                             cfg, bundle, stage, previous, loss, obs, mask, device, effective_segments)
+                         before = backward_hybrid_start(
+                             prop, loss, stage, network, water_rows, lambda_base, terms, physical)
++                        if gradient_vp is not None:
++                            gradient_vp.copy_(physical[0] + loss.hybrid_weight * physical[1])
+                         hybrid_bases[stage["name"]] = lambda_base
+                         hybrid_row["hybrid_step0"] = hybrid_gradient_metrics(physical, mask, lambda_base)
+                         del physical
+@@ -620,10 +700,10 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
+                     before,
+                     stage["first_step_rms_targets_m_s"],
+                     out / "report",
+-                    gate_filename=gate_name,
++                    guard=guard, gate_filename=gate_name,
+                 )
+                 calibrations[stage["name"]] = cal_info
+-            elif guard is not None:
++            elif guard is not None and tr.get("subsequent_guard"):
+                 try:
+                     candidate, attempts = guarded_step(
+                         guard,
+@@ -705,6 +785,7 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
+                 stage=stage["name"],
+                 stage_step=stage_step,
+                 objective_before_update=before,
++                update_seconds=perf_counter() - step_start,
+                 gradient_l2=gradients,
+                 rms_update_m_s=step_rms,
+                 water_max_delta_m_s=float(water_delta.abs().max()) if water_delta.numel() else 0.,
+@@ -726,6 +807,17 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
+                 memory_fallback=memory_fallback_event,
+                 **hybrid_row,
+             )
++            if stage_step == 1 and stage.get("first_step_rms_targets_m_s"):
++                row["objective_after_update"] = cal_info["loss_after"]
++            elif attempts:
++                row["objective_after_update"] = attempts[-1]["objective_candidate"]
++            if gradient_vp is not None:
++                if not bool(torch.isfinite(gradient_vp).all()):
++                    raise ValueError("物理梯度快照非有限")
++                snapshot = out / "artifacts/gradient_snapshot.npz"
++                save_npz(snapshot, gradient_vp=gradient_vp.cpu().numpy(), step=global_step,
++                         vp_before=previous.cpu().numpy(), vp_after=vp, gradient_unit="objective/(m/s)")
++                row["gradient_snapshot_sha256"] = sha256(snapshot)
+             history.append(row)
+             global_completed = global_step
+ 
+@@ -752,12 +844,7 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
+             atomic_checkpoint(out / "artifacts/checkpoint.pt", **ckpt_payload)
+             _write_metrics(out / "report/metrics.jsonl", history)
+             if diagnostic_every and (stage_step % diagnostic_every == 0 or global_step == target_updates):
+-                if stage_step == 1 and stage.get("first_step_rms_targets_m_s"):
+-                    accepted_loss = cal_info["loss_after"]
+-                elif attempts:
+-                    accepted_loss = attempts[-1]["objective_candidate"]
+-                else:
+-                    accepted_loss = cost()
++                accepted_loss = row["objective_after_update"] if "objective_after_update" in row else cost()
+                 _append_jsonl(out / "report/diagnostic_history.jsonl", dict(
+                     row, objective_after_update=accepted_loss, band_hz=stage["band_hz"],
+                     holdout_relative_l2=rel_l2_fp64(predict_holdout(vp), holdout_ref),
+@@ -782,7 +869,6 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
+             )
+         last_bundle = bundle
+         last_stage = stage
+-        last_stage_initial = stage_initial
+         del prop, network, optimizer, scheduler, obs, loss
+         if diagnostic_every:
+             del holdout_ref, predict_holdout
+@@ -798,6 +884,6 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
+     )
+     if is_cuda:
+         release_cuda_cache()
+-    evaluate(cfg, last_bundle, out / "report", vp, device, initial=last_stage_initial, stage=last_stage)
++    evaluate(cfg, last_bundle, out / "report", vp, device, initial=run_initial, stage=last_stage)
+     if is_cuda:
+         release_cuda_cache()
+diff --git a/examples/DR-FWI/workflow/evaluate.py b/examples/DR-FWI/workflow/evaluate.py
+index a9af754..06c07d8 100644
+--- a/examples/DR-FWI/workflow/evaluate.py
++++ b/examples/DR-FWI/workflow/evaluate.py
+@@ -9,8 +9,8 @@ import socket
+ import numpy as np
+ 
+ from .config import resolve, resolve_backend
+-from .data_io import BOUNDS, DT, HOLDOUT, NT, PML_CELLS, REFERENCE_CELLS, load_221, read_json, require, save_json, save_npz
+-from .model_loss import pressure
++from .data_io import BOUNDS, DT, HOLDOUT, NT, PML_CELLS, REFERENCE_CELLS, load_221, read_json, require, save_json, save_npz, sha256
++from .model_loss import effective_observation, pressure
+ from marmousi_working_window_common import make_taper_10s, rel_l2_fp64, rms_fp64
+ 
+ 
+@@ -412,7 +412,7 @@ def holdout_fields(cfg, bundle, device, *, stage=None):
+     cells = int(cfg["pml"]["cells"])
+     prep = cfg.get("preprocessing", {})
+     direct = bundle.get("holdout_direct") if prep.get("subtract_direct") else None
+-    taper = bundle["taper"]
++    taper = bundle.get("holdout_taper", bundle["taper"])
+     legacy = cfg["dataset"] == "marmousi_221x601" and "manifest" not in bundle
+ 
+     def raw(vp, width=cells):
+@@ -432,12 +432,16 @@ def holdout_fields(cfg, bundle, device, *, stage=None):
+     elif ref is None:
+         ref = raw(bundle["data"]["truth"])
+         ref = (ref if direct is None else ref - direct) * taper
+-    elif not bundle.get("obs_preprocessed", False):
+-        ref = ref * taper
++    else:
++        ref = effective_observation(ref, direct, taper, bundle.get("obs_preprocessed", False))
++
++    valid = bundle.get("holdout_mask")
++    if valid is not None:
++        ref = ref * valid[:, None, :]
+ 
+     def predict(vp):
+-        prediction = raw(vp)
+-        return (prediction if direct is None else prediction - direct) * taper
++        prediction = effective_observation(raw(vp), direct, taper, False)
++        return prediction if valid is None else prediction * valid[:, None, :]
+ 
+     return ref, predict
+ 
+@@ -448,14 +452,22 @@ def _evaluate_custom_holdout(cfg, bundle, out, vp, device, *, stage=None, initia
+         return None
+     ref, predict = holdout_fields(cfg, bundle, device, stage=stage)
+     start = bundle["data"]["start"] if initial is None else initial
++    initial_l2 = rel_l2_fp64(predict(start), ref)
++    prediction = predict(vp)
+     metrics = dict(
+         backend=resolve_backend(cfg),
+         shot_ids=bundle["holdout_ids"].tolist(),
+         pressure_relative_l2=dict(
+-            initial=rel_l2_fp64(predict(start), ref),
+-            final=rel_l2_fp64(predict(vp), ref),
++            initial=initial_l2,
++            final=rel_l2_fp64(prediction, ref),
+         ),
+     )
++    if cfg.get("diagnostics", {}).get("save_waveforms"):
++        # 复用终模留出正演，不额外传播，也不重复保存冻结观测。
++        path = out / "holdout_prediction.npz"
++        save_npz(path, prediction=prediction, vp=vp, shot_ids=bundle["holdout_ids"],
++                 band_hz=(stage or cfg)["band_hz"], time_s=bundle["coords"][2])
++        metrics["prediction_sha256"] = sha256(path)
+     save_json(out / "holdout_metrics.json", metrics)
+     return metrics
+ 
+diff --git a/examples/DR-FWI/workflow/model_loss.py b/examples/DR-FWI/workflow/model_loss.py
+index e28a116..68992e7 100644
+--- a/examples/DR-FWI/workflow/model_loss.py
++++ b/examples/DR-FWI/workflow/model_loss.py
+@@ -15,7 +15,7 @@ from ADFWI.fwi.misfit.base import Misfit
+ from ADFWI.model import AcousticModel
+ from ADFWI.propagator import AcousticPropagator
+ from ADFWI.survey import Receiver, Source, Survey
+-from marmousi_working_window_common import make_ws_duot, rms_fp64
++from marmousi_working_window_common import make_ws_duot, rms_fp64, ws_duot_params
+ 
+ from .config import resolve_backend
+ from .data_io import BOUNDS, DT, NT, SHAPE, WATER_ROWS, require
+@@ -336,31 +336,32 @@ class ScaledLoss(WindowLoss):
+         return self.scale * super().forward(syn, obs, shot_index)
+ 
+ 
++def resolve_ws_params(dt_s, nt, band, ws_config=None):
++    """按采样间隔(s)、记录点数和频带(Hz)标定，返回含 ε、ρ (s²) 的实际 WS 参数。"""
++    options = dict(ws_config or {})
++    if "frequencies" in options:
++        params = Misfit_WS_dUOT.calibrate_time_params(dt_s, nt, options.pop("frequencies"))
++    else:
++        # 保留现有基准的整数 Hz 标定规则，显式中心频率不取整。
++        high = band[1] if isinstance(band, (list, tuple)) else band
++        params = ws_duot_params(dt_s, nt, int(round(high)))
++    params.update(WS_CONFIG, chunk_size=128, cache_observed=False,
++                  pre_trace_normalize=True, trace_normalize=False)
++    params.update(options)
++    return params
++
++
+ def _build_ws_misfit(dt_s, nt, band, mask, ws_config=None):
+-    if ws_config and "frequencies" in ws_config:
+-        kwargs = dict(ws_config)
+-        freqs = tuple(float(v) for v in kwargs.pop("frequencies"))
+-        return Misfit_WS_dUOT(
+-            dt=float(dt_s),
+-            frequencies=freqs,
+-            J=int(kwargs.pop("J", 3)),
+-            epsilon=float(kwargs.pop("epsilon", 0.002)),
+-            rho=float(kwargs.pop("rho", 0.1)),
+-            time_bin=int(kwargs.pop("time_bin", 8)),
+-            chunk_size=int(kwargs.pop("chunk_size", 64)),
+-            amplitude_floor=float(kwargs.pop("amplitude_floor", 1e-3)),
+-            mass_floor=float(kwargs.pop("mass_floor", 1e-6)),
+-            tolerance=float(kwargs.pop("tolerance", 1e-5)),
+-            max_iter=int(kwargs.pop("max_iter", 512)),
+-            trace_mask=mask,
+-            cache_observed=bool(kwargs.pop("cache_observed", False)),
+-        )
+-    merged = dict(WS_CONFIG)
+-    if ws_config:
+-        merged.update(ws_config)
+-    band_int = int(round(band[1])) if isinstance(band, (list, tuple)) else int(round(band))
+-    ws_obj, _ = make_ws_duot(float(dt_s), int(nt), band_int, trace_mask=mask, **merged)
+-    return ws_obj
++    """用最终参数和 [炮,道] 有效掩码构造当前阶段的 WS-dUOT。"""
++    params = resolve_ws_params(dt_s, nt, band, ws_config)
++    return Misfit_WS_dUOT(dt_s, trace_mask=mask, **params)
++
++
++def effective_observation(obs, direct, taper, preprocessed):
++    """返回同口径压力 [炮,时间,道]。已处理观测不重复扣直达波或加窗。"""
++    if preprocessed:
++        return obs
++    return (obs if direct is None else obs - direct) * taper
+ 
+ 
+ class StageLoss(Misfit):
+@@ -414,7 +415,7 @@ class StageLoss(Misfit):
+         self.obs_peak = None
+         if loss_type in ("l2_peak", "hybrid") and obs_all is not None:
+             obs_t = torch.as_tensor(np.asarray(obs_all, dtype=np.float32), device=device)
+-            obs_eff = obs_t if self.obs_preprocessed else (obs_t * self.taper)
++            obs_eff = effective_observation(obs_t, self.direct, self.taper, self.obs_preprocessed)
+             self.obs_peak = observation_peak(obs_eff)
+ 
+         self.ws = None
+@@ -429,11 +430,10 @@ class StageLoss(Misfit):
+ 
+     def _preprocess(self, syn, obs, shot_index):
+         idx = self._select_indices(shot_index, syn.device)
+-        if self.direct is not None:
+-            syn_eff = (syn - self.direct.index_select(0, idx)) * self.taper
+-        else:
+-            syn_eff = syn * self.taper
+-        obs_eff = obs if self.obs_preprocessed else (obs * self.taper)
++        direct = self.direct.index_select(0, idx) if self.direct is not None else None
++        taper = self.taper.index_select(0, idx) if self.taper.shape[0] > 1 else self.taper
++        syn_eff = effective_observation(syn, direct, taper, False)
++        obs_eff = effective_observation(obs, direct, taper, self.obs_preprocessed)
+         return syn_eff, obs_eff, idx
+ 
+     def _peak_l2(self, syn, obs, idx, active_mask):
+@@ -518,7 +518,7 @@ def build_stage(cfg, bundle, initial, device, *, stage=None):
+     # 保持历史 221×601 Split-PML 路径与 ScaledLoss 的数值等价性
+     if (backend == "adfwi" and cfg["dataset"] == "marmousi_221x601"
+             and loss_type in ("l2_squared", "ws_duot") and not subtract_direct
+-            and not obs_preprocessed and tr.get("ws_config") is None):
++            and not obs_preprocessed and (stage or tr).get("ws_config") is None):
+         kind = "ws_duot" if loss_type == "ws_duot" else "l2"
+         scale = 1.0
+         if kind == "l2":
+@@ -531,7 +531,8 @@ def build_stage(cfg, bundle, initial, device, *, stage=None):
+     else:
+         l2_scale = 1.0
+         if loss_type == "l2_squared":
+-            obs_for_rms = bundle["obs"] if obs_preprocessed else (bundle["obs"] * bundle["taper"])
++            obs_for_rms = effective_observation(
++                bundle["obs"], bundle.get("direct") if subtract_direct else None, bundle["taper"], obs_preprocessed)
+             active_obs = np.transpose(obs_for_rms, (0, 2, 1))[bundle["mask"]]
+             rms = rms_fp64(active_obs)
+             if not np.isfinite(rms) or rms <= 0:
+@@ -603,6 +604,7 @@ def objective(
+     water_rows=0,
+     network=None,
+     component=None,
++    gradient_vp=None,
+ ):
+     """按冻结炮顺序累加失配；需要时把梯度累加到同一参数网络。"""
+     if hasattr(loss, "sinkhorn"):
+@@ -625,7 +627,15 @@ def objective(
+             value = (loss.forward(pred, obs[indices], indices) if component is None
+                      else loss.forward(pred, obs[indices], indices, component=component))
+             if backward:
+-                value.backward()
++                # 在参数化 Jacobian 和优化前平滑之前累积 dJ/dVp，微批结束立即移除钩子。
++                if gradient_vp is None:
++                    value.backward()
++                else:
++                    def collect_vp(grad):
++                        """累加当前微批对物理速度 [z,x] 的梯度，不改变反传。"""
++                        gradient_vp.add_(grad.detach())
++                    with prop.model.vp.register_hook(collect_vp):
++                        value.backward()
+             total += float(value.detach())
+     if backward and network is not None:
+         _apply_grid_gradient_smoothing(network, water_rows, grad_sigma_zx)
+diff --git a/examples/DR-FWI/workflow/data_prepare.py b/examples/DR-FWI/workflow/data_prepare.py
+new file mode 100644
+index 0000000..cb7b434
+--- /dev/null
++++ b/examples/DR-FWI/workflow/data_prepare.py
+@@ -0,0 +1,144 @@
++"""配置驱动的二维合成观测准备。速度 [z,x] 单位 m/s，密度 kg/m³，压力 [炮,时间,道]。"""
++
++from importlib.metadata import version
++from pathlib import Path
++import subprocess
++
++import numpy as np
++import torch
++
++from ADFWI.utils import wavelet
++from .config import REPO, _validate_band, _validate_pml, fields, positive, resolve, resolve_backend
++from .data_io import _band_file_key, backend_fingerprint, require, sha256, write_observation_bundle
++from .model_loss import pressure
++
++
++def build_models(spec, dz_m, bounds, water_rows):
++    """读取同格 NPZ 或按层顶深度(m)生成真模、初模(m/s)和固定密度(kg/m³)。"""
++    if spec.get("type") == "layered":
++        fields(spec, ("type", "nx", "nz", "layers"))
++        nz, nx = spec["nz"], spec["nx"]
++        require(all(positive(v, integer=True) and v > 1 for v in (nz, nx)), "网格须为整数且至少两点")
++        layers = spec["layers"]
++        for row in layers:
++            fields(row, ("top_m", "vp_m_s", "initial_m_s", "rho_kg_m3"))
++        tops = np.asarray([row["top_m"] for row in layers], dtype=float)
++        require(tops.size and tops[0] == 0 and (np.diff(tops) > 0).all()
++                and tops[-1] <= (nz - 1) * dz_m, "层顶深度须从 0 m 严格递增并落在网格内")
++        # 层顶所在节点属于下层，拒绝未采到任何节点的薄层。
++        index = np.searchsorted(tops, np.arange(nz) * dz_m, side="right") - 1
++        require(np.unique(index).size == len(layers), "存在网格无法解析的层")
++        truth, start, rho = [
++            np.repeat(np.asarray([row[key] for row in layers], dtype=np.float32)[index, None], nx, axis=1)
++            for key in ("vp_m_s", "initial_m_s", "rho_kg_m3")]
++    elif spec.get("type") == "npz":
++        fields(spec, ("type", "file"))
++        with np.load(resolve(spec["file"]), allow_pickle=False) as data:
++            truth, start, rho = [data[k].astype(np.float32) for k in ("vp_true", "vp_start", "rho")]
++    else:
++        raise ValueError("model.type 仅支持 layered 或 npz")
++    require(truth.ndim == 2 and min(truth.shape) > 1 and start.shape == truth.shape == rho.shape,
++            "模型须为相同 [z,x] 网格")
++    require(type(water_rows) is int and 0 <= water_rows < len(truth)
++            and np.array_equal(start[:water_rows], truth[:water_rows]), "水层行数或初模水层不一致")
++    require(len(bounds) == 2 and 0 < bounds[0] < bounds[1] and np.isfinite(bounds).all()
++            and all(np.isfinite(a).all() and a.min() >= bounds[0] and a.max() <= bounds[1]
++                    for a in (truth, start)), "速度非有限或超出限界")
++    require(np.isfinite(rho).all() and rho.min() > 0, "密度须为有限正数")
++    return truth, start, rho
++
++
++def acquisition(spec, shape):
++    """校验零基网格索引及独立炮集，返回共享检波排列和训练、留出炮序号。"""
++    keys = ("source_x", "source_z", "receiver_x", "receiver_z", "train_indices", "holdout_indices")
++    fields(spec, keys)
++    arrays = {}
++    for key in keys:
++        values = np.asarray(spec[key])
++        size = len(spec["source_x"]) if key.endswith("indices") else shape[1 if key.endswith("_x") else 0]
++        require(values.ndim == 1 and values.size and values.dtype.kind in "iu"
++                and values.min() >= 0 and values.max() < size, f"{key} 应为非空零基整数索引")
++        arrays[key] = values.astype(np.int64)
++    for group in ("source", "receiver"):
++        positions = np.stack([arrays[group + "_x"], arrays[group + "_z"]], axis=1)
++        require(len(np.unique(positions, axis=0)) == len(positions), f"{group} 位置重复")
++    ids = np.r_[arrays["train_indices"], arrays["holdout_indices"]]
++    require(np.unique(ids).size == ids.size, "训练、留出炮重复或重叠")
++    return arrays
++
++
++def prepare(cfg, root, device="cpu"):
++    """用同一后端分批生成原始全波场和可选直达波，返回新归档清单，不覆盖已有目录。"""
++    fields(cfg, ("model", "acquisition", "dx_m", "dz_m", "dt_s", "nt", "water_rows",
++                 "vp_bounds_m_s", "backend", "pml", "bands", "batch_size"), ("direct_reference",))
++    root = Path(root)
++    if root.exists():
++        raise FileExistsError(root)
++    backend = resolve_backend(cfg)
++    _validate_pml(cfg["pml"], dataset="custom_acoustic", backend=backend)
++    dx, dz, dt = cfg["dx_m"], cfg["dz_m"], cfg["dt_s"]
++    nt, batch, bounds = cfg["nt"], cfg["batch_size"], cfg["vp_bounds_m_s"]
++    require(all(positive(v) for v in (dx, dz, dt)) and positive(nt, integer=True) and nt >= 2
++            and positive(batch, integer=True), "网格、采样和批量参数无效")
++    inputs = {}
++    if cfg["model"].get("type") == "npz":
++        path = resolve(cfg["model"]["file"])
++        inputs[str(path)] = sha256(path)
++    truth, start, rho = build_models(cfg["model"], dz, bounds, cfg["water_rows"])
++    geometry = acquisition(cfg["acquisition"], truth.shape)
++    ref = cfg.get("direct_reference")
++    if ref is not None:
++        fields(ref, ("vp_m_s", "rho_kg_m3"))
++        require(bounds[0] <= ref["vp_m_s"] <= bounds[1] and positive(ref["rho_kg_m3"]), "均匀参考介质无效")
++    if backend == "deepwave":
++        require(cfg["pml"]["max_vel_m_s"] >= bounds[1], "Deepwave 锁定速度不能低于反演上界")
++    else:
++        require(dx == dz, "当前 Split-PML 数据准备只支持等间距网格")
++    require(cfg["bands"], "至少指定一个子波")
++    bands = {}
++    for band in cfg["bands"]:
++        fields(band, ("band_hz",), ("wavelet_npy", "delay_s"))
++        freq = band["band_hz"]
++        _validate_band(freq, dataset="custom_acoustic", backend=backend)
++        high = freq[-1] if isinstance(freq, list) else freq
++        require(high < 0.5 / dt, "频率超过 Nyquist 限制")
++        key = _band_file_key(freq)
++        require(key not in bands, "重复频带")
++        if "wavelet_npy" in band:
++            require("delay_s" not in band, "外部子波不能再指定延迟")
++            path = resolve(band["wavelet_npy"])
++            inputs[str(path)] = sha256(path)
++            pulse = np.load(path, allow_pickle=False).astype(np.float32)
++        else:
++            require(not isinstance(freq, list), "带通区间必须提供已处理的 wavelet_npy")
++            delay = band.get("delay_s", 1.2 / freq)
++            require(0 <= delay < (nt - 1) * dt, "Ricker 峰值时间超出记录")
++            pulse = wavelet(nt, dt, freq, t0=delay)[1].astype(np.float32)
++        require(pulse.shape == (nt,) and np.isfinite(pulse).all() and pulse.any(), "子波须为非零有限 [nt] 数组")
++        bands[key] = dict(band_hz=freq, wavelet=pulse, obs_preprocessed=False)
++
++    def simulate(vp, density, pulse):
++        """按固定炮序分批正演，返回 [炮,时间,道] 原始压力。"""
++        records = []
++        for i in range(0, len(geometry["source_x"]), batch):
++            case = {k: geometry[k][i:i + batch] for k in ("source_x", "source_z")}
++            case.update(receiver_x=geometry["receiver_x"], receiver_z=geometry["receiver_z"],
++                        rho=density, dx_m=dx, dz_m=dz, dt_s=dt)
++            records.append(pressure(case, vp, pulse, cfg["pml"]["cells"], device, cfg=cfg, bounds=bounds))
++        return np.concatenate(records)
++
++    for band in bands.values():
++        band["obs"] = simulate(truth, rho, band["wavelet"])
++        if ref is not None:
++            band["direct"] = simulate(np.full_like(truth, ref["vp_m_s"]), np.full_like(rho, ref["rho_kg_m3"]),
++                                      band["wavelet"])
++        require(band["obs"].any(), "所有观测为零，请检查几何及记录长度")
++    require(all(sha256(path) == digest for path, digest in inputs.items()), "输入文件在准备过程中变化")
++    provenance = dict(config=cfg, inputs=inputs, device=str(device), torch=str(torch.__version__), numpy=np.__version__,
++                      deepwave=version("deepwave") if backend == "deepwave" else None,
++                      git_sha=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
++                      source_sha256={p.name: sha256(p) for p in Path(__file__).parent.glob("*.py")})
++    root.mkdir(parents=True, exist_ok=False)
++    return write_observation_bundle(root, backend_fp=backend_fingerprint(cfg), vp_true=truth, vp_start=start,
++                                    rho=rho, dx_m=dx, dz_m=dz, dt_s=dt, water_rows=cfg["water_rows"],
++                                    bounds=bounds, bands=bands, provenance=provenance, **geometry)
+diff --git a/examples/DR-FWI/workflow/experiment_checks.py b/examples/DR-FWI/workflow/experiment_checks.py
+new file mode 100644
+index 0000000..6fd07d3
+--- /dev/null
++++ b/examples/DR-FWI/workflow/experiment_checks.py
+@@ -0,0 +1,98 @@
++"""在派发前检查单频参数化和目标函数消融，禁止隐式增加实验组。"""
++
++from copy import deepcopy
++import json
++from pathlib import Path
++import re
++
++from .config import fields, load_config, read_yaml, resolve
++from .data_io import load_data, read_json, require, save_json, sha256
++
++
++def check_controls(configs):
++    """核对单频消融的控制变量，返回共同参数与逐组差异，不运行正演。"""
++    shared = None
++    changes, rates, combinations = {}, {}, set()
++    calibration = None
++    for name, cfg in configs.items():
++        common = deepcopy(cfg)
++        tr = common["training"]
++        require(cfg["dataset"] == "custom_acoustic" and "stages" not in cfg, "消融表仅接受单频自包含观测")
++        require(tr.get("first_step_rms_targets_m_s") and tr.get("subsequent_guard"), "消融须启用首步标定和后续保护")
++        require(not tr.get("grad_sigma_zx"), "纯参数化消融禁止额外的 Grid 梯度平滑")
++        method, loss, lr = tr.pop("parameterization"), tr.pop("loss_type"), tr.pop("lr")
++        require((method, loss) not in combinations, "参数化与目标函数组合重复")
++        combinations.add((method, loss))
++        require(rates.setdefault(method, lr) == lr, "同一参数化的初始学习率不同")
++        row = dict(parameterization=method, loss_type=loss, lr=lr)
++        if loss == "hybrid":
++            options = {k: tr.pop(k) for k in ("hybrid_calibration", "hybrid_weight") if k in tr}
++            if calibration is None:
++                calibration = options
++            require(options == calibration, "Hybrid 权重策略不一致")
++            row.update(options)
++        if shared is None:
++            shared = common
++        require(common == shared, f"{name} 存在未授权的控制变量差异")
++        changes[name] = row
++    require(len(changes) >= 2, "消融至少需要两组")
++    return dict(common=shared, differences=changes)
++
++
++def build_matrix(spec_path, output, gpu_uuids=None):
++    """展开声明的组合，保存完整 YAML、指纹与差异，可选输出批处理清单。"""
++    spec = read_yaml(spec_path)
++    fields(spec, ("base_config", "seed", "lr_by_method", "experiments"),
++           ("hybrid_calibration", "diagnostics"))
++    require(type(spec["seed"]) is int and spec["seed"] == 1234, "当前引擎锁定种子 1234")
++    base = load_config(resolve(spec["base_config"]), training=True)
++    configs = {}
++    for name, row in spec["experiments"].items():
++        require(re.fullmatch(r"[a-z0-9]+(?:_[a-z0-9]+)*", name), "组名须使用小写 snake_case")
++        fields(row, ("parameterization", "loss_type"))
++        cfg = deepcopy(base)
++        tr = cfg["training"]
++        tr.update(row, lr=spec["lr_by_method"][row["parameterization"]])
++        if row["loss_type"] == "hybrid":
++            tr["hybrid_calibration"] = spec["hybrid_calibration"]
++        if "diagnostics" in spec:
++            cfg["diagnostics"] = spec["diagnostics"]
++        configs[name] = cfg
++    report = check_controls(configs)
++    root = Path(output).resolve()
++    root.mkdir(parents=True, exist_ok=False)
++    jobs, hashes = [], {}
++    for name, cfg in configs.items():
++        path = root / (name + ".yaml")
++        with path.open("x", encoding="utf-8") as stream:
++            json.dump(cfg, stream, indent=2, ensure_ascii=False, allow_nan=False)
++        load_config(path, training=True)
++        hashes[str(path)] = sha256(path)
++        jobs.append(dict(config=str(path), out=str(root / "runs" / name), seed=spec["seed"]))
++    # 同一份归档和初模只需核验一次，包含几何、子波、观测与掩码的字节指纹。
++    bundle = load_data(base)
++    require(len(bundle["holdout_ids"]) > 0, "消融需要留出炮")
++    report.update(seed=spec["seed"], spec_sha256=sha256(spec_path), configs=hashes,
++                  inputs=bundle["fingerprints"], training_shots=bundle["ids"].tolist(),
++                  holdout_shots=bundle["holdout_ids"].tolist(), jobs=jobs)
++    audit = root / "controls.json"
++    save_json(audit, report)
++    if gpu_uuids:
++        save_json(root / "jobs.yaml", dict(gpu_uuids=gpu_uuids, jobs=jobs, controls=str(audit)))
++    return report
++
++
++def verify_matrix(path, jobs):
++    """派发前核对冻结配置、种子、炮集来源与作业表，拒绝替换初模或插入接力。"""
++    report = read_json(resolve(path))
++    require(report["jobs"] == jobs, "消融作业表与冻结清单不同")
++    configs = {}
++    for row in jobs:
++        file = resolve(row["config"])
++        require(sha256(file) == report["configs"][str(file)], f"消融配置已修改 {file}")
++        configs[file.stem] = load_config(file, training=True)
++    checked = check_controls(configs)
++    require(all(checked[k] == report[k] for k in checked), "消融差异与清单不一致")
++    bundle = load_data(next(iter(configs.values())))
++    require(bundle["fingerprints"] == report["inputs"], "冻结数据或初始速度已变化")
++    return report["configs"]

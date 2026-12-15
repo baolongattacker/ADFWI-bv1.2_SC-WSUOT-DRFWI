@@ -1,0 +1,39 @@
+{
+  "gpu_uuids": [
+    "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+    "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb"
+  ],
+  "jobs": [
+    {
+      "config": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/a_grid_l2.yaml",
+      "out": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/runs/a_grid_l2",
+      "seed": 1234
+    },
+    {
+      "config": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/b_grid_ws.yaml",
+      "out": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/runs/b_grid_ws",
+      "seed": 1234
+    },
+    {
+      "config": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/c_cnn_l2.yaml",
+      "out": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/runs/c_cnn_l2",
+      "seed": 1234
+    },
+    {
+      "config": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/d_cnn_ws.yaml",
+      "out": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/runs/d_cnn_ws",
+      "seed": 1234
+    },
+    {
+      "config": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/e_grid_hybrid.yaml",
+      "out": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/runs/e_grid_hybrid",
+      "seed": 1234
+    },
+    {
+      "config": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/f_cnn_hybrid.yaml",
+      "out": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/runs/f_cnn_hybrid",
+      "seed": 1234
+    }
+  ],
+  "controls": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/controls.json"
+}

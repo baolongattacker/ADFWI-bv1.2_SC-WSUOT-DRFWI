@@ -1,0 +1,3522 @@
+{
+  "points_zx_m": {
+    "core": [
+      1000,
+      3750
+    ],
+    "deep": [
+      2300,
+      3750
+    ],
+    "left": [
+      2300,
+      1000
+    ]
+  },
+  "order": [
+    "core_pixel",
+    "core_gauss",
+    "deep_pixel",
+    "deep_gauss",
+    "left_pixel",
+    "left_gauss"
+  ],
+  "spacing_m": 12.5,
+  "shape_zx": [
+    221,
+    601
+  ],
+  "mask_nodes": {
+    "sediment": 110584,
+    "deep": 36661,
+    "core": 44403,
+    "deep_left": 7320,
+    "deep_right": 7320,
+    "deep_corners": 14640
+  },
+  "gaussian_sigma_m": 37.5,
+  "probe_mass": 1,
+  "v0_sediment_m_s": {
+    "mean": 2539.6720043679943,
+    "min": 1565.4725341796875,
+    "max": 3524.5185546875,
+    "max_row_range": 0.0,
+    "dz_step_range": [
+      0.0,
+      10.76416015625
+    ]
+  },
+  "environment": {
+    "device": "cpu",
+    "threads": 2,
+    "dtype": "float32",
+    "torch": "2.14.1+cu132",
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "executable": "/home1/jiangdx/.conda/envs/deepwave01/bin/python",
+    "git": "dab46e0a9e1c0407ac386d093fcf0ab5feeaf9f1"
+  },
+  "input_sha256": {
+    "examples/DR-FWI/experiments/s2_cnn_diag/diagnostics.json": "1b35f3633738d9dd4a79116d6afcf6bcaa7d9a341066b0c0929638e37d8a536f",
+    "examples/DR-FWI/experiments/s2_cnn_diag/diagnose.py": "8c3b3bb09fbd374100d60e21f83e428414a5f6c60813bfcbd299e33c7b37fd23",
+    "ADFWI/dip/model/CNN.py": "5e004efe7ff927b53e75b87ad2296cb5d4c70150b3249afa4203f21d957d644a",
+    "examples/DR-FWI/workflow/model_loss.py": "2c6b4dd581cdfb47387c2c870955a10733a2fc19c20ca4397b0c03dcbd06ede6",
+    "examples/DR-FWI/workflow/evaluate.py": "dadd454999621c0fe459634f9815b04179b4ac29ed6fec4e0c3d7481903b8032",
+    "examples/DR-FWI/experiments/a100_multiscale_v4_dw/frozen/models_and_geometry.npz": "b5c5f2b7e931a0f6970b7644a9c193b34355c3c18d8a0b4c2d1a09430e29f7c7",
+    "examples/DR-FWI/experiments/a100_multiscale_v4_dw/frozen/manifest.json": "b8fd9f0e2684ece1de3ac09477c084d7a2dbf87571a4962924077d0f40f39c3d",
+    "examples/DR-FWI/experiments/s2_cnn_diag/ablate_mapping_step1.py": "81adcb16f0c95a1330efae95112071737bd62739139b2a3a4054bcc6aec2e90e",
+    "examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/runs/c_cnn_l2/artifacts/recipe.json": "1b5425eaad0a677f5b79ebbb4a2c168f083368f417ebb1358360dd1fd178efb0",
+    "examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/runs/c_cnn_l2/artifacts/gradient_snapshot.npz": "bda3ae14b01209c3da03b06e61abdc3dfe6f29a20285e3ca5848625409f16718",
+    "examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/runs/c_cnn_l2/report/metrics.jsonl": "361f76993bd99346f9b8c779406fef7c17b8645476bbd6af0deadaab27fb4286",
+    "examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/runs/d_cnn_ws/artifacts/recipe.json": "efbc151296df234910e15a652ef15768af1336a27d2bf71081e8d0493555f604",
+    "examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/runs/d_cnn_ws/artifacts/gradient_snapshot.npz": "02dfef619c3f4225f8994e9764719b3561a362f5134cf701b1683df23622ac84",
+    "examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/runs/d_cnn_ws/report/metrics.jsonl": "a63c2078270960fdb07c5264f2dc503448479df8591976f0f824b081f2bce223",
+    "examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/runs/c_cnn_l2/config.yaml": "728c631e8415c7318fe4f9d895ce0c45aa84f4e584514b545bf2b4a4bbc94fcb",
+    "examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/runs/d_cnn_ws/config.yaml": "c09789bf77bd07b260b203a56a40ddfa6b92e93eb56223dc9cd3b70fc0f3be7a",
+    "ADFWI/dip/dip_acoustic_model.py": "a79c2ff31d33e6dc8330f17113957386db866a0bec5ec145359a45d641171b58",
+    "ADFWI/dip/__init__.py": "6c15740869665245448653368431b3123309fbf9dd70b04b8c0c1edca90ad767",
+    "examples/DR-FWI/workflow/engine.py": "70bd9ed5f87c201dec09129c2976fba2f3b39707c4d7d5454016090dd7b27cbb",
+    "examples/DR-FWI/experiments/s2_cnn_diag/mapping_step1.json": "d994d0fec6243241cf57b5b86e668171fa877c186385dd05acb7fa8184e94e38",
+    "examples/DR-FWI/experiments/s2_cnn_diag/s23_fit.py": "010c104d50371eff6d31e87bf34d8792693196d54c267917a0bd5907316b3257",
+    "examples/DR-FWI/experiments/s2_cnn_diag/s23_diagnose.py": "001a3c856a9f2f7985133e66d3bbdacf0c22efab1e5997ca50ec903855541d5d",
+    "examples/dip/DIP-ADFWI/01_Multi-CNN/02_inversion_5layer-256-32-32-32-16.py": "124b487ca1e4a33ceb69c7c5fbd1e8a16f103fc8416936e12937627b1bf53cab",
+    "examples/DR-FWI/reparameterization-strategy/Overthrust-dv/03_3_inversion-vp-CNN-4x64.py": "8a6fdf2630307d8a34923137f988507e36b978cc4bb08ee6e3c9843c88434954"
+  },
+  "elapsed_local_s": 13.66498553659767,
+  "arrays_sha256": "1757aad3f75c197806cde622fa291125e5a9310c18b8b253a9bf17828dce3ed5",
+  "steps_sha256": "6014855b2bc6f195eb3da8b918574838b2f2426a89ced770688c083c9f117d3f",
+  "fp64_calibration_checks": {
+    "B_IN_Adam_L2": {
+      "precision": "FP64",
+      "finite": {
+        "rms_m_s": 0.9999997031043825,
+        "mean_m_s": 0.10472453954670712,
+        "dc": 0.010967235695517283,
+        "structure_rms_m_s": 0.9945009688409483,
+        "p99_m_s": 3.877679233214316,
+        "cos_minus_g": {
+          "sediment": 0.7249355063381916,
+          "deep": 0.011245069618067892,
+          "core": 0.8127181550013434,
+          "deep_left": 0.08330698201036238,
+          "deep_right": 0.004582596078023611,
+          "deep_corners": 0.0304068891103546
+        },
+        "cos_truth": {
+          "sediment": 0.012021471036904619,
+          "deep": -0.13992473027959684,
+          "core": 0.08841280487578895,
+          "deep_left": 0.06005598401653946,
+          "deep_right": -0.3570306821929054,
+          "deep_corners": -0.21473875408569054
+        },
+        "parseval_relative_error": 0.0,
+        "dct": {
+          "gt800_including_DC": 0.739415405245604,
+          "400_800": 0.15358543271909808,
+          "200_400": 0.06365115665569966,
+          "100_200": 0.0247740537900063,
+          "50_100": 0.00983517930371618,
+          "lt50": 0.00873877228587542
+        },
+        "gt800_without_DC": 0.7284481695500867,
+        "band_100_400": 0.08842521044570596
+      },
+      "eta": 1.2003472381384403e-06,
+      "trials_eta_rms": [
+        [
+          1.1997039337346491e-06,
+          0.9994640680768435
+        ],
+        [
+          1.2003472381384403e-06,
+          0.9999997031043825
+        ]
+      ],
+      "dc_difference": 3.6683688602722614e-06
+    },
+    "E2_Adam_L2": {
+      "precision": "FP64",
+      "finite": {
+        "rms_m_s": 0.9999999656992566,
+        "mean_m_s": 0.7288159218221887,
+        "dc": 0.5311726843407618,
+        "structure_rms_m_s": 0.6847096344414834,
+        "p99_m_s": 1.5517257919981762,
+        "cos_minus_g": {
+          "sediment": 0.36852746763423816,
+          "deep": 0.2705877811508269,
+          "core": 0.4434041800651164,
+          "deep_left": -0.06284342533837006,
+          "deep_right": 0.0025082688411143853,
+          "deep_corners": -0.025154210361030556
+        },
+        "cos_truth": {
+          "sediment": -0.005138026144379152,
+          "deep": 0.06988030280414352,
+          "core": 0.13336985530168424,
+          "deep_left": 0.369202122675106,
+          "deep_right": -0.5424690074454295,
+          "deep_corners": -0.14229478656750297
+        },
+        "parseval_relative_error": 1.1102230246251565e-16,
+        "dct": {
+          "gt800_including_DC": 0.9971530846962298,
+          "400_800": 0.00252130966317502,
+          "200_400": 0.0002338613417807654,
+          "100_200": 6.907603737709377e-05,
+          "50_100": 1.9990376469536867e-05,
+          "lt50": 2.677884967966892e-06
+        },
+        "gt800_without_DC": 0.46598040035546795,
+        "band_100_400": 0.00030293737915785917
+      },
+      "eta": 1.5334927352056296e-06,
+      "trials_eta_rms": [
+        [
+          1.5337772163122818e-06,
+          1.000185511871117
+        ],
+        [
+          1.5334927352056296e-06,
+          0.9999999656992566
+        ]
+      ],
+      "dc_difference": 5.88011952984413e-06
+    },
+    "E2_sign_L2": {
+      "precision": "FP64",
+      "finite": {
+        "rms_m_s": 0.9999999656992089,
+        "mean_m_s": 0.7288152382583185,
+        "dc": 0.5311716879567472,
+        "structure_rms_m_s": 0.6847103620370364,
+        "p99_m_s": 1.5517252063070623,
+        "cos_minus_g": {
+          "sediment": 0.3685273323694905,
+          "deep": 0.2705868442846316,
+          "core": 0.44340416181334597,
+          "deep_left": -0.0628431352879611,
+          "deep_right": 0.002508556671722878,
+          "deep_corners": -0.025153723914735717
+        },
+        "cos_truth": {
+          "sediment": -0.005138226460918136,
+          "deep": 0.06987965698958824,
+          "core": 0.13336987092516345,
+          "deep_left": 0.369207552899618,
+          "deep_right": -0.5424738209327354,
+          "deep_corners": -0.14229838339107093
+        },
+        "parseval_relative_error": 1.1102230246251565e-16,
+        "dct": {
+          "gt800_including_DC": 0.9971531312678709,
+          "400_800": 0.0025212625203682145,
+          "200_400": 0.0002338613604365849,
+          "100_200": 6.907648829519729e-05,
+          "50_100": 1.9990458465754483e-05,
+          "lt50": 2.677904563580625e-06
+        },
+        "gt800_without_DC": 0.4659814433111237,
+        "band_100_400": 0.0003029378487317822
+      },
+      "eta": 1.533492123569961e-06,
+      "trials_eta_rms": [
+        [
+          1.533776603230544e-06,
+          1.0001855110021176
+        ],
+        [
+          1.533492123569961e-06,
+          0.9999999656992089
+        ]
+      ],
+      "dc_difference": 5.954026794596778e-06
+    }
+  },
+  "mappings": {
+    "Grid": {
+      "probes": {
+        "core_pixel": {
+          "local_energy": {
+            "100": 1.0,
+            "200": 1.0,
+            "400": 1.0
+          },
+          "dc": 9.042899515300586e-06,
+          "peak_zx_m": [
+            1000.0,
+            3750.0
+          ],
+          "peak_value": 1.0,
+          "shift_zx_m": [
+            0.0,
+            0.0
+          ],
+          "offset_m": 0.0,
+          "source_to_peak": 1.0,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 6.25,
+              "sides_m": [
+                6.25,
+                6.25
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 6.25,
+              "sides_m": [
+                6.25,
+                6.25
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 6.25,
+              "sides_m": [
+                6.25,
+                6.25
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 6.25,
+              "sides_m": [
+                6.25,
+                6.25
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            0.0,
+            0.0
+          ],
+          "row_constant_energy": 0.0016638935108153079,
+          "deep_leak": {
+            "peak_over_near100": 0.0,
+            "peak_over_global": 0.0,
+            "rms_over_near100": 0.0
+          },
+          "quadratic_relative_error": 0.0,
+          "self_energy": 1.0,
+          "self_fraction": {
+            "network.pixels": 1.0
+          }
+        },
+        "core_gauss": {
+          "local_energy": {
+            "100": 0.9990413917163424,
+            "200": 0.999999999999453,
+            "400": 1.0000000000000002
+          },
+          "dc": 0.0010227278362401964,
+          "peak_zx_m": [
+            1000.0,
+            3750.0
+          ],
+          "peak_value": 0.017683882266283035,
+          "shift_zx_m": [
+            0.0,
+            0.0
+          ],
+          "offset_m": 0.0,
+          "source_to_peak": 1.0,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 44.31426857029975,
+              "sides_m": [
+                44.31426857029975,
+                44.31426857029975
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 44.31426857029975,
+              "sides_m": [
+                44.31426857029975,
+                44.31426857029975
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 44.31426857029975,
+              "sides_m": [
+                44.31426857029975,
+                44.31426857029975
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 44.31426857029975,
+              "sides_m": [
+                44.31426857029975,
+                44.31426857029975
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            26.516504253847923,
+            26.516504253847923
+          ],
+          "row_constant_energy": 0.01769504672505756,
+          "deep_leak": {
+            "peak_over_near100": 0.0,
+            "peak_over_global": 0.0,
+            "rms_over_near100": 0.0
+          },
+          "quadratic_relative_error": 2.220446049250313e-16,
+          "self_energy": 0.00884194137930073,
+          "self_fraction": {
+            "network.pixels": 1.0
+          }
+        },
+        "deep_pixel": {
+          "local_energy": {
+            "100": 1.0,
+            "200": 1.0,
+            "400": 1.0
+          },
+          "dc": 9.042899515300586e-06,
+          "peak_zx_m": [
+            2300.0,
+            3750.0
+          ],
+          "peak_value": 1.0,
+          "shift_zx_m": [
+            0.0,
+            0.0
+          ],
+          "offset_m": 0.0,
+          "source_to_peak": 1.0,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 6.25,
+              "sides_m": [
+                6.25,
+                6.25
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 6.25,
+              "sides_m": [
+                6.25,
+                6.25
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 6.25,
+              "sides_m": [
+                6.25,
+                6.25
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 6.25,
+              "sides_m": [
+                6.25,
+                6.25
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            0.0,
+            0.0
+          ],
+          "row_constant_energy": 0.0016638935108153079,
+          "quadratic_relative_error": 0.0,
+          "self_energy": 1.0,
+          "self_fraction": {
+            "network.pixels": 1.0
+          }
+        },
+        "deep_gauss": {
+          "local_energy": {
+            "100": 0.9990413917163424,
+            "200": 0.999999999999453,
+            "400": 1.0000000000000002
+          },
+          "dc": 0.001022727836240196,
+          "peak_zx_m": [
+            2300.0,
+            3750.0
+          ],
+          "peak_value": 0.017683882266283035,
+          "shift_zx_m": [
+            0.0,
+            0.0
+          ],
+          "offset_m": 0.0,
+          "source_to_peak": 1.0,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 44.31426857029975,
+              "sides_m": [
+                44.31426857029975,
+                44.31426857029975
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 44.31426857029975,
+              "sides_m": [
+                44.31426857029975,
+                44.31426857029975
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 44.31426857029975,
+              "sides_m": [
+                44.31426857029975,
+                44.31426857029975
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 44.31426857029975,
+              "sides_m": [
+                44.31426857029975,
+                44.31426857029975
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            26.516504253847923,
+            26.516504253847923
+          ],
+          "row_constant_energy": 0.01769504672505756,
+          "quadratic_relative_error": 2.220446049250313e-16,
+          "self_energy": 0.00884194137930073,
+          "self_fraction": {
+            "network.pixels": 1.0
+          }
+        },
+        "left_pixel": {
+          "local_energy": {
+            "100": 1.0,
+            "200": 1.0,
+            "400": 1.0
+          },
+          "dc": 9.042899515300586e-06,
+          "peak_zx_m": [
+            2300.0,
+            1000.0
+          ],
+          "peak_value": 1.0,
+          "shift_zx_m": [
+            0.0,
+            0.0
+          ],
+          "offset_m": 0.0,
+          "source_to_peak": 1.0,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 6.25,
+              "sides_m": [
+                6.25,
+                6.25
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 6.25,
+              "sides_m": [
+                6.25,
+                6.25
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 6.25,
+              "sides_m": [
+                6.25,
+                6.25
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 6.25,
+              "sides_m": [
+                6.25,
+                6.25
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            0.0,
+            0.0
+          ],
+          "row_constant_energy": 0.0016638935108153079,
+          "quadratic_relative_error": 0.0,
+          "self_energy": 1.0,
+          "self_fraction": {
+            "network.pixels": 1.0
+          }
+        },
+        "left_gauss": {
+          "local_energy": {
+            "100": 0.9990413917163424,
+            "200": 0.999999999999453,
+            "400": 1.0000000000000002
+          },
+          "dc": 0.0010227278362401964,
+          "peak_zx_m": [
+            2300.0,
+            1000.0
+          ],
+          "peak_value": 0.017683882266283035,
+          "shift_zx_m": [
+            0.0,
+            0.0
+          ],
+          "offset_m": 0.0,
+          "source_to_peak": 1.0,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 44.31426857029975,
+              "sides_m": [
+                44.31426857029975,
+                44.31426857029975
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 44.31426857029975,
+              "sides_m": [
+                44.31426857029975,
+                44.31426857029975
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 44.31426857029975,
+              "sides_m": [
+                44.31426857029975,
+                44.31426857029975
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 44.31426857029975,
+              "sides_m": [
+                44.31426857029975,
+                44.31426857029975
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            26.516504253847923,
+            26.516504253847923
+          ],
+          "row_constant_energy": 0.01769504672505756,
+          "quadratic_relative_error": 2.220446049250313e-16,
+          "self_energy": 0.00884194137930073,
+          "self_fraction": {
+            "network.pixels": 1.0
+          }
+        }
+      },
+      "normalized_gram": [
+        [
+          1.0,
+          0.1880631903056237,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.1880631903056237,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.18806319030562374,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.18806319030562374,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.18806319030562374
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.18806319030562374,
+          1.0
+        ]
+      ],
+      "symmetry_error": 0.0
+    },
+    "SmoothGrid": {
+      "probes": {
+        "core_pixel": {
+          "local_energy": {
+            "100": 0.8588075718166028,
+            "200": 0.9996417476629591,
+            "400": 0.9999999999999969
+          },
+          "dc": 0.0036353874448238127,
+          "peak_zx_m": [
+            1000.0,
+            3750.0
+          ],
+          "peak_value": 0.004974295385181904,
+          "shift_zx_m": [
+            0.0,
+            0.0
+          ],
+          "offset_m": 0.0,
+          "source_to_peak": 1.0,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 83.32795304418025,
+              "sides_m": [
+                83.32795211197111,
+                83.32795397638937
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 83.32795118697673,
+              "sides_m": [
+                83.32795025476803,
+                83.32795211918544
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 83.32795304418025,
+              "sides_m": [
+                83.32795211197111,
+                83.32795397638937
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 83.32795118697673,
+              "sides_m": [
+                83.32795025476803,
+                83.32795211918544
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            49.9986007594715,
+            49.99859978336747
+          ],
+          "row_constant_energy": 0.03336161214441082,
+          "deep_leak": {
+            "peak_over_near100": 0.0,
+            "peak_over_global": 0.0,
+            "rms_over_near100": 0.0
+          },
+          "quadratic_relative_error": 9.357634078721588e-08,
+          "self_energy": 0.004974295850658308,
+          "self_fraction": {
+            "network.pixel": 1.0
+          }
+        },
+        "core_gauss": {
+          "local_energy": {
+            "100": 0.7830861250133555,
+            "200": 0.9979510430533007,
+            "400": 0.9999999999884925
+          },
+          "dc": 0.004657922806220322,
+          "peak_zx_m": [
+            1000.0,
+            3750.0
+          ],
+          "peak_value": 0.003882375080138445,
+          "shift_zx_m": [
+            0.0,
+            0.0
+          ],
+          "offset_m": 0.0,
+          "source_to_peak": 1.0,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 94.31549762984521,
+              "sides_m": [
+                94.3154987408728,
+                94.31549651881762
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 94.31549799858304,
+              "sides_m": [
+                94.31549725629328,
+                94.3154987408728
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 94.31549762984521,
+              "sides_m": [
+                94.3154987408728,
+                94.31549651881762
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 94.31549799858304,
+              "sides_m": [
+                94.31549725629328,
+                94.3154987408728
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            56.59372132203343,
+            56.59372174574923
+          ],
+          "row_constant_energy": 0.03776311557303923,
+          "deep_leak": {
+            "peak_over_near100": 0.0,
+            "peak_over_global": 0.0,
+            "rms_over_near100": 0.0
+          },
+          "quadratic_relative_error": 3.489915956222944e-08,
+          "self_energy": 0.0031835425510548278,
+          "self_fraction": {
+            "network.pixel": 1.0
+          }
+        },
+        "deep_pixel": {
+          "local_energy": {
+            "100": 0.8588075718166026,
+            "200": 0.999641747662959,
+            "400": 0.9999999999999967
+          },
+          "dc": 0.0036353874448238122,
+          "peak_zx_m": [
+            2300.0,
+            3750.0
+          ],
+          "peak_value": 0.004974295385181904,
+          "shift_zx_m": [
+            0.0,
+            0.0
+          ],
+          "offset_m": 0.0,
+          "source_to_peak": 1.0,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 83.32795304418025,
+              "sides_m": [
+                83.32795211197111,
+                83.32795397638937
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 83.32795118697673,
+              "sides_m": [
+                83.32795025476803,
+                83.32795211918544
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 83.32795304418025,
+              "sides_m": [
+                83.32795211197111,
+                83.32795397638937
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 83.32795118697673,
+              "sides_m": [
+                83.32795025476803,
+                83.32795211918544
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            49.99860075947149,
+            49.99859978336747
+          ],
+          "row_constant_energy": 0.033361612144410815,
+          "quadratic_relative_error": 9.357634078721588e-08,
+          "self_energy": 0.004974295850658308,
+          "self_fraction": {
+            "network.pixel": 1.0
+          }
+        },
+        "deep_gauss": {
+          "local_energy": {
+            "100": 0.7830861250133555,
+            "200": 0.9979510430533008,
+            "400": 0.9999999999884926
+          },
+          "dc": 0.004657922781779405,
+          "peak_zx_m": [
+            2300.0,
+            3750.0
+          ],
+          "peak_value": 0.003882375080138445,
+          "shift_zx_m": [
+            0.0,
+            0.0
+          ],
+          "offset_m": 0.0,
+          "source_to_peak": 1.0,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 94.31549762984521,
+              "sides_m": [
+                94.3154987408728,
+                94.31549651881762
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 94.31549799858304,
+              "sides_m": [
+                94.31549725629328,
+                94.3154987408728
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 94.31549762984521,
+              "sides_m": [
+                94.3154987408728,
+                94.31549651881762
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 94.31549799858304,
+              "sides_m": [
+                94.31549725629328,
+                94.3154987408728
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            56.59372132203344,
+            56.593721745749086
+          ],
+          "row_constant_energy": 0.03776311557303922,
+          "quadratic_relative_error": 3.489916000631865e-08,
+          "self_energy": 0.003183542551054827,
+          "self_fraction": {
+            "network.pixel": 1.0
+          }
+        },
+        "left_pixel": {
+          "local_energy": {
+            "100": 0.8588075718166028,
+            "200": 0.9996417476629591,
+            "400": 0.9999999999999969
+          },
+          "dc": 0.0036353874448238127,
+          "peak_zx_m": [
+            2300.0,
+            1000.0
+          ],
+          "peak_value": 0.004974295385181904,
+          "shift_zx_m": [
+            0.0,
+            0.0
+          ],
+          "offset_m": 0.0,
+          "source_to_peak": 1.0,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 83.32795304418025,
+              "sides_m": [
+                83.32795211197111,
+                83.32795397638937
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 83.32795118697673,
+              "sides_m": [
+                83.32795025476803,
+                83.32795211918544
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 83.32795304418025,
+              "sides_m": [
+                83.32795211197111,
+                83.32795397638937
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 83.32795118697673,
+              "sides_m": [
+                83.32795025476803,
+                83.32795211918544
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            49.9986007594715,
+            49.99859978336747
+          ],
+          "row_constant_energy": 0.03336161214441082,
+          "quadratic_relative_error": 9.357634078721588e-08,
+          "self_energy": 0.004974295850658308,
+          "self_fraction": {
+            "network.pixel": 1.0
+          }
+        },
+        "left_gauss": {
+          "local_energy": {
+            "100": 0.7830861250133555,
+            "200": 0.9979510430533008,
+            "400": 0.9999999999884926
+          },
+          "dc": 0.004657922781779405,
+          "peak_zx_m": [
+            2300.0,
+            1000.0
+          ],
+          "peak_value": 0.003882375080138445,
+          "shift_zx_m": [
+            0.0,
+            0.0
+          ],
+          "offset_m": 0.0,
+          "source_to_peak": 1.0,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 94.31549762984521,
+              "sides_m": [
+                94.3154987408728,
+                94.31549651881762
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 94.31549799858304,
+              "sides_m": [
+                94.31549725629328,
+                94.3154987408728
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 94.31549762984521,
+              "sides_m": [
+                94.3154987408728,
+                94.31549651881762
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 94.31549799858304,
+              "sides_m": [
+                94.31549725629328,
+                94.3154987408728
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            56.59372132203344,
+            56.59372174574909
+          ],
+          "row_constant_energy": 0.03776311557303923,
+          "quadratic_relative_error": 3.489915978427405e-08,
+          "self_energy": 0.0031835425510548278,
+          "self_fraction": {
+            "network.pixel": 1.0
+          }
+        }
+      },
+      "normalized_gram": [
+        [
+          1.0,
+          0.9756102805558762,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.9756103828323658,
+          1.0,
+          0.0,
+          4.495645791649117e-72,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.9756102805558763,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4.495645808337323e-72,
+          0.9756103828323659,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.9756102805558763
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.9756103828323659,
+          1.0
+        ]
+      ],
+      "symmetry_error": 1.022764896108086e-07
+    },
+    "CNN": {
+      "probes": {
+        "core_pixel": {
+          "local_energy": {
+            "100": 0.006863927856594681,
+            "200": 0.022424679255617103,
+            "400": 0.0523857952334027
+          },
+          "dc": 0.9155332244539481,
+          "peak_zx_m": [
+            2137.5,
+            5412.5
+          ],
+          "peak_value": 18564.25,
+          "shift_zx_m": [
+            1137.5,
+            1662.5
+          ],
+          "offset_m": 2014.4012758137342,
+          "source_to_peak": 0.8509815362524745,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 144.82294746018738,
+              "sides_m": [
+                212.66474347154121,
+                76.98115144883353
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 77.3851714318143,
+              "sides_m": [
+                67.27058888708848,
+                87.49975397654012
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 290.5746436675438,
+              "sides_m": [
+                280.252110848176,
+                300.8971764869115
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 490.97845169112964,
+              "sides_m": [
+                298.9047369756282,
+                683.052166406631
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            2130.990192033809,
+            822.9003700781218
+          ],
+          "row_constant_energy": 0.9335598003156815,
+          "deep_leak": {
+            "peak_over_near100": 1.0481012619144945,
+            "peak_over_global": 1.0,
+            "rms_over_near100": 0.46761910573478527
+          },
+          "quadratic_relative_error": 2.131899190516151e-08,
+          "self_energy": 15797.833647581112,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.009151492446484126,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.15702922561649307,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.2990642815916726,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.26008977756248786,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.15543472057710184,
+            "network.backbone.CNN_out.0.weight": 0.11923050220576062
+          }
+        },
+        "core_gauss": {
+          "local_energy": {
+            "100": 0.006591023349758628,
+            "200": 0.022371780783183144,
+            "400": 0.05341929724711803
+          },
+          "dc": 0.9173079225928192,
+          "peak_zx_m": [
+            2137.5,
+            5412.5
+          ],
+          "peak_value": 18432.861328125,
+          "shift_zx_m": [
+            1137.5,
+            1662.5
+          ],
+          "offset_m": 2014.4012758137342,
+          "source_to_peak": 0.8183293996106011,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 146.1061859982221,
+              "sides_m": [
+                214.05646965306767,
+                78.15590234337651
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 76.7029352508383,
+              "sides_m": [
+                66.17780969771133,
+                87.22806080396526
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 301.4902089384932,
+              "sides_m": [
+                285.54956214490204,
+                317.4308557320844
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 513.4427050702704,
+              "sides_m": [
+                340.3405200446664,
+                686.5448900958744
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            2128.706644122853,
+            822.9692932560757
+          ],
+          "row_constant_energy": 0.9350298292429026,
+          "deep_leak": {
+            "peak_over_near100": 1.0484520054191058,
+            "peak_over_global": 1.0,
+            "rms_over_near100": 0.47704984654075866
+          },
+          "quadratic_relative_error": 1.2926024028914185e-07,
+          "self_energy": 14806.550397831086,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.008539253975217197,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.15353816203479181,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.3023845489817952,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.24816938023872273,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.16352415839262896,
+            "network.backbone.CNN_out.0.weight": 0.12384449637684407
+          }
+        },
+        "deep_pixel": {
+          "local_energy": {
+            "100": 0.00902605327183143,
+            "200": 0.02969038083068801,
+            "400": 0.08025855710689428
+          },
+          "dc": 0.8922160399509215,
+          "peak_zx_m": [
+            2400.0,
+            3737.5
+          ],
+          "peak_value": 25066.669921875,
+          "shift_zx_m": [
+            100.0,
+            -12.5
+          ],
+          "offset_m": 100.77822185373186,
+          "source_to_peak": 0.7936995364315553,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 303.6186352843766,
+              "sides_m": [
+                305.0044838581108,
+                302.23278671064236
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 160.10909941291376,
+              "sides_m": [
+                146.61056503634822,
+                173.6076337894793
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 408.03927099372163,
+              "sides_m": [
+                529.9705661968267,
+                286.1079757906166
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 276.6570359548819,
+              "sides_m": [
+                249.1333515256283,
+                304.1807203841355
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            2111.011782786014,
+            953.0647489261912
+          ],
+          "row_constant_energy": 0.9067960321402014,
+          "quadratic_relative_error": 5.883890064062314e-07,
+          "self_energy": 19895.416003119055,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.013625043884017746,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.20688625054675824,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.27171125696476656,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.14806740621835576,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.18044082687831922,
+            "network.backbone.CNN_out.0.weight": 0.17926921550778252
+          }
+        },
+        "deep_gauss": {
+          "local_energy": {
+            "100": 0.00863519391448441,
+            "200": 0.029079760135635426,
+            "400": 0.07991839805782816
+          },
+          "dc": 0.8912169571593398,
+          "peak_zx_m": [
+            2400.0,
+            3737.5
+          ],
+          "peak_value": 25138.72265625,
+          "shift_zx_m": [
+            100.0,
+            -12.5
+          ],
+          "offset_m": 100.77822185373186,
+          "source_to_peak": 0.7456580384500816,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 311.47851481505177,
+              "sides_m": [
+                318.52149736816153,
+                304.435532261942
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 176.8014545103271,
+              "sides_m": [
+                176.884244232183,
+                176.7186647884712
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 445.6939851384535,
+              "sides_m": [
+                532.1371312706721,
+                359.2508390062349
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 295.4525494500061,
+              "sides_m": [
+                278.85986780626075,
+                312.0452310937514
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            2116.7032971301887,
+            952.3443229819729
+          ],
+          "row_constant_energy": 0.9057434359089037,
+          "quadratic_relative_error": 2.3175335095437788e-07,
+          "self_energy": 18399.963841482462,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.0115824501135348,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.18534964823605074,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.2655105735573648,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.1560893266669304,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.18490113825949342,
+            "network.backbone.CNN_out.0.weight": 0.1965668631666257
+          }
+        },
+        "left_pixel": {
+          "local_energy": {
+            "100": 0.007404964484676603,
+            "200": 0.017135247729654836,
+            "400": 0.034377810040763505
+          },
+          "dc": 0.8928826331715073,
+          "peak_zx_m": [
+            2325.0,
+            1000.0
+          ],
+          "peak_value": 14943.0283203125,
+          "shift_zx_m": [
+            25.0,
+            0.0
+          ],
+          "offset_m": 25.0,
+          "source_to_peak": 0.8341610103635154,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 96.1024598014685,
+              "sides_m": [
+                71.19762355237947,
+                121.00729605055753
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 91.45649130636701,
+              "sides_m": [
+                72.75383351909045,
+                110.15914909364359
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 158.98744178261447,
+              "sides_m": [
+                121.0076778555894,
+                196.96720570963953
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 176.05941236374542,
+              "sides_m": [
+                168.8126920324408,
+                183.30613269505002
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            3491.73574484697,
+            973.1473041085649
+          ],
+          "row_constant_energy": 0.9122314957509297,
+          "quadratic_relative_error": 2.4831873990383e-07,
+          "self_energy": 12464.894696829444,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.016785474597565228,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.2486448835862478,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.21463912384621017,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.13842353113834321,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.20957171224384674,
+            "network.backbone.CNN_out.0.weight": 0.17193527458778682
+          }
+        },
+        "left_gauss": {
+          "local_energy": {
+            "100": 0.005769664553106195,
+            "200": 0.014155514164615164,
+            "400": 0.03191663889063715
+          },
+          "dc": 0.9068003964943189,
+          "peak_zx_m": [
+            2325.0,
+            1000.0
+          ],
+          "peak_value": 12411.248046875,
+          "shift_zx_m": [
+            25.0,
+            0.0
+          ],
+          "offset_m": 25.0,
+          "source_to_peak": 0.812340006599986,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 129.50059509958513,
+              "sides_m": [
+                112.78605595459649,
+                146.21513424457376
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 159.70682265764503,
+              "sides_m": [
+                156.18534841383968,
+                163.22829690145036
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 177.54889930363532,
+              "sides_m": [
+                124.78196658803799,
+                230.31583201923266
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 242.94065813202064,
+              "sides_m": [
+                259.8130272991878,
+                226.06828896485345
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            3511.862017719622,
+            976.8484480392012
+          ],
+          "row_constant_energy": 0.9252512755212081,
+          "quadratic_relative_error": 2.645788959032558e-07,
+          "self_energy": 8976.732648095662,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.013369775701722526,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.1914193028086267,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.18116184994035497,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.13894046605061428,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.25823533681873895,
+            "network.backbone.CNN_out.0.weight": 0.21687326867994242
+          }
+        }
+      },
+      "normalized_gram": [
+        [
+          1.0,
+          0.9862685042536347,
+          0.47455264943640857,
+          0.48831161775780907,
+          0.32294473250079564,
+          0.40408457273978055
+        ],
+        [
+          0.9862680444450869,
+          1.0,
+          0.49506532531090486,
+          0.5068240866104914,
+          0.342694785648583,
+          0.4235002890458714
+        ],
+        [
+          0.47455264943640857,
+          0.4950654408816467,
+          1.0,
+          0.9797110155111256,
+          0.28848303529296815,
+          0.3504336300579566
+        ],
+        [
+          0.48831184916997306,
+          0.5068240620865998,
+          0.9797111772527151,
+          1.0,
+          0.29229440584312144,
+          0.35880275766746506
+        ],
+        [
+          0.3229445237259015,
+          0.34269464054618465,
+          0.28848322133053916,
+          0.29229422286796763,
+          1.0,
+          0.9531249572894178
+        ],
+        [
+          0.4040847407790599,
+          0.423500286615207,
+          0.35043397714827484,
+          0.3588027623554742,
+          0.9531250696648536,
+          1.0
+        ]
+      ],
+      "symmetry_error": 4.5980854779248403e-07
+    },
+    "B_IN": {
+      "probes": {
+        "core_pixel": {
+          "local_energy": {
+            "100": 0.38151882943570337,
+            "200": 0.518992160603677,
+            "400": 0.5351427707412449
+          },
+          "dc": 0.015505415814652842,
+          "peak_zx_m": [
+            987.5,
+            3737.5
+          ],
+          "peak_value": 2057712768.0,
+          "shift_zx_m": [
+            -12.5,
+            -12.5
+          ],
+          "offset_m": 17.67766952966369,
+          "source_to_peak": 0.9715131008994157,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 63.873405930676356,
+              "sides_m": [
+                42.465976405697084,
+                85.28083545565562
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 76.2332422057742,
+              "sides_m": [
+                51.999808115018666,
+                100.46667629652974
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 64.45697092853408,
+              "sides_m": [
+                56.65696605917964,
+                72.25697579788853
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 79.4339701741348,
+              "sides_m": [
+                68.04063887718388,
+                90.82730147108572
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            1578.0025349789157,
+            658.9650344161238
+          ],
+          "row_constant_energy": 0.04373673778072086,
+          "deep_leak": {
+            "peak_over_near100": 0.14707192408304093,
+            "peak_over_global": 0.14707192408304093,
+            "rms_over_near100": 0.050038210079407605
+          },
+          "quadratic_relative_error": 3.066046028177283e-08,
+          "self_energy": 1999094973.2931721,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.036127559443620026,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.32121152229795524,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.2969992387595935,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.2221282550262268,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.09902710101868131,
+            "network.backbone.CNN_out.0.weight": 0.02450632345392316
+          }
+        },
+        "core_gauss": {
+          "local_energy": {
+            "100": 0.36114531223159985,
+            "200": 0.5468618960194578,
+            "400": 0.5783249660832025
+          },
+          "dc": 0.015513970228765052,
+          "peak_zx_m": [
+            975.0,
+            3750.0
+          ],
+          "peak_value": 1862348544.0,
+          "shift_zx_m": [
+            -25.0,
+            0.0
+          ],
+          "offset_m": 25.0,
+          "source_to_peak": 0.7909414404439216,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 62.5724337318652,
+              "sides_m": [
+                36.378494807894036,
+                88.76637265583636
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 89.94207352163257,
+              "sides_m": [
+                52.82048995367514,
+                127.06365708959
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 97.8326203400461,
+              "sides_m": [
+                84.45346252123134,
+                111.21177815886085
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 114.35798393983873,
+              "sides_m": [
+                105.973436437886,
+                122.74253144179148
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            1500.4635753467821,
+            632.6666984866416
+          ],
+          "row_constant_energy": 0.04967601901017195,
+          "deep_leak": {
+            "peak_over_near100": 0.15309737423673148,
+            "peak_over_global": 0.15309737423673148,
+            "rms_over_near100": 0.049447517631659076
+          },
+          "quadratic_relative_error": 1.6397200264250955e-07,
+          "self_energy": 1383391921.4317834,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.03826058013131729,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.3472661622968614,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.30065543772795833,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.19822317538188164,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.09118510359161733,
+            "network.backbone.CNN_out.0.weight": 0.024409540870364
+          }
+        },
+        "deep_pixel": {
+          "local_energy": {
+            "100": 0.12210581259845206,
+            "200": 0.2602919626248161,
+            "400": 0.4045213778037211
+          },
+          "dc": 0.19111468357821462,
+          "peak_zx_m": [
+            2325.0,
+            3762.5
+          ],
+          "peak_value": 983818752.0,
+          "shift_zx_m": [
+            25.0,
+            12.5
+          ],
+          "offset_m": 27.95084971874737,
+          "source_to_peak": 0.9468374272256197,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 32.63794778141541,
+              "sides_m": [
+                38.56661104318444,
+                26.70928451964639
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 68.21216365474717,
+              "sides_m": [
+                46.063187266890495,
+                90.36114004260386
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 26.375479567314414,
+              "sides_m": [
+                25.672416639034275,
+                27.078542495594554
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 105.60052943560632,
+              "sides_m": [
+                119.75242124925214,
+                91.4486376219605
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            1772.8558623454212,
+            736.5423197155228
+          ],
+          "row_constant_energy": 0.226244887026046,
+          "quadratic_relative_error": 2.733226160955837e-07,
+          "self_energy": 931516161.3955659,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.024976952970194085,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.24975760651230805,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.22296111730245408,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.19471595266160882,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.18359375167248548,
+            "network.backbone.CNN_out.0.weight": 0.12399461888094952
+          }
+        },
+        "deep_gauss": {
+          "local_energy": {
+            "100": 0.10364770731555635,
+            "200": 0.26872605247107445,
+            "400": 0.4468149461883887
+          },
+          "dc": 0.21458307811772315,
+          "peak_zx_m": [
+            2375.0,
+            3837.5
+          ],
+          "peak_value": 876638656.0,
+          "shift_zx_m": [
+            75.0,
+            87.5
+          ],
+          "offset_m": 115.2443057161611,
+          "source_to_peak": 0.6531377781269093,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 105.81164029862688,
+              "sides_m": [
+                132.31068254657728,
+                79.31259805067648
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 78.84369943993254,
+              "sides_m": [
+                123.0876886168289,
+                34.59971026303617
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 127.7425671026694,
+              "sides_m": [
+                99.69213932091866,
+                155.79299488442012
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 202.02771532242633,
+              "sides_m": [
+                170.8012342791244,
+                233.2541963657283
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            1712.1486563487908,
+            694.4015984002012
+          ],
+          "row_constant_energy": 0.25355124770223736,
+          "quadratic_relative_error": 4.7081840581775225e-07,
+          "self_energy": 538280394.9927745,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.026879539626672215,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.2405312040097333,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.18909786947096685,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.1639755369559774,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.17236420271355302,
+            "network.backbone.CNN_out.0.weight": 0.20715164722309717
+          }
+        },
+        "left_pixel": {
+          "local_energy": {
+            "100": 0.30577664207172256,
+            "200": 0.43007912336134574,
+            "400": 0.45162981680654973
+          },
+          "dc": 0.24591866940425375,
+          "peak_zx_m": [
+            2300.0,
+            1000.0
+          ],
+          "peak_value": 1927530368.0,
+          "shift_zx_m": [
+            0.0,
+            0.0
+          ],
+          "offset_m": 0.0,
+          "source_to_peak": 1.0,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 50.589685849261755,
+              "sides_m": [
+                51.55190384791517,
+                49.62746785060833
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 80.43245865821093,
+              "sides_m": [
+                59.600226763826235,
+                101.26469055259564
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 50.589685849261755,
+              "sides_m": [
+                51.55190384791517,
+                49.62746785060833
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 80.43245865821093,
+              "sides_m": [
+                59.600226763826235,
+                101.26469055259564
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            2456.1814790576204,
+            682.9287791953569
+          ],
+          "row_constant_energy": 0.277149520837572,
+          "quadratic_relative_error": 3.3762286399952046e-07,
+          "self_energy": 1927531018.778543,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.03871939991245867,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.32994729003384526,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.2903526996368641,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.18259774822041686,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.09566552059012942,
+            "network.backbone.CNN_out.0.weight": 0.06271734160628581
+          }
+        },
+        "left_gauss": {
+          "local_energy": {
+            "100": 0.24373918249664156,
+            "200": 0.36595655607925864,
+            "400": 0.39484646555611574
+          },
+          "dc": 0.31512547146124265,
+          "peak_zx_m": [
+            2300.0,
+            1000.0
+          ],
+          "peak_value": 1248870400.0,
+          "shift_zx_m": [
+            0.0,
+            0.0
+          ],
+          "offset_m": 0.0,
+          "source_to_peak": 1.0,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 92.58075092499506,
+              "sides_m": [
+                81.96813655147189,
+                103.19336529851823
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 120.35943056938846,
+              "sides_m": [
+                120.77360938751308,
+                119.94525175126385
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 92.58075092499506,
+              "sides_m": [
+                81.96813655147189,
+                103.19336529851823
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 120.35943056938846,
+              "sides_m": [
+                120.77360938751308,
+                119.94525175126385
+              ],
+              "clipped": [
+                false,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            2569.362135580578,
+            712.8321729991599
+          ],
+          "row_constant_energy": 0.3497673770479988,
+          "quadratic_relative_error": 9.851411264527599e-08,
+          "self_energy": 951009950.403897,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.03333405116946847,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.26636475011506755,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.27230768357416996,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.21249081965774133,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.1162374854400376,
+            "network.backbone.CNN_out.0.weight": 0.099265210043515
+          }
+        }
+      },
+      "normalized_gram": [
+        [
+          1.0,
+          0.885759734861279,
+          -0.01769416331440247,
+          -0.029662167112069728,
+          0.010869349116048237,
+          0.01800129946496535
+        ],
+        [
+          0.8857601737630818,
+          1.0,
+          -0.018306738139543813,
+          -0.03151342983917225,
+          0.008577924460874992,
+          0.016789525985867023
+        ],
+        [
+          -0.01769418969535895,
+          -0.01830675654726041,
+          1.0,
+          0.8085851887895322,
+          -0.007733525388088215,
+          0.0012706553132797059
+        ],
+        [
+          -0.029662205348305014,
+          -0.03151343399974292,
+          0.8085855599381707,
+          1.0,
+          0.003055858043413605,
+          0.013190484626100831
+        ],
+        [
+          0.010869356248038052,
+          0.008577966087913036,
+          -0.007733508223556277,
+          0.0030558624536629847,
+          1.0,
+          0.9224104319327853
+        ],
+        [
+          0.018001279530214968,
+          0.016789529510455817,
+          0.0012707066777237926,
+          0.013190538343787594,
+          0.9224101309896824,
+          1.0
+        ]
+      ],
+      "symmetry_error": 4.389018027906033e-07
+    },
+    "E1": {
+      "probes": {
+        "core_pixel": {
+          "local_energy": {
+            "100": 0.0011152621966852246,
+            "200": 0.0044695828772909636,
+            "400": 0.017833574012009364
+          },
+          "dc": 0.9521853949085833,
+          "peak_zx_m": [
+            2712.5,
+            7375.0
+          ],
+          "peak_value": 1585838080.0,
+          "shift_zx_m": [
+            1712.5,
+            3625.0
+          ],
+          "offset_m": 4009.149691642855,
+          "source_to_peak": 0.5431741026170843,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                7375.0,
+                125.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 968.3269493325244,
+              "sides_m": [
+                1899.1538986650487,
+                37.5
+              ],
+              "clipped": [
+                false,
+                true
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                3750.0,
+                3750.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 1143.75,
+              "sides_m": [
+                537.5,
+                1750.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            }
+          },
+          "rms_xz_m": [
+            2168.0000058153637,
+            1078.591969139554
+          ],
+          "row_constant_energy": 0.999865346465617,
+          "deep_leak": {
+            "peak_over_near100": 1.778344785039544,
+            "peak_over_global": 1.0,
+            "rms_over_near100": 1.5543891010942255
+          },
+          "quadratic_relative_error": 3.003200049755961e-07,
+          "self_energy": 861386434.6915784,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.008279083096961501,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.015989245637639943,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.024885934858692695,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.04453308324470482,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.10861030642719488,
+            "network.backbone.CNN_out.0.weight": 0.7977023467348061
+          }
+        },
+        "core_gauss": {
+          "local_energy": {
+            "100": 0.001114273936826852,
+            "200": 0.004466873054611923,
+            "400": 0.017831017314144427
+          },
+          "dc": 0.952183719806574,
+          "peak_zx_m": [
+            2712.5,
+            7375.0
+          ],
+          "peak_value": 1584549504.0,
+          "shift_zx_m": [
+            1712.5,
+            3625.0
+          ],
+          "offset_m": 4009.149691642855,
+          "source_to_peak": 0.5428919082858771,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                7375.0,
+                125.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 968.3667099291104,
+              "sides_m": [
+                1899.2334198582207,
+                37.5
+              ],
+              "clipped": [
+                false,
+                true
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                3750.0,
+                3750.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 1143.75,
+              "sides_m": [
+                537.5,
+                1750.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            }
+          },
+          "rms_xz_m": [
+            2168.0036888658933,
+            1078.5971033675612
+          ],
+          "row_constant_energy": 0.9998653752761485,
+          "deep_leak": {
+            "peak_over_near100": 1.7790546601211537,
+            "peak_over_global": 1.0,
+            "rms_over_near100": 1.555083692157689
+          },
+          "quadratic_relative_error": 5.093443304904355e-07,
+          "self_energy": 859125420.5700772,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.007892291724095512,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.015506364466916802,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.024921017933681105,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.04460027586165627,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.10870649212474115,
+            "network.backbone.CNN_out.0.weight": 0.7983735578889092
+          }
+        },
+        "deep_pixel": {
+          "local_energy": {
+            "100": 0.0026043195158838694,
+            "200": 0.010604360300347322,
+            "400": 0.04277878094642011
+          },
+          "dc": 0.9519519035111175,
+          "peak_zx_m": [
+            2712.5,
+            7375.0
+          ],
+          "peak_value": 2433583360.0,
+          "shift_zx_m": [
+            412.5,
+            3625.0
+          ],
+          "offset_m": 3648.3943386097944,
+          "source_to_peak": 0.8266805769086126,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                7375.0,
+                125.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 967.9709764882837,
+              "sides_m": [
+                1898.4419529765673,
+                37.5
+              ],
+              "clipped": [
+                false,
+                true
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                3750.0,
+                3750.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 1131.0415316787335,
+              "sides_m": [
+                1812.083063357467,
+                450.0
+              ],
+              "clipped": [
+                false,
+                true
+              ]
+            }
+          },
+          "rms_xz_m": [
+            2167.842992594448,
+            738.5773488783573
+          ],
+          "row_constant_energy": 0.9998654452581468,
+          "quadratic_relative_error": 1.4609114940000723e-07,
+          "self_energy": 2011795802.094439,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.0042288327608252544,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.013909442277252618,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.024930478718993714,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.044835151609577704,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.10914048612252239,
+            "network.backbone.CNN_out.0.weight": 0.8029556085108283
+          }
+        },
+        "deep_gauss": {
+          "local_energy": {
+            "100": 0.002602914114558792,
+            "200": 0.010600960526904069,
+            "400": 0.042777866181292985
+          },
+          "dc": 0.9519454654578595,
+          "peak_zx_m": [
+            2712.5,
+            7375.0
+          ],
+          "peak_value": 2435883008.0,
+          "shift_zx_m": [
+            412.5,
+            3625.0
+          ],
+          "offset_m": 3648.3943386097944,
+          "source_to_peak": 0.8264260809688279,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                7375.0,
+                125.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 968.0265265364234,
+              "sides_m": [
+                1898.5530530728468,
+                37.5
+              ],
+              "clipped": [
+                false,
+                true
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                3750.0,
+                3750.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 1131.3628687898636,
+              "sides_m": [
+                1812.7257375797274,
+                450.0
+              ],
+              "clipped": [
+                false,
+                true
+              ]
+            }
+          },
+          "rms_xz_m": [
+            2167.8426788786046,
+            738.565755607157
+          ],
+          "row_constant_energy": 0.9998654503123074,
+          "quadratic_relative_error": 6.094735773842785e-07,
+          "self_energy": 2014422021.4125192,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.0040284244686195365,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.013647022335357393,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.024897986414477078,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.0448786018285927,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.10921372909024694,
+            "network.backbone.CNN_out.0.weight": 0.8033342358627064
+          }
+        },
+        "left_pixel": {
+          "local_energy": {
+            "100": 0.0026161579823552827,
+            "200": 0.010623526310829228,
+            "400": 0.042705588323530566
+          },
+          "dc": 0.9519550245578966,
+          "peak_zx_m": [
+            2712.5,
+            7375.0
+          ],
+          "peak_value": 2441874688.0,
+          "shift_zx_m": [
+            412.5,
+            6375.0
+          ],
+          "offset_m": 6388.331648403987,
+          "source_to_peak": 0.8281489275177744,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                7375.0,
+                125.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 968.2612443190723,
+              "sides_m": [
+                1899.0224886381445,
+                37.5
+              ],
+              "clipped": [
+                false,
+                true
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                1000.0,
+                6500.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 1133.8461255697691,
+              "sides_m": [
+                1817.6922511395383,
+                450.0
+              ],
+              "clipped": [
+                false,
+                true
+              ]
+            }
+          },
+          "rms_xz_m": [
+            3501.573903832483,
+            738.5890037297
+          ],
+          "row_constant_energy": 0.9998655716180945,
+          "quadratic_relative_error": 1.5861329483168873e-07,
+          "self_energy": 2022236224.7535505,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.004427743040531,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.013686883913172916,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.024441688009317675,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.044510456041459076,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.10930079520392863,
+            "network.backbone.CNN_out.0.weight": 0.8036324337915908
+          }
+        },
+        "left_gauss": {
+          "local_energy": {
+            "100": 0.0026145795498327944,
+            "200": 0.010619871086626289,
+            "400": 0.04270443996993301
+          },
+          "dc": 0.9519519262302202,
+          "peak_zx_m": [
+            2712.5,
+            7375.0
+          ],
+          "peak_value": 2443717376.0,
+          "shift_zx_m": [
+            412.5,
+            6375.0
+          ],
+          "offset_m": 6388.331648403987,
+          "source_to_peak": 0.8279247427997173,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                7375.0,
+                125.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 968.3184550028386,
+              "sides_m": [
+                1899.1369100056772,
+                37.5
+              ],
+              "clipped": [
+                false,
+                true
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                1000.0,
+                6500.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 1134.1727233909696,
+              "sides_m": [
+                1818.3454467819395,
+                450.0
+              ],
+              "clipped": [
+                false,
+                true
+              ]
+            }
+          },
+          "rms_xz_m": [
+            3501.570677884801,
+            738.582289103922
+          ],
+          "row_constant_energy": 0.9998655910836445,
+          "quadratic_relative_error": 8.387337908644099e-07,
+          "self_energy": 2024260324.505661,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.004200552237338294,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.013362440209261034,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.02444343437738746,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.044593883684066034,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.10938452832819949,
+            "network.backbone.CNN_out.0.weight": 0.8040151611637477
+          }
+        }
+      },
+      "normalized_gram": [
+        [
+          1.0,
+          0.9999812024302831,
+          0.9882269452195638,
+          0.988509821357657,
+          0.9883174063483132,
+          0.9886373068533607
+        ],
+        [
+          0.9999818041767484,
+          1.0,
+          0.9886944516503086,
+          0.9889740072820371,
+          0.9887914407451498,
+          0.9891110186042605
+        ],
+        [
+          0.9882269452195638,
+          0.9886939262937418,
+          1.0,
+          0.9999841061715333,
+          0.9918525402690425,
+          0.9921771172320982
+        ],
+        [
+          0.9885102383297464,
+          0.988974237080266,
+          0.9999848718997928,
+          1.0,
+          0.9920941407274851,
+          0.9924227771999765
+        ],
+        [
+          0.9883176003140891,
+          0.9887909299786106,
+          0.991852794110219,
+          0.9920932941568616,
+          1.0,
+          0.9999828841919182
+        ],
+        [
+          0.988637786807276,
+          0.9891111225705816,
+          0.9921776981099696,
+          0.9924227364639645,
+          0.9999834141721486,
+          1.0
+        ]
+      ],
+      "symmetry_error": 8.465706234916937e-07
+    },
+    "E2": {
+      "probes": {
+        "core_pixel": {
+          "local_energy": {
+            "100": 0.0040411700811512205,
+            "200": 0.016079609429421847,
+            "400": 0.06053342662627796
+          },
+          "dc": 0.6439570818146313,
+          "peak_zx_m": [
+            887.5,
+            0.0
+          ],
+          "peak_value": 212384528.0,
+          "shift_zx_m": [
+            -112.5,
+            -3750.0
+          ],
+          "offset_m": 3751.6871204832632,
+          "source_to_peak": 0.9823596189643343,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                0.0,
+                7500.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 645.5386327326336,
+              "sides_m": [
+                425.0,
+                866.0772654652671
+              ],
+              "clipped": [
+                true,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                3750.0,
+                3750.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 668.7510725142185,
+              "sides_m": [
+                537.5,
+                800.002145028437
+              ],
+              "clipped": [
+                true,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            2166.1015080214206,
+            384.75908681597804
+          ],
+          "row_constant_energy": 0.9998705858208253,
+          "deep_leak": {
+            "peak_over_near100": 0.3026019246373434,
+            "peak_over_global": 0.29738202021947663,
+            "rms_over_near100": 0.10894718432400574
+          },
+          "quadratic_relative_error": 2.129330746170055e-07,
+          "self_energy": 208638028.42593688,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.0013615670170831291,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.012663983158743059,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.023925957476477307,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.06371167066461783,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.21780382354368744,
+            "network.backbone.CNN_out.0.weight": 0.6805329981393913
+          }
+        },
+        "core_gauss": {
+          "local_energy": {
+            "100": 0.0040401211554022135,
+            "200": 0.016076889319842136,
+            "400": 0.06053156833401537
+          },
+          "dc": 0.6439590449980618,
+          "peak_zx_m": [
+            887.5,
+            0.0
+          ],
+          "peak_value": 212079344.0,
+          "shift_zx_m": [
+            -112.5,
+            -3750.0
+          ],
+          "offset_m": 3751.6871204832632,
+          "source_to_peak": 0.9822350261513446,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                0.0,
+                7500.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 645.5477261644724,
+              "sides_m": [
+                425.0,
+                866.0954523289446
+              ],
+              "clipped": [
+                true,
+                false
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                3750.0,
+                3750.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 668.7926148568203,
+              "sides_m": [
+                537.5,
+                800.0852297136405
+              ],
+              "clipped": [
+                true,
+                false
+              ]
+            }
+          },
+          "rms_xz_m": [
+            2166.0988136172045,
+            384.76081501452575
+          ],
+          "row_constant_energy": 0.9998706164096655,
+          "deep_leak": {
+            "peak_over_near100": 0.30264183373741105,
+            "peak_over_global": 0.2973849824808964,
+            "rms_over_near100": 0.10896218018012051
+          },
+          "quadratic_relative_error": 7.801065020629494e-07,
+          "self_energy": 207988268.80277187,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.0013022389217652365,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.012467790208319493,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.023925861607354763,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.06372216225022635,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.21783427310486994,
+            "network.backbone.CNN_out.0.weight": 0.6807476739074643
+          }
+        },
+        "deep_pixel": {
+          "local_energy": {
+            "100": 0.0008260549200106845,
+            "200": 0.005903677342304567,
+            "400": 0.0546006339965743
+          },
+          "dc": 0.25338377080240865,
+          "peak_zx_m": [
+            2700.0,
+            7362.5
+          ],
+          "peak_value": 8049546.0,
+          "shift_zx_m": [
+            400.0,
+            3612.5
+          ],
+          "offset_m": 3634.5778640717,
+          "source_to_peak": 0.16897493349314358,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                7362.5,
+                137.5
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 144.4513277735797,
+              "sides_m": [
+                238.90265554715936,
+                50.0
+              ],
+              "clipped": [
+                false,
+                true
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                3750.0,
+                3750.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 243.64321219993462,
+              "sides_m": [
+                37.28642439986927,
+                450.0
+              ],
+              "clipped": [
+                false,
+                true
+              ]
+            }
+          },
+          "rms_xz_m": [
+            2160.4033613984343,
+            348.99703711642553
+          ],
+          "row_constant_energy": 0.999477744479871,
+          "quadratic_relative_error": 1.819214136000724e-07,
+          "self_energy": 1360171.747444367,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.0791352136350263,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.1564875687172813,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.03771391052106083,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.08627322741152077,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.11938504095879643,
+            "network.backbone.CNN_out.0.weight": 0.5210050387563142
+          }
+        },
+        "deep_gauss": {
+          "local_energy": {
+            "100": 0.000710242538759537,
+            "200": 0.005254271982722411,
+            "400": 0.0505017970181908
+          },
+          "dc": 0.39624212456646996,
+          "peak_zx_m": [
+            2700.0,
+            7362.5
+          ],
+          "peak_value": 9084954.0,
+          "shift_zx_m": [
+            400.0,
+            3612.5
+          ],
+          "offset_m": 3634.5778640717,
+          "source_to_peak": 0.1519313141266318,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                7362.5,
+                137.5
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 142.733707162605,
+              "sides_m": [
+                235.46741432520997,
+                50.0
+              ],
+              "clipped": [
+                false,
+                true
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                3750.0,
+                3750.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 245.21432135057267,
+              "sides_m": [
+                40.42864270114532,
+                450.0
+              ],
+              "clipped": [
+                false,
+                true
+              ]
+            }
+          },
+          "rms_xz_m": [
+            2160.5270030623,
+            463.0665599299917
+          ],
+          "row_constant_energy": 0.9995060062877282,
+          "quadratic_relative_error": 4.0858239436225574e-07,
+          "self_energy": 1467628.6549056992,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.08614179645705684,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.15518326239433416,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.04207023187576699,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.07092806198715536,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.09081843826121455,
+            "network.backbone.CNN_out.0.weight": 0.554858209024472
+          }
+        },
+        "left_pixel": {
+          "local_energy": {
+            "100": 0.0009263606540675526,
+            "200": 0.005971580231552539,
+            "400": 0.054018558526701024
+          },
+          "dc": 0.22852653618953614,
+          "peak_zx_m": [
+            2700.0,
+            7350.0
+          ],
+          "peak_value": 9082626.0,
+          "shift_zx_m": [
+            400.0,
+            6350.0
+          ],
+          "offset_m": 6362.58595226815,
+          "source_to_peak": 0.18913134263152528,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                7350.0,
+                150.0
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 144.09975521566022,
+              "sides_m": [
+                238.19951043132045,
+                50.0
+              ],
+              "clipped": [
+                false,
+                true
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 3745.128590087294,
+              "sides_m": [
+                1000.0,
+                6490.257180174588
+              ],
+              "clipped": [
+                true,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 243.17795508388065,
+              "sides_m": [
+                36.355910167761316,
+                450.0
+              ],
+              "clipped": [
+                false,
+                true
+              ]
+            }
+          },
+          "rms_xz_m": [
+            3490.442731978672,
+            337.2921997473431
+          ],
+          "row_constant_energy": 0.9994625915431126,
+          "quadratic_relative_error": 3.2549946649140793e-07,
+          "self_energy": 1717808.6908541876,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.10480236435183865,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.1567214113571251,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.05987316381761042,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.08221042522020401,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.09143218768135063,
+            "network.backbone.CNN_out.0.weight": 0.5049604475718711
+          }
+        },
+        "left_gauss": {
+          "local_energy": {
+            "100": 0.0007505791736283771,
+            "200": 0.005155102383398685,
+            "400": 0.04943881524956513
+          },
+          "dc": 0.39253406554743336,
+          "peak_zx_m": [
+            2700.0,
+            7362.5
+          ],
+          "peak_value": 10033402.0,
+          "shift_zx_m": [
+            400.0,
+            6362.5
+          ],
+          "offset_m": 6375.061274215331,
+          "source_to_peak": 0.16731175776670765,
+          "peak_width": {
+            "x": {
+              "hwhm_m": 3750.0,
+              "sides_m": [
+                7362.5,
+                137.5
+              ],
+              "clipped": [
+                true,
+                true
+              ]
+            },
+            "z": {
+              "hwhm_m": 142.8097432379027,
+              "sides_m": [
+                235.61948647580536,
+                50.0
+              ],
+              "clipped": [
+                false,
+                true
+              ]
+            }
+          },
+          "source_width": {
+            "x": {
+              "hwhm_m": 3747.742866961131,
+              "sides_m": [
+                1000.0,
+                6495.485733922262
+              ],
+              "clipped": [
+                true,
+                false
+              ]
+            },
+            "z": {
+              "hwhm_m": 243.0220595720582,
+              "sides_m": [
+                36.044119144116394,
+                450.0
+              ],
+              "clipped": [
+                false,
+                true
+              ]
+            }
+          },
+          "rms_xz_m": [
+            3490.893049900412,
+            458.9091788174565
+          ],
+          "row_constant_energy": 0.9995308408369297,
+          "quadratic_relative_error": 3.332150886325991e-07,
+          "self_energy": 1681411.8302648035,
+          "self_fraction": {
+            "network.backbone.FNN_in.0.weight": 0.08710760654578678,
+            "network.backbone.CNN_Blocks.0.1.weight": 0.12783987330890836,
+            "network.backbone.CNN_Blocks.1.1.weight": 0.051970433034939166,
+            "network.backbone.CNN_Blocks.2.1.weight": 0.07072977447845102,
+            "network.backbone.CNN_Blocks.3.1.weight": 0.090879332165267,
+            "network.backbone.CNN_out.0.weight": 0.5714729804666477
+          }
+        }
+      },
+      "normalized_gram": [
+        [
+          1.0,
+          0.9999942665502389,
+          0.019902710281628325,
+          0.06320670019942994,
+          0.01277114361623924,
+          0.06407648623063057
+        ],
+        [
+          0.9999945599098257,
+          1.0,
+          0.01989562423005662,
+          0.06320301841633888,
+          0.012794932082949217,
+          0.06410757690285804
+        ],
+        [
+          0.019902710281628325,
+          0.01989559283437387,
+          1.0,
+          0.9769335209806836,
+          0.7790549785707883,
+          0.7909207021911339
+        ],
+        [
+          0.06320664358379953,
+          0.063202908635909,
+          0.9769338408213886,
+          1.0,
+          0.7808864724077739,
+          0.8116868726319144
+        ],
+        [
+          0.012771148568313165,
+          0.012794910079285494,
+          0.7790548967948174,
+          0.7808859274757188,
+          1.0,
+          0.9877569287811389
+        ],
+        [
+          0.06407640769261574,
+          0.06410745313620816,
+          0.7909211184801824,
+          0.8116867491701533,
+          0.9877569626628082,
+          1.0
+        ]
+      ],
+      "symmetry_error": 5.449320550354741e-07
+    }
+  }
+}

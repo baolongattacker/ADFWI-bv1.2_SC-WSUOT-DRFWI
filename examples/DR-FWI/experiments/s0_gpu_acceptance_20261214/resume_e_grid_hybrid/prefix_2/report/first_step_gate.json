@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "attempts": [
+    {
+      "target_rms_m_s": 2.0,
+      "lr": 2.0,
+      "rms_m_s": 1.9944816059442385,
+      "calibration": [
+        {
+          "lr": 2.0,
+          "rms_m_s": 1.9944816059442385
+        }
+      ],
+      "physical_guard": {
+        "rms_m_s": 1.9944816059442385,
+        "p99_m_s": 1.9998779296875,
+        "max_m_s": 2.0,
+        "clip_ratio": 0.0,
+        "newly_clipped_ratio": 0.0,
+        "regional_rms_m_s": {
+          "sediment": 1.9944816059442385,
+          "center_shallow": 1.9980482076367703,
+          "center_middle": 1.996104438945639,
+          "center_deep": 1.9935422758638102,
+          "left_deep": 1.9918431967530108,
+          "right_deep": 1.9895713172265375
+        },
+        "reasons": []
+      },
+      "loss_before": 176.51895166089972,
+      "loss_after": 169.34867095947266,
+      "accepted": true
+    }
+  ]
+}

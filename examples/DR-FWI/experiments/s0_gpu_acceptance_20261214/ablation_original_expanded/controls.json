@@ -1,0 +1,186 @@
+{
+  "common": {
+    "dataset": "custom_acoustic",
+    "backend": "deepwave",
+    "observations": "examples/DR-FWI/a100_multiscale_v4_dw/frozen",
+    "band_hz": [
+      2.5,
+      8.5
+    ],
+    "pml": {
+      "type": "deepwave_cpml",
+      "cells": 20,
+      "max_vel_m_s": 4800.0,
+      "pml_freq_hz": 10.0,
+      "accuracy": 4,
+      "strict_step_ratio_one": true,
+      "free_surface": false
+    },
+    "preprocessing": {
+      "subtract_direct": true,
+      "record_taper_s": 0.25
+    },
+    "training": {
+      "center_sediment": false,
+      "updates": 20,
+      "batch_size": 12,
+      "checkpoint_segments": 16,
+      "adam_eps": 1e-08,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "decay_every": 1,
+      "decay": 1.0,
+      "scheduler_type": "cosine",
+      "eta_min_fraction": 0.5,
+      "subsequent_guard": true,
+      "guard_config": {
+        "max_rms": 35.0,
+        "max_p99": 100.0,
+        "max_clip": 0.05,
+        "max_retries": 5,
+        "backoff": 0.5
+      },
+      "memory_soft_limit_fraction": 0.7,
+      "memory_hard_limit_fraction": 0.75,
+      "first_step_rms_targets_m_s": [
+        2.0,
+        1.0,
+        0.5,
+        0.25
+      ]
+    },
+    "diagnostics": {
+      "save_waveforms": true,
+      "gradient_step": 1
+    }
+  },
+  "differences": {
+    "a_grid_l2": {
+      "parameterization": "grid",
+      "loss_type": "l2_peak",
+      "lr": 2.0
+    },
+    "b_grid_ws": {
+      "parameterization": "grid",
+      "loss_type": "ws_duot",
+      "lr": 2.0
+    },
+    "c_cnn_l2": {
+      "parameterization": "deep_cnn",
+      "loss_type": "l2_peak",
+      "lr": 0.0001
+    },
+    "d_cnn_ws": {
+      "parameterization": "deep_cnn",
+      "loss_type": "ws_duot",
+      "lr": 0.0001
+    },
+    "e_grid_hybrid": {
+      "parameterization": "grid",
+      "loss_type": "hybrid",
+      "lr": 2.0,
+      "hybrid_calibration": {
+        "mode": "grad_norm_ratio",
+        "target_ratio": 0.25,
+        "schedule": [
+          0.5,
+          2.5
+        ]
+      }
+    },
+    "f_cnn_hybrid": {
+      "parameterization": "deep_cnn",
+      "loss_type": "hybrid",
+      "lr": 0.0001,
+      "hybrid_calibration": {
+        "mode": "grad_norm_ratio",
+        "target_ratio": 0.25,
+        "schedule": [
+          0.5,
+          2.5
+        ]
+      }
+    }
+  },
+  "seed": 1234,
+  "spec_sha256": "fcc17316389c8a6b2b9389100bbcbb74123ab83cc12907ff728050c506547a2e",
+  "configs": {
+    "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_original_expanded/a_grid_l2.yaml": "87ee586ad84f51c552d7715383d81d769b26916008bb64aca35fd3503589c13d",
+    "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_original_expanded/b_grid_ws.yaml": "35f335b2c7e8044de21fe93703ec5353cb27c9a2d76c0e415e0bd47f69e97f97",
+    "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_original_expanded/c_cnn_l2.yaml": "d6fde2cf2ab0e232bafe0df868a06640b7a100bf85412b3cdb2904e24d856723",
+    "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_original_expanded/d_cnn_ws.yaml": "10d4448306fdfe448a54e3ee3edbc0e07327e927462169f7446cb743d35cda62",
+    "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_original_expanded/e_grid_hybrid.yaml": "2c87b0acb45bc8dcf30607a92b5ce1a8b47336f47b058d3aee77e4bab1fd1f47",
+    "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_original_expanded/f_cnn_hybrid.yaml": "de2759e4d8151fecbdccb99a2a2a90bfdc6a5518cbf81a01a853d6801cb9face"
+  },
+  "inputs": {
+    "manifest.json": "b8fd9f0e2684ece1de3ac09477c084d7a2dbf87571a4962924077d0f40f39c3d",
+    "models_and_geometry.npz": "b5c5f2b7e931a0f6970b7644a9c193b34355c3c18d8a0b4c2d1a09430e29f7c7",
+    "bands/band_8p5.npz": "3196b32051d01cd9189d78666c3327199ceb9822d07c25703103b139695900a6"
+  },
+  "training_shots": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "holdout_shots": [
+    25,
+    26,
+    27,
+    28
+  ],
+  "jobs": [
+    {
+      "config": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_original_expanded/a_grid_l2.yaml",
+      "out": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_original_expanded/runs/a_grid_l2",
+      "seed": 1234
+    },
+    {
+      "config": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_original_expanded/b_grid_ws.yaml",
+      "out": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_original_expanded/runs/b_grid_ws",
+      "seed": 1234
+    },
+    {
+      "config": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_original_expanded/c_cnn_l2.yaml",
+      "out": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_original_expanded/runs/c_cnn_l2",
+      "seed": 1234
+    },
+    {
+      "config": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_original_expanded/d_cnn_ws.yaml",
+      "out": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_original_expanded/runs/d_cnn_ws",
+      "seed": 1234
+    },
+    {
+      "config": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_original_expanded/e_grid_hybrid.yaml",
+      "out": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_original_expanded/runs/e_grid_hybrid",
+      "seed": 1234
+    },
+    {
+      "config": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_original_expanded/f_cnn_hybrid.yaml",
+      "out": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_original_expanded/runs/f_cnn_hybrid",
+      "seed": 1234
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "recipe": {
+    "dataset": "custom_acoustic",
+    "backend": "deepwave",
+    "backend_fingerprint": {
+      "backend": "deepwave",
+      "pml_type": "deepwave_cpml",
+      "pml_cells": 20,
+      "max_vel_m_s": 4800.0,
+      "pml_freq_hz": 10.0,
+      "accuracy": 4,
+      "strict_step_ratio_one": true,
+      "free_surface": false
+    },
+    "band_hz": [
+      2.5,
+      8.5
+    ],
+    "pml": {
+      "type": "deepwave_cpml",
+      "cells": 20,
+      "max_vel_m_s": 4800.0,
+      "pml_freq_hz": 10.0,
+      "accuracy": 4,
+      "strict_step_ratio_one": true,
+      "free_surface": false
+    },
+    "training": {
+      "center_sediment": false,
+      "batch_size": 12,
+      "checkpoint_segments": 16,
+      "adam_eps": 1e-08,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "decay_every": 1,
+      "decay": 1.0,
+      "scheduler_type": "cosine",
+      "eta_min_fraction": 0.5,
+      "subsequent_guard": true,
+      "guard_config": {
+        "max_rms": 35.0,
+        "max_p99": 100.0,
+        "max_clip": 0.05,
+        "max_retries": 5,
+        "backoff": 0.5
+      },
+      "memory_soft_limit_fraction": 0.7,
+      "memory_hard_limit_fraction": 0.75,
+      "parameterization": "grid",
+      "loss_type": "hybrid",
+      "lr": 2.0,
+      "first_step_rms_targets_m_s": [
+        2.0,
+        1.0,
+        0.5,
+        0.25
+      ],
+      "hybrid_calibration": {
+        "mode": "grad_norm_ratio",
+        "target_ratio": 0.25,
+        "schedule": [
+          0.5,
+          2.5
+        ]
+      }
+    },
+    "training_shots": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "holdout_shots": [
+      25,
+      26,
+      27,
+      28
+    ],
+    "fingerprints": {
+      "manifest.json": "b8fd9f0e2684ece1de3ac09477c084d7a2dbf87571a4962924077d0f40f39c3d",
+      "models_and_geometry.npz": "b5c5f2b7e931a0f6970b7644a9c193b34355c3c18d8a0b4c2d1a09430e29f7c7",
+      "bands/band_8p5.npz": "3196b32051d01cd9189d78666c3327199ceb9822d07c25703103b139695900a6"
+    },
+    "seed": 1234,
+    "environment": {
+      "git_sha": null,
+      "source_sha256": null,
+      "tracked_python_patch_sha256": null,
+      "torch": "2.14.1+cu132",
+      "device": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f"
+    },
+    "policy_version": 2,
+    "preprocessing": {
+      "subtract_direct": true,
+      "record_taper_s": 0.25
+    }
+  },
+  "start_update": 0,
+  "end_update": 2,
+  "total_planned_updates": 3,
+  "optimizer_reset": false
+}

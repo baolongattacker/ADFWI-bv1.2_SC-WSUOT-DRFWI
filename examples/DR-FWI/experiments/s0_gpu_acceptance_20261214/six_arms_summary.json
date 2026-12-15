@@ -1,0 +1,890 @@
+{
+  "a_grid_l2": {
+    "status": {
+      "state": "completed",
+      "updates": 3
+    },
+    "cal_lr": 2.0,
+    "cal_rms": 1.9771144853597047,
+    "holdout_rel_l2": {
+      "initial": 0.7996754193724371,
+      "final": 0.779932240532982
+    },
+    "ws_params_saved": false,
+    "gradient_snapshot": {
+      "step": 1,
+      "shape": [
+        221,
+        601
+      ],
+      "grad_l2": 0.07006365060806274,
+      "vp_delta_rms": 1.9771145582199097,
+      "water_max_delta": 0.0
+    },
+    "holdout_prediction": {
+      "shape": [
+        4,
+        5501,
+        151
+      ],
+      "shot_ids": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "band_hz": [
+        2.5,
+        8.5
+      ]
+    },
+    "steps": [
+      {
+        "step": 1,
+        "obj_before": 171.42467498779297,
+        "obj_after": 167.59632873535156,
+        "grad_l2_total": 0.01368170622772516,
+        "rms_m_s": 1.9771144853597047,
+        "p99_m_s": 1.9998779296875,
+        "water_delta": 0.0,
+        "sed_rmse": 414.1567307619533,
+        "update_s": 12.453310006298125,
+        "peak_mem_mib": null,
+        "mem_keys": {
+          "memory": {
+            "peak_allocated_bytes": 6516467712,
+            "peak_reserved_bytes": 9443475456,
+            "post_allocated_bytes": 166439936,
+            "post_reserved_bytes": 9443475456,
+            "peak_memory_fraction": 0.40917039750748474,
+            "effective_checkpoint_segments": 16
+          },
+          "memory_fallback": null
+        },
+        "hybrid_lambda_base": null,
+        "hybrid_weight_eff": null,
+        "hybrid_mult": null,
+        "retries": 0
+      },
+      {
+        "step": 2,
+        "obj_before": 167.59632873535156,
+        "obj_after": 164.31539916992188,
+        "grad_l2_total": 0.01347101128500156,
+        "rms_m_s": 1.717545042568145,
+        "p99_m_s": 1.7501220703125,
+        "water_delta": 0.0,
+        "sed_rmse": 414.1188048643314,
+        "update_s": 12.342575922608376,
+        "peak_mem_mib": null,
+        "mem_keys": {
+          "memory": {
+            "peak_allocated_bytes": 6526888448,
+            "peak_reserved_bytes": 9447669760,
+            "post_allocated_bytes": 176286720,
+            "post_reserved_bytes": 9447669760,
+            "peak_memory_fraction": 0.40934748562542544,
+            "effective_checkpoint_segments": 16
+          },
+          "memory_fallback": null
+        },
+        "hybrid_lambda_base": null,
+        "hybrid_weight_eff": null,
+        "hybrid_mult": null,
+        "retries": 0
+      },
+      {
+        "step": 3,
+        "obj_before": 164.31539916992188,
+        "obj_after": 162.01451110839844,
+        "grad_l2_total": 0.013266930676763478,
+        "rms_m_s": 1.2204720682325598,
+        "p99_m_s": 1.2506103515625,
+        "water_delta": 0.0,
+        "sed_rmse": 414.0958887446416,
+        "update_s": 12.348008935339749,
+        "peak_mem_mib": null,
+        "mem_keys": {
+          "memory": {
+            "peak_allocated_bytes": 6526888448,
+            "peak_reserved_bytes": 9447669760,
+            "post_allocated_bytes": 176286720,
+            "post_reserved_bytes": 9447669760,
+            "peak_memory_fraction": 0.40934748562542544,
+            "effective_checkpoint_segments": 16
+          },
+          "memory_fallback": null
+        },
+        "hybrid_lambda_base": null,
+        "hybrid_weight_eff": null,
+        "hybrid_mult": null,
+        "retries": 0
+      }
+    ],
+    "sample_row_keys": [
+      "cumulative_update_rms_m_s",
+      "direction_cosine",
+      "effective_lr",
+      "gradient_l2",
+      "gradient_snapshot_sha256",
+      "guard_attempts",
+      "memory",
+      "memory_fallback",
+      "model_error",
+      "net_displacement_rms_m_s",
+      "nominal_lr",
+      "objective_after_update",
+      "objective_before_update",
+      "objective_diagnostics",
+      "retries",
+      "rms_update_m_s",
+      "stage",
+      "stage_step",
+      "update",
+      "update_seconds",
+      "water_max_delta_m_s"
+    ]
+  },
+  "b_grid_ws": {
+    "status": {
+      "state": "completed",
+      "updates": 3
+    },
+    "cal_lr": 2.0,
+    "cal_rms": 1.9943923148155516,
+    "holdout_rel_l2": {
+      "initial": 0.7996754193724371,
+      "final": 0.7941220151678128
+    },
+    "ws_params_saved": true,
+    "gradient_snapshot": {
+      "step": 1,
+      "shape": [
+        221,
+        601
+      ],
+      "grad_l2": 0.07020612061023712,
+      "vp_delta_rms": 1.9943923950195312,
+      "water_max_delta": 0.0
+    },
+    "holdout_prediction": {
+      "shape": [
+        4,
+        5501,
+        151
+      ],
+      "shot_ids": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "band_hz": [
+        2.5,
+        8.5
+      ]
+    },
+    "steps": [
+      {
+        "step": 1,
+        "obj_before": 146.9779510498047,
+        "obj_after": 140.01512908935547,
+        "grad_l2_total": 0.0188617555953648,
+        "rms_m_s": 1.9943923148155516,
+        "p99_m_s": 1.9998779296875,
+        "water_delta": 0.0,
+        "sed_rmse": 413.8764251592152,
+        "update_s": 69.56908544525504,
+        "peak_mem_mib": null,
+        "mem_keys": {
+          "memory": {
+            "peak_allocated_bytes": 8584739328,
+            "peak_reserved_bytes": 11727273984,
+            "post_allocated_bytes": 166429184,
+            "post_reserved_bytes": 11727273984,
+            "peak_memory_fraction": 0.5055948777261886,
+            "effective_checkpoint_segments": 16
+          },
+          "memory_fallback": null
+        },
+        "hybrid_lambda_base": null,
+        "hybrid_weight_eff": null,
+        "hybrid_mult": null,
+        "retries": 0
+      },
+      {
+        "step": 2,
+        "obj_before": 140.01512908935547,
+        "obj_after": 133.98572540283203,
+        "grad_l2_total": 0.02035561609353647,
+        "rms_m_s": 1.6654153383040111,
+        "p99_m_s": 1.750244140625,
+        "water_delta": 0.0,
+        "sed_rmse": 413.59307880604854,
+        "update_s": 69.1807209867984,
+        "peak_mem_mib": null,
+        "mem_keys": {
+          "memory": {
+            "peak_allocated_bytes": 8595518976,
+            "peak_reserved_bytes": 11731468288,
+            "post_allocated_bytes": 176275968,
+            "post_reserved_bytes": 11731468288,
+            "peak_memory_fraction": 0.5057719658441292,
+            "effective_checkpoint_segments": 16
+          },
+          "memory_fallback": null
+        },
+        "hybrid_lambda_base": null,
+        "hybrid_weight_eff": null,
+        "hybrid_mult": null,
+        "retries": 0
+      },
+      {
+        "step": 3,
+        "obj_before": 133.98572540283203,
+        "obj_after": 129.88549041748047,
+        "grad_l2_total": 0.01942651381684805,
+        "rms_m_s": 1.1773103310362614,
+        "p99_m_s": 1.250732421875,
+        "water_delta": 0.0,
+        "sed_rmse": 413.3929502824833,
+        "update_s": 69.23746192734689,
+        "peak_mem_mib": null,
+        "mem_keys": {
+          "memory": {
+            "peak_allocated_bytes": 8595518976,
+            "peak_reserved_bytes": 11731468288,
+            "post_allocated_bytes": 176275968,
+            "post_reserved_bytes": 11731468288,
+            "peak_memory_fraction": 0.5057719658441292,
+            "effective_checkpoint_segments": 16
+          },
+          "memory_fallback": null
+        },
+        "hybrid_lambda_base": null,
+        "hybrid_weight_eff": null,
+        "hybrid_mult": null,
+        "retries": 0
+      }
+    ],
+    "sample_row_keys": [
+      "cumulative_update_rms_m_s",
+      "direction_cosine",
+      "effective_lr",
+      "gradient_l2",
+      "gradient_snapshot_sha256",
+      "guard_attempts",
+      "memory",
+      "memory_fallback",
+      "model_error",
+      "net_displacement_rms_m_s",
+      "nominal_lr",
+      "objective_after_update",
+      "objective_before_update",
+      "objective_diagnostics",
+      "retries",
+      "rms_update_m_s",
+      "stage",
+      "stage_step",
+      "update",
+      "update_seconds",
+      "water_max_delta_m_s"
+    ]
+  },
+  "c_cnn_l2": {
+    "status": {
+      "state": "completed",
+      "updates": 3
+    },
+    "cal_lr": 0.0001382561120805417,
+    "cal_rms": 2.0037299556225254,
+    "holdout_rel_l2": {
+      "initial": 0.7996754193724371,
+      "final": 0.7786566391409208
+    },
+    "ws_params_saved": false,
+    "gradient_snapshot": {
+      "step": 1,
+      "shape": [
+        221,
+        601
+      ],
+      "grad_l2": 0.07006365060806274,
+      "vp_delta_rms": 2.003729820251465,
+      "water_max_delta": 0.0
+    },
+    "holdout_prediction": {
+      "shape": [
+        4,
+        5501,
+        151
+      ],
+      "shot_ids": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "band_hz": [
+        2.5,
+        8.5
+      ]
+    },
+    "steps": [
+      {
+        "step": 1,
+        "obj_before": 171.42467498779297,
+        "obj_after": 168.57752227783203,
+        "grad_l2_total": 109.56358280915421,
+        "rms_m_s": 2.0037299556225254,
+        "p99_m_s": 3.301129150390624,
+        "water_delta": 0.0,
+        "sed_rmse": 414.20948329880406,
+        "update_s": 12.449635551311076,
+        "peak_mem_mib": null,
+        "mem_keys": {
+          "memory": {
+            "peak_allocated_bytes": 6615050752,
+            "peak_reserved_bytes": 9539944448,
+            "post_allocated_bytes": 242365952,
+            "post_reserved_bytes": 9539944448,
+            "peak_memory_fraction": 0.4132434242201205,
+            "effective_checkpoint_segments": 16
+          },
+          "memory_fallback": null
+        },
+        "hybrid_lambda_base": null,
+        "hybrid_weight_eff": null,
+        "hybrid_mult": null,
+        "retries": 0
+      },
+      {
+        "step": 2,
+        "obj_before": 168.57752227783203,
+        "obj_after": 165.2355194091797,
+        "grad_l2_total": 161.9356728091765,
+        "rms_m_s": 2.342836376177135,
+        "p99_m_s": 3.4677734375,
+        "water_delta": 0.0,
+        "sed_rmse": 414.23168873749904,
+        "update_s": 12.303179478272796,
+        "peak_mem_mib": null,
+        "mem_keys": {
+          "memory": {
+            "peak_allocated_bytes": 6646532608,
+            "peak_reserved_bytes": 9542041600,
+            "post_allocated_bytes": 243693056,
+            "post_reserved_bytes": 9542041600,
+            "peak_memory_fraction": 0.41333196827909086,
+            "effective_checkpoint_segments": 16
+          },
+          "memory_fallback": null
+        },
+        "hybrid_lambda_base": null,
+        "hybrid_weight_eff": null,
+        "hybrid_mult": null,
+        "retries": 0
+      },
+      {
+        "step": 3,
+        "obj_before": 165.2355194091797,
+        "obj_after": 162.09532165527344,
+        "grad_l2_total": 234.71165474697995,
+        "rms_m_s": 2.2371872413125864,
+        "p99_m_s": 3.2598876953125,
+        "water_delta": 0.0,
+        "sed_rmse": 414.2613077024945,
+        "update_s": 12.289730463176966,
+        "peak_mem_mib": null,
+        "mem_keys": {
+          "memory": {
+            "peak_allocated_bytes": 6646532608,
+            "peak_reserved_bytes": 9542041600,
+            "post_allocated_bytes": 243693056,
+            "post_reserved_bytes": 9542041600,
+            "peak_memory_fraction": 0.41333196827909086,
+            "effective_checkpoint_segments": 16
+          },
+          "memory_fallback": null
+        },
+        "hybrid_lambda_base": null,
+        "hybrid_weight_eff": null,
+        "hybrid_mult": null,
+        "retries": 0
+      }
+    ],
+    "sample_row_keys": [
+      "cumulative_update_rms_m_s",
+      "direction_cosine",
+      "effective_lr",
+      "gradient_l2",
+      "gradient_snapshot_sha256",
+      "guard_attempts",
+      "memory",
+      "memory_fallback",
+      "model_error",
+      "net_displacement_rms_m_s",
+      "nominal_lr",
+      "objective_after_update",
+      "objective_before_update",
+      "objective_diagnostics",
+      "retries",
+      "rms_update_m_s",
+      "stage",
+      "stage_step",
+      "update",
+      "update_seconds",
+      "water_max_delta_m_s"
+    ]
+  },
+  "d_cnn_ws": {
+    "status": {
+      "state": "completed",
+      "updates": 3
+    },
+    "cal_lr": 0.00014213041009693045,
+    "cal_rms": 1.9621053813491156,
+    "holdout_rel_l2": {
+      "initial": 0.7996754193724371,
+      "final": 0.7792365458869699
+    },
+    "ws_params_saved": true,
+    "gradient_snapshot": {
+      "step": 1,
+      "shape": [
+        221,
+        601
+      ],
+      "grad_l2": 0.07020611315965652,
+      "vp_delta_rms": 1.962105393409729,
+      "water_max_delta": 0.0
+    },
+    "holdout_prediction": {
+      "shape": [
+        4,
+        5501,
+        151
+      ],
+      "shot_ids": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "band_hz": [
+        2.5,
+        8.5
+      ]
+    },
+    "steps": [
+      {
+        "step": 1,
+        "obj_before": 146.9779510498047,
+        "obj_after": 146.0048065185547,
+        "grad_l2_total": 35.8440766505902,
+        "rms_m_s": 1.9621053813491156,
+        "p99_m_s": 3.188497314453125,
+        "water_delta": 0.0,
+        "sed_rmse": 414.2027626164834,
+        "update_s": 69.17459570243955,
+        "peak_mem_mib": null,
+        "mem_keys": {
+          "memory": {
+            "peak_allocated_bytes": 8684179456,
+            "peak_reserved_bytes": 11802771456,
+            "post_allocated_bytes": 242355200,
+            "post_reserved_bytes": 11802771456,
+            "peak_memory_fraction": 0.508782463849121,
+            "effective_checkpoint_segments": 16
+          },
+          "memory_fallback": null
+        },
+        "hybrid_lambda_base": null,
+        "hybrid_weight_eff": null,
+        "hybrid_mult": null,
+        "retries": 0
+      },
+      {
+        "step": 2,
+        "obj_before": 146.0048065185547,
+        "obj_after": 144.9149932861328,
+        "grad_l2_total": 52.25294942524968,
+        "rms_m_s": 2.26436857475808,
+        "p99_m_s": 3.332784423828125,
+        "water_delta": 0.0,
+        "sed_rmse": 414.22283437733194,
+        "update_s": 69.74538908246905,
+        "peak_mem_mib": null,
+        "mem_keys": {
+          "memory": {
+            "peak_allocated_bytes": 8714427392,
+            "peak_reserved_bytes": 11804868608,
+            "post_allocated_bytes": 243682304,
+            "post_reserved_bytes": 11804868608,
+            "peak_memory_fraction": 0.5088710079080913,
+            "effective_checkpoint_segments": 16
+          },
+          "memory_fallback": null
+        },
+        "hybrid_lambda_base": null,
+        "hybrid_weight_eff": null,
+        "hybrid_mult": null,
+        "retries": 0
+      },
+      {
+        "step": 3,
+        "obj_before": 144.9149932861328,
+        "obj_after": 143.90699005126953,
+        "grad_l2_total": 74.3543869331435,
+        "rms_m_s": 2.1359741156790477,
+        "p99_m_s": 3.0666918945312496,
+        "water_delta": 0.0,
+        "sed_rmse": 414.2504169543162,
+        "update_s": 70.13354095444083,
+        "peak_mem_mib": null,
+        "mem_keys": {
+          "memory": {
+            "peak_allocated_bytes": 8714427392,
+            "peak_reserved_bytes": 11804868608,
+            "post_allocated_bytes": 243682304,
+            "post_reserved_bytes": 11804868608,
+            "peak_memory_fraction": 0.5088710079080913,
+            "effective_checkpoint_segments": 16
+          },
+          "memory_fallback": null
+        },
+        "hybrid_lambda_base": null,
+        "hybrid_weight_eff": null,
+        "hybrid_mult": null,
+        "retries": 0
+      }
+    ],
+    "sample_row_keys": [
+      "cumulative_update_rms_m_s",
+      "direction_cosine",
+      "effective_lr",
+      "gradient_l2",
+      "gradient_snapshot_sha256",
+      "guard_attempts",
+      "memory",
+      "memory_fallback",
+      "model_error",
+      "net_displacement_rms_m_s",
+      "nominal_lr",
+      "objective_after_update",
+      "objective_before_update",
+      "objective_diagnostics",
+      "retries",
+      "rms_update_m_s",
+      "stage",
+      "stage_step",
+      "update",
+      "update_seconds",
+      "water_max_delta_m_s"
+    ]
+  },
+  "e_grid_hybrid": {
+    "status": {
+      "state": "completed",
+      "updates": 3
+    },
+    "cal_lr": 2.0,
+    "cal_rms": 1.9944815907038353,
+    "holdout_rel_l2": {
+      "initial": 0.7996754193724371,
+      "final": 0.7900084239939209
+    },
+    "ws_params_saved": true,
+    "gradient_snapshot": {
+      "step": 1,
+      "shape": [
+        221,
+        601
+      ],
+      "grad_l2": 0.07444167882204056,
+      "vp_delta_rms": 1.9944815635681152,
+      "water_max_delta": 0.0
+    },
+    "holdout_prediction": {
+      "shape": [
+        4,
+        5501,
+        151
+      ],
+      "shot_ids": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "band_hz": [
+        2.5,
+        8.5
+      ]
+    },
+    "steps": [
+      {
+        "step": 1,
+        "obj_before": 176.51895163522872,
+        "obj_after": 169.3486785888672,
+        "grad_l2_total": 0.019695928913629587,
+        "rms_m_s": 1.9944815907038353,
+        "p99_m_s": 1.9998779296875,
+        "water_delta": 0.0,
+        "sed_rmse": 413.8668361796995,
+        "update_s": 79.56003290321678,
+        "peak_mem_mib": null,
+        "mem_keys": {
+          "memory": {
+            "peak_allocated_bytes": 8586642432,
+            "peak_reserved_bytes": 11712593920,
+            "post_allocated_bytes": 174963712,
+            "post_reserved_bytes": 11712593920,
+            "peak_memory_fraction": 0.5049750693133962,
+            "effective_checkpoint_segments": 16
+          },
+          "memory_fallback": null
+        },
+        "hybrid_lambda_base": 0.34465284052634326,
+        "hybrid_weight_eff": 0.17232642026317163,
+        "hybrid_mult": 0.5,
+        "retries": 0
+      },
+      {
+        "step": 2,
+        "obj_before": 227.83899688720703,
+        "obj_after": 221.1577377319336,
+        "grad_l2_total": 0.023014960981331312,
+        "rms_m_s": 1.6566979343702655,
+        "p99_m_s": 1.750244140625,
+        "water_delta": 0.0,
+        "sed_rmse": 413.57531665718705,
+        "update_s": 69.74871980957687,
+        "peak_mem_mib": null,
+        "mem_keys": {
+          "memory": {
+            "peak_allocated_bytes": 8595726848,
+            "peak_reserved_bytes": 11714691072,
+            "post_allocated_bytes": 176290816,
+            "post_reserved_bytes": 11714691072,
+            "peak_memory_fraction": 0.5050636133723665,
+            "effective_checkpoint_segments": 16
+          },
+          "memory_fallback": null
+        },
+        "hybrid_lambda_base": 0.34465284052634326,
+        "hybrid_weight_eff": 0.516979260789515,
+        "hybrid_mult": 1.5,
+        "retries": 0
+      },
+      {
+        "step": 3,
+        "obj_before": 279.09934997558594,
+        "obj_after": 274.12657165527344,
+        "grad_l2_total": 0.0248877916633345,
+        "rms_m_s": 1.163071577770284,
+        "p99_m_s": 1.250732421875,
+        "water_delta": 0.0,
+        "sed_rmse": 413.3703349627154,
+        "update_s": 119.98271650448442,
+        "peak_mem_mib": null,
+        "mem_keys": {
+          "memory": {
+            "peak_allocated_bytes": 8598386176,
+            "peak_reserved_bytes": 11716788224,
+            "post_allocated_bytes": 176290816,
+            "post_reserved_bytes": 11716788224,
+            "peak_memory_fraction": 0.5051521574313369,
+            "effective_checkpoint_segments": 16
+          },
+          "memory_fallback": null
+        },
+        "hybrid_lambda_base": 0.34465284052634326,
+        "hybrid_weight_eff": 0.8616321013158581,
+        "hybrid_mult": 2.5,
+        "retries": 0
+      }
+    ],
+    "sample_row_keys": [
+      "cumulative_update_rms_m_s",
+      "direction_cosine",
+      "effective_lr",
+      "gradient_l2",
+      "gradient_snapshot_sha256",
+      "guard_attempts",
+      "hybrid_lambda_base",
+      "hybrid_schedule_multiplier",
+      "hybrid_step0",
+      "hybrid_weight_effective",
+      "loss_l2_peak_weighted",
+      "loss_ws",
+      "memory",
+      "memory_fallback",
+      "model_error",
+      "net_displacement_rms_m_s",
+      "nominal_lr",
+      "objective_after_update",
+      "objective_before_update",
+      "objective_diagnostics",
+      "retries",
+      "rms_update_m_s",
+      "stage",
+      "stage_step",
+      "update",
+      "update_seconds",
+      "water_max_delta_m_s"
+    ]
+  },
+  "f_cnn_hybrid": {
+    "status": {
+      "state": "completed",
+      "updates": 3
+    },
+    "cal_lr": 0.00013827623004818054,
+    "cal_rms": 1.960519724475353,
+    "holdout_rel_l2": {
+      "initial": 0.7996754193724371,
+      "final": 0.7798778675047994
+    },
+    "ws_params_saved": true,
+    "gradient_snapshot": {
+      "step": 1,
+      "shape": [
+        221,
+        601
+      ],
+      "grad_l2": 0.07444167882204056,
+      "vp_delta_rms": 1.9605196714401245,
+      "water_max_delta": 0.0
+    },
+    "holdout_prediction": {
+      "shape": [
+        4,
+        5501,
+        151
+      ],
+      "shot_ids": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "band_hz": [
+        2.5,
+        8.5
+      ]
+    },
+    "steps": [
+      {
+        "step": 1,
+        "obj_before": 176.51895153854124,
+        "obj_after": 175.0885238647461,
+        "grad_l2_total": 54.45379888766541,
+        "rms_m_s": 1.960519724475353,
+        "p99_m_s": 3.2100024414062496,
+        "water_delta": 0.0,
+        "sed_rmse": 414.2033194936268,
+        "update_s": 80.68149573728442,
+        "peak_mem_mib": null,
+        "mem_keys": {
+          "memory": {
+            "peak_allocated_bytes": 8611012096,
+            "peak_reserved_bytes": 11744051200,
+            "post_allocated_bytes": 242370048,
+            "post_reserved_bytes": 11744051200,
+            "peak_memory_fraction": 0.5063032301979513,
+            "effective_checkpoint_segments": 16
+          },
+          "memory_fallback": null
+        },
+        "hybrid_lambda_base": 0.34465283939829733,
+        "hybrid_weight_eff": 0.17232641969914866,
+        "hybrid_mult": 0.5,
+        "retries": 0
+      },
+      {
+        "step": 2,
+        "obj_before": 233.19928741455078,
+        "obj_after": 230.55352783203125,
+        "grad_l2_total": 134.892891275174,
+        "rms_m_s": 2.1880904652021296,
+        "p99_m_s": 3.2216796875,
+        "water_delta": 0.0,
+        "sed_rmse": 414.22241622189875,
+        "update_s": 70.09455165825784,
+        "peak_mem_mib": null,
+        "mem_keys": {
+          "memory": {
+            "peak_allocated_bytes": 8714104320,
+            "peak_reserved_bytes": 11746148352,
+            "post_allocated_bytes": 243697152,
+            "post_reserved_bytes": 11746148352,
+            "peak_memory_fraction": 0.5063917742569216,
+            "effective_checkpoint_segments": 16
+          },
+          "memory_fallback": null
+        },
+        "hybrid_lambda_base": 0.34465283939829733,
+        "hybrid_weight_eff": 0.516979259097446,
+        "hybrid_mult": 1.5,
+        "retries": 0
+      },
+      {
+        "step": 3,
+        "obj_before": 287.5785675048828,
+        "obj_after": 284.2118835449219,
+        "grad_l2_total": 268.73822741058433,
+        "rms_m_s": 2.015092238399551,
+        "p99_m_s": 2.9148364257812496,
+        "water_delta": 0.0,
+        "sed_rmse": 414.24824879138373,
+        "update_s": 120.1130286725238,
+        "peak_mem_mib": null,
+        "mem_keys": {
+          "memory": {
+            "peak_allocated_bytes": 8714104320,
+            "peak_reserved_bytes": 11748245504,
+            "post_allocated_bytes": 243697152,
+            "post_reserved_bytes": 11748245504,
+            "peak_memory_fraction": 0.506480318315892,
+            "effective_checkpoint_segments": 16
+          },
+          "memory_fallback": null
+        },
+        "hybrid_lambda_base": 0.34465283939829733,
+        "hybrid_weight_eff": 0.8616320984957433,
+        "hybrid_mult": 2.5,
+        "retries": 0
+      }
+    ],
+    "sample_row_keys": [
+      "cumulative_update_rms_m_s",
+      "direction_cosine",
+      "effective_lr",
+      "gradient_l2",
+      "gradient_snapshot_sha256",
+      "guard_attempts",
+      "hybrid_lambda_base",
+      "hybrid_schedule_multiplier",
+      "hybrid_step0",
+      "hybrid_weight_effective",
+      "loss_l2_peak_weighted",
+      "loss_ws",
+      "memory",
+      "memory_fallback",
+      "model_error",
+      "net_displacement_rms_m_s",
+      "nominal_lr",
+      "objective_after_update",
+      "objective_before_update",
+      "objective_diagnostics",
+      "retries",
+      "rms_update_m_s",
+      "stage",
+      "stage_step",
+      "update",
+      "update_seconds",
+      "water_max_delta_m_s"
+    ]
+  }
+}

@@ -1,45 +1,6 @@
 examples/**/data/**
 examples/datasets/**
-
-# 按目录职责和文件类型归档，实验 ID 不参与匹配。
-!examples/DR-FWI/data/
-!examples/DR-FWI/data/**/
-!/examples/DR-FWI/data/**/report/**
-
-# 兼容已生成的平铺实验目录
-!/examples/DR-FWI/data/**/*.json
-!/examples/DR-FWI/data/**/*.yaml
-!/examples/DR-FWI/data/**/*.yml
-!/examples/DR-FWI/data/**/*.toml
-!/examples/DR-FWI/data/**/*.md
-!/examples/DR-FWI/data/**/*.csv
-!/examples/DR-FWI/data/**/*.tsv
-
-# 代表性对比图、剖面、汇总历史和数值 QC 图
-!/examples/DR-FWI/data/**/*comparison.png
-!/examples/DR-FWI/data/**/*profiles.png
-!/examples/DR-FWI/data/**/*history.png
-!/examples/DR-FWI/data/**/*qc*.png
-!/examples/DR-FWI/data/**/preparation.png
-!/examples/DR-FWI/data/**/l2_shift.png
-
-# 放行之后再次排除运行日志、脚本快照、临时状态和批量迭代图
-/examples/DR-FWI/data/**/artifacts/
-/examples/DR-FWI/data/**/frames/
-/examples/DR-FWI/data/**/code/
-/examples/DR-FWI/data/**/run_status.json
-/examples/DR-FWI/data/**/worker.json
-/examples/DR-FWI/data/**/progress_*.json
-# 旧实验的逐道诊断、嵌套明细和绘图库字体缓存。
-/examples/DR-FWI/data/**/events_*.json
-/examples/DR-FWI/data/**/training_waveform_qc.json
-/examples/DR-FWI/data/**/followup_summary.json
-/examples/DR-FWI/data/**/fontlist-v*.json
-/examples/DR-FWI/data/**/*.lock
-/examples/DR-FWI/data/**/*.pid
-/examples/DR-FWI/data/**/iter_*.png
-/examples/DR-FWI/data/**/epoch_*.png
-/examples/DR-FWI/data/**/step_*.png
+examples/DR-FWI/legacy/
 
 # 公开基准模型指纹
 !examples/datasets/marmousi2_source/
@@ -100,5 +61,3 @@ id_ed25519*
 *.tar
 *.tar.gz
 *.gif
-GC*/
-cmp/

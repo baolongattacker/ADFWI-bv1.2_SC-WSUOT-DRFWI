@@ -1,0 +1,7 @@
+{
+  "stage": "stage_1",
+  "max_absolute_m_s": 0.0,
+  "source_checkpoint": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/resume_f_cnn_hybrid/prefix_2/artifacts/checkpoint.pt",
+  "source_sha256": "635743d65afef4bde511fa97bbb45ee539475e09f401257dffe1f4638f5144b9",
+  "source_update": 2
+}

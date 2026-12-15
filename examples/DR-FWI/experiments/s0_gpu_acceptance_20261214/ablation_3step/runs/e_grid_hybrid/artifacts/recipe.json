@@ -1,0 +1,139 @@
+{
+  "recipe": {
+    "dataset": "custom_acoustic",
+    "backend": "deepwave",
+    "backend_fingerprint": {
+      "backend": "deepwave",
+      "pml_type": "deepwave_cpml",
+      "pml_cells": 20,
+      "max_vel_m_s": 4800.0,
+      "pml_freq_hz": 10.0,
+      "accuracy": 4,
+      "strict_step_ratio_one": true,
+      "free_surface": false
+    },
+    "band_hz": [
+      2.5,
+      8.5
+    ],
+    "pml": {
+      "type": "deepwave_cpml",
+      "cells": 20,
+      "max_vel_m_s": 4800.0,
+      "pml_freq_hz": 10.0,
+      "accuracy": 4,
+      "strict_step_ratio_one": true,
+      "free_surface": false
+    },
+    "training": {
+      "center_sediment": false,
+      "batch_size": 12,
+      "checkpoint_segments": 16,
+      "adam_eps": 1e-08,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "decay_every": 1,
+      "decay": 1.0,
+      "scheduler_type": "cosine",
+      "eta_min_fraction": 0.5,
+      "subsequent_guard": true,
+      "guard_config": {
+        "max_rms": 35.0,
+        "max_p99": 100.0,
+        "max_clip": 0.05,
+        "max_retries": 5,
+        "backoff": 0.5
+      },
+      "memory_soft_limit_fraction": 0.7,
+      "memory_hard_limit_fraction": 0.75,
+      "parameterization": "grid",
+      "loss_type": "hybrid",
+      "lr": 2.0,
+      "first_step_rms_targets_m_s": [
+        2.0,
+        1.0,
+        0.5,
+        0.25
+      ],
+      "hybrid_calibration": {
+        "mode": "grad_norm_ratio",
+        "target_ratio": 0.25,
+        "schedule": [
+          0.5,
+          2.5
+        ]
+      }
+    },
+    "training_shots": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "holdout_shots": [
+      25,
+      26,
+      27,
+      28
+    ],
+    "fingerprints": {
+      "manifest.json": "b8fd9f0e2684ece1de3ac09477c084d7a2dbf87571a4962924077d0f40f39c3d",
+      "models_and_geometry.npz": "b5c5f2b7e931a0f6970b7644a9c193b34355c3c18d8a0b4c2d1a09430e29f7c7",
+      "bands/band_8p5.npz": "3196b32051d01cd9189d78666c3327199ceb9822d07c25703103b139695900a6"
+    },
+    "seed": 1234,
+    "environment": {
+      "git_sha": "6d45deb61954e18d130b1995dd793c0ccbd4175d",
+      "source_sha256": {
+        "examples/DR-FWI/launch_experiment.py": "04cf66fb96737b3b325e1ec088c4a597f7357e97829b786a4f4dcf5851b40b73",
+        "examples/DR-FWI/cli/run_stage.py": "dac1fe80dc0435055919485a94e35449faf79d67bfa98284697bf18b13cd86bd",
+        "examples/DR-FWI/workflow/__init__.py": "f36bdabdb578b37b0ec39f3849048b084eda0257be25b67d9d2cdc7c833b4db7",
+        "examples/DR-FWI/workflow/_comparison.py": "200b58459205fbdb6a7f3e937efc233c745b5258746bc5a9ce240fda6b7a1297",
+        "examples/DR-FWI/workflow/_comparison_plots.py": "6cfea947bc108d4d515d4d5d0daf4f7d7666ab38654d1c19b2cb0f5104a22fe8",
+        "examples/DR-FWI/workflow/_event_matching.py": "56c2065059d3a09e60ac1e651aef6ef26a8447419b2640f4e68f674f87098837",
+        "examples/DR-FWI/workflow/_step_guard.py": "f9615b23c0781f54698b07a7821e4f053099149510a7291e425026c6ac752906",
+        "examples/DR-FWI/workflow/config.py": "ea2000ba26b6c5e18621d77ced2ddfb1212b33543b9a5a7dbab51a4b8903dd8b",
+        "examples/DR-FWI/workflow/data_io.py": "255c3dc910d4db6e5465734ac6e377015f62ba05408087df00be7604fb365074",
+        "examples/DR-FWI/workflow/data_prepare.py": "cefdc148edaab6cf22b3a1480521a2ae26f464fd71cb8c1873284b17f69fdd54",
+        "examples/DR-FWI/workflow/engine.py": "70bd9ed5f87c201dec09129c2976fba2f3b39707c4d7d5454016090dd7b27cbb",
+        "examples/DR-FWI/workflow/evaluate.py": "0c690b6430533445c6e09c186e548c85cc79c2ee0b8cb058ea0d6bbffabfe353",
+        "examples/DR-FWI/workflow/experiment_checks.py": "b5b40ba06ad99306ac59bf4e2e338f3b9162c0b0081ad591df93e286a11ef733",
+        "examples/DR-FWI/workflow/model_loss.py": "215569bb4f4ebdfedc3a570787b4191e4c9f7c1bad159321195b0862c6f67554"
+      },
+      "tracked_python_patch_sha256": "67fdc53007c3c9487fff6098216be5b603dcbce1f383a24e6939246791b1b2ee",
+      "torch": "2.14.1+cu132",
+      "device": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f"
+    },
+    "policy_version": 2,
+    "preprocessing": {
+      "subtract_direct": true,
+      "record_taper_s": 0.25
+    }
+  },
+  "start_update": 0,
+  "end_update": 3,
+  "total_planned_updates": 3,
+  "optimizer_reset": false
+}

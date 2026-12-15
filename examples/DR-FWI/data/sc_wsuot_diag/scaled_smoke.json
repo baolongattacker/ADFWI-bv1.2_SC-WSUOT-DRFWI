@@ -1,8 +1,0 @@
-{
-  "deep_max_physical_step_m_s": 23.777587890625,
-  "shallow_fixed_exact": true,
-  "deep_scaling_range": [
-    2.5,
-    2.972222328186035
-  ]
-}

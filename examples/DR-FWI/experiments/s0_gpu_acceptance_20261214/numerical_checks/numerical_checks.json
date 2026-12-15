@@ -1,0 +1,274 @@
+{
+  "environment": {
+    "git_head": "6d45deb61954e18d130b1995dd793c0ccbd4175d",
+    "git_status_count": 22,
+    "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+    "packages": {
+      "torch": "2.14.1+cu132",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "deepwave": "0.1.0",
+      "geomloss": null,
+      "matplotlib": "3.11.2"
+    },
+    "cuda_version": "13.2",
+    "gpu_name": "NVIDIA A10",
+    "gpu_total_mib": 22587.6,
+    "tf32_matmul": false,
+    "tf32_cudnn": false,
+    "code_sha256": {
+      "examples/DR-FWI/workflow/config.py": "ea2000ba26b6c5e18621d77ced2ddfb1212b33543b9a5a7dbab51a4b8903dd8b",
+      "examples/DR-FWI/workflow/data_io.py": "255c3dc910d4db6e5465734ac6e377015f62ba05408087df00be7604fb365074",
+      "examples/DR-FWI/workflow/model_loss.py": "215569bb4f4ebdfedc3a570787b4191e4c9f7c1bad159321195b0862c6f67554",
+      "examples/DR-FWI/workflow/engine.py": "70bd9ed5f87c201dec09129c2976fba2f3b39707c4d7d5454016090dd7b27cbb",
+      "examples/DR-FWI/workflow/evaluate.py": "0c690b6430533445c6e09c186e548c85cc79c2ee0b8cb058ea0d6bbffabfe353",
+      "examples/DR-FWI/workflow/_comparison.py": "200b58459205fbdb6a7f3e937efc233c745b5258746bc5a9ce240fda6b7a1297",
+      "examples/DR-FWI/workflow/_step_guard.py": "f9615b23c0781f54698b07a7821e4f053099149510a7291e425026c6ac752906",
+      "examples/DR-FWI/workflow/data_prepare.py": "cefdc148edaab6cf22b3a1480521a2ae26f464fd71cb8c1873284b17f69fdd54",
+      "examples/DR-FWI/workflow/experiment_checks.py": "b5b40ba06ad99306ac59bf4e2e338f3b9162c0b0081ad591df93e286a11ef733",
+      "examples/DR-FWI/cli/eval_run.py": "5de43d70fe99df71a90f1512baf337cd89facd1911d783115873a9ac08928268",
+      "examples/DR-FWI/cli/run_batch.py": "3f293a28f83d2358860751b2e4ece4418c39028e0d0165670cd502a95848b953",
+      "examples/DR-FWI/cli/run_stage.py": "dac1fe80dc0435055919485a94e35449faf79d67bfa98284697bf18b13cd86bd",
+      "examples/DR-FWI/cli/prepare_ablation.py": "61bff22693e7622e8f9ea7ff43047d1050276e6302ecbb7935cc7048eda682a8",
+      "examples/DR-FWI/evaluation/workflow_adapter.py": "22458c298eb4ee94b7f9a97c1afbfeb97081e7a216c30c3c88e0c270c900edf3",
+      "examples/DR-FWI/evaluation/evaluate_workflow.py": "f1968517f95f7193da6af6dbeb9da08eabdc97a76427a48c4cfc4aad2abc7367",
+      "examples/DR-FWI/configs/ablation/marmousi_six.yaml": "fcc17316389c8a6b2b9389100bbcbb74123ab83cc12907ff728050c506547a2e"
+    }
+  },
+  "forward_and_preprocessing": {
+    "passed": false,
+    "forward_max_abs_diff": 0.0,
+    "scattered_max_abs_diff": 0.0,
+    "raw_vs_preprocessed": {
+      "l2_peak": {
+        "loss_raw": 0.9958456754684448,
+        "loss_proc": 0.9958456754684448,
+        "loss_abs_diff": 0.0,
+        "grad_max_abs_diff": 0.0
+      },
+      "ws_duot": {
+        "loss_raw": 1.5720467567443848,
+        "loss_proc": 1.5720467567443848,
+        "loss_abs_diff": 0.0,
+        "grad_max_abs_diff": 3.0517578125e-05
+      },
+      "hybrid": {
+        "loss_raw": 1.8210082054138184,
+        "loss_proc": 1.8210082054138184,
+        "loss_abs_diff": 0.0,
+        "grad_max_abs_diff": 3.0517578125e-05
+      }
+    },
+    "data_fingerprints": {
+      "manifest.json": "b8fd9f0e2684ece1de3ac09477c084d7a2dbf87571a4962924077d0f40f39c3d",
+      "models_and_geometry.npz": "b5c5f2b7e931a0f6970b7644a9c193b34355c3c18d8a0b4c2d1a09430e29f7c7",
+      "bands/band_8p5.npz": "3196b32051d01cd9189d78666c3327199ceb9822d07c25703103b139695900a6"
+    }
+  },
+  "ws_parameters": {
+    "passed": true,
+    "default_8p5_params": {
+      "frequencies": [
+        4.4,
+        6.4,
+        8.0
+      ],
+      "J": 8,
+      "epsilon": 0.013200543232231781,
+      "rho": 0.3300135808057945,
+      "time_bin": 69,
+      "amplitude_floor": 0.001,
+      "mass_floor": 1e-06,
+      "max_iter": 512,
+      "tolerance": 1e-05,
+      "chunk_size": 128,
+      "cache_observed": false,
+      "pre_trace_normalize": true,
+      "trace_normalize": false
+    },
+    "single_override_checks": {
+      "rho": {
+        "changed_keys": [
+          "rho"
+        ],
+        "attr_value": 0.04,
+        "exact_only_target": true
+      },
+      "epsilon": {
+        "changed_keys": [
+          "epsilon"
+        ],
+        "attr_value": 0.00844835,
+        "exact_only_target": true
+      },
+      "J": {
+        "changed_keys": [
+          "J"
+        ],
+        "attr_value": 6,
+        "exact_only_target": true
+      },
+      "time_bin": {
+        "changed_keys": [
+          "time_bin"
+        ],
+        "attr_value": 38,
+        "exact_only_target": true
+      }
+    },
+    "explicit_v2_freq_calibrated": {
+      "frequencies": [
+        3.5,
+        5.5,
+        7.5
+      ],
+      "J": 7,
+      "epsilon": 0.017137190082644624,
+      "rho": 0.4284297520661156,
+      "time_bin": 34,
+      "amplitude_floor": 0.001,
+      "mass_floor": 1e-06,
+      "max_iter": 512,
+      "tolerance": 1e-05,
+      "chunk_size": 128,
+      "cache_observed": false,
+      "pre_trace_normalize": true,
+      "trace_normalize": false
+    },
+    "v2_full_params": {
+      "frequencies": [
+        3.5,
+        5.5,
+        7.5
+      ],
+      "J": 6,
+      "epsilon": 0.00844835,
+      "rho": 0.04,
+      "time_bin": 38,
+      "amplitude_floor": 0.001,
+      "mass_floor": 1e-06,
+      "max_iter": 512,
+      "tolerance": 1e-05,
+      "chunk_size": 128,
+      "cache_observed": false,
+      "pre_trace_normalize": true,
+      "trace_normalize": false
+    },
+    "v2_gpu_shifted_ricker_loss": 0.006140733137726784,
+    "v2_gpu_shifted_ricker_grad_norm": 0.003832251764833927
+  },
+  "gradients_and_hybrid": {
+    "passed": true,
+    "full_24shot_ws_obj0_grid": 146.9779281616211,
+    "full_24shot_ws_obj0_cnn": 146.9779281616211,
+    "full_24shot_ws_grad_sed_l2": 0.018861297518014908,
+    "grid_vs_cnn_physical_hook_max_diff": 1.1641532182693481e-10,
+    "hybrid_24shot": {
+      "lambda_base": 0.3446444745260716,
+      "step1_weight": 0.1723222372630358,
+      "terms": [
+        146.9779281616211,
+        171.42467498779297
+      ],
+      "j_hyb_from_terms": 176.51821167760636,
+      "j_hyb_direct": 176.51821899414062,
+      "grad_sum_rel_diff": 1.873247725825422e-07,
+      "step0_metrics": {
+        "gradient_norm_ws": 0.018861297813897678,
+        "gradient_norm_l2": 0.01368170622772516,
+        "gradient_norm_ratio_ws_over_l2": 1.3785778981042864,
+        "weighted_gradient_ratio_l2_over_ws": 0.25,
+        "gradient_cosine": 0.29912862219829706
+      }
+    },
+    "fd_2shot_221x601": {
+      "grid_l2": {
+        "j0": 14.86379337310791,
+        "analytical": 0.0011666353093460202,
+        "finite_diff": 0.0011666393280029296,
+        "rel_error": 3.4446437840330174e-06,
+        "hook_vs_param_sed_max_diff": 0.0,
+        "grad_sed_l2": 0.0014566840836778283,
+        "water_grad_max": 0.0
+      },
+      "grid_ws": {
+        "j0": 12.433767318725586,
+        "analytical": 0.0017741540214046836,
+        "finite_diff": 0.0017586231231689453,
+        "rel_error": 0.008753974034025388,
+        "hook_vs_param_sed_max_diff": 0.0,
+        "grad_sed_l2": 0.0022153251338750124,
+        "water_grad_max": 0.0
+      },
+      "grid_hybrid": {
+        "j0": 14.995129585266113,
+        "analytical": 0.001832580310292542,
+        "finite_diff": 0.0018184852600097656,
+        "rel_error": 0.0076913683965786845,
+        "hook_vs_param_sed_max_diff": 0.0,
+        "grad_sed_l2": 0.002288080519065261,
+        "water_grad_max": 0.0
+      },
+      "cnn_l2": {
+        "j0": 14.86379337310791,
+        "eps": 0.001860590728841897,
+        "analytical": 7.385478496551514,
+        "finite_diff": 7.382991133179455,
+        "rel_error": 0.00033679109257720195,
+        "param_grad_l2": 7.385478973388672,
+        "hook_vp_sed_l2": 0.0014566840836778283,
+        "water_max_delta": 0.0
+      },
+      "cnn_ws": {
+        "j0": 12.433767318725586,
+        "eps": 0.0028460238960921463,
+        "analytical": 1.6998589038848877,
+        "finite_diff": 1.6863407239497974,
+        "rel_error": 0.007952530591918902,
+        "param_grad_l2": 1.6998590230941772,
+        "hook_vp_sed_l2": 0.0022153251338750124,
+        "water_max_delta": 0.0
+      }
+    }
+  },
+  "guards_and_rollback": {
+    "passed": true,
+    "step1_guard_reject": {
+      "rejected": true,
+      "weights_restored": true,
+      "grads_restored": true,
+      "opt_empty": true,
+      "sch_epoch": 0
+    },
+    "step1_valid": {
+      "rms_m_s": 0.9898029457380358,
+      "lr": 7.122278547190971e-05,
+      "loss_before": 14.86379337310791,
+      "loss_after": 14.75621509552002,
+      "physical_reasons": []
+    },
+    "subsequent_reject_rollback": {
+      "attempts_reasons": [
+        [
+          "objective"
+        ],
+        [
+          "objective"
+        ]
+      ],
+      "weights_restored": true,
+      "grads_restored": true,
+      "opt_state_restored": true,
+      "sch_state_restored": true
+    },
+    "subsequent_accept": {
+      "attempts": 1,
+      "objective_limit": 15.49402585029602,
+      "objective_candidate": 14.637457847595215,
+      "rms_m_s": 1.1588519647696198,
+      "water_max_delta": 0.0
+    }
+  },
+  "total_seconds": 114.09,
+  "all_passed": false
+}

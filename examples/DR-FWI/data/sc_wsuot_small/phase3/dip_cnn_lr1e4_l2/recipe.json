@@ -1,8 +1,0 @@
-{
-  "iterations": 100,
-  "learning_rate": 0.0001,
-  "start": "initial",
-  "ws_duot": null,
-  "optimizer": "fresh Adam",
-  "batch_size": 8
-}

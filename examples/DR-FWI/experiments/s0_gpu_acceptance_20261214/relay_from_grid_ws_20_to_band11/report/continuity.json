@@ -1,0 +1,7 @@
+{
+  "stage": "stage_1",
+  "max_absolute_m_s": 0.0,
+  "source_checkpoint": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/pilot_stage2a_cnn_diag/grid_ws_20/artifacts/checkpoint.pt",
+  "source_sha256": "00b33f3f4e4f33a4439b45f40e2a08905963103c1e91a8466ff6aa999db57b05",
+  "source_update": 20
+}

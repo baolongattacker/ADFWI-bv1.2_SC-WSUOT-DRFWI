@@ -1,0 +1,47 @@
+{
+  "base_config": "examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/configs/marmousi_six_3step_base.yaml",
+  "seed": 1234,
+  "lr_by_method": {
+    "grid": 2.0,
+    "deep_cnn": 0.0001
+  },
+  "hybrid_calibration": {
+    "mode": "grad_norm_ratio",
+    "target_ratio": 0.25,
+    "schedule": [
+      0.5,
+      2.5
+    ]
+  },
+  "diagnostics": {
+    "save_waveforms": true,
+    "gradient_step": 1,
+    "every": 1
+  },
+  "experiments": {
+    "a_grid_l2": {
+      "parameterization": "grid",
+      "loss_type": "l2_peak"
+    },
+    "b_grid_ws": {
+      "parameterization": "grid",
+      "loss_type": "ws_duot"
+    },
+    "c_cnn_l2": {
+      "parameterization": "deep_cnn",
+      "loss_type": "l2_peak"
+    },
+    "d_cnn_ws": {
+      "parameterization": "deep_cnn",
+      "loss_type": "ws_duot"
+    },
+    "e_grid_hybrid": {
+      "parameterization": "grid",
+      "loss_type": "hybrid"
+    },
+    "f_cnn_hybrid": {
+      "parameterization": "deep_cnn",
+      "loss_type": "hybrid"
+    }
+  }
+}

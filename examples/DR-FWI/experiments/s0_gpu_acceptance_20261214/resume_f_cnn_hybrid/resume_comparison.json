@@ -1,0 +1,41 @@
+{
+  "passed": false,
+  "continuous_dir": "examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/ablation_3step/runs/f_cnn_hybrid",
+  "resumed_dir": "examples/DR-FWI/experiments/s0_gpu_acceptance_20261214/resume_f_cnn_hybrid/resumed_3",
+  "updates": 3,
+  "vp_max_abs_diff_m_s": 0.010009765625,
+  "vp_rel_l2_diff": 5.829743940921617e-07,
+  "network_max_abs_diff": 3.771483898162842e-05,
+  "adam_max_tensor_diff": 0.0010461807250976562,
+  "adam_param_groups_exact_equal": false,
+  "adam_lr_max_diff": 7.600645902049695e-12,
+  "scheduler_exact_equal": false,
+  "scheduler_last_epoch": 3,
+  "scheduler_base_lr_diff": 1.520129180409939e-11,
+  "scheduler_last_lr_diff": 7.600645902049695e-12,
+  "hybrid_lambda_max_diff": 7.194895235151932e-10,
+  "hybrid_lambda_cont": {
+    "stage_1": 0.34465283939829733
+  },
+  "hybrid_lambda_res": {
+    "stage_1": 0.34465284011778685
+  },
+  "last_step_obj_before_cont": 287.5785675048828,
+  "last_step_obj_before_res": 287.57855224609375,
+  "last_step_obj_before_diff": 1.52587890625e-05,
+  "last_step_obj_after_cont": 284.2118835449219,
+  "last_step_obj_after_res": 284.2117919921875,
+  "last_step_obj_after_diff": 9.1552734375e-05,
+  "last_step_rms_cont": 2.015092238399551,
+  "last_step_rms_res": 2.015127907238605,
+  "last_step_rms_diff": 3.566883905392615e-05,
+  "gradient_snapshot_restored": true,
+  "gradient_snapshot_sha_match": false,
+  "gradient_snapshot_grad_max_diff": 1.3969838619232178e-09,
+  "diagnostic_history_steps": [
+    0,
+    1,
+    2,
+    3
+  ]
+}
