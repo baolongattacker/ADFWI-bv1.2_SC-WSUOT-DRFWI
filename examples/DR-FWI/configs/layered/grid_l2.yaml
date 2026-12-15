@@ -1,0 +1,14 @@
+{
+  "dataset": "custom_acoustic", "observations": "examples/DR-FWI/data/layered_demo",
+  "backend": "deepwave", "band_hz": 10,
+  "pml": {"type": "deepwave_cpml", "cells": 16, "max_vel_m_s": 3500, "pml_freq_hz": 10,
+          "accuracy": 4, "strict_step_ratio_one": true, "free_surface": false},
+  "preprocessing": {"subtract_direct": true, "record_taper_s": 0.04},
+  "diagnostics": {"save_waveforms": true, "gradient_step": 1, "every": 1},
+  "training": {
+    "parameterization": "grid", "loss_type": "l2_peak", "center_sediment": false,
+    "updates": 2, "batch_size": 2, "checkpoint_segments": 2,
+    "lr": 1.0, "adam_eps": 1e-8, "decay_every": 1, "decay": 1.0,
+    "first_step_rms_targets_m_s": [1.0, 0.5, 0.25], "subsequent_guard": true
+  }
+}

@@ -45,7 +45,7 @@ def main():
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     table = read_yaml(args.jobs)
-    fields(table, ("gpu_uuids", "jobs"))
+    fields(table, ("gpu_uuids", "jobs"), ("controls",))
     devices, pending = table["gpu_uuids"], table["jobs"]
     if (not isinstance(devices, list) or not 1 <= len(devices) <= 2
             or not all(isinstance(uuid, str) and uuid.startswith("GPU-")
@@ -68,6 +68,9 @@ def main():
             if key in row and not resolve(row[key]).is_file():
                 parser.error(f"任务源文件尚不存在：{row[key]}")
 
+    if "controls" in table:
+        from workflow.experiment_checks import verify_matrix
+        verify_matrix(table["controls"], pending)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     running, results = {}, []
     with args.report.open("x", encoding="utf-8") as report:
@@ -99,7 +102,10 @@ def main():
                     if key in row:
                         command.extend([f"--{key.replace('_', '-')}", str(resolve(row[key]))])
                 try:
-                    process = subprocess.Popen(command, cwd=REPO, env=dict(os.environ, CUDA_VISIBLE_DEVICES=uuid))
+                    env = dict(os.environ, CUDA_VISIBLE_DEVICES=uuid)
+                    if "controls" in table:
+                        env["ADFWI_ABLATION_CONTROLS"] = str(resolve(table["controls"]))
+                    process = subprocess.Popen(command, cwd=REPO, env=env)
                 except OSError as error:
                     record(out=path, gpu=uuid, state="launch_failed", error=str(error))
                     results.append(1)

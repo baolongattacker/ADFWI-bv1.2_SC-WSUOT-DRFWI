@@ -1,0 +1,12 @@
+{
+  "model_id": "marmousi_12p5m_stage1",
+  "regions": {"deep_z_m": [2000, 2750], "core_z_m": [475, 2000], "core_x_m": [1500, 6000]},
+  "evaluation": {
+    "profiles_x_m": [1500, 3750, 6000],
+    "roi_x_m": [1500, 6000],
+    "roi_z_m": [1800, 2750],
+    "trace_window_s": [2.2, 3.7],
+    "history_band": "stage"
+  },
+  "style": {"vp_limits_m_s": [1400, 4800], "error_limits_m_s": [-800, 800], "dpi": 300}
+}

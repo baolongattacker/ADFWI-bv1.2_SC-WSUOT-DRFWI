@@ -304,6 +304,7 @@ def write_observation_bundle(
     train_indices,
     holdout_indices,
     bands,
+    provenance=None,
 ):
     """写出带后端与边界指纹及 SHA-256 的自包含观测归档（供双后端与多阶段统一加载）。"""
     root = Path(root)
@@ -346,6 +347,8 @@ def write_observation_bundle(
             nt=int(arrays["wavelet"].shape[-1]),
             obs_preprocessed=bool(payload.get("obs_preprocessed", False)),
             has_direct=payload.get("direct") is not None,
+            band_hz=payload.get("band_hz"),
+            preprocessing=payload.get("preprocessing"),
         )
     manifest = dict(
         format="dual_backend_observation_v1",
@@ -359,6 +362,8 @@ def write_observation_bundle(
         bands=band_entries,
         files=file_hashes,
     )
+    if provenance is not None:
+        manifest["preparation"] = provenance
     manifest_file = root / "manifest.json"
     save_json(manifest_file, manifest)
     return manifest
@@ -377,8 +382,8 @@ def load_custom_bundle(root, cfg, *, stage=None):
 
     files = manifest.get("files", {})
     model_path = root / "models_and_geometry.npz"
-    if "models_and_geometry.npz" in files:
-        require(sha256(model_path) == files["models_and_geometry.npz"], "模型与几何文件指纹不匹配")
+    model_hash = sha256(model_path)
+    require(model_hash == files.get("models_and_geometry.npz"), "模型与几何文件指纹不匹配")
     with np.load(model_path, allow_pickle=False) as m:
         vp_true = m["vp_true"].astype(np.float32).copy()
         v4_dw = manifest.get("v4_dw", False)
@@ -396,7 +401,9 @@ def load_custom_bundle(root, cfg, *, stage=None):
             train_idx = m["train_indices"].astype(np.int64).copy()
             holdout_idx = m["holdout_indices"].astype(np.int64).copy()
 
-    require(not np.isin(train_idx, holdout_idx).any(), "训练炮与留出炮存在重叠")
+    all_ids = np.r_[train_idx, holdout_idx]
+    require(train_idx.size and np.unique(all_ids).size == all_ids.size
+            and all_ids.min() >= 0 and all_ids.max() < source_x.size, "训练、留出炮为空、重复或越界")
     nz, nx = vp_true.shape
     dx_m = float(manifest["dx_m"])
     dz_m = float(manifest["dz_m"])
@@ -405,15 +412,23 @@ def load_custom_bundle(root, cfg, *, stage=None):
     bounds = tuple(float(v) for v in manifest["vp_bounds_m_s"])
 
     band_hz = stage["band_hz"] if stage is not None else cfg["band_hz"]
+    if stage and stage.get("pml_freq_hz") is not None and stage["pml_freq_hz"] != cfg["pml"].get("pml_freq_hz"):
+        raise ValueError("阶段 PML 频率与已校验指纹不同")
     band_key = _band_file_key(band_hz, stage)
     bands_meta = manifest.get("bands", {})
+    if band_key not in bands_meta and not (stage and stage.get("file")):
+        matches = [key for key, meta in bands_meta.items() if meta.get("band_hz") == band_hz]
+        if len(matches) == 1:
+            band_key = matches[0]
     if band_key not in bands_meta:
         raise ValueError(f"观测归档中缺少频带键 {band_key!r}（可用：{sorted(bands_meta.keys())}）")
     bmeta = bands_meta[band_key]
+    if bmeta.get("band_hz") is not None and bmeta["band_hz"] != band_hz:
+        raise ValueError("阶段指定文件与声明频带不一致")
     band_rel = bmeta["file"]
     band_path = root / band_rel
-    if band_rel in files:
-        require(sha256(band_path) == files[band_rel], f"频带观测文件指纹不匹配：{band_rel}")
+    band_hash = sha256(band_path)
+    require(band_hash == files.get(band_rel), f"频带观测文件指纹不匹配：{band_rel}")
     with np.load(band_path, allow_pickle=False) as b:
         obs_all = b["obs"].astype(np.float32).copy()
         wavelet = b["wavelet"].astype(np.float32).copy()
@@ -422,20 +437,41 @@ def load_custom_bundle(root, cfg, *, stage=None):
         taper_saved = b["taper"].astype(np.float32).copy() if "taper" in b else None
 
     nt = int(wavelet.shape[-1])
+    expected = (source_x.size, nt, receiver_x.size)
+    require(wavelet.ndim == 1 and obs_all.shape == expected and
+            (direct_all is None or direct_all.shape == expected), "子波或压力数组维度不一致")
     prep = cfg.get("preprocessing", {})
     subtract_direct = bool(prep.get("subtract_direct", False))
+    locked = bmeta.get("preprocessing")
+    if v4_dw:
+        locked = dict(subtract_direct=True, record_taper_s=manifest["config"]["wavelet"]["record_taper_s"])
+    if bmeta.get("obs_preprocessed"):
+        # 冻结散射场不可恢复为全波场，已施加的窗也不能由新配置替换。
+        if locked is not None:
+            duration = prep.get("record_taper_s", locked["record_taper_s"])
+            if subtract_direct != locked["subtract_direct"] or duration != locked["record_taper_s"]:
+                raise ValueError("配置与冻结观测预处理不一致")
+        elif direct_all is not None and not subtract_direct:
+            raise ValueError("已处理归档含直达波参考场，需要明确扣除直达波")
     if subtract_direct and direct_all is None:
         raise ValueError("配置要求 subtract_direct=True，但观测归档未提供 direct 场")
     if "record_taper_s" in prep:
         taper_1d = cosine_record_taper(nt, dt_s, prep["record_taper_s"])
         taper = taper_1d[None, :, None]
-    elif v4_dw:
-        taper = cosine_record_taper(nt, dt_s, manifest["config"]["wavelet"]["record_taper_s"])[None, :, None]
+    elif locked is not None:
+        taper = cosine_record_taper(nt, dt_s, locked["record_taper_s"])[None, :, None]
     elif taper_saved is not None:
         taper = taper_saved.reshape(1, nt, 1) if taper_saved.ndim == 1 else taper_saved
     else:
         taper = np.ones((1, nt, 1), dtype=np.float32)
 
+    if bmeta.get("obs_preprocessed") and taper_saved is not None:
+        frozen = taper_saved.reshape(1, nt, 1) if taper_saved.ndim == 1 else taper_saved
+        require(np.array_equal(taper, frozen), "时间窗与已处理观测不一致")
+    require(taper.ndim == 3 and taper.shape[0] in (1, source_x.size) and taper.shape[1] == nt
+            and taper.shape[2] in (1, receiver_x.size), "时间窗须可广播至全炮记录")
+    holdout_taper = taper if taper.shape[0] == 1 else taper[holdout_idx]
+    taper = taper if taper.shape[0] == 1 else taper[train_idx]
     obs_train = obs_all[train_idx]
     direct_train = direct_all[train_idx] if direct_all is not None else None
     obs_holdout = obs_all[holdout_idx] if holdout_idx.size else None
@@ -448,6 +484,8 @@ def load_custom_bundle(root, cfg, *, stage=None):
     else:
         mask = mask_saved
 
+    require(mask.shape == (train_idx.size, receiver_x.size) and mask.any(), "训练道掩码无效")
+    holdout_mask = mask_saved[holdout_idx] if mask_saved is not None and mask_saved.shape[0] == source_x.size else None
     sediment = np.broadcast_to(np.arange(nz)[:, None] >= water_rows, (nz, nx)).copy()
     x = np.arange(nx, dtype=np.float64) * dx_m
     z = np.arange(nz, dtype=np.float64) * dz_m
@@ -492,6 +530,8 @@ def load_custom_bundle(root, cfg, *, stage=None):
         direct=direct_train,
         holdout_obs=obs_holdout,
         holdout_direct=direct_holdout,
+        holdout_taper=holdout_taper,
+        holdout_mask=holdout_mask,
         obs_preprocessed=bool(bmeta.get("obs_preprocessed", False)),
         pulse=wavelet,
         case=case,
@@ -520,6 +560,7 @@ def load_data(cfg, *, stage=None):
             digest = sha256(path)
             vp = np.load(path, allow_pickle=False)
             require(vp.dtype == np.float32 and sha256(path) == digest, "初模须为稳定的 FP32 .npy 文件")
+            bundle["data"]["reference_start"] = bundle["data"]["start"]
             bundle["data"]["start"] = checked_vp(dict(vp=torch.from_numpy(vp)), bundle)
             bundle["fingerprints"]["initial_vp"] = digest
         return bundle
@@ -530,12 +571,12 @@ def load_data(cfg, *, stage=None):
     if cfg["dataset"] == "marmousi_221x601":
         return load_221(root, band, cfg=cfg)
 
-    import run_marmousi_working_inversion as legacy
-    ids = legacy.select_shots(manifest, cfg["train_shots"])
+    from ._marmousi_25m import HOLDOUT_25M, load_band, select_shots
+    ids = select_shots(manifest, cfg["train_shots"])
     holdout = np.asarray(manifest["holdout_shot_indices"], dtype=int)
-    if not np.array_equal(holdout, legacy.HOLDOUT) or np.isin(ids, holdout).any():
+    if not np.array_equal(holdout, HOLDOUT_25M) or np.isin(ids, holdout).any():
         raise ValueError("25 m 冻结留出炮不同或与训练炮重叠")
-    case = legacy.load_band(root, manifest, band, ids)
+    case = load_band(root, manifest, band, ids)
     if case["config"]["nabc"] != cfg["pml"]["cells"]:
         raise ValueError("配置与 25 m 观测配方 PML 格数不一致")
     files = ("coarse.npz", f"coarse_{band}hz.npy")

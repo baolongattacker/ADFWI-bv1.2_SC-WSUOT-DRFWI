@@ -2,7 +2,6 @@
 
 from copy import deepcopy
 import hashlib
-from importlib.util import find_spec
 import json
 import os
 from pathlib import Path
@@ -16,6 +15,7 @@ import torch
 
 DRFWI = Path(__file__).resolve().parents[1] / "examples/DR-FWI"
 sys.path.insert(0, str(DRFWI))
+from workflow._marmousi_25m import WindowedMisfit
 from workflow.config import load_config
 from workflow.data_io import atomic_checkpoint
 from workflow.engine import _load_start
@@ -83,13 +83,10 @@ class WorkflowContractTest(unittest.TestCase):
         active = syn.detach() * torch.from_numpy(mask[:, None, :])
         torch.testing.assert_close(squared, torch.tensor(.5 * DT * 25, dtype=syn.dtype))
         torch.testing.assert_close(gradient_squared, DT * active)
-        if all(find_spec(module) for module in ("scipy", "matplotlib", "skimage")):
-            from run_marmousi_working_inversion import WindowedMisfit
-
-            norm = WindowedMisfit(case, 3, "l2", "cpu").forward(syn, obs, ids)
-            gradient_norm, = torch.autograd.grad(norm, syn)
-            torch.testing.assert_close(norm, torch.tensor((DT * 25)**.5, dtype=syn.dtype))
-            torch.testing.assert_close(gradient_norm, DT * active / norm.detach())
+        norm = WindowedMisfit(case, 3, "l2", "cpu").forward(syn, obs, ids)
+        gradient_norm, = torch.autograd.grad(norm, syn)
+        torch.testing.assert_close(norm, torch.tensor((DT * 25)**.5, dtype=syn.dtype))
+        torch.testing.assert_close(gradient_norm, DT * active / norm.detach())
 
     def test_resume_keeps_state_and_relay_only_inherits_vp(self):
         start, vp = torch.tensor([[1500.], [2000.]]), torch.tensor([[1500.], [2005.]])

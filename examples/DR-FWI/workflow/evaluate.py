@@ -9,8 +9,8 @@ import socket
 import numpy as np
 
 from .config import resolve, resolve_backend
-from .data_io import BOUNDS, DT, HOLDOUT, NT, PML_CELLS, REFERENCE_CELLS, load_221, read_json, require, save_json, save_npz
-from .model_loss import pressure
+from .data_io import BOUNDS, DT, HOLDOUT, NT, PML_CELLS, REFERENCE_CELLS, load_221, read_json, require, save_json, save_npz, sha256
+from .model_loss import effective_observation, pressure
 from marmousi_working_window_common import make_taper_10s, rel_l2_fp64, rms_fp64
 
 
@@ -310,8 +310,8 @@ def regional_metrics(cfg, bundle, vp, initial=None):
     if cfg["dataset"] in ("marmousi_221x601", "custom_acoustic"):
         return update_regions(vp, data["start"] if initial is None else initial,
                               data["truth"], x, z, bundle["sediment"])
-    import run_marmousi_working_inversion as legacy
-    return legacy.regional_errors(vp, bundle["case"])
+    from ._marmousi_25m import regional_errors
+    return regional_errors(vp, bundle["case"])
 
 
 def event_retest(cfg, out, bundle, vp, device):
@@ -389,16 +389,16 @@ def holdout_fields(cfg, bundle, device, *, stage=None):
     """返回固定参考压力和 Vp (m/s) 到同频带留出压力 [炮,时间,道] 的预测函数。"""
     holdout_case = bundle.get("holdout")
     if holdout_case is None:
-        import run_marmousi_working_inversion as legacy
+        from ._marmousi_25m import load_band, make_fast_propagator, make_model, make_survey
 
         band = stage["band_hz"] if stage else cfg["band_hz"]
-        case = legacy.load_band(bundle["root"], bundle["manifest"], band, bundle["holdout_ids"] - 1)
+        case = load_band(bundle["root"], bundle["manifest"], band, bundle["holdout_ids"] - 1)
         weight = case["taper"] * case["mask"][:, None, :]
 
         def predict(vp):
-            survey = legacy.imaging.make_survey(case, case["config"], case["pulse"])
-            model = legacy.imaging.make_model(vp, case["rho"], case["config"], device)
-            prop = legacy.coarse.make_fast_propagator(model, survey, device, case["config"])
+            survey = make_survey(case, case["config"], case["pulse"])
+            model = make_model(vp, case["rho"], case["config"], device)
+            prop = make_fast_propagator(model, survey, device, case["config"])
             import torch
             with torch.no_grad():
                 pieces = [prop.forward(shot_index=ids, checkpoint_segments=0)["p"].cpu().numpy()
@@ -412,7 +412,7 @@ def holdout_fields(cfg, bundle, device, *, stage=None):
     cells = int(cfg["pml"]["cells"])
     prep = cfg.get("preprocessing", {})
     direct = bundle.get("holdout_direct") if prep.get("subtract_direct") else None
-    taper = bundle["taper"]
+    taper = bundle.get("holdout_taper", bundle["taper"])
     legacy = cfg["dataset"] == "marmousi_221x601" and "manifest" not in bundle
 
     def raw(vp, width=cells):
@@ -432,12 +432,16 @@ def holdout_fields(cfg, bundle, device, *, stage=None):
     elif ref is None:
         ref = raw(bundle["data"]["truth"])
         ref = (ref if direct is None else ref - direct) * taper
-    elif not bundle.get("obs_preprocessed", False):
-        ref = ref * taper
+    else:
+        ref = effective_observation(ref, direct, taper, bundle.get("obs_preprocessed", False))
+
+    valid = bundle.get("holdout_mask")
+    if valid is not None:
+        ref = ref * valid[:, None, :]
 
     def predict(vp):
-        prediction = raw(vp)
-        return (prediction if direct is None else prediction - direct) * taper
+        prediction = effective_observation(raw(vp), direct, taper, False)
+        return prediction if valid is None else prediction * valid[:, None, :]
 
     return ref, predict
 
@@ -448,14 +452,22 @@ def _evaluate_custom_holdout(cfg, bundle, out, vp, device, *, stage=None, initia
         return None
     ref, predict = holdout_fields(cfg, bundle, device, stage=stage)
     start = bundle["data"]["start"] if initial is None else initial
+    initial_l2 = rel_l2_fp64(predict(start), ref)
+    prediction = predict(vp)
     metrics = dict(
         backend=resolve_backend(cfg),
         shot_ids=bundle["holdout_ids"].tolist(),
         pressure_relative_l2=dict(
-            initial=rel_l2_fp64(predict(start), ref),
-            final=rel_l2_fp64(predict(vp), ref),
+            initial=initial_l2,
+            final=rel_l2_fp64(prediction, ref),
         ),
     )
+    if cfg.get("diagnostics", {}).get("save_waveforms"):
+        # 复用终模留出正演，不额外传播，也不重复保存冻结观测。
+        path = out / "holdout_prediction.npz"
+        save_npz(path, prediction=prediction, vp=vp, shot_ids=bundle["holdout_ids"],
+                 band_hz=(stage or cfg)["band_hz"], time_s=bundle["coords"][2])
+        metrics["prediction_sha256"] = sha256(path)
     save_json(out / "holdout_metrics.json", metrics)
     return metrics
 
@@ -477,9 +489,9 @@ def evaluate(cfg, bundle, out, vp, device, *, initial=None, events_only=False, s
         elif cfg["dataset"] == "marmousi_221x601":
             evaluate_holdout(out, bundle["holdout"], data, vp, bundle["pulse"], bundle["coords"][2], device)
         else:
-            import run_marmousi_working_inversion as legacy
+            from ._marmousi_25m import evaluate_holdout as evaluate_holdout_25m, load_band
             band = cfg.get("holdout_band_hz", cfg["band_hz"])
-            holdout = legacy.load_band(bundle["root"], bundle["manifest"], band, bundle["holdout_ids"] - 1)
+            holdout = load_band(bundle["root"], bundle["manifest"], band, bundle["holdout_ids"] - 1)
             # 8/11 Hz 在细网格上用旧入口一致的物理坐标插值，保留旧留出指标。
             if vp.shape != holdout["vp"].shape:
                 from scipy.interpolate import RegularGridInterpolator
@@ -491,7 +503,7 @@ def evaluate(cfg, bundle, out, vp, device, *, initial=None, events_only=False, s
                 np.testing.assert_array_equal(vp_holdout[::2, ::2], vp)
             else:
                 vp_holdout = vp
-            legacy.evaluate_holdout(holdout, vp_holdout, out, device)
+            evaluate_holdout_25m(holdout, vp_holdout, out, device)
         try:
             model_figure(out, bundle, vp, initial)
         except ImportError:

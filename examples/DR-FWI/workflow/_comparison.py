@@ -132,7 +132,7 @@ def _workflow_runs(directories, partial, device, broadband_hz):
         require(digest == saved["recipe"]["fingerprints"]["manifest.json"], f"{name} 配置与检查点观测不同")
         if reference is None:
             reference, fingerprint = (truth, x, z, sediment, initial), digest
-            available = [b["band_hz"] for b in first.get("manifest", {}).get("bands", {}).values() if "band_hz" in b]
+            available = [b["band_hz"] for b in first.get("manifest", {}).get("bands", {}).values() if isinstance(b.get("band_hz"), list)]
             broad = broadband_hz if broadband_hz is not None else (
                 max(available, key=lambda band: band[1] - band[0]) if available else stages[-1]["band_hz"])
         else:

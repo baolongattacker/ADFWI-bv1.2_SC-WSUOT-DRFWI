@@ -27,7 +27,7 @@ def startup_manifest(command, seed, config, script):
     if head != subprocess.check_output([*git, "rev-parse", "HEAD"], cwd=REPO, text=True).strip():
         raise RuntimeError("读取启动清单期间 HEAD 发生变化")
     packages = {}
-    for name in ("torch", "numpy", "scipy", "geomloss", "obspy"):
+    for name in ("torch", "numpy", "scipy", "geomloss", "obspy", "deepwave"):
         try:
             packages[name] = metadata.version(name)
         except metadata.PackageNotFoundError:

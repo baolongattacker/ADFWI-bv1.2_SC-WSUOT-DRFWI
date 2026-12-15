@@ -14,6 +14,8 @@ import math
 import os
 from pathlib import Path
 import random
+import shutil
+from time import perf_counter
 
 import numpy as np
 import torch
@@ -42,6 +44,7 @@ from .model_loss import (
     hybrid_multiplier,
     hybrid_physical_gradients,
     objective,
+    resolve_ws_params,
 )
 
 
@@ -85,6 +88,9 @@ def _recipe(cfg, bundle, seed, out):
         seed=seed,
         environment=_identity(out),
     )
+    if cfg["dataset"] == "custom_acoustic":
+        # 阻止未使用启动器的旧检查点在预处理、WS 和步长语义改变后静默续跑。
+        recipe["policy_version"] = 2
     if "preprocessing" in cfg:
         recipe["preprocessing"] = cfg["preprocessing"]
     if "stages" in cfg:
@@ -158,11 +164,15 @@ def _load_start(cfg, bundle, recipe, resume, relay):
     provenance = {"source_checkpoint": str(source.resolve()), "source_sha256": digest,
                   "source_update": state.get("update")}
     if relay is not None:
-        if not cfg["training"].get("first_step_rms_targets_m_s"):
+        first = recipe["stages"][0] if "stages" in recipe else cfg["training"]
+        if not first.get("first_step_rms_targets_m_s"):
             raise ValueError("接力须明确设置首步实际 ΔVp RMS 回溯目标")
-        if state.get("format") == 1 and (parent.get("band_hz"), parent.get("training", {}).get("loss_type")) == (
-                recipe.get("band_hz"), recipe.get("training", {}).get("loss_type")):
-            raise ValueError("同频同目标请使用 --resume")
+        if state.get("format") == 1:
+            origin = parent["stages"][state["stage_index"]] if "stages" in parent else parent["training"]
+            target = recipe["stages"][0] if "stages" in recipe else recipe["training"]
+            if (origin.get("band_hz", parent.get("band_hz")), origin["loss_type"]) == (
+                    target.get("band_hz", recipe.get("band_hz")), target["loss_type"]):
+                raise ValueError("同频同目标请使用 --resume")
         return vp, None, vp, provenance
     if state.get("format") == 1:
         if parent != recipe:
@@ -216,7 +226,7 @@ def _make_optimizer_and_scheduler(network, stage, tr):
 
 def _make_guard(cfg, bundle, device):
     tr = cfg["training"]
-    if not tr.get("subsequent_guard"):
+    if not tr.get("subsequent_guard") and not tr.get("guard_config"):
         return None
     x, z, _ = bundle["coords"]
     mask = torch.as_tensor(bundle["sediment"], device=device)
@@ -226,11 +236,12 @@ def _make_guard(cfg, bundle, device):
         if bool(value.any())
     }
     gcfg = dict(tr.get("guard_config", {}))
-    gcfg.pop("max_loss_multiple", None)
+    max_loss_multiple = float(gcfg.pop("max_loss_multiple", 1.25))
     requested_max_rms = gcfg.pop("max_rms", 15.0)
     # _step_guard.py 为只读文件且构造器限制 max_rms <= 20，采用与 V4-DW 一致的后置赋值方式。
     guard = PhysicalStepGuard(mask, regions, bundle["bounds"], max_rms=min(20.0, float(requested_max_rms)), **gcfg)
     guard.max_rms = float(requested_max_rms)
+    guard.max_loss_multiple = max_loss_multiple
     return guard
 
 
@@ -263,9 +274,9 @@ def adam_rms_candidate(optimizer, restore, velocity, previous, mask, target, ini
 
 
 def _first_step(network, optimizer, scheduler, velocity, cost, mask, previous, before, targets, out,
-                *, gate_filename="first_step_gate.json"):
+                *, guard=None, gate_filename="first_step_gate.json"):
     """按实际沉积层 ΔVp RMS 标定空 Adam（适用于 grid / smooth_grid / deep_cnn），严格降低失配。"""
-    if before <= 0. or optimizer.state or scheduler.last_epoch != 0:
+    if not math.isfinite(before) or before <= 0. or optimizer.state or scheduler.last_epoch != 0:
         raise ValueError("首步标定要求正目标和空优化器")
     parameters = list(network.parameters())
     if any(p.grad is None or not bool(torch.isfinite(p.grad).all()) for p in parameters):
@@ -292,9 +303,11 @@ def _first_step(network, optimizer, scheduler, velocity, cost, mask, previous, b
             optimizer.param_groups[0].update(lr=rate, initial_lr=rate)
             scheduler.base_lrs = [rate]
             scheduler._last_lr = [rate]
-            after = cost() if abs(best["rms_m_s"] / target - 1.) <= .05 else None
-            accepted = after is not None and after < before
-            attempts.append(dict(target_rms_m_s=target, **best, calibration=trials,
+            physical = guard.inspect(previous, candidate) if guard is not None else None
+            valid = physical is None or not physical["reasons"]
+            after = cost() if valid and abs(best["rms_m_s"] / target - 1.) <= .05 else None
+            accepted = after is not None and math.isfinite(after) and after < before
+            attempts.append(dict(target_rms_m_s=target, **best, calibration=trials, physical_guard=physical,
                                  loss_before=before, loss_after=after, accepted=accepted))
             save_json(Path(out) / gate_filename, dict(passed=accepted, attempts=attempts))
             if accepted:
@@ -318,6 +331,7 @@ def _first_step(network, optimizer, scheduler, velocity, cost, mask, previous, b
     raise RuntimeError("未通过首步物理步长及严格失配下降门槛")
 
 
+@torch.no_grad()
 def guarded_step(guard, network, optimizer, scheduler, previous, velocity, *, evaluate, current_loss):
     """对只读 PhysicalStepGuard.step 封装外层事务快照，任何拒步或异常均完整回滚所有状态。"""
     parameters = list(network.parameters())
@@ -334,16 +348,37 @@ def guarded_step(guard, network, optimizer, scheduler, previous, velocity, *, ev
             p.grad = None if g is None else g.clone()
         velocity()
 
+    if not math.isfinite(current_loss) or current_loss <= 0:
+        raise ValueError("损失保护需要正且有限的当前目标")
+    if any(g is None or not bool(torch.isfinite(g).all()) for g in grads):
+        raise ValueError("物理步长保护需要有限梯度")
+    # 沿用冻结保护器的物理判据。每次试探从同一快照出发，按配置比较原始目标。
+    limit = current_loss * getattr(guard, "max_loss_multiple", 1.25)
+    attempts = []
     try:
-        return guard.step(
-            network,
-            optimizer,
-            scheduler,
-            previous,
-            velocity,
-            evaluate=evaluate,
-            current_loss=current_loss,
-        )
+        for retry in range(guard.max_retries + 1):
+            if retry:
+                rollback()
+                factor = guard.backoff ** retry
+                for group in optimizer.param_groups:
+                    group["lr"] *= factor
+                scheduler.base_lrs = [lr * factor for lr in schedule["base_lrs"]]
+                scheduler._last_lr = [group["lr"] for group in optimizer.param_groups]
+            rates = [group["lr"] for group in optimizer.param_groups]
+            optimizer.step()
+            candidate = velocity()
+            row = guard.inspect(previous, candidate)
+            row.update(retry=retry, lr=rates, objective_limit=limit)
+            if not row["reasons"] and evaluate is not None:
+                loss = float(evaluate())
+                row["objective_candidate"] = loss if math.isfinite(loss) else None
+                if not math.isfinite(loss) or loss >= limit:
+                    row["reasons"].append("objective")
+            attempts.append(row)
+            if not row["reasons"]:
+                scheduler.step()
+                return candidate.detach().clone(), attempts
+        raise StepRejected(attempts)
     except BaseException:
         rollback()
         raise
@@ -366,6 +401,28 @@ def _append_jsonl(path, payload):
         stream.write(json.dumps(payload, ensure_ascii=False, allow_nan=False) + "\n")
 
 
+def _restore_diagnostics(source, out, history):
+    """同配方续跑时复制已接受步的诊断和已校验梯度快照，缺失数据不插值。"""
+    previous = Path(source).resolve().parent.parent
+    path = previous / "report/diagnostic_history.jsonl"
+    if path.is_file():
+        rows = []
+        for line in path.read_text(encoding="utf-8").splitlines():
+            row = json.loads(line)
+            step = row["update"]
+            if 0 <= step <= len(history):
+                if row["stage_step"] and (step == 0 or history[step - 1]["stage"] != row["stage"]):
+                    raise ValueError("续跑诊断与检查点阶段不符")
+                rows.append(row)
+        _write_metrics(out / "report/diagnostic_history.jsonl", rows)
+    snapshot = previous / "artifacts/gradient_snapshot.npz"
+    hashes = [row["gradient_snapshot_sha256"] for row in history if "gradient_snapshot_sha256" in row]
+    if hashes and snapshot.is_file():
+        if sha256(snapshot) != hashes[-1]:
+            raise ValueError("续跑梯度快照指纹不匹配")
+        shutil.copyfile(snapshot, out / "artifacts/gradient_snapshot.npz")
+
+
 def _extract_loss_diagnostics(loss):
     if hasattr(loss, "components") and loss.components:
         info = dict(components=list(loss.components))
@@ -386,6 +443,9 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
         with (out / "config.yaml").open("x", encoding="utf-8") as config_file:
             json.dump(cfg, config_file, ensure_ascii=False, indent=2)
             config_file.write("\n")
+    diagnostics = cfg.get("diagnostics", {})
+    if diagnostic_every is None:
+        diagnostic_every = diagnostics.get("every")
     if diagnostic_every is not None and (type(diagnostic_every) is not int or diagnostic_every < 1):
         raise ValueError("diagnostic_every 须为正整数")
 
@@ -417,6 +477,15 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
     # 加载首阶段归档用于构造 recipe 与检查点校验
     first_stage = stages[0]
     first_bundle = load_data(cfg, stage=first_stage if "stages" in cfg else None)
+    controls = os.environ.get("ADFWI_ABLATION_CONTROLS")
+    if controls:
+        # 等待派发期间输入可能改变，使用实际冻结副本和已读入的观测再次核对。
+        audit = json.loads(Path(controls).read_text(encoding="utf-8"))
+        job = next((job for job in audit["jobs"] if Path(job["out"]) == out.resolve()), None)
+        if (job is None or seed != job["seed"] or resume or relay
+                or sha256(out / "config.yaml") != audit["configs"][job["config"]]
+                or first_bundle["fingerprints"] != audit["inputs"]):
+            raise ValueError("派发后消融配置、种子或输入发生变化")
     recipe = _recipe(cfg, first_bundle, seed, out)
     start_initial, saved, expected_vp, provenance = _load_start(cfg, first_bundle, recipe, resume, relay)
 
@@ -432,6 +501,8 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
                 f"续跑检查点步数 ({global_completed}) 必须小于本次目标步数 ({target_updates})"
             )
         history = list(saved.get("history", []))
+        if saved.get("format") == 1 and cfg["dataset"] == "custom_acoustic":
+            _restore_diagnostics(resume, out, history)
         calibrations = dict(saved.get("calibrations", {}))
         hybrid_bases = dict(saved.get("hybrid_lambda_bases", {}))
         if "run_initial_vp" in saved:
@@ -461,7 +532,6 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
 
     last_bundle = first_bundle
     last_stage = first_stage
-    last_stage_initial = current_vp.copy()
     vp = current_vp.copy()
 
     for stage_idx in range(start_stage_idx, len(stages)):
@@ -475,6 +545,8 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
             release_cuda_cache()
 
         bundle = first_bundle if (stage_idx == 0 and "stages" not in cfg) else load_data(cfg, stage=stage)
+        if cfg["dataset"] == "custom_acoustic" and bundle["fingerprints"]["manifest.json"] != recipe["fingerprints"]["manifest.json"]:
+            raise ValueError("阶段切换时冻结观测清单已变化")
         stage_initial = start_initial.copy() if resuming_mid_stage else current_vp.copy()
         prop, network, loss = build_stage(cfg, bundle, stage_initial, device, stage=stage)
         optimizer, scheduler = _make_optimizer_and_scheduler(network, stage, tr)
@@ -502,6 +574,9 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
         if difference != 0.0:
             raise ValueError(f"阶段 {stage['name']} Vp 交接不连续：{difference} m/s")
 
+        if stage["loss_type"] in ("ws_duot", "hybrid") and cfg["dataset"] == "custom_acoustic":
+            params = resolve_ws_params(bundle["dt_s"], len(bundle["pulse"]), stage["band_hz"], stage["ws_config"])
+            save_json(out / "report" / f"ws_params_{stage['name']}.json", params)
         obs = torch.as_tensor(bundle["obs"], device=device)
         mask = torch.as_tensor(bundle["sediment"], device=device)
         guard = _make_guard(cfg, bundle, device)
@@ -539,12 +614,14 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
                 grad_sigma_zx=stage.get("grad_sigma_zx"),
                 water_rows=water_rows,
                 network=network,
+                gradient_vp=gradient_vp if backward else None,
             )
 
         completed_in_stage = local_done
         for stage_step in range(local_done + 1, int(stage["updates"]) + 1):
             if global_completed >= target_updates:
                 break
+            step_start = perf_counter()
             global_step = global_completed + 1
             memory_fallback_event = None
             hybrid_row = {}
@@ -556,12 +633,15 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
             # 前向 + 反传（若 OOM 且允许应急分段降级，记录日志并加倍分段后重试）
             while True:
                 optimizer.zero_grad(set_to_none=True)
+                gradient_vp = torch.zeros_like(previous) if diagnostics.get("gradient_step") == global_step else None
                 try:
                     if auto_hybrid and stage_step == 1:
                         lambda_base, terms, physical = calibrate_hybrid(
                             cfg, bundle, stage, previous, loss, obs, mask, device, effective_segments)
                         before = backward_hybrid_start(
                             prop, loss, stage, network, water_rows, lambda_base, terms, physical)
+                        if gradient_vp is not None:
+                            gradient_vp.copy_(physical[0] + loss.hybrid_weight * physical[1])
                         hybrid_bases[stage["name"]] = lambda_base
                         hybrid_row["hybrid_step0"] = hybrid_gradient_metrics(physical, mask, lambda_base)
                         del physical
@@ -620,10 +700,10 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
                     before,
                     stage["first_step_rms_targets_m_s"],
                     out / "report",
-                    gate_filename=gate_name,
+                    guard=guard, gate_filename=gate_name,
                 )
                 calibrations[stage["name"]] = cal_info
-            elif guard is not None:
+            elif guard is not None and tr.get("subsequent_guard"):
                 try:
                     candidate, attempts = guarded_step(
                         guard,
@@ -705,6 +785,7 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
                 stage=stage["name"],
                 stage_step=stage_step,
                 objective_before_update=before,
+                update_seconds=perf_counter() - step_start,
                 gradient_l2=gradients,
                 rms_update_m_s=step_rms,
                 water_max_delta_m_s=float(water_delta.abs().max()) if water_delta.numel() else 0.,
@@ -726,6 +807,17 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
                 memory_fallback=memory_fallback_event,
                 **hybrid_row,
             )
+            if stage_step == 1 and stage.get("first_step_rms_targets_m_s"):
+                row["objective_after_update"] = cal_info["loss_after"]
+            elif attempts:
+                row["objective_after_update"] = attempts[-1]["objective_candidate"]
+            if gradient_vp is not None:
+                if not bool(torch.isfinite(gradient_vp).all()):
+                    raise ValueError("物理梯度快照非有限")
+                snapshot = out / "artifacts/gradient_snapshot.npz"
+                save_npz(snapshot, gradient_vp=gradient_vp.cpu().numpy(), step=global_step,
+                         vp_before=previous.cpu().numpy(), vp_after=vp, gradient_unit="objective/(m/s)")
+                row["gradient_snapshot_sha256"] = sha256(snapshot)
             history.append(row)
             global_completed = global_step
 
@@ -752,12 +844,7 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
             atomic_checkpoint(out / "artifacts/checkpoint.pt", **ckpt_payload)
             _write_metrics(out / "report/metrics.jsonl", history)
             if diagnostic_every and (stage_step % diagnostic_every == 0 or global_step == target_updates):
-                if stage_step == 1 and stage.get("first_step_rms_targets_m_s"):
-                    accepted_loss = cal_info["loss_after"]
-                elif attempts:
-                    accepted_loss = attempts[-1]["objective_candidate"]
-                else:
-                    accepted_loss = cost()
+                accepted_loss = row["objective_after_update"] if "objective_after_update" in row else cost()
                 _append_jsonl(out / "report/diagnostic_history.jsonl", dict(
                     row, objective_after_update=accepted_loss, band_hz=stage["band_hz"],
                     holdout_relative_l2=rel_l2_fp64(predict_holdout(vp), holdout_ref),
@@ -782,7 +869,6 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
             )
         last_bundle = bundle
         last_stage = stage
-        last_stage_initial = stage_initial
         del prop, network, optimizer, scheduler, obs, loss
         if diagnostic_every:
             del holdout_ref, predict_holdout
@@ -798,6 +884,6 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
     )
     if is_cuda:
         release_cuda_cache()
-    evaluate(cfg, last_bundle, out / "report", vp, device, initial=last_stage_initial, stage=last_stage)
+    evaluate(cfg, last_bundle, out / "report", vp, device, initial=run_initial, stage=last_stage)
     if is_cuda:
         release_cuda_cache()

@@ -15,7 +15,7 @@ from ADFWI.fwi.misfit.base import Misfit
 from ADFWI.model import AcousticModel
 from ADFWI.propagator import AcousticPropagator
 from ADFWI.survey import Receiver, Source, Survey
-from marmousi_working_window_common import make_ws_duot, rms_fp64
+from marmousi_working_window_common import make_ws_duot, rms_fp64, ws_duot_params
 
 from .config import resolve_backend
 from .data_io import BOUNDS, DT, NT, SHAPE, WATER_ROWS, require
@@ -336,31 +336,32 @@ class ScaledLoss(WindowLoss):
         return self.scale * super().forward(syn, obs, shot_index)
 
 
+def resolve_ws_params(dt_s, nt, band, ws_config=None):
+    """按采样间隔(s)、记录点数和频带(Hz)标定，返回含 ε、ρ (s²) 的实际 WS 参数。"""
+    options = dict(ws_config or {})
+    if "frequencies" in options:
+        params = Misfit_WS_dUOT.calibrate_time_params(dt_s, nt, options.pop("frequencies"))
+    else:
+        # 保留现有基准的整数 Hz 标定规则，显式中心频率不取整。
+        high = band[1] if isinstance(band, (list, tuple)) else band
+        params = ws_duot_params(dt_s, nt, int(round(high)))
+    params.update(WS_CONFIG, chunk_size=128, cache_observed=False,
+                  pre_trace_normalize=True, trace_normalize=False)
+    params.update(options)
+    return params
+
+
 def _build_ws_misfit(dt_s, nt, band, mask, ws_config=None):
-    if ws_config and "frequencies" in ws_config:
-        kwargs = dict(ws_config)
-        freqs = tuple(float(v) for v in kwargs.pop("frequencies"))
-        return Misfit_WS_dUOT(
-            dt=float(dt_s),
-            frequencies=freqs,
-            J=int(kwargs.pop("J", 3)),
-            epsilon=float(kwargs.pop("epsilon", 0.002)),
-            rho=float(kwargs.pop("rho", 0.1)),
-            time_bin=int(kwargs.pop("time_bin", 8)),
-            chunk_size=int(kwargs.pop("chunk_size", 64)),
-            amplitude_floor=float(kwargs.pop("amplitude_floor", 1e-3)),
-            mass_floor=float(kwargs.pop("mass_floor", 1e-6)),
-            tolerance=float(kwargs.pop("tolerance", 1e-5)),
-            max_iter=int(kwargs.pop("max_iter", 512)),
-            trace_mask=mask,
-            cache_observed=bool(kwargs.pop("cache_observed", False)),
-        )
-    merged = dict(WS_CONFIG)
-    if ws_config:
-        merged.update(ws_config)
-    band_int = int(round(band[1])) if isinstance(band, (list, tuple)) else int(round(band))
-    ws_obj, _ = make_ws_duot(float(dt_s), int(nt), band_int, trace_mask=mask, **merged)
-    return ws_obj
+    """用最终参数和 [炮,道] 有效掩码构造当前阶段的 WS-dUOT。"""
+    params = resolve_ws_params(dt_s, nt, band, ws_config)
+    return Misfit_WS_dUOT(dt_s, trace_mask=mask, **params)
+
+
+def effective_observation(obs, direct, taper, preprocessed):
+    """返回同口径压力 [炮,时间,道]。已处理观测不重复扣直达波或加窗。"""
+    if preprocessed:
+        return obs
+    return (obs if direct is None else obs - direct) * taper
 
 
 class StageLoss(Misfit):
@@ -414,7 +415,7 @@ class StageLoss(Misfit):
         self.obs_peak = None
         if loss_type in ("l2_peak", "hybrid") and obs_all is not None:
             obs_t = torch.as_tensor(np.asarray(obs_all, dtype=np.float32), device=device)
-            obs_eff = obs_t if self.obs_preprocessed else (obs_t * self.taper)
+            obs_eff = effective_observation(obs_t, self.direct, self.taper, self.obs_preprocessed)
             self.obs_peak = observation_peak(obs_eff)
 
         self.ws = None
@@ -429,11 +430,10 @@ class StageLoss(Misfit):
 
     def _preprocess(self, syn, obs, shot_index):
         idx = self._select_indices(shot_index, syn.device)
-        if self.direct is not None:
-            syn_eff = (syn - self.direct.index_select(0, idx)) * self.taper
-        else:
-            syn_eff = syn * self.taper
-        obs_eff = obs if self.obs_preprocessed else (obs * self.taper)
+        direct = self.direct.index_select(0, idx) if self.direct is not None else None
+        taper = self.taper.index_select(0, idx) if self.taper.shape[0] > 1 else self.taper
+        syn_eff = effective_observation(syn, direct, taper, False)
+        obs_eff = effective_observation(obs, direct, taper, self.obs_preprocessed)
         return syn_eff, obs_eff, idx
 
     def _peak_l2(self, syn, obs, idx, active_mask):
@@ -485,11 +485,11 @@ def build_stage(cfg, bundle, initial, device, *, stage=None):
     loss_type = stage["loss_type"] if stage is not None else tr["loss_type"]
     band = stage["band_hz"] if stage is not None else cfg["band_hz"]
     if cfg["dataset"] == "marmousi_25m" and backend == "adfwi":
-        import run_marmousi_working_inversion as legacy
+        from ._marmousi_25m import make_fwi
         kind = "ws_duot" if loss_type == "ws_duot" else "l2"
         recipe = dict(lr=tr["lr"], decay_every=tr["decay_every"], decay=tr["decay"],
                       depth_taper=tr.get("depth_taper"))
-        fwi, _, _ = legacy.make_fwi(bundle["case"], band, kind, initial, recipe, 1, device)
+        fwi, _, _ = make_fwi(bundle["case"], band, kind, initial, recipe, 1, device)
         return fwi.propagator, fwi.model.DIP_model_vp, fwi.loss_fn
 
     shape = tuple(initial.shape)
@@ -518,7 +518,7 @@ def build_stage(cfg, bundle, initial, device, *, stage=None):
     # 保持历史 221×601 Split-PML 路径与 ScaledLoss 的数值等价性
     if (backend == "adfwi" and cfg["dataset"] == "marmousi_221x601"
             and loss_type in ("l2_squared", "ws_duot") and not subtract_direct
-            and not obs_preprocessed and tr.get("ws_config") is None):
+            and not obs_preprocessed and (stage or tr).get("ws_config") is None):
         kind = "ws_duot" if loss_type == "ws_duot" else "l2"
         scale = 1.0
         if kind == "l2":
@@ -531,7 +531,8 @@ def build_stage(cfg, bundle, initial, device, *, stage=None):
     else:
         l2_scale = 1.0
         if loss_type == "l2_squared":
-            obs_for_rms = bundle["obs"] if obs_preprocessed else (bundle["obs"] * bundle["taper"])
+            obs_for_rms = effective_observation(
+                bundle["obs"], bundle.get("direct") if subtract_direct else None, bundle["taper"], obs_preprocessed)
             active_obs = np.transpose(obs_for_rms, (0, 2, 1))[bundle["mask"]]
             rms = rms_fp64(active_obs)
             if not np.isfinite(rms) or rms <= 0:
@@ -603,6 +604,7 @@ def objective(
     water_rows=0,
     network=None,
     component=None,
+    gradient_vp=None,
 ):
     """按冻结炮顺序累加失配；需要时把梯度累加到同一参数网络。"""
     if hasattr(loss, "sinkhorn"):
@@ -625,7 +627,15 @@ def objective(
             value = (loss.forward(pred, obs[indices], indices) if component is None
                      else loss.forward(pred, obs[indices], indices, component=component))
             if backward:
-                value.backward()
+                # 在参数化 Jacobian 和优化前平滑之前累积 dJ/dVp，微批结束立即移除钩子。
+                if gradient_vp is None:
+                    value.backward()
+                else:
+                    def collect_vp(grad):
+                        """累加当前微批对物理速度 [z,x] 的梯度，不改变反传。"""
+                        gradient_vp.add_(grad.detach())
+                    with prop.model.vp.register_hook(collect_vp):
+                        value.backward()
             total += float(value.detach())
     if backward and network is not None:
         _apply_grid_gradient_smoothing(network, water_rows, grad_sigma_zx)

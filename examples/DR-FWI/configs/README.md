@@ -69,3 +69,65 @@ python examples/DR-FWI/cli/launch_experiment.py \
 - 新增数据集时，把炮号、物理坐标、单位、训练掩码和留出炮校验集中在数据适配器。只复用含义相同的计算。
 - 用原子检查点恢复状态。遇到失败先看 `logs/run.log`、首步试探与门禁输出，从可复现的检查点排除问题。
 - 准入继续沿用对应研究方案的固定指标。准备替换旧线时，先重放归档检查点及最小反演，再办理迁移。
+
+## 新实验开发和验证
+
+新增二维声学实验沿用 `cli/run_stage.py → workflow.engine.run`。优先更换数据归档、初模和配置。新模型只扩展 `workflow/data_prepare.py`，新目标函数或参数化只扩展相应数学实现和构造接口。统一报告通过 `evaluation/workflow_adapter.py` 进入根目录 `fwi_eval`。保留既有阶段质控、事件诊断和 V4-DW 归档入口。冻结清单包含 `workflow/_step_guard.py`，维护新策略时保留该文件。
+
+### 层状模型与外部数组
+
+以下示例均从仓库根目录运行，使用已有 deepwave01 环境。数据准备默认在 CPU 上完成。示例为小规模接口验证，正式研究的边界反射、频散、子波频谱和记录长度须按实际模型验收。每次选择新输出目录。
+
+```bash
+root=examples/DR-FWI
+py=/home1/jiangdx/.conda/envs/deepwave01/bin/python
+"$py" -B "$root/cli/prepare_data.py" --config "$root/configs/layered/prepare.yaml" \
+  --out "$root/data/layered_demo"
+```
+
+- `model.type=layered` 使用从零开始的层顶深度（m），层顶节点归入下层。也可将整个 `model` 换成 `{"type":"npz","file":"path/to/models.npz"}`。三个同格数组为 `vp_true`、`vp_start`（m/s）和 `rho`（kg/m³），均为 [z,x]。坐标从零开始，不插值、不转置，`water_rows` 指顶部冻结行数。
+- 炮、检索引和训练、留出索引均从 0 开始，工作流日志中的炮号从 1 开始。每炮一个震源，共享接收排列。修改几何、密度、子波、网格或后端时重新准备对应观测。仅改变初模可在反演配置中指定 `initial_vp` 指向 FP32 .npy。
+- 单值 `band_hz` 默认生成对应主频的 Ricker 子波。区间频带必须提供已经处理的 `wavelet_npy`，长度为 nt，时间采样由 dt_s 指定。新准备入口直接按给定子波和同一 PML 生成全波场。可选 `direct_reference` 生成均匀介质参考场。V4-DW 的 160/20 格双边界、母记录带通和专门 QC 继续使用已冻结的归档。
+- 新数据归档保存原始压力。训练和留出都对原始预测、观测按相同顺序扣参考场、加窗。已处理的冻结观测不重复处理。自定义预处理归档应在频带元数据声明 `obs_preprocessed=true` 和 `preprocessing` 中的 `subtract_direct`、`record_taper_s`，并保存对应参考场或窗。
+- 生成清单记录数据准备配置、外部输入哈希、源码指纹、版本与设备。归档生成成功只说明基础检查通过。
+
+获分配单张 GPU 后可按以下方式运行两步示例，沿用前文的启动器。长作业交给调度器或独立后台运行。
+
+```bash
+"$py" -B "$root/cli/launch_experiment.py" --seed 1234 \
+  --config "$root/configs/layered/grid_l2.yaml" --out "$root/experiments/layered_demo" \
+  -- "$root/cli/run_stage.py"
+```
+
+### 反演参数与恢复边界
+
+- `training.ws_config` 先按记录长度和频率标定，再覆盖显式字段。阶段的 `ws_config` 按字段覆盖全局参数。ε、ρ 单位为 s²。原基准仍将高端频率取整后标定（8.5 Hz 对应 8 Hz），显式 `frequencies` 则直接用给定的 Hz 值标定。实际值保存到 `report/ws_params_<阶段>.json`。
+- 旧版显式 frequencies 分支曾缺省使用 J=3、time_bin=8、epsilon=0.002、rho=0.1、chunk_size=64、pre_trace_normalize=false。若需要这套参数，应明确写出这些值。新默认沿用自动标定基准的 pre_trace_normalize=true。
+- `subsequent_guard=true` 时，首步同时要求实际更新 RMS 达标、物理检查通过且目标严格下降。后续候选必须低于 `guard_config.max_loss_multiple` 倍步前目标，默认 1.25。拒步回滚网络、Adam、调度与梯度。日志 `update_seconds` 统计更新段耗时，不含写盘和后续留出诊断。
+- 多阶段可省略 `training.updates`，显式给定时必须等于阶段总和。PML 频率与冻结清单一致。独立 `cli/eval_run.py` 按检查点阶段复测，裸 NPZ 请用 `--stage 阶段名`。该入口需要传播，离线比较使用下节命令。
+- 新 custom_acoustic 配方记录 policy_version=2。旧检查点仍可只读评价，原程序负责原配方续跑。跨阶段接力只传入物理速度，同阶段恢复校验配方。续跑请保留原检查点相邻的诊断目录和快照。阶段末总报告的 initial 指整次反演起点，单步区域更新仍以本阶段初始模型为准。
+
+### 统一离线评价
+
+```bash
+"$py" -B "$root/evaluation/evaluate_workflow.py" \
+  --input-dir "$root/experiments/layered_demo" --config "$root/evaluation/layered.json" \
+  --output-dir "$root/experiments/layered_demo_report" \
+  --figures velocity error profiles waveform convergence depth_error wavenumber gradient
+```
+
+同一冻结归档的多个目录可一起传入 `--input-dir`，方法名取唯一目录名。仅对未完成结果显式使用 `--partial`。默认读取完整运行的 config.yaml、checkpoint.pt、终模及报告。缺失量不重算、不填零。报告记录输入指纹、统一评价域及跳过原因。波数分析需要连续全宽矩形评价域。
+
+- 可选顶层 `diagnostics` 支持 `save_waveforms`（复用终模留出预测）、`gradient_step`（全局接受步号，保存平滑及参数化回传前的物理 dJ/dVp 和相邻 Vp）、`every`（按阶段间隔追加诊断，会增加留出正演及 SciPy DCT 开销）。
+- `evaluation/marmousi_stage1.json` 使用当带历史。固定 2.5–15 Hz 的比较使用 `evaluation/marmousi_v4.json`。仅相同频带的实测值进入固定频带曲线。深部论文指标取 2000–2750 m，训练保护用的 1800 m 分界单独保留。其他模型可用 `regions.boxes` 定义以米为单位的 x_m、z_m 闭区间。未保存逐步场时不推算新区域的中间误差。
+
+### 六组消融
+
+```bash
+"$py" -B "$root/cli/prepare_ablation.py" \
+  --config "$root/configs/ablation/marmousi_six.yaml" --out /path/to/new_suite
+```
+
+此命令只展开配置。若准备时另传 `--gpu-uuids` 和已分配的一至两张完整 UUID，会同时生成可由 `cli/run_batch.py --jobs .../jobs.yaml --report .../dispatch.jsonl` 使用的任务表。派发前核对 controls.json 与输入，启动后再次检查实际冻结的配置与数据。输出路径写入清单，生成后请勿移动任务目录。
+
+单频消融以一份公共配置为基准，只显式展开列出的参数化与目标组合。原独立 Grid 模板含高斯平滑且用于回归，纯参数化比较请使用六组表。该表禁用额外 Grid 平滑，Grid 与 CNN 使用各自名义学习率及相同物理首步目标序列。报告仍需检查实际 RMS、回退、累计更新量、净位移和模型误差。用于选参的留出炮属于验证集。新增试验先检查控制变量，再做小规模验证，程序完成与科学验收分别记录。

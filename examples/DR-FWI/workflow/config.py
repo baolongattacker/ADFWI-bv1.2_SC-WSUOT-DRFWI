@@ -122,7 +122,9 @@ def _validate_preprocessing(prep):
 
 def _validate_ws_config(ws_cfg):
     fields(ws_cfg, (), ("frequencies", "J", "epsilon", "rho", "time_bin", "chunk_size",
-                        "amplitude_floor", "mass_floor", "tolerance", "max_iter", "cache_observed"))
+                        "amplitude_floor", "mass_floor", "tolerance", "max_iter", "cache_observed", "pre_trace_normalize"))
+    if "pre_trace_normalize" in ws_cfg and type(ws_cfg["pre_trace_normalize"]) is not bool:
+        raise ValueError("ws_config.pre_trace_normalize 须为布尔值")
     if "frequencies" in ws_cfg:
         freqs = ws_cfg["frequencies"]
         if not isinstance(freqs, list) or not freqs or not all(positive(v) for v in freqs):
@@ -278,7 +280,7 @@ def _validate_stages(stages, *, dataset, backend, tr):
                 "lr", "adam_eps", "decay_every", "decay", "scheduler_type",
                 "eta_min_fraction", "hybrid_weight", "hybrid_calibration", "ws_config", "pml_freq_hz"))
         name = stage["name"]
-        if not isinstance(name, str) or not name or name in seen_names:
+        if not isinstance(name, str) or not name or Path(name).name != name or name in (".", "..") or name in seen_names:
             raise ValueError(f"阶段名无效或重复：{name!r}")
         seen_names.add(name)
         _validate_band(stage["band_hz"], dataset=dataset, backend=backend)
@@ -351,7 +353,7 @@ def resolve_stages(cfg):
             decay=stage.get("decay", tr["decay"]),
             scheduler_type=stage.get("scheduler_type", tr.get("scheduler_type", "step_lr")),
             eta_min_fraction=stage.get("eta_min_fraction", tr.get("eta_min_fraction", 0.5)),
-            ws_config=deepcopy(stage.get("ws_config", tr.get("ws_config"))),
+            ws_config={**tr.get("ws_config", {}), **stage.get("ws_config", {})} or None,
             pml_freq_hz=stage.get("pml_freq_hz", cfg["pml"].get("pml_freq_hz")),
         )
         merged["hybrid_weight"] = None
@@ -367,7 +369,7 @@ def load_config(path, *, training):
     cfg = read_yaml(path)
     fields(cfg, ("dataset", "observations", "pml"),
            ("backend", "band_hz", "stages", "preprocessing", "event_reference",
-            "training", "train_shots", "holdout_band_hz", "initial_vp"))
+            "training", "train_shots", "holdout_band_hz", "initial_vp", "diagnostics"))
     dataset = cfg["dataset"]
     if dataset not in ("marmousi_221x601", "marmousi_25m", "custom_acoustic"):
         raise ValueError("未知数据集")
@@ -382,6 +384,11 @@ def load_config(path, *, training):
     if "band_hz" in cfg:
         _validate_band(cfg["band_hz"], dataset=dataset, backend=backend)
     _validate_pml(cfg["pml"], dataset=dataset, backend=backend, band_hz=cfg.get("band_hz"))
+    if has_stages and isinstance(cfg["stages"], list):
+        for stage in cfg["stages"]:
+            if isinstance(stage, dict) and "pml_freq_hz" in stage and (
+                    backend != "deepwave" or stage["pml_freq_hz"] != cfg["pml"]["pml_freq_hz"]):
+                raise ValueError("阶段 pml_freq_hz 必须与冻结后端一致")
     if "preprocessing" in cfg:
         _validate_preprocessing(cfg["preprocessing"])
 
@@ -400,6 +407,16 @@ def load_config(path, *, training):
     elif "train_shots" in cfg:
         raise ValueError("221×601 或 custom_acoustic 炮集由观测归档定义")
 
+    if "diagnostics" in cfg:
+        if dataset != "custom_acoustic":
+            raise ValueError("新诊断选项仅用于 custom_acoustic")
+        diag = cfg["diagnostics"]
+        fields(diag, (), ("every", "save_waveforms", "gradient_step"))
+        for key in ("every", "gradient_step"):
+            if key in diag and not positive(diag[key], integer=True):
+                raise ValueError(f"diagnostics.{key} 须为正整数")
+        if "save_waveforms" in diag and type(diag["save_waveforms"]) is not bool:
+            raise ValueError("save_waveforms 须为布尔值")
     if "training" not in cfg and not training:
         if has_stages:
             _validate_stages(cfg["stages"], dataset=dataset, backend=backend, tr=None)
@@ -408,6 +425,9 @@ def load_config(path, *, training):
     _validate_training(tr, dataset=dataset, backend=backend, has_stages=has_stages)
     if has_stages:
         _validate_stages(cfg["stages"], dataset=dataset, backend=backend, tr=tr)
+        tr.setdefault("updates", sum(s["updates"] for s in cfg["stages"]))
+    if cfg.get("diagnostics", {}).get("gradient_step", 0) > tr["updates"]:
+        raise ValueError("梯度快照步超过反演总步数")
     return cfg
 
 

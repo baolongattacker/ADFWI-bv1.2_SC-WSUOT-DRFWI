@@ -1,0 +1,6 @@
+{
+  "model_id": "layered_demo",
+  "regions": {"deep_z_m": [225, 437.5]},
+  "evaluation": {"profiles_x_m": [150, 300, 450], "history_band": "stage"},
+  "style": {"vp_limits_m_s": [1400, 2600], "error_limits_m_s": [-250, 250]}
+}

@@ -1,0 +1,22 @@
+{
+  "model": {
+    "type": "layered", "nx": 48, "nz": 36,
+    "layers": [
+      {"top_m": 0, "vp_m_s": 1500, "initial_m_s": 1500, "rho_kg_m3": 1000},
+      {"top_m": 75, "vp_m_s": 2000, "initial_m_s": 1900, "rho_kg_m3": 1800},
+      {"top_m": 225, "vp_m_s": 2450, "initial_m_s": 2300, "rho_kg_m3": 2050}
+    ]
+  },
+  "dx_m": 12.5, "dz_m": 12.5, "dt_s": 0.001, "nt": 380, "water_rows": 6,
+  "vp_bounds_m_s": [1400, 3500],
+  "acquisition": {
+    "source_x": [12, 20, 28, 36, 24], "source_z": [2, 2, 2, 2, 2],
+    "receiver_x": [8, 12, 16, 20, 24, 28, 32, 36, 40], "receiver_z": [2, 2, 2, 2, 2, 2, 2, 2, 2],
+    "train_indices": [0, 1, 2, 3], "holdout_indices": [4]
+  },
+  "direct_reference": {"vp_m_s": 1500, "rho_kg_m3": 1000},
+  "backend": "deepwave", "batch_size": 2,
+  "pml": {"type": "deepwave_cpml", "cells": 16, "max_vel_m_s": 3500, "pml_freq_hz": 10,
+          "accuracy": 4, "strict_step_ratio_one": true, "free_surface": false},
+  "bands": [{"band_hz": 10}]
+}

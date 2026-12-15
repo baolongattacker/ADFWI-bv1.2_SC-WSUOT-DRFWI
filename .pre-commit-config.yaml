@@ -10,8 +10,8 @@ repos:
       - id: check-yaml
       - id: check-json
       - id: end-of-file-fixer
-        # 原始实验文本可能被指纹校验，Notebook 由 clean 过滤器处理。
-        exclude: '^examples/DR-FWI/data/|\.ipynb$'
+        # 原始实验文本可能被指纹校验（且冻结 config.yaml 为只读 0444），Notebook 由 clean 过滤器处理。
+        exclude: '^examples/DR-FWI/(?:data|experiments)/|\.ipynb$'
   - repo: local
     hooks:
       - id: check-archive-index
