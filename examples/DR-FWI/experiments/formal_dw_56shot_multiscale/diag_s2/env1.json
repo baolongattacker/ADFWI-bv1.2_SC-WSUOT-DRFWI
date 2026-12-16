@@ -1,0 +1,25 @@
+{
+  "time": "2026-12-16T10:21:00+08:00",
+  "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+  "executable": "/home1/jiangdx/.conda/envs/deepwave01/bin/python",
+  "seed": 1234,
+  "tf32": false,
+  "packages": {
+    "torch": "2.14.1+cu132",
+    "deepwave": "0.1.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.2"
+  },
+  "cuda": "13.2",
+  "git": "6f8ef45f77c96924220ec0c7bdf35c45835716c8",
+  "gpus": [
+    "0, NVIDIA A10, GPU-a73531db-f258-696a-7e8f-042e6a0da27f, 580.178.04, 23028 MiB",
+    "1, NVIDIA A10, GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb, 580.178.04, 23028 MiB"
+  ],
+  "uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+  "controls_sha256": "1131e9006fd817b78416f59315deff2cff7707afa4348c24f423cdb6b5ee5b4e",
+  "script_sha256": "b795ba92b6258b96d61598a4d92bad1fccec0d1a0dd2a50a26d42fd7f512057c",
+  "batch_size": 12,
+  "checkpoint_segments": 16
+}

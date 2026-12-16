@@ -1,0 +1,82 @@
+[
+  {
+    "bin": "near",
+    "gradient": "raw",
+    "traces": 2672,
+    "loss": 55.04173278808594,
+    "grad_norm": 0.0003435145820070912,
+    "cos_down": -0.11109027420113539,
+    "dot_down": -1.5972276060384991,
+    "cos_contribution": -0.0985717504669885
+  },
+  {
+    "bin": "middle",
+    "gradient": "raw",
+    "traces": 2620,
+    "loss": 42.589279651641846,
+    "grad_norm": 7.117437611805607e-05,
+    "cos_down": -0.16219981876856598,
+    "dot_down": -0.48319187774674177,
+    "cos_contribution": -0.029819838463134733
+  },
+  {
+    "bin": "far",
+    "gradient": "raw",
+    "traces": 1956,
+    "loss": 17.92763376235962,
+    "grad_norm": 0.00010071441116628748,
+    "cos_down": -0.2620015416509877,
+    "dot_down": -1.1044372767824004,
+    "cos_contribution": -0.06815955048726538
+  },
+  {
+    "bin": "all",
+    "gradient": "raw",
+    "traces": 7248,
+    "loss": 115.55864524841309,
+    "grad_norm": 0.0003871406252447171,
+    "cos_down": -0.19655114376313665,
+    "dot_down": -3.184856830984862,
+    "cos_contribution": -0.19655114376313665
+  },
+  {
+    "bin": "near",
+    "gradient": "smooth",
+    "traces": 2672,
+    "loss": 55.04173278808594,
+    "grad_norm": 0.00030838217736910226,
+    "cos_down": -0.1050760971883451,
+    "dot_down": -1.3562470163362472,
+    "cos_contribution": -0.09308723852625574
+  },
+  {
+    "bin": "middle",
+    "gradient": "smooth",
+    "traces": 2620,
+    "loss": 42.589279651641846,
+    "grad_norm": 6.411888066043861e-05,
+    "cos_down": -0.1552148603540673,
+    "dot_down": -0.41654777823668715,
+    "cos_contribution": -0.028590132861672616
+  },
+  {
+    "bin": "far",
+    "gradient": "smooth",
+    "traces": 1956,
+    "loss": 17.92763376235962,
+    "grad_norm": 9.71265888318758e-05,
+    "cos_down": -0.2680874219814516,
+    "dot_down": -1.0898335325155937,
+    "cos_contribution": -0.07480170851858972
+  },
+  {
+    "bin": "all",
+    "gradient": "smooth",
+    "traces": 7248,
+    "loss": 115.55864524841309,
+    "grad_norm": 0.00034809922555871785,
+    "cos_down": -0.19647908533892505,
+    "dot_down": -2.8626284062367104,
+    "cos_contribution": -0.19647908533892505
+  }
+]

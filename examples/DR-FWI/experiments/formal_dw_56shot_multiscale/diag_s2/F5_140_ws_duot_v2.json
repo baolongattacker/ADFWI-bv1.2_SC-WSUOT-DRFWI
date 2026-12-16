@@ -1,0 +1,210 @@
+{
+  "name": "F5_140_ws_duot_v2",
+  "device": 1,
+  "model_sha256": "5607d7e75f270a87b2b1e9bc6a258f77244c481fc1d7d7c1fb58d965edaee1c9",
+  "gradient_sha256": "7db26c04021a9da7b75ebe2b81faa9e6f60447d8c3c65611e00cac908cb54f79",
+  "config": {
+    "name": "stage_2_11hz",
+    "band_hz": [
+      2.5,
+      11.0
+    ],
+    "updates": 60,
+    "loss_type": "ws_duot",
+    "first_step_rms_targets_m_s": [
+      2.0,
+      1.0,
+      0.5,
+      0.25
+    ],
+    "grad_sigma_zx": [
+      1.0,
+      1.5
+    ],
+    "lr": 2.0,
+    "adam_eps": 1e-08,
+    "decay_every": 1,
+    "decay": 1.0,
+    "scheduler_type": "cosine",
+    "eta_min_fraction": 0.3,
+    "ws_config": {
+      "tolerance": 1e-05,
+      "relative_tolerance": true,
+      "cache_observed": true,
+      "chunk_size": 1024,
+      "symmetric_self": true,
+      "frequencies": [
+        3.5,
+        6.5,
+        10.0
+      ],
+      "per_band_matched": true,
+      "rho_ref": 0.035
+    },
+    "pml_freq_hz": 10.0,
+    "hybrid_weight": null,
+    "file": "band_11"
+  },
+  "ws_params": {
+    "per_band_matched": true,
+    "frequencies": [
+      3.5,
+      6.5,
+      10.0
+    ],
+    "bands": [
+      {
+        "frequencies": [
+          3.5
+        ],
+        "J": 8,
+        "epsilon": 0.04231836734693877,
+        "rho": 0.4114285714285714,
+        "time_bin": 86,
+        "amplitude_floor": 0.001,
+        "mass_floor": 1e-06,
+        "max_iter": 512,
+        "tolerance": 1e-05,
+        "chunk_size": 1024,
+        "cache_observed": true,
+        "pre_trace_normalize": true,
+        "trace_normalize": false,
+        "relative_tolerance": true,
+        "symmetric_self": true
+      },
+      {
+        "frequencies": [
+          6.5
+        ],
+        "J": 7,
+        "epsilon": 0.012269822485207102,
+        "rho": 0.1192899408284024,
+        "time_bin": 46,
+        "amplitude_floor": 0.001,
+        "mass_floor": 1e-06,
+        "max_iter": 512,
+        "tolerance": 1e-05,
+        "chunk_size": 1024,
+        "cache_observed": true,
+        "pre_trace_normalize": true,
+        "trace_normalize": false,
+        "relative_tolerance": true,
+        "symmetric_self": true
+      },
+      {
+        "frequencies": [
+          10.0
+        ],
+        "J": 7,
+        "epsilon": 0.005183999999999999,
+        "rho": 0.0504,
+        "time_bin": 30,
+        "amplitude_floor": 0.001,
+        "mass_floor": 1e-06,
+        "max_iter": 512,
+        "tolerance": 1e-05,
+        "chunk_size": 1024,
+        "cache_observed": true,
+        "pre_trace_normalize": true,
+        "trace_normalize": false,
+        "relative_tolerance": true,
+        "symmetric_self": true
+      }
+    ]
+  },
+  "loss": 14.664972305297852,
+  "trace_count": 7248,
+  "train_indices": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    53,
+    54,
+    55
+  ],
+  "sinkhorn": [
+    [
+      64,
+      2.8312206268310547e-07
+    ],
+    [
+      64,
+      2.980232238769531e-07
+    ],
+    [
+      64,
+      2.8312206268310547e-07
+    ],
+    [
+      64,
+      2.8312206268310547e-07
+    ]
+  ],
+  "batch_losses": [
+    {
+      "j_ws": 3.302119016647339,
+      "j_l2": null,
+      "total": 3.302119016647339
+    },
+    {
+      "j_ws": 3.621493339538574,
+      "j_l2": null,
+      "total": 3.621493339538574
+    },
+    {
+      "j_ws": 3.9032907485961914,
+      "j_l2": null,
+      "total": 3.9032907485961914
+    },
+    {
+      "j_ws": 3.838069200515747,
+      "j_l2": null,
+      "total": 3.838069200515747
+    }
+  ],
+  "peak_reserved_bytes": 12446597120,
+  "seconds": 28.072770175524056,
+  "finished": "2026-12-16T10:21:52+08:00"
+}

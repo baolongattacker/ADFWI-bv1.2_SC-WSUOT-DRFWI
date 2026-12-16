@@ -1,0 +1,168 @@
+{
+  "name": "F3_80_5.0",
+  "device": 1,
+  "model_sha256": "9470f2beb3b544c131a405fbcc13e7a79a2e90c8dd7ac67b7d42146165e8a24e",
+  "gradient_sha256": "daef9e5ee0a33e5b5ff0d1d2a71e09b456cb2c620892c5864b272c3646223fd9",
+  "config": {
+    "name": "stage_1b_low",
+    "band_hz": [
+      2.5,
+      8.5
+    ],
+    "updates": 60,
+    "loss_type": "ws_duot",
+    "first_step_rms_targets_m_s": [
+      2.5,
+      2.0,
+      1.0,
+      0.5
+    ],
+    "grad_sigma_zx": [
+      1.6,
+      2.4
+    ],
+    "lr": 2.0,
+    "adam_eps": 1e-08,
+    "decay_every": 1,
+    "decay": 1.0,
+    "scheduler_type": "cosine",
+    "eta_min_fraction": 0.3,
+    "ws_config": {
+      "tolerance": 1e-05,
+      "relative_tolerance": true,
+      "cache_observed": true,
+      "chunk_size": 1024,
+      "symmetric_self": true,
+      "frequencies": [
+        5.0
+      ],
+      "per_band_matched": true,
+      "rho_ref": 0.035
+    },
+    "pml_freq_hz": 10.0,
+    "hybrid_weight": null,
+    "file": "band_8p5"
+  },
+  "ws_params": {
+    "per_band_matched": true,
+    "frequencies": [
+      5.0
+    ],
+    "bands": [
+      {
+        "frequencies": [
+          5.0
+        ],
+        "J": 8,
+        "epsilon": 0.020735999999999997,
+        "rho": 0.2016,
+        "time_bin": 60,
+        "amplitude_floor": 0.001,
+        "mass_floor": 1e-06,
+        "max_iter": 512,
+        "tolerance": 1e-05,
+        "chunk_size": 1024,
+        "cache_observed": true,
+        "pre_trace_normalize": true,
+        "trace_normalize": false,
+        "relative_tolerance": true,
+        "symmetric_self": true
+      }
+    ]
+  },
+  "loss": 27.777165412902832,
+  "trace_count": 7248,
+  "train_indices": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    53,
+    54,
+    55
+  ],
+  "sinkhorn": [
+    [
+      64,
+      1.341104507446289e-07
+    ],
+    [
+      64,
+      1.1920928955078125e-07
+    ],
+    [
+      64,
+      1.1920928955078125e-07
+    ],
+    [
+      64,
+      1.341104507446289e-07
+    ]
+  ],
+  "batch_losses": [
+    {
+      "j_ws": 7.049613952636719,
+      "j_l2": null,
+      "total": 7.049613952636719
+    },
+    {
+      "j_ws": 5.898622512817383,
+      "j_l2": null,
+      "total": 5.898622512817383
+    },
+    {
+      "j_ws": 7.304878234863281,
+      "j_l2": null,
+      "total": 7.304878234863281
+    },
+    {
+      "j_ws": 7.524050712585449,
+      "j_l2": null,
+      "total": 7.524050712585449
+    }
+  ],
+  "peak_reserved_bytes": 12446597120,
+  "seconds": 22.98235195595771,
+  "finished": "2026-12-16T10:24:19+08:00"
+}
