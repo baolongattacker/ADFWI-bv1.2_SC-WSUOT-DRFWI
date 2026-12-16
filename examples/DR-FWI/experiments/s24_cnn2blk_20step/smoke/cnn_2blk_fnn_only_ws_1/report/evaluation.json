@@ -1,0 +1,71 @@
+{
+  "model_error": {
+    "sediment": {
+      "update_rms_m_s": 1.994015473274775,
+      "initial_rmse_m_s": 414.2080597985137,
+      "updated_rmse_m_s": 413.84836362645984,
+      "initial_bias_m_s": 0.2837823860760683,
+      "updated_bias_m_s": 0.32965021658450816
+    },
+    "center_shallow": {
+      "update_rms_m_s": 1.9133818769919375,
+      "initial_rmse_m_s": 187.23577171595517,
+      "updated_rmse_m_s": 186.6950000967217,
+      "initial_bias_m_s": -3.5420932271891314,
+      "updated_bias_m_s": -2.947836689787349
+    },
+    "center_middle": {
+      "update_rms_m_s": 1.896926632829718,
+      "initial_rmse_m_s": 332.2813891853332,
+      "updated_rmse_m_s": 331.9474989091904,
+      "initial_bias_m_s": -30.657927683962175,
+      "updated_bias_m_s": -30.763653035066564
+    },
+    "center_deep": {
+      "update_rms_m_s": 2.05551287031196,
+      "initial_rmse_m_s": 528.0090209955877,
+      "updated_rmse_m_s": 527.4535237361783,
+      "initial_bias_m_s": 26.277844519757984,
+      "updated_bias_m_s": 26.237644307334
+    },
+    "left_deep": {
+      "update_rms_m_s": 2.1703839537553398,
+      "initial_rmse_m_s": 494.2660010501946,
+      "updated_rmse_m_s": 494.0045950707553,
+      "initial_bias_m_s": 55.32655679281656,
+      "updated_bias_m_s": 55.36812839260349
+    },
+    "right_deep": {
+      "update_rms_m_s": 2.1531974437124797,
+      "initial_rmse_m_s": 663.4646827950726,
+      "updated_rmse_m_s": 663.4386755615845,
+      "initial_bias_m_s": -336.44347161627434,
+      "updated_bias_m_s": -336.4269090528612
+    }
+  },
+  "input_fingerprints": {
+    "manifest.json": "b8fd9f0e2684ece1de3ac09477c084d7a2dbf87571a4962924077d0f40f39c3d",
+    "models_and_geometry.npz": "b5c5f2b7e931a0f6970b7644a9c193b34355c3c18d8a0b4c2d1a09430e29f7c7",
+    "bands/band_8p5.npz": "3196b32051d01cd9189d78666c3327199ceb9822d07c25703103b139695900a6"
+  },
+  "holdout_shots": [
+    25,
+    26,
+    27,
+    28
+  ],
+  "holdout": {
+    "backend": "deepwave",
+    "shot_ids": [
+      25,
+      26,
+      27,
+      28
+    ],
+    "pressure_relative_l2": {
+      "initial": 0.7996754193724314,
+      "final": 0.7956950314220063
+    },
+    "prediction_sha256": "39bcc8539048a5ab64918c790182a5f1eb66f0874b87cca65e347d51d222d1f8"
+  }
+}

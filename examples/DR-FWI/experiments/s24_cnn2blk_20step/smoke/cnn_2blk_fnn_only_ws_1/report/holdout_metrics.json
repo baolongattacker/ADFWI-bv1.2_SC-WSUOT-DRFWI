@@ -1,0 +1,14 @@
+{
+  "backend": "deepwave",
+  "shot_ids": [
+    25,
+    26,
+    27,
+    28
+  ],
+  "pressure_relative_l2": {
+    "initial": 0.7996754193724314,
+    "final": 0.7956950314220063
+  },
+  "prediction_sha256": "39bcc8539048a5ab64918c790182a5f1eb66f0874b87cca65e347d51d222d1f8"
+}

@@ -1,0 +1,175 @@
+{
+  "dataset": "custom_acoustic",
+  "backend": "deepwave",
+  "observations": "examples/DR-FWI/experiments/formal_dw_56shot_multiscale/frozen_56shot",
+  "pml": {
+    "type": "deepwave_cpml",
+    "cells": 20,
+    "max_vel_m_s": 4800.0,
+    "pml_freq_hz": 10.0,
+    "accuracy": 4,
+    "strict_step_ratio_one": true,
+    "free_surface": false
+  },
+  "preprocessing": {
+    "subtract_direct": true,
+    "record_taper_s": 0.25
+  },
+  "training": {
+    "loss_type": "l2_peak",
+    "parameterization": "grid",
+    "center_sediment": false,
+    "updates": 280,
+    "batch_size": 12,
+    "checkpoint_segments": 16,
+    "allow_segment_fallback": false,
+    "lr": 2.0,
+    "adam_eps": 1e-08,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "scheduler_type": "cosine",
+    "decay_every": 1,
+    "decay": 1.0,
+    "subsequent_guard": true,
+    "guard_config": {
+      "max_rms": 35.0,
+      "max_p99": 100.0,
+      "max_clip": 0.05,
+      "max_retries": 5,
+      "backoff": 0.5,
+      "max_loss_multiple": 1.25
+    },
+    "memory_soft_limit_fraction": 0.85,
+    "memory_hard_limit_fraction": 0.92
+  },
+  "stages": [
+    {
+      "name": "stage_1a_low",
+      "file": "band_8p5",
+      "band_hz": [
+        2.5,
+        8.5
+      ],
+      "updates": 80,
+      "grad_sigma_zx": [
+        2.4,
+        3.6
+      ],
+      "first_step_rms_targets_m_s": [
+        4.0,
+        3.0,
+        2.0,
+        1.0,
+        0.5
+      ],
+      "eta_min_fraction": 0.35,
+      "loss_type": "ws_duot",
+      "ws_config": {
+        "tolerance": 1e-05,
+        "relative_tolerance": true,
+        "cache_observed": true,
+        "chunk_size": 1024,
+        "symmetric_self": true,
+        "frequencies": [
+          3.0,
+          5.0,
+          7.5
+        ],
+        "per_band_matched": true,
+        "rho_ref": 0.035
+      }
+    },
+    {
+      "name": "stage_1b_low",
+      "file": "band_8p5",
+      "band_hz": [
+        2.5,
+        8.5
+      ],
+      "updates": 60,
+      "grad_sigma_zx": [
+        1.6,
+        2.4
+      ],
+      "first_step_rms_targets_m_s": [
+        2.5,
+        2.0,
+        1.0,
+        0.5
+      ],
+      "eta_min_fraction": 0.3,
+      "loss_type": "hybrid",
+      "ws_config": {
+        "tolerance": 1e-05,
+        "relative_tolerance": true,
+        "cache_observed": true,
+        "chunk_size": 1024,
+        "symmetric_self": true,
+        "frequencies": [
+          3.0,
+          5.0,
+          7.5
+        ],
+        "per_band_matched": true,
+        "rho_ref": 0.035
+      },
+      "hybrid_calibration": {
+        "mode": "grad_norm_ratio",
+        "target_ratio": 0.25,
+        "schedule": [
+          0.0,
+          2.5
+        ]
+      }
+    },
+    {
+      "name": "stage_2_11hz",
+      "file": "band_11",
+      "band_hz": [
+        2.5,
+        11.0
+      ],
+      "updates": 60,
+      "grad_sigma_zx": [
+        1.0,
+        1.5
+      ],
+      "first_step_rms_targets_m_s": [
+        2.0,
+        1.0,
+        0.5,
+        0.25
+      ],
+      "eta_min_fraction": 0.3,
+      "loss_type": "l2_peak"
+    },
+    {
+      "name": "stage_3_15hz",
+      "file": "band_15",
+      "band_hz": [
+        2.5,
+        15.0
+      ],
+      "updates": 80,
+      "grad_sigma_zx": [
+        0.8,
+        1.2
+      ],
+      "first_step_rms_targets_m_s": [
+        2.0,
+        1.0,
+        0.5,
+        0.25
+      ],
+      "eta_min_fraction": 0.25,
+      "loss_type": "l2_peak"
+    }
+  ],
+  "diagnostics": {
+    "every": 10,
+    "save_waveforms": true,
+    "gradient_step": 1
+  }
+}

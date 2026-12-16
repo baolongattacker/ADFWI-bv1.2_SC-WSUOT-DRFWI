@@ -1,0 +1,268 @@
+{
+  "smooth_grid_ws_20.yaml": {
+    "sha256": "365d0b855e162faa9b211ed71133e88bec8a4e67ef23fbf41128ccca32b36187",
+    "training_diff": {
+      "parameterization": "smooth_grid",
+      "lr": 3.614253124067388,
+      "grid_sigma": 4
+    }
+  },
+  "cnn_2blk_fnn_only_ws_20.yaml": {
+    "sha256": "d4728747b72d1af974000a83c6ebc1cd7ada0ae05b0b1e2e40cdcba3b7292366",
+    "training_diff": {
+      "parameterization": "deep_cnn",
+      "lr": 0.00018990908051405128,
+      "cnn_channels": [
+        64,
+        32,
+        16
+      ],
+      "cnn_canvas_shape": [
+        224,
+        608
+      ],
+      "cnn_freeze_conv": true
+    }
+  },
+  "grid_ws_20": {
+    "historical_training_diff": {},
+    "first_step": {
+      "target_rms_m_s": 2.0,
+      "lr": 2.0,
+      "rms_m_s": 1.9943921006804843,
+      "calibration": [
+        {
+          "lr": 2.0,
+          "rms_m_s": 1.9943921006804843
+        }
+      ],
+      "loss_before": 146.9779281616211,
+      "loss_after": 140.01519775390625,
+      "accepted": true
+    },
+    "diagnostic_history_sha256": "d814c82375ccd20c2fc4304b0dccbbfe11af0335d66054efbea7576815af882f"
+  },
+  "cnn_ws_centered_20": {
+    "historical_training_diff": {
+      "center_sediment": true,
+      "parameterization": "deep_cnn",
+      "lr": 0.0001,
+      "first_step_rms_targets_m_s": [
+        1.0
+      ]
+    },
+    "first_step": {
+      "target_rms_m_s": 1.0,
+      "lr": 0.00034047789858862083,
+      "rms_m_s": 0.987814373098328,
+      "calibration": [
+        {
+          "lr": 0.0001,
+          "rms_m_s": 0.3286432121810439
+        },
+        {
+          "lr": 0.0003042813491760533,
+          "rms_m_s": 0.8936889896154416
+        },
+        {
+          "lr": 0.00034047789858862083,
+          "rms_m_s": 0.987814373098328
+        }
+      ],
+      "loss_before": 146.9779281616211,
+      "loss_after": 145.818603515625,
+      "accepted": true
+    },
+    "diagnostic_history_sha256": "c5fc8f17bbdc6d28d119d0c58427b8c34494111a44c894d43526116069baee64"
+  },
+  "cnn_ws_nocenter_20": {
+    "historical_training_diff": {
+      "parameterization": "deep_cnn",
+      "lr": 0.0001,
+      "first_step_rms_targets_m_s": [
+        1.0
+      ]
+    },
+    "first_step": {
+      "target_rms_m_s": 1.0,
+      "lr": 7.460944697999627e-05,
+      "rms_m_s": 0.9834417894822515,
+      "calibration": [
+        {
+          "lr": 0.0001,
+          "rms_m_s": 1.3403128430480291
+        },
+        {
+          "lr": 7.460944697999627e-05,
+          "rms_m_s": 0.9834417894822515
+        }
+      ],
+      "loss_before": 146.9779281616211,
+      "loss_after": 146.477783203125,
+      "accepted": true
+    },
+    "diagnostic_history_sha256": "870a6a1cae096850fdb0b56a2413d05fc07928a62868d0f1de0a5b671b0aca1a"
+  },
+  "ws": {
+    "frequencies": [
+      4.4,
+      6.4,
+      8.0
+    ],
+    "J": 8,
+    "epsilon": 0.013200543232231781,
+    "rho": 0.3300135808057945,
+    "time_bin": 69,
+    "amplitude_floor": 0.001,
+    "mass_floor": 1e-06,
+    "max_iter": 512,
+    "tolerance": 1e-05,
+    "chunk_size": 128,
+    "cache_observed": false,
+    "pre_trace_normalize": true,
+    "trace_normalize": false
+  },
+  "baseline": {
+    "dataset": "custom_acoustic",
+    "backend": "deepwave",
+    "backend_fingerprint": {
+      "backend": "deepwave",
+      "pml_type": "deepwave_cpml",
+      "pml_cells": 20,
+      "max_vel_m_s": 4800.0,
+      "pml_freq_hz": 10.0,
+      "accuracy": 4,
+      "strict_step_ratio_one": true,
+      "free_surface": false
+    },
+    "band_hz": [
+      2.5,
+      8.5
+    ],
+    "pml": {
+      "type": "deepwave_cpml",
+      "cells": 20,
+      "max_vel_m_s": 4800.0,
+      "pml_freq_hz": 10.0,
+      "accuracy": 4,
+      "strict_step_ratio_one": true,
+      "free_surface": false
+    },
+    "training": {
+      "center_sediment": false,
+      "batch_size": 12,
+      "checkpoint_segments": 16,
+      "adam_eps": 1e-08,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "decay_every": 1,
+      "decay": 1.0,
+      "scheduler_type": "cosine",
+      "eta_min_fraction": 0.5,
+      "subsequent_guard": true,
+      "guard_config": {
+        "max_rms": 35.0,
+        "max_p99": 100.0,
+        "max_clip": 0.05,
+        "max_retries": 5,
+        "backoff": 0.5
+      },
+      "memory_soft_limit_fraction": 0.7,
+      "memory_hard_limit_fraction": 0.75,
+      "parameterization": "grid",
+      "loss_type": "ws_duot",
+      "lr": 2.0,
+      "first_step_rms_targets_m_s": [
+        2.0
+      ],
+      "allow_segment_fallback": false
+    },
+    "training_shots": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "holdout_shots": [
+      25,
+      26,
+      27,
+      28
+    ],
+    "fingerprints": {
+      "manifest.json": "b8fd9f0e2684ece1de3ac09477c084d7a2dbf87571a4962924077d0f40f39c3d",
+      "models_and_geometry.npz": "b5c5f2b7e931a0f6970b7644a9c193b34355c3c18d8a0b4c2d1a09430e29f7c7",
+      "bands/band_8p5.npz": "3196b32051d01cd9189d78666c3327199ceb9822d07c25703103b139695900a6"
+    },
+    "seed": 1234,
+    "environment": {
+      "git_sha": null,
+      "source_sha256": null,
+      "tracked_python_patch_sha256": null,
+      "torch": "2.14.1+cu132",
+      "device": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f"
+    },
+    "preprocessing": {
+      "subtract_direct": true,
+      "record_taper_s": 0.25
+    }
+  },
+  "s0_grid_gate": {
+    "passed": true,
+    "attempts": [
+      {
+        "target_rms_m_s": 2.0,
+        "lr": 2.0,
+        "rms_m_s": 1.9943923148155516,
+        "calibration": [
+          {
+            "lr": 2.0,
+            "rms_m_s": 1.9943923148155516
+          }
+        ],
+        "physical_guard": {
+          "rms_m_s": 1.9943923148155516,
+          "p99_m_s": 1.9998779296875,
+          "max_m_s": 2.0,
+          "clip_ratio": 0.0,
+          "newly_clipped_ratio": 0.0,
+          "regional_rms_m_s": {
+            "sediment": 1.9943923148155516,
+            "center_shallow": 1.9979075148046979,
+            "center_middle": 1.9957290602969426,
+            "center_deep": 1.9933554728057767,
+            "left_deep": 1.9924938990966718,
+            "right_deep": 1.989698320323611
+          },
+          "reasons": []
+        },
+        "loss_before": 146.9779510498047,
+        "loss_after": 140.01512908935547,
+        "accepted": true
+      }
+    ]
+  },
+  "seed": 1234
+}

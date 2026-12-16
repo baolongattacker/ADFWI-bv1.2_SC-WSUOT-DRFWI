@@ -1,13 +1,52 @@
+# ==========================================
+# 1. 基准数据与实验归档（放行规则须在泛化忽略之前）
+# ==========================================
 examples/**/data/**
 examples/datasets/**
 examples/DR-FWI/legacy/
 
-# 公开基准模型指纹
+# 仅放行必要的公开基准模型指纹（逐级放行父目录）
+!examples/datasets/
 !examples/datasets/marmousi2_source/
 !examples/datasets/marmousi2_source/checksums.sha256
 
-# 以下排除规则须排在实验归档放行规则之后。
-# Python、编辑器及临时文件
+# 若后续有显式放行的实验归档或小体积配置，写在此处下方并单独放行
+
+# ==========================================
+# 2. 本地环境、缓存与输出目录
+# ==========================================
+.venv/
+venv/
+env/
+.cache/
+outputs/
+output/
+results/
+runs/
+checkpoints/
+checkpoints_*/
+
+# ==========================================
+# 3. 常见漏网大文件后缀（计算 / 权重 / 媒体 / 导出）
+# ==========================================
+*.zarr
+*.parquet
+*.safetensors
+*.onnx
+*.pb
+*.mp4
+*.avi
+*.mov
+*.pdf
+
+# 体积容易膨胀的表格/配置（按需放行小配置文件）
+*.csv
+*.tsv
+*.jsonl
+
+# ==========================================
+# 4. 地球物理 / 权重 / 压缩归档（泛化黑名单）
+# ==========================================
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
@@ -30,7 +69,6 @@ build/
 dist/
 *.egg-info/
 
-# 本机凭据与服务器配置
 .env
 .env.*
 .ssh/
@@ -42,7 +80,6 @@ id_ed25519*
 *credentials*
 .netrc
 
-# 原始数据、模型权重、炮集及逐轮历史
 *.npz
 *.npy
 *.pt
@@ -55,9 +92,11 @@ id_ed25519*
 *.segy.gz
 *.sgy.gz
 *.su
-*.dat
-*.bin
 *.zip
 *.tar
 *.tar.gz
 *.gif
+
+# .dat / .bin 默认拦截大体积二进制，若需保留小型配置/索引表可用 ! 精确放行
+*.dat
+*.bin

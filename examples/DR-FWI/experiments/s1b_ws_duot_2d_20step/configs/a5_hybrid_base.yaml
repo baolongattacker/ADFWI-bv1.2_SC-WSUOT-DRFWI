@@ -1,0 +1,81 @@
+{
+  "dataset": "custom_acoustic",
+  "backend": "deepwave",
+  "observations": "examples/DR-FWI/experiments/a100_multiscale_v4_dw/frozen",
+  "band_hz": [
+    2.5,
+    8.5
+  ],
+  "pml": {
+    "type": "deepwave_cpml",
+    "cells": 20,
+    "max_vel_m_s": 4800.0,
+    "pml_freq_hz": 10.0,
+    "accuracy": 4,
+    "strict_step_ratio_one": true,
+    "free_surface": false
+  },
+  "preprocessing": {
+    "subtract_direct": true,
+    "record_taper_s": 0.25
+  },
+  "training": {
+    "parameterization": "grid",
+    "center_sediment": false,
+    "updates": 20,
+    "batch_size": 12,
+    "checkpoint_segments": 16,
+    "lr": 2.0,
+    "adam_eps": 1e-08,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "scheduler_type": "cosine",
+    "eta_min_fraction": 0.5,
+    "decay_every": 1,
+    "decay": 1.0,
+    "first_step_rms_targets_m_s": [
+      2.0,
+      1.0,
+      0.5,
+      0.25
+    ],
+    "subsequent_guard": true,
+    "guard_config": {
+      "max_rms": 35.0,
+      "max_p99": 100.0,
+      "max_clip": 0.05,
+      "max_retries": 5,
+      "backoff": 0.5
+    },
+    "grad_sigma_zx": [
+      1.6,
+      2.4
+    ],
+    "memory_soft_limit_fraction": 0.7,
+    "memory_hard_limit_fraction": 0.75,
+    "allow_segment_fallback": false,
+    "loss_type": "hybrid",
+    "ws_config": {
+      "tolerance": 1e-05,
+      "relative_tolerance": true,
+      "cache_observed": true,
+      "chunk_size": 1024,
+      "symmetric_self": true
+    },
+    "hybrid_calibration": {
+      "mode": "grad_norm_ratio",
+      "target_ratio": 0.25,
+      "schedule": [
+        0.5,
+        2.5
+      ]
+    }
+  },
+  "diagnostics": {
+    "every": 5,
+    "save_waveforms": true,
+    "gradient_step": 1
+  }
+}

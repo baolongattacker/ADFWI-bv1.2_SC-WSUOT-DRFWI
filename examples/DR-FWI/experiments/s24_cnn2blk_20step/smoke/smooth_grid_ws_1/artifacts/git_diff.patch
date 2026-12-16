@@ -1,0 +1,215 @@
+diff --git a/.gitignore b/.gitignore
+index 33bb9fb..1d8d14f 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,13 +1,52 @@
++# ==========================================
++# 1. 基准数据与实验归档（放行规则须在泛化忽略之前）
++# ==========================================
+ examples/**/data/**
+ examples/datasets/**
+ examples/DR-FWI/legacy/
+ 
+-# 公开基准模型指纹
++# 仅放行必要的公开基准模型指纹（逐级放行父目录）
++!examples/datasets/
+ !examples/datasets/marmousi2_source/
+ !examples/datasets/marmousi2_source/checksums.sha256
+ 
+-# 以下排除规则须排在实验归档放行规则之后。
+-# Python、编辑器及临时文件
++# 若后续有显式放行的实验归档或小体积配置，写在此处下方并单独放行
++
++# ==========================================
++# 2. 本地环境、缓存与输出目录
++# ==========================================
++.venv/
++venv/
++env/
++.cache/
++outputs/
++output/
++results/
++runs/
++checkpoints/
++checkpoints_*/
++
++# ==========================================
++# 3. 常见漏网大文件后缀（计算 / 权重 / 媒体 / 导出）
++# ==========================================
++*.zarr
++*.parquet
++*.safetensors
++*.onnx
++*.pb
++*.mp4
++*.avi
++*.mov
++*.pdf
++
++# 体积容易膨胀的表格/配置（按需放行小配置文件）
++*.csv
++*.tsv
++*.jsonl
++
++# ==========================================
++# 4. 地球物理 / 权重 / 压缩归档（泛化黑名单）
++# ==========================================
+ __pycache__/
+ *.py[cod]
+ .ipynb_checkpoints/
+@@ -30,7 +69,6 @@ build/
+ dist/
+ *.egg-info/
+ 
+-# 本机凭据与服务器配置
+ .env
+ .env.*
+ .ssh/
+@@ -42,7 +80,6 @@ id_ed25519*
+ *credentials*
+ .netrc
+ 
+-# 原始数据、模型权重、炮集及逐轮历史
+ *.npz
+ *.npy
+ *.pt
+@@ -55,9 +92,11 @@ id_ed25519*
+ *.segy.gz
+ *.sgy.gz
+ *.su
+-*.dat
+-*.bin
+ *.zip
+ *.tar
+ *.tar.gz
+ *.gif
++
++# .dat / .bin 默认拦截大体积二进制，若需保留小型配置/索引表可用 ! 精确放行
++*.dat
++*.bin
+\ No newline at end of file
+diff --git a/examples/DR-FWI/workflow/config.py b/examples/DR-FWI/workflow/config.py
+index eb2b445..d0bb9a6 100644
+--- a/examples/DR-FWI/workflow/config.py
++++ b/examples/DR-FWI/workflow/config.py
+@@ -203,6 +203,7 @@ def _validate_training(tr, *, dataset, backend, has_stages):
+     optional = ("updates", "first_step_rms_targets_m_s", "subsequent_guard", "guard_config",
+                 "grad_sigma_zx", "betas", "scheduler_type", "eta_min_fraction",
+                 "hybrid_weight", "hybrid_calibration", "ws_config", "cnn_channels", "cnn_unit", "cnn_random_state_num",
++                "cnn_canvas_shape", "cnn_freeze_conv",
+                 "grid_sigma", "memory_soft_limit_fraction", "memory_hard_limit_fraction",
+                 "allow_segment_fallback", "depth_taper")
+     if not has_stages:
+@@ -253,6 +254,15 @@ def _validate_training(tr, *, dataset, backend, has_stages):
+         ch = tr["cnn_channels"]
+         if not isinstance(ch, list) or len(ch) < 2 or not all(positive(v, integer=True) for v in ch):
+             raise ValueError("cnn_channels 须为长度不少于 2 的正整数列表")
++    if "cnn_canvas_shape" in tr:
++        canvas = tr["cnn_canvas_shape"]
++        if not isinstance(canvas, list) or len(canvas) != 2 or not all(positive(v, integer=True) for v in canvas):
++            raise ValueError("cnn_canvas_shape 须为 [nz, nx] 正整数列表")
++    if type(tr.get("cnn_freeze_conv", False)) is not bool:
++        raise ValueError("cnn_freeze_conv 须为布尔值")
++    if ("cnn_canvas_shape" in tr or tr.get("cnn_freeze_conv")) and (
++            tr["parameterization"] != "deep_cnn" or (is_25m and backend == "adfwi")):
++        raise ValueError("画布和冻结卷积仅适用于共享 deep_cnn 构造器")
+     if "cnn_unit" in tr and not positive(tr["cnn_unit"]):
+         raise ValueError("cnn_unit 须为正数")
+     if "cnn_random_state_num" in tr and not positive(tr["cnn_random_state_num"], integer=True):
+diff --git a/examples/DR-FWI/workflow/engine.py b/examples/DR-FWI/workflow/engine.py
+index 6e7e0fb..d5517dd 100644
+--- a/examples/DR-FWI/workflow/engine.py
++++ b/examples/DR-FWI/workflow/engine.py
+@@ -193,6 +193,8 @@ def _velocity(prop):
+ def _gradients(network):
+     rows = {}
+     for name, value in network.named_parameters():
++        if not value.requires_grad:
++            continue
+         if value.grad is None or not bool(torch.isfinite(value.grad).all()):
+             raise ValueError(f"梯度缺失或非有限：{name}")
+         rows[name] = float(value.grad.detach().double().norm())
+@@ -202,7 +204,7 @@ def _gradients(network):
+ def _make_optimizer_and_scheduler(network, stage, tr):
+     betas = tuple(tr.get("betas", (0.9, 0.999)))
+     optimizer = torch.optim.Adam(
+-        network.parameters(),
++        [p for p in network.parameters() if p.requires_grad],
+         lr=float(stage["lr"]),
+         eps=float(stage["adam_eps"]),
+         betas=betas,
+@@ -278,7 +280,7 @@ def _first_step(network, optimizer, scheduler, velocity, cost, mask, previous, b
+     """按实际沉积层 ΔVp RMS 标定空 Adam（适用于 grid / smooth_grid / deep_cnn），严格降低失配。"""
+     if not math.isfinite(before) or before <= 0. or optimizer.state or scheduler.last_epoch != 0:
+         raise ValueError("首步标定要求正目标和空优化器")
+-    parameters = list(network.parameters())
++    parameters = [p for p in network.parameters() if p.requires_grad]
+     if any(p.grad is None or not bool(torch.isfinite(p.grad).all()) for p in parameters):
+         raise ValueError("首步标定缺少有限梯度")
+     weights = deepcopy(network.state_dict())
+@@ -334,7 +336,7 @@ def _first_step(network, optimizer, scheduler, velocity, cost, mask, previous, b
+ @torch.no_grad()
+ def guarded_step(guard, network, optimizer, scheduler, previous, velocity, *, evaluate, current_loss):
+     """对只读 PhysicalStepGuard.step 封装外层事务快照，任何拒步或异常均完整回滚所有状态。"""
+-    parameters = list(network.parameters())
++    parameters = [p for p in network.parameters() if p.requires_grad]
+     weights = deepcopy(network.state_dict())
+     adam = deepcopy(optimizer.state_dict())
+     schedule = deepcopy(scheduler.state_dict())
+@@ -558,7 +560,7 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
+             expected_step = local_done
+             if (scheduler.last_epoch != expected_step
+                     or scheduler.get_last_lr() != [group["lr"] for group in optimizer.param_groups]
+-                    or len(optimizer.state) != len(list(network.parameters()))
++                    or len(optimizer.state) != sum(p.requires_grad for p in network.parameters())
+                     or any(int(st["step"]) != expected_step
+                            or not all(torch.isfinite(st[key]).all() for key in ("exp_avg", "exp_avg_sq"))
+                            for st in optimizer.state.values())):
+diff --git a/examples/DR-FWI/workflow/model_loss.py b/examples/DR-FWI/workflow/model_loss.py
+index fa4f60d..cd3156d 100644
+--- a/examples/DR-FWI/workflow/model_loss.py
++++ b/examples/DR-FWI/workflow/model_loss.py
+@@ -122,6 +122,8 @@ def make_network(
+     center_sediment=True,
+     grid_sigma=GRID_SIGMA,
+     cnn_channels=(64, 64, 48, 32, 16),
++    cnn_canvas_shape=None,
++    cnn_freeze_conv=False,
+     cnn_unit=1000.0,
+     cnn_random_state_num=100,
+ ):
+@@ -133,15 +135,23 @@ def make_network(
+     elif method == "smooth_grid":
+         base = SmoothGrid(device, shape=(nz, nx), water_rows=water_rows, sigma=grid_sigma)
+     elif method == "deep_cnn":
++        canvas = (nz, nx) if cnn_canvas_shape is None else tuple(cnn_canvas_shape)
++        if canvas[0] < nz or canvas[1] < nx:
++            raise ValueError("CNN 画布不能小于物理网格 [nz, nx]")
+         torch.manual_seed(SEED)
+         cnn = CNN(
+-            (nz, nx),
++            canvas,
+             in_channels=list(cnn_channels),
+             unit=float(cnn_unit),
+             dropout_prob=0.0,
+             random_state_num=int(cnn_random_state_num),
+             device=device,
+         ).to(device)
++        # 画布决定粗特征网格，原生中心裁切恢复物理尺寸，再记录零增量参考输出。
++        cnn.h_v0, cnn.w_v0 = nz, nx
++        if cnn_freeze_conv:
++            cnn.CNN_Blocks.requires_grad_(False)
++            cnn.CNN_out.requires_grad_(False)
+         base = ZeroInitDeltaNet(cnn)
+     else:
+         raise ValueError(f"未知参数化类型：{method!r}")
+@@ -505,6 +515,8 @@ def build_stage(cfg, bundle, initial, device, *, stage=None):
+         center_sediment=bool(tr["center_sediment"]),
+         grid_sigma=tr.get("grid_sigma", GRID_SIGMA),
+         cnn_channels=tr.get("cnn_channels", (64, 64, 48, 32, 16)),
++        cnn_canvas_shape=tr.get("cnn_canvas_shape"),
++        cnn_freeze_conv=tr.get("cnn_freeze_conv", False),
+         cnn_unit=tr.get("cnn_unit", 1000.0),
+         cnn_random_state_num=tr.get("cnn_random_state_num", 100),
+     )

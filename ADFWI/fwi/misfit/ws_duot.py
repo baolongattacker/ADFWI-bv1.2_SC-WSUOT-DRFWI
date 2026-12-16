@@ -171,7 +171,7 @@ class Misfit_WS_dUOT(torch.nn.Module, Misfit):
                  cache_max_entries=32, mass_floor=None,
                  trace_weights=None, total_shots=None,
                  min_obs_peak=0.0, min_obs_peak_ratio=0.0,
-                 relative_tolerance=False):
+                 relative_tolerance=False, symmetric_self=False):
         torch.nn.Module.__init__(self)
         Misfit.__init__(self)
 
@@ -238,6 +238,7 @@ class Misfit_WS_dUOT(torch.nn.Module, Misfit):
         self.max_iter = max_iter
         self.tolerance = tolerance
         self.relative_tolerance = bool(relative_tolerance)
+        self.symmetric_self = bool(symmetric_self)
         self.amplitude_floor = amplitude_floor
         self.mass_floor = mass_floor
         self.cache_observed = bool(cache_observed)
@@ -434,12 +435,7 @@ class Misfit_WS_dUOT(torch.nn.Module, Misfit):
                     f"迭代 {self.max_iter}，绝对势变化 {residual:.3g} s²，"
                     f"相对势变化 {relative_residual:.3g}（tol={self.tolerance:.3g}，{mode}）"
                 )
-            prev_res = 0.0 if self.last_residual is None else self.last_residual
-            prev_rel = 0.0 if self.last_relative_residual is None else self.last_relative_residual
-            prev_iter = 0 if self.last_iterations is None else self.last_iterations
-            self.last_residual = max(prev_res, residual)
-            self.last_relative_residual = max(prev_rel, relative_residual)
-            self.last_iterations = max(prev_iter, iteration)
+            self._record_sinkhorn_statistics(residual, relative_residual, iteration)
 
         # 包络定理允许固定已收敛的势，质量本身保留在自动微分图中。
         marginal_a = -rho * (a * torch.expm1(-f / rho)).sum(dim=1)
@@ -452,6 +448,67 @@ class Misfit_WS_dUOT(torch.nn.Module, Misfit):
         if include_mass_product:
             return core + epsilon * (a.sum(dim=1) * b.sum(dim=1))
         return core
+
+    def _record_sinkhorn_statistics(self, residual, relative_residual, iteration):
+        """汇总各块的最大绝对残差 (s²)、无量纲相对残差与迭代步数。"""
+        self.last_residual = max(self.last_residual or 0.0, residual)
+        self.last_relative_residual = max(self.last_relative_residual or 0.0, relative_residual)
+        self.last_iterations = max(self.last_iterations or 0, iteration)
+
+    def _transport_cost_symmetric_core(self, a, cost, label, *, include_mass_product=True):
+        """对正质量 [行, 箱] 求共享势自项 (s²)，非对称代价退回通用 KL-UOT。"""
+        if not torch.allclose(cost, cost.T, rtol=0.0, atol=1e-7):
+            return self._transport_cost_core(a, a, cost, label, include_mass_product=include_mass_product)
+
+        epsilon, rho = self.epsilon, self.rho
+        contraction = rho / (rho + epsilon)
+        scaled_cost = cost / epsilon
+        with torch.no_grad():
+            log_a = a.log()
+            p = torch.zeros_like(a)
+            for iteration in range(1, self.max_iter + 1):
+                log_p = log_a + p / epsilon
+                mapped = -contraction * epsilon * torch.logsumexp(log_p[:, None, :] - scaled_cost, dim=2)
+                p_next = 0.5 * (p + mapped)
+                if iteration % 4 == 0 or iteration == self.max_iter:
+                    # 判停使用完整不动点残差，避免半步更新将残差减半。
+                    changes = (mapped - p).abs().amax(dim=1)
+                    residual = float(changes.max())
+                    if not math.isfinite(residual):
+                        raise RuntimeError(
+                            f"Sinkhorn 出现非有限势变化，{label}，迭代 {iteration}，势变化 {residual}"
+                        )
+                    relative_residual = residual / epsilon
+                    metric = relative_residual if self.relative_tolerance else residual
+                    if metric <= self.tolerance:
+                        p = p_next
+                        break
+                p = p_next
+            else:
+                row = int(changes.argmax())
+                mode = "relative" if self.relative_tolerance else "absolute"
+                raise RuntimeError(
+                    f"Sinkhorn 未收敛，{label}，块内行索引 {row}，"
+                    f"迭代 {self.max_iter}，绝对势变化 {residual:.3g} s²，"
+                    f"相对势变化 {relative_residual:.3g}（tol={self.tolerance:.3g}，{mode}）"
+                )
+            self._record_sinkhorn_statistics(residual, relative_residual, iteration)
+
+        # 按包络定理固定同一个势 p，对两个边际的原始质量保留梯度。
+        marginal_a = -rho * (a * torch.expm1(-p / rho)).sum(dim=1)
+        log_rows = a.log() + p / epsilon
+        log_plan = log_rows[:, :, None] + log_rows[:, None, :] - scaled_cost
+        plan_mass = torch.logsumexp(log_plan.flatten(1), dim=1).exp()
+        core = 2.0 * marginal_a - epsilon * plan_mass
+        if include_mass_product:
+            return core + epsilon * a.sum(dim=1).square()
+        return core
+
+    def _self_cost(self, mass, cost, label):
+        """按配置计算质量 [行, 箱] 的约化自项 (s²)。"""
+        if self.symmetric_self:
+            return self._transport_cost_symmetric_core(mass, cost, label, include_mass_product=False)
+        return self._transport_cost_core(mass, mass, cost, label, include_mass_product=False)
 
     def _transport_cost(self, a, b, cost, label):
         """求解每行一对正离散质量的完整 KL-UOT 对偶目标值 T(a, b)（单位 s²）。"""
@@ -490,7 +547,7 @@ class Misfit_WS_dUOT(torch.nn.Module, Misfit):
         config = (
             self.dt, tuple(self.frequencies), self.J, self.epsilon, self.rho, self.time_bin,
             self.amplitude_floor, self.mass_floor, self.chunk_size, self.max_iter,
-            self.tolerance, self.relative_tolerance,
+            self.tolerance, self.relative_tolerance, self.symmetric_self,
             self.trace_normalize, self.normalize_mass, self.pre_trace_normalize,
             self.relative_floor, self.time_gain_power, self.time_gain_cap_s,
             self.min_obs_peak, self.min_obs_peak_ratio,
@@ -515,11 +572,7 @@ class Misfit_WS_dUOT(torch.nn.Module, Misfit):
             for start in range(0, b.shape[0], self.chunk_size):
                 end = min(start + self.chunk_size, b.shape[0])
                 self_terms.append(
-                    self._transport_cost_core(
-                        b[start:end], b[start:end], cost,
-                        f"观测自项，行 {start}–{end - 1}",
-                        include_mass_product=False,
-                    )
+                    self._self_cost(b[start:end], cost, f"观测自项，行 {start}–{end - 1}")
                 )
             cached = dict(
                 key=key,
@@ -564,15 +617,9 @@ class Misfit_WS_dUOT(torch.nn.Module, Misfit):
                 a_chunk, b_chunk, cost, f"交叉项，行 {start}–{end - 1}",
                 include_mass_product=False,
             )
-            self_a = self._transport_cost_core(
-                a_chunk, a_chunk, cost, f"合成自项，行 {start}–{end - 1}",
-                include_mass_product=False,
-            )
+            self_a = self._self_cost(a_chunk, cost, f"合成自项，行 {start}–{end - 1}")
             if observed_self is None:
-                self_b = self._transport_cost_core(
-                    b_chunk, b_chunk, cost, f"观测自项，行 {start}–{end - 1}",
-                    include_mass_product=False,
-                )
+                self_b = self._self_cost(b_chunk, cost, f"观测自项，行 {start}–{end - 1}")
             else:
                 self_b = observed_self[start:end]
                 if not reduced_observed_self:
@@ -586,6 +633,14 @@ class Misfit_WS_dUOT(torch.nn.Module, Misfit):
         道均衡开启时返回各道对加权平均失配的贡献；若配置了静态 trace_weights，
         在逐道散度计算完成后按全局炮索引切片相乘。
         """
+        return self._trace_losses(syn, obs, shot_index, scattering_l2=False)
+
+    def trace_l2_losses(self, syn, obs, shot_index=None):
+        """输入 [炮, 时间, 道] 压力，输出 [炮, 道] 的无量纲分箱散射质量平方差。"""
+        return self._trace_losses(syn, obs, shot_index, scattering_l2=True)
+
+    def _trace_losses(self, syn, obs, shot_index, *, scattering_l2):
+        """共享采集掩码与散射归一化，按失配类型返回 [炮, 道] 的通道均值。"""
         if syn.shape != obs.shape or syn.ndim != 3 or min(syn.shape) < 1:
             raise ValueError("syn 与 obs 必须为相同的非空 [炮, 时间, 道] 张量")
         if syn.dtype != obs.dtype or syn.device != obs.device or syn.dtype not in (torch.float32, torch.float64):
@@ -671,34 +726,42 @@ class Misfit_WS_dUOT(torch.nn.Module, Misfit):
             syn_work = syn
             obs_work = obs
 
-        times = self._bin_times(nt, syn.device, syn.dtype)
         use_cache = (
-            self.cache_observed
+            not scattering_l2
+            and self.cache_observed
             and not obs_work.requires_grad
             and not self._is_autocast_active(syn.device.type)
         )
-        if use_cache:
-            obs_state = self._observed_terms(obs_work, times)
-            cost = obs_state["cost"]
-            observed_self = obs_state["self_terms"]
-            observed_stats = obs_state["statistics"]
-        else:
+        if scattering_l2:
             obs_state = self._prepare_observed(obs_work)
-            cost = 0.5 * (times[:, None] - times[None, :]).square()
-            observed_self = None
-            observed_stats = (0., 0, 0.)
+        else:
+            times = self._bin_times(nt, syn.device, syn.dtype)
+            if use_cache:
+                obs_state = self._observed_terms(obs_work, times)
+                cost = obs_state["cost"]
+                observed_self = obs_state["self_terms"]
+                observed_stats = obs_state["statistics"]
+            else:
+                obs_state = self._prepare_observed(obs_work)
+                cost = 0.5 * (times[:, None] - times[None, :]).square()
+                observed_self = None
+                observed_stats = (0., 0, 0.)
 
         syn_in = syn_work / obs_state["safe_peak"] if obs_state["safe_peak"] is not None else syn_work
         a, _ = self.scattering_weights(syn_in, amplitude_floor=obs_state["floor_tensor"])
         if obs_state["obs_mass"] is not None:
             a = (a / obs_state["obs_mass"]).clamp_min(1e-12)
-        values = self.divergence(
-            a.flatten(0, 1),
-            obs_state["weights"],
-            cost,
-            observed_self=observed_self,
-            observed_statistics=observed_stats,
-        )
+        if scattering_l2:
+            # S1a M2 在分箱积分质量上求平方差，再对各 Morlet 通道取均值。
+            values = 0.5 * (a.flatten(0, 1) - obs_state["weights"]).square().sum(dim=-1)
+        else:
+            values = self.divergence(
+                a.flatten(0, 1),
+                obs_state["weights"],
+                cost,
+                observed_self=observed_self,
+                observed_statistics=observed_stats,
+            )
         losses = values.reshape(syn_work.shape[0], syn_work.shape[2], -1).mean(dim=2)
         norm_weights = obs_state["trace_weights"]
         if norm_weights is not None:
@@ -711,4 +774,95 @@ class Misfit_WS_dUOT(torch.nn.Module, Misfit):
 
     def forward(self, syn, obs, shot_index=None):
         """返回各道散度之和，开启道均衡时为按观测质量加权的平均值。"""
+        return self.trace_losses(syn, obs, shot_index=shot_index).sum()
+
+
+class Misfit_WS_dUOT_PerBand(torch.nn.Module, Misfit):
+    """对各 Morlet 频带独立标定的压力失配，输入 [炮, 时间, 道] 压力。
+
+    band_kwargs_list 每项为单频求解器参数，dt 为秒，频率为 Hz，
+    epsilon、rho 为 s²，time_bin 为采样点数。逐道输出为各带等权均值。
+    """
+
+    _supports_shot_index = True
+
+    def __init__(self, band_kwargs_list):
+        super().__init__()
+        band_kwargs_list = list(band_kwargs_list)
+        self.bands = torch.nn.ModuleList()
+        for kwargs in band_kwargs_list:
+            if kwargs.get("trace_normalize", False):
+                raise ValueError("Per-band 失配不支持 trace_normalize=True")
+            band = Misfit_WS_dUOT(**kwargs)
+            if len(band.frequencies) != 1:
+                raise ValueError("band_kwargs_list 每项必须指定一个 Morlet 中心频率")
+            self.bands.append(band)
+        if not self.bands:
+            raise ValueError("band_kwargs_list 必须至少包含一个频带")
+
+        self._joint = None
+        ignored = ("frequencies", "trace_mask", "trace_weights")
+        first = self.bands[0]
+        common = {key: value for key, value in band_kwargs_list[0].items() if key not in ignored}
+        if len(self.bands) > 1 and all(
+                {key: value for key, value in options.items() if key not in ignored} == common
+                and self._same_trace_buffer(band.trace_mask, first.trace_mask)
+                and self._same_trace_buffer(band.trace_weights, first.trace_weights)
+                for band, options in zip(self.bands[1:], band_kwargs_list[1:])):
+            # 同尺度同设置时同时复用 FFT 网格和行分块，有限容差下也与多频旧路径一致。
+            frequencies = tuple(band.frequencies[0] for band in self.bands)
+            self._joint = Misfit_WS_dUOT(frequencies=frequencies, trace_mask=first.trace_mask,
+                                        trace_weights=first.trace_weights, **common)
+
+    @staticmethod
+    def _same_trace_buffer(left, right):
+        """判断 [炮, 道] 的采集掩码或道权重是否可共享。"""
+        if left is None or right is None:
+            return left is right
+        return left.dtype == right.dtype and left.device == right.device and torch.equal(left, right)
+
+    @property
+    def last_iterations(self):
+        """返回上次各带求解的最大迭代数，未求解时为 None。"""
+        if self._joint is not None:
+            return self._joint.last_iterations
+        return max((b.last_iterations for b in self.bands if b.last_iterations is not None), default=None)
+
+    @property
+    def last_residual(self):
+        """返回上次各带求解的最大绝对势残差 (s²)。"""
+        if self._joint is not None:
+            return self._joint.last_residual
+        return max((b.last_residual for b in self.bands if b.last_residual is not None), default=None)
+
+    @property
+    def last_relative_residual(self):
+        """返回上次各带求解的最大无量纲相对势残差。"""
+        if self._joint is not None:
+            return self._joint.last_relative_residual
+        return max((b.last_relative_residual for b in self.bands if b.last_relative_residual is not None), default=None)
+
+    def clear_observation_cache(self, *, reset_stats=False):
+        """释放各带观测缓存，可选清零缓存命中与未命中计数。"""
+        for band in self.bands:
+            band.clear_observation_cache(reset_stats=reset_stats)
+        if self._joint is not None:
+            self._joint.clear_observation_cache(reset_stats=reset_stats)
+
+    clear_cache = clear_observation_cache
+
+    def trace_losses(self, syn, obs, shot_index=None):
+        """返回 [炮, 道] 的各带散度均值 (s²)，炮索引对应全局掩码。"""
+        if self._joint is not None:
+            return self._joint.trace_losses(syn, obs, shot_index)
+        return torch.stack([b.trace_losses(syn, obs, shot_index) for b in self.bands]).mean(dim=0)
+
+    def trace_l2_losses(self, syn, obs, shot_index=None):
+        """返回 [炮, 道] 的各带分箱散射质量平方差均值（无量纲）。"""
+        if self._joint is not None:
+            return self._joint.trace_l2_losses(syn, obs, shot_index)
+        return torch.stack([b.trace_l2_losses(syn, obs, shot_index) for b in self.bands]).mean(dim=0)
+
+    def forward(self, syn, obs, shot_index=None):
+        """对所有有效道求和，返回标量散度 (s²)。"""
         return self.trace_losses(syn, obs, shot_index=shot_index).sum()

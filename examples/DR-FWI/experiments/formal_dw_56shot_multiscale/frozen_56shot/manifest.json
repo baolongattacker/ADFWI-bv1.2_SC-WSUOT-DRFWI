@@ -1,0 +1,113 @@
+{
+  "format": "dual_backend_observation_v1",
+  "backend_fingerprint": {
+    "backend": "deepwave",
+    "pml_type": "deepwave_cpml",
+    "pml_cells": 20,
+    "max_vel_m_s": 4800.0,
+    "pml_freq_hz": 10.0,
+    "accuracy": 4,
+    "strict_step_ratio_one": true,
+    "free_surface": false,
+    "inversion_pml_cells": 20,
+    "reference_pml_cells": 160
+  },
+  "shape_zx": [
+    221,
+    601
+  ],
+  "dx_m": 12.5,
+  "dz_m": 12.5,
+  "dt_s": 0.001,
+  "water_rows": 37,
+  "vp_bounds_m_s": [
+    1400.0,
+    4800.0
+  ],
+  "bands": {
+    "band_8p5": {
+      "file": "bands/band_8p5.npz",
+      "nt": 5501,
+      "obs_preprocessed": true,
+      "has_direct": true,
+      "band_hz": [
+        2.5,
+        8.5
+      ],
+      "preprocessing": {
+        "subtract_direct": true,
+        "record_taper_s": 0.25
+      }
+    },
+    "band_11": {
+      "file": "bands/band_11.npz",
+      "nt": 5501,
+      "obs_preprocessed": true,
+      "has_direct": true,
+      "band_hz": [
+        2.5,
+        11.0
+      ],
+      "preprocessing": {
+        "subtract_direct": true,
+        "record_taper_s": 0.25
+      }
+    },
+    "band_15": {
+      "file": "bands/band_15.npz",
+      "nt": 5501,
+      "obs_preprocessed": true,
+      "has_direct": true,
+      "band_hz": [
+        2.5,
+        15.0
+      ],
+      "preprocessing": {
+        "subtract_direct": true,
+        "record_taper_s": 0.25
+      }
+    }
+  },
+  "files": {
+    "models_and_geometry.npz": "c7c4ec3b8829692d1445d859f0e0ec82255b0c9c0f82fb926e880148823a057e",
+    "bands/band_8p5.npz": "013b94dcafe019d678397b81285152a45cc42d6300a84978c43b94442e4d161d",
+    "bands/band_11.npz": "568da5c1c6983dc7e509c4937650f31a8dee45128e3fdc7d217aa5e8659a49f0",
+    "bands/band_15.npz": "04a914f019f8a8e230f8f1cb3392c8899fa4b832460a2d02ba5da4f9e1f7e044"
+  },
+  "preparation": {
+    "old_manifest": "b8fd9f0e2684ece1de3ac09477c084d7a2dbf87571a4962924077d0f40f39c3d",
+    "source_files": {
+      "models_and_geometry.npz": "b5c5f2b7e931a0f6970b7644a9c193b34355c3c18d8a0b4c2d1a09430e29f7c7",
+      "bands/band_8p5.npz": "3196b32051d01cd9189d78666c3327199ceb9822d07c25703103b139695900a6",
+      "bands/band_11.npz": "34b50a24e78f7191d98c4ec4be9b80817468d845f7625bc57e235e5c44f9ca79",
+      "bands/band_15.npz": "506e6c6aa39b2df3da9602e0ac7e8ab65ea2cd8dd193d7605623295843fb9d9e"
+    },
+    "method": "direct band wavelet propagation",
+    "runtime": {
+      "time": "2026-12-16T00:18:10+08:00",
+      "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+      "executable": "/home1/jiangdx/.conda/envs/deepwave01/bin/python",
+      "seed": 1234,
+      "tf32": false,
+      "packages": {
+        "torch": "2.14.1+cu132",
+        "deepwave": "0.1.0",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "matplotlib": "3.11.2"
+      },
+      "cuda": "13.2",
+      "git": "6f8ef45f77c96924220ec0c7bdf35c45835716c8",
+      "gpus": [
+        "0, NVIDIA A10, GPU-a73531db-f258-696a-7e8f-042e6a0da27f, 580.178.04, 23028 MiB",
+        "1, NVIDIA A10, GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb, 580.178.04, 23028 MiB"
+      ]
+    },
+    "source_sha256": {
+      "examples/DR-FWI/experiments/formal_dw_56shot_multiscale/prepare_56shot_bundle.py": "af7183375b89534cb5728d4cf324b48f4c6b5a770304084160dac45f949f8004",
+      "examples/DR-FWI/experiments/formal_dw_56shot_multiscale/formal_common.py": "7376bb5550dbc784d3cac4d6b229ab470da2773d24d450526ac3b8fb9b104804",
+      "examples/DR-FWI/workflow/model_loss.py": "3e41fea47675581989f901e165ef6de27f37ba69b03dca9e2749faf722adb9cf",
+      "ADFWI/propagator/acoustic_deepwave.py": "507b6ad1b86fa098075908ba3cc983cde6277c3c2346bdf3dabd7a6dd4e6fbc3"
+    }
+  }
+}

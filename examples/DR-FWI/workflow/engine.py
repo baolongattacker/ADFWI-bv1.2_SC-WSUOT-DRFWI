@@ -26,6 +26,7 @@ from marmousi_working_window_common import rms_fp64
 from ._step_guard import PhysicalStepGuard, StepRejected
 from .config import resolve_backend, resolve_stages
 from .data_io import (
+    DT,
     atomic_checkpoint,
     backend_fingerprint,
     checked_vp,
@@ -193,6 +194,8 @@ def _velocity(prop):
 def _gradients(network):
     rows = {}
     for name, value in network.named_parameters():
+        if not value.requires_grad:
+            continue
         if value.grad is None or not bool(torch.isfinite(value.grad).all()):
             raise ValueError(f"梯度缺失或非有限：{name}")
         rows[name] = float(value.grad.detach().double().norm())
@@ -202,7 +205,7 @@ def _gradients(network):
 def _make_optimizer_and_scheduler(network, stage, tr):
     betas = tuple(tr.get("betas", (0.9, 0.999)))
     optimizer = torch.optim.Adam(
-        network.parameters(),
+        [p for p in network.parameters() if p.requires_grad],
         lr=float(stage["lr"]),
         eps=float(stage["adam_eps"]),
         betas=betas,
@@ -278,7 +281,7 @@ def _first_step(network, optimizer, scheduler, velocity, cost, mask, previous, b
     """按实际沉积层 ΔVp RMS 标定空 Adam（适用于 grid / smooth_grid / deep_cnn），严格降低失配。"""
     if not math.isfinite(before) or before <= 0. or optimizer.state or scheduler.last_epoch != 0:
         raise ValueError("首步标定要求正目标和空优化器")
-    parameters = list(network.parameters())
+    parameters = [p for p in network.parameters() if p.requires_grad]
     if any(p.grad is None or not bool(torch.isfinite(p.grad).all()) for p in parameters):
         raise ValueError("首步标定缺少有限梯度")
     weights = deepcopy(network.state_dict())
@@ -334,7 +337,7 @@ def _first_step(network, optimizer, scheduler, velocity, cost, mask, previous, b
 @torch.no_grad()
 def guarded_step(guard, network, optimizer, scheduler, previous, velocity, *, evaluate, current_loss):
     """对只读 PhysicalStepGuard.step 封装外层事务快照，任何拒步或异常均完整回滚所有状态。"""
-    parameters = list(network.parameters())
+    parameters = [p for p in network.parameters() if p.requires_grad]
     weights = deepcopy(network.state_dict())
     adam = deepcopy(optimizer.state_dict())
     schedule = deepcopy(scheduler.state_dict())
@@ -558,7 +561,7 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
             expected_step = local_done
             if (scheduler.last_epoch != expected_step
                     or scheduler.get_last_lr() != [group["lr"] for group in optimizer.param_groups]
-                    or len(optimizer.state) != len(list(network.parameters()))
+                    or len(optimizer.state) != sum(p.requires_grad for p in network.parameters())
                     or any(int(st["step"]) != expected_step
                            or not all(torch.isfinite(st[key]).all() for key in ("exp_avg", "exp_avg_sq"))
                            for st in optimizer.state.values())):
@@ -574,8 +577,9 @@ def run(cfg, seed, out, *, resume=None, relay=None, device="cuda:0", max_updates
         if difference != 0.0:
             raise ValueError(f"阶段 {stage['name']} Vp 交接不连续：{difference} m/s")
 
-        if stage["loss_type"] in ("ws_duot", "hybrid") and cfg["dataset"] == "custom_acoustic":
-            params = resolve_ws_params(bundle["dt_s"], len(bundle["pulse"]), stage["band_hz"], stage["ws_config"])
+        if stage["loss_type"] == "ws_l2" or (
+                stage["loss_type"] in ("ws_duot", "hybrid") and cfg["dataset"] == "custom_acoustic"):
+            params = resolve_ws_params(bundle.get("dt_s", DT), len(bundle["pulse"]), stage["band_hz"], stage["ws_config"])
             save_json(out / "report" / f"ws_params_{stage['name']}.json", params)
         obs = torch.as_tensor(bundle["obs"], device=device)
         mask = torch.as_tensor(bundle["sediment"], device=device)

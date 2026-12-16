@@ -1,0 +1,19 @@
+{
+  "frequencies": [
+    4.4,
+    6.4,
+    8.0
+  ],
+  "J": 8,
+  "epsilon": 0.013200543232231781,
+  "rho": 0.3300135808057945,
+  "time_bin": 69,
+  "amplitude_floor": 0.001,
+  "mass_floor": 1e-06,
+  "max_iter": 512,
+  "tolerance": 1e-05,
+  "chunk_size": 128,
+  "cache_observed": false,
+  "pre_trace_normalize": true,
+  "trace_normalize": false
+}

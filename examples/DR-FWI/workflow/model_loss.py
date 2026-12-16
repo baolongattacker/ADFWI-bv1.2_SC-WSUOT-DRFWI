@@ -1,4 +1,4 @@
-"""双后端声学传播算子、共享参数化（grid/smooth_grid/deep_cnn）与 4 种已验证失配。
+"""双后端声学传播算子、共享参数化（grid/smooth_grid/deep_cnn）与阶段失配。
 
 Vp 单位 m/s，压力维度 [炮,时间,道]，零 SciPy/Matplotlib/skimage 顶层依赖。
 """
@@ -12,12 +12,13 @@ from ADFWI.dip import DIP_AcousticModel
 from ADFWI.dip.model.CNN import CNN
 from ADFWI.fwi.misfit import Misfit_WS_dUOT
 from ADFWI.fwi.misfit.base import Misfit
+from ADFWI.fwi.misfit.ws_duot import Misfit_WS_dUOT_PerBand
 from ADFWI.model import AcousticModel
 from ADFWI.propagator import AcousticPropagator
 from ADFWI.survey import Receiver, Source, Survey
 from marmousi_working_window_common import make_ws_duot, rms_fp64, ws_duot_params
 
-from .config import resolve_backend
+from .config import VALIDATED_LOSSES, WS_REFERENCE_KEYS, WS_SCALE_KEYS, resolve_backend
 from .data_io import BOUNDS, DT, NT, SHAPE, WATER_ROWS, require
 
 SEED = 1234
@@ -122,6 +123,8 @@ def make_network(
     center_sediment=True,
     grid_sigma=GRID_SIGMA,
     cnn_channels=(64, 64, 48, 32, 16),
+    cnn_canvas_shape=None,
+    cnn_freeze_conv=False,
     cnn_unit=1000.0,
     cnn_random_state_num=100,
 ):
@@ -133,15 +136,23 @@ def make_network(
     elif method == "smooth_grid":
         base = SmoothGrid(device, shape=(nz, nx), water_rows=water_rows, sigma=grid_sigma)
     elif method == "deep_cnn":
+        canvas = (nz, nx) if cnn_canvas_shape is None else tuple(cnn_canvas_shape)
+        if canvas[0] < nz or canvas[1] < nx:
+            raise ValueError("CNN 画布不能小于物理网格 [nz, nx]")
         torch.manual_seed(SEED)
         cnn = CNN(
-            (nz, nx),
+            canvas,
             in_channels=list(cnn_channels),
             unit=float(cnn_unit),
             dropout_prob=0.0,
             random_state_num=int(cnn_random_state_num),
             device=device,
         ).to(device)
+        # 画布决定粗特征网格，原生中心裁切恢复物理尺寸，再记录零增量参考输出。
+        cnn.h_v0, cnn.w_v0 = nz, nx
+        if cnn_freeze_conv:
+            cnn.CNN_Blocks.requires_grad_(False)
+            cnn.CNN_out.requires_grad_(False)
         base = ZeroInitDeltaNet(cnn)
     else:
         raise ValueError(f"未知参数化类型：{method!r}")
@@ -339,21 +350,45 @@ class ScaledLoss(WindowLoss):
 def resolve_ws_params(dt_s, nt, band, ws_config=None):
     """按采样间隔(s)、记录点数和频带(Hz)标定，返回含 ε、ρ (s²) 的实际 WS 参数。"""
     options = dict(ws_config or {})
+    per_band = options.pop("per_band_matched", False)
+    reference = {key: options.pop(key) for key in WS_REFERENCE_KEYS if key in options}
+    if per_band and any(key in options for key in WS_SCALE_KEYS):
+        raise ValueError("ws_config.per_band_matched=True 与 J、epsilon、rho、time_bin 标量覆盖互斥")
+    params = None
     if "frequencies" in options:
-        params = Misfit_WS_dUOT.calibrate_time_params(dt_s, nt, options.pop("frequencies"))
+        frequencies = options.pop("frequencies")
     else:
         # 保留现有基准的整数 Hz 标定规则，显式中心频率不取整。
         high = band[1] if isinstance(band, (list, tuple)) else band
         params = ws_duot_params(dt_s, nt, int(round(high)))
-    params.update(WS_CONFIG, chunk_size=128, cache_observed=False,
-                  pre_trace_normalize=True, trace_normalize=False)
-    params.update(options)
+        frequencies = params["frequencies"]
+
+    defaults = dict(WS_CONFIG, chunk_size=128, cache_observed=False,
+                    pre_trace_normalize=True, trace_normalize=False)
+    defaults.update(options)
+    if per_band:
+        # 先统一校验频点，再按各频带标定分箱与传输尺度。
+        if params is None:
+            frequencies = Misfit_WS_dUOT.calibrate_time_params(dt_s, nt, frequencies)["frequencies"]
+        reference.setdefault("bin_dt_ref", 0.025)
+        bands = [
+            {**Misfit_WS_dUOT.calibrate_time_params(dt_s, nt, (freq,), max_bins=256, **reference), **defaults}
+            for freq in frequencies
+        ]
+        return dict(per_band_matched=True, frequencies=list(frequencies), bands=bands)
+    if params is None or reference:
+        params = Misfit_WS_dUOT.calibrate_time_params(dt_s, nt, frequencies, **reference)
+    params.update(defaults)
     return params
 
 
 def _build_ws_misfit(dt_s, nt, band, mask, ws_config=None):
     """用最终参数和 [炮,道] 有效掩码构造当前阶段的 WS-dUOT。"""
     params = resolve_ws_params(dt_s, nt, band, ws_config)
+    if params.get("per_band_matched"):
+        return Misfit_WS_dUOT_PerBand([
+            dict(dt=dt_s, trace_mask=mask, **band_params) for band_params in params["bands"]
+        ])
     return Misfit_WS_dUOT(dt_s, trace_mask=mask, **params)
 
 
@@ -365,7 +400,7 @@ def effective_observation(obs, direct, taper, preprocessed):
 
 
 class StageLoss(Misfit):
-    """统一已验证的 4 种失配（l2_squared / l2_peak / ws_duot / hybrid）与直达波扣除/末端窗。"""
+    """对阶段失配统一应用直达波扣除、末端窗与采集掩码。"""
 
     _supports_shot_index = True
 
@@ -389,10 +424,11 @@ class StageLoss(Misfit):
         v4_peak_reduction=False,
     ):
         super().__init__()
-        if loss_type not in ("l2_squared", "l2_peak", "ws_duot", "hybrid"):
+        if loss_type not in VALIDATED_LOSSES:
             raise ValueError(f"不支持的失配类型：{loss_type!r}")
-        if loss_type == "hybrid" and (hybrid_weight is None or hybrid_weight <= 0):
-            raise ValueError("hybrid 失配要求正的 hybrid_weight")
+        if loss_type == "hybrid" and (
+                hybrid_weight is None or not math.isfinite(hybrid_weight) or hybrid_weight < 0):
+            raise ValueError("hybrid 失配要求有限非负的 hybrid_weight")
         self.loss_type = loss_type
         self.dt_s = float(dt_s)
         self.obs_preprocessed = bool(obs_preprocessed)
@@ -419,7 +455,7 @@ class StageLoss(Misfit):
             self.obs_peak = observation_peak(obs_eff)
 
         self.ws = None
-        if loss_type in ("ws_duot", "hybrid"):
+        if loss_type in ("ws_duot", "ws_l2", "hybrid"):
             self.ws = _build_ws_misfit(self.dt_s, int(nt), band, self.mask, ws_config=ws_config)
 
         self.sinkhorn = []
@@ -461,6 +497,9 @@ class StageLoss(Misfit):
             values = self.ws.trace_losses(syn_eff, obs_eff, shot_index=shot_index)
             self.sinkhorn.append((self.ws.last_iterations, self.ws.last_residual))
             j_ws = values.sum()
+            total = j_ws
+        elif kind == "ws_l2":
+            j_ws = self.ws.trace_l2_losses(syn_eff, obs_eff, shot_index=shot_index).sum()
             total = j_ws
         else:  # hybrid
             values = self.ws.trace_losses(syn_eff, obs_eff, shot_index=shot_index)
@@ -505,6 +544,8 @@ def build_stage(cfg, bundle, initial, device, *, stage=None):
         center_sediment=bool(tr["center_sediment"]),
         grid_sigma=tr.get("grid_sigma", GRID_SIGMA),
         cnn_channels=tr.get("cnn_channels", (64, 64, 48, 32, 16)),
+        cnn_canvas_shape=tr.get("cnn_canvas_shape"),
+        cnn_freeze_conv=tr.get("cnn_freeze_conv", False),
         cnn_unit=tr.get("cnn_unit", 1000.0),
         cnn_random_state_num=tr.get("cnn_random_state_num", 100),
     )

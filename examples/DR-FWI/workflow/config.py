@@ -9,9 +9,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]
 REPO = HERE.parents[1]
 
-VALIDATED_LOSSES = ("l2_squared", "l2_peak", "ws_duot", "hybrid")
+VALIDATED_LOSSES = ("l2_squared", "l2_peak", "ws_duot", "ws_l2", "hybrid")
 VALIDATED_METHODS = ("grid", "smooth_grid", "deep_cnn")
 VALIDATED_BACKENDS = ("adfwi", "deepwave")
+WS_SCALE_KEYS = ("J", "epsilon", "rho", "time_bin")
+WS_REFERENCE_KEYS = ("rho_ref", "epsilon_ref", "bin_dt_ref")
 
 
 def _unique_pairs(pairs):
@@ -121,10 +123,13 @@ def _validate_preprocessing(prep):
 
 
 def _validate_ws_config(ws_cfg):
-    fields(ws_cfg, (), ("frequencies", "J", "epsilon", "rho", "time_bin", "chunk_size",
-                        "amplitude_floor", "mass_floor", "tolerance", "max_iter", "cache_observed", "pre_trace_normalize"))
-    if "pre_trace_normalize" in ws_cfg and type(ws_cfg["pre_trace_normalize"]) is not bool:
-        raise ValueError("ws_config.pre_trace_normalize 须为布尔值")
+    boolean_keys = ("cache_observed", "pre_trace_normalize", "relative_tolerance",
+                    "normalize_mass", "symmetric_self", "per_band_matched")
+    fields(ws_cfg, (), ("frequencies", "chunk_size", "amplitude_floor", "mass_floor",
+                        "tolerance", "max_iter", *WS_SCALE_KEYS, *WS_REFERENCE_KEYS, *boolean_keys))
+    for key in boolean_keys:
+        if key in ws_cfg and type(ws_cfg[key]) is not bool:
+            raise ValueError(f"ws_config.{key} 须为布尔值")
     if "frequencies" in ws_cfg:
         freqs = ws_cfg["frequencies"]
         if not isinstance(freqs, list) or not freqs or not all(positive(v) for v in freqs):
@@ -132,11 +137,11 @@ def _validate_ws_config(ws_cfg):
     for key in ("J", "time_bin", "chunk_size", "max_iter"):
         if key in ws_cfg and not positive(ws_cfg[key], integer=True):
             raise ValueError(f"ws_config.{key} 须为正整数")
-    for key in ("epsilon", "rho", "amplitude_floor", "mass_floor", "tolerance"):
+    for key in ("epsilon", "rho", "amplitude_floor", "mass_floor", "tolerance", *WS_REFERENCE_KEYS):
         if key in ws_cfg and not positive(ws_cfg[key]):
             raise ValueError(f"ws_config.{key} 须为正数")
-    if "cache_observed" in ws_cfg and type(ws_cfg["cache_observed"]) is not bool:
-        raise ValueError("ws_config.cache_observed 须为布尔值")
+    if ws_cfg.get("per_band_matched") and any(key in ws_cfg for key in WS_SCALE_KEYS):
+        raise ValueError("ws_config.per_band_matched=True 与 J、epsilon、rho、time_bin 标量覆盖互斥")
 
 
 def _validate_guard_config(guard_cfg):
@@ -181,8 +186,9 @@ def _validate_hybrid(options, loss_type, *, required=True):
         if calibration["mode"] != "grad_norm_ratio" or not positive(calibration["target_ratio"]):
             raise ValueError("标定要求 grad_norm_ratio 模式和正的 target_ratio")
         schedule = calibration.get("schedule", [1.0, 1.0])
-        if not isinstance(schedule, list) or len(schedule) != 2 or not all(positive(v) for v in schedule):
-            raise ValueError("hybrid_calibration.schedule 须为两个正的乘子")
+        if (not isinstance(schedule, list) or len(schedule) != 2
+                or not nonnegative(schedule[0]) or not positive(schedule[1])):
+            raise ValueError("hybrid_calibration.schedule 须为 [有限非负乘子, 有限正乘子]")
     if required and loss_type == "hybrid" and weight is None and calibration is None:
         raise ValueError("hybrid 须显式配置 hybrid_weight 或 hybrid_calibration")
 
@@ -203,6 +209,7 @@ def _validate_training(tr, *, dataset, backend, has_stages):
     optional = ("updates", "first_step_rms_targets_m_s", "subsequent_guard", "guard_config",
                 "grad_sigma_zx", "betas", "scheduler_type", "eta_min_fraction",
                 "hybrid_weight", "hybrid_calibration", "ws_config", "cnn_channels", "cnn_unit", "cnn_random_state_num",
+                "cnn_canvas_shape", "cnn_freeze_conv",
                 "grid_sigma", "memory_soft_limit_fraction", "memory_hard_limit_fraction",
                 "allow_segment_fallback", "depth_taper")
     if not has_stages:
@@ -253,6 +260,15 @@ def _validate_training(tr, *, dataset, backend, has_stages):
         ch = tr["cnn_channels"]
         if not isinstance(ch, list) or len(ch) < 2 or not all(positive(v, integer=True) for v in ch):
             raise ValueError("cnn_channels 须为长度不少于 2 的正整数列表")
+    if "cnn_canvas_shape" in tr:
+        canvas = tr["cnn_canvas_shape"]
+        if not isinstance(canvas, list) or len(canvas) != 2 or not all(positive(v, integer=True) for v in canvas):
+            raise ValueError("cnn_canvas_shape 须为 [nz, nx] 正整数列表")
+    if type(tr.get("cnn_freeze_conv", False)) is not bool:
+        raise ValueError("cnn_freeze_conv 须为布尔值")
+    if ("cnn_canvas_shape" in tr or tr.get("cnn_freeze_conv")) and (
+            tr["parameterization"] != "deep_cnn" or (is_25m and backend == "adfwi")):
+        raise ValueError("画布和冻结卷积仅适用于共享 deep_cnn 构造器")
     if "cnn_unit" in tr and not positive(tr["cnn_unit"]):
         raise ValueError("cnn_unit 须为正数")
     if "cnn_random_state_num" in tr and not positive(tr["cnn_random_state_num"], integer=True):
@@ -311,6 +327,8 @@ def _validate_stages(stages, *, dataset, backend, tr):
             raise ValueError(f"阶段 {name} 的 eta_min_fraction 须位于 [0, 1]")
         if "ws_config" in stage:
             _validate_ws_config(stage["ws_config"])
+            if tr is not None and "ws_config" in tr:
+                _validate_ws_config({**tr["ws_config"], **stage["ws_config"]})
     if tr is not None and "updates" in tr and tr["updates"] != total_updates:
         raise ValueError(f"training.updates ({tr['updates']}) 与各阶段 updates 之和 ({total_updates}) 不一致")
 
