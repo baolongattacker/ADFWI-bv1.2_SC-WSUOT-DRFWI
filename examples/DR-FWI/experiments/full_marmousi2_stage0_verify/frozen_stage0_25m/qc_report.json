@@ -1,0 +1,174 @@
+{
+  "passed": true,
+  "finished": "2026-12-17T15:50:31+08:00",
+  "elapsed_seconds": 60.22366500739008,
+  "gpu": {
+    "hostname": "mars",
+    "cuda_visible_devices": "GPU-7c07fa17-9c5f-fed3-2ecb-38e1991d3157",
+    "pytorch_cuda_alloc_conf": "expandable_segments:True",
+    "nvidia_tf32_override": "0",
+    "device_name": "NVIDIA A100-SXM4-80GB",
+    "device_uuid": "GPU-7c07fa17-9c5f-fed3-2ecb-38e1991d3157",
+    "total_memory_bytes": 85125496832,
+    "matmul_tf32": false,
+    "cudnn_tf32": false
+  },
+  "runtime": {
+    "time": "2026-12-17T15:49:31+08:00",
+    "hostname": "mars",
+    "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+    "executable": "/home1/jiangdx/.conda/envs/deepwave01/bin/python",
+    "seed": 1234,
+    "tf32": false,
+    "packages": {
+      "torch": "2.14.1+cu132",
+      "deepwave": "0.1.0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "cuda": "13.2",
+    "git": "a730dbfca5c8725ec3153fa77103aeff2ee98184",
+    "gpus": [
+      "0, NVIDIA A100-SXM4-80GB, GPU-bf65db4a-d143-f365-b1ae-065a4321f08d, 615.71.10, 81920 MiB",
+      "1, NVIDIA A100-SXM4-80GB, GPU-7c07fa17-9c5f-fed3-2ecb-38e1991d3157, 615.71.10, 81920 MiB"
+    ]
+  },
+  "model": {
+    "source_bundle": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/full_marmousi2_17km_overnight/frozen_full_12p5m",
+    "source_manifest_sha256": "19ee39da04dd3e74e7126333729c4985bf5ef353fc2577cfc5e05d5c6a1430a3",
+    "source_models_sha256": "4101daaf17f4546248b15c80ba30af75123d00b4b758f576dd476a5faaa9400a",
+    "source_qc_sha256": "443610d94ed873e54cbebbcf1ef15c1a701412d23b17bc9fd74d849e36e0c422",
+    "anti_alias_sigma_fine": 0.7,
+    "anti_alias_mode": "nearest",
+    "anti_alias_sediment_only": true,
+    "linear_slope_intercept": [
+      0.8862013077202359,
+      1093.6898534234333
+    ],
+    "vp_start_exact_match_fine_even_nodes": true,
+    "fine_vp_min_max": [
+      1027.9998779296875,
+      4700.0
+    ],
+    "coarse_vp_min_max": [
+      1042.02734375,
+      4700.0
+    ],
+    "water_vp_m_s": 1500.0,
+    "water_rho_kg_m3": 1009.999267578125
+  },
+  "wavelet": {
+    "ricker_hz": 3.5,
+    "delay_s": 1.0,
+    "padding_s": 2.0,
+    "source_taper_s": 0.25,
+    "butter_order": 4,
+    "zero_phase": true,
+    "band_hz": [
+      1.5,
+      4.5
+    ],
+    "dt_fine_s": 0.001,
+    "nt_fine": 9001,
+    "dt_coarse_s": 0.002,
+    "nt_coarse": 4501,
+    "duration_s": 9.0,
+    "max_abs": 0.6044684648513794,
+    "abs_t0": 0.0,
+    "abs_t0_before_taper": 0.005073710344731808,
+    "peak_freq_hz": 3.4436791824039097,
+    "energy_frac_1p5_3p5": 0.6423965473484786,
+    "energy_frac_1p5_4p5": 0.978695020264789,
+    "energy_frac_above_4p5": 0.01949127094000969,
+    "peak_in_target_range": true,
+    "t0_lt_1e4": true
+  },
+  "masks": {
+    "off6km_total": 16764,
+    "off6km_train": 14368,
+    "off6km_holdout": 2396,
+    "off11km_total": 25164,
+    "off11km_train": 21568,
+    "off11km_holdout": 3596
+  },
+  "ppw": {
+    "f_max_hz": 4.5,
+    "dx_m": 25.0,
+    "vp_min_gas_sand_m_s": 1027.9998779296875,
+    "vp_min_coarse_aa_m_s": 1042.02734375,
+    "ppw_gas_sand": 9.137776692708334,
+    "ppw_coarse_aa": 9.262465277777778,
+    "limit": 8.5,
+    "passed": true
+  },
+  "cpml": {
+    "sample_shots": [
+      0,
+      27,
+      56,
+      83
+    ],
+    "inversion_cells": 32,
+    "reference_cells": 120,
+    "pml_freq_hz": 3.5,
+    "limit": 0.02,
+    "passed": true,
+    "off11km": {
+      "relative_l2": 0.0018505958784475335,
+      "per_shot": [
+        0.0015509721607988225,
+        0.0020313673799664785,
+        0.0019507111500658503,
+        0.001656037219353722
+      ]
+    },
+    "off6km": {
+      "relative_l2": 0.0015971188300821224,
+      "per_shot": [
+        0.0009647877868214293,
+        0.001897284771488415,
+        0.0017170512876807744,
+        0.0012508696925551466
+      ]
+    }
+  },
+  "cross_grid": {
+    "sample_shots": [
+      0,
+      27,
+      56,
+      83
+    ],
+    "coarse_ref": "25m/120 (anti-aliased sigma=0.7 fine)",
+    "fine_ref": "12.5m/160 (decimated [::2], pml_freq=3.5)",
+    "overnight_8p5hz_scalar_fit_residual": 0.23029157304169073,
+    "off11km_25m120_vs_12p5m160": {
+      "raw_relative_l2": 3.0132758922867677,
+      "norm_ratio": 4.005405414009109,
+      "scale_coarse_to_fine": 0.24818630090465055,
+      "residual_after_scalar_fit": 0.10858879712451276
+    },
+    "off6km_25m120_vs_12p5m160": {
+      "raw_relative_l2": 3.0036347049831367,
+      "norm_ratio": 3.998100081030763,
+      "scale_coarse_to_fine": 0.2490797725284751,
+      "residual_after_scalar_fit": 0.09105506933624112
+    },
+    "off11km_25m32_vs_12p5m160": {
+      "raw_relative_l2": 3.0132108877493184,
+      "norm_ratio": 4.005343276450723,
+      "scale_coarse_to_fine": 0.2481906972513365,
+      "residual_after_scalar_fit": 0.10856877244018599
+    },
+    "off11km_per_shot_scalar_fit_residual": [
+      0.15235416215019967,
+      0.09539332658525866,
+      0.10024592704440313,
+      0.08308455179860745
+    ]
+  },
+  "manifest_sha256": "b18d92ab6c6088376a544eb04f9e24405d19199e3bf716b983dc66a0b7b3c65f",
+  "load_data_verified": true,
+  "step_ratio": 1
+}

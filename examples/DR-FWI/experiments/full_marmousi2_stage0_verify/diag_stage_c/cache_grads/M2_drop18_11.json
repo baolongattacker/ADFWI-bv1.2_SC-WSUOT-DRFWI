@@ -1,0 +1,23 @@
+{
+  "key": "M2_drop18_11",
+  "loss": 571.3505859375,
+  "band_loss_unweighted": {
+    "2.8": 670.99629284814,
+    "4.2": 471.7048750203103
+  },
+  "valid_traces": 21568,
+  "pair": [
+    2,
+    1
+  ],
+  "seconds": 32.62278406135738,
+  "peak_bytes": 6528630784,
+  "peak_fraction": 0.2756459565802071,
+  "nonallocator": 306380800,
+  "peak_reserved": 6222249984,
+  "peak_allocated": 6125542400,
+  "sinkhorn_max_relative": 9.91571096726406e-06,
+  "uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+  "fallback": null,
+  "sha256": "860232136de35f9d2665ccacd43468d8bb4b5bb268d48a3b4ccdb3a6bd46b142"
+}

@@ -1,0 +1,97 @@
+{
+  "dataset": "custom_acoustic",
+  "backend": "deepwave",
+  "observations": "examples/DR-FWI/experiments/full_marmousi2_17km_overnight/frozen_full_25m",
+  "pml": {
+    "type": "deepwave_cpml",
+    "cells": 20,
+    "max_vel_m_s": 4800.0,
+    "pml_freq_hz": 10.0,
+    "accuracy": 4,
+    "strict_step_ratio_one": true,
+    "free_surface": false
+  },
+  "preprocessing": {
+    "subtract_direct": true,
+    "record_taper_s": 0.5
+  },
+  "stages": [
+    {
+      "name": "stage_1a_low",
+      "file": "band_8p5",
+      "band_hz": [
+        2.5,
+        8.5
+      ],
+      "updates": 90,
+      "grad_sigma_zx": [
+        1.5,
+        2.5
+      ],
+      "first_step_rms_targets_m_s": [
+        18.0,
+        14.0,
+        10.0,
+        6.0,
+        4.0
+      ],
+      "eta_min_fraction": 0.25,
+      "loss_type": "l2_peak"
+    },
+    {
+      "name": "stage_1b_low",
+      "file": "band_8p5",
+      "band_hz": [
+        2.5,
+        8.5
+      ],
+      "updates": 70,
+      "grad_sigma_zx": [
+        0.8,
+        1.2
+      ],
+      "first_step_rms_targets_m_s": [
+        6.0,
+        4.0,
+        2.0,
+        1.0
+      ],
+      "eta_min_fraction": 0.25,
+      "loss_type": "l2_peak"
+    }
+  ],
+  "training": {
+    "loss_type": "l2_peak",
+    "parameterization": "grid",
+    "center_sediment": false,
+    "updates": 160,
+    "batch_size": 12,
+    "checkpoint_segments": 8,
+    "allow_segment_fallback": false,
+    "lr": 2.0,
+    "adam_eps": 1e-08,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "scheduler_type": "cosine",
+    "decay_every": 1,
+    "decay": 1.0,
+    "subsequent_guard": true,
+    "guard_config": {
+      "max_rms": 35.0,
+      "max_p99": 100.0,
+      "max_clip": 0.05,
+      "max_retries": 5,
+      "backoff": 0.5,
+      "max_loss_multiple": 1.25
+    },
+    "memory_soft_limit_fraction": 0.82,
+    "memory_hard_limit_fraction": 0.9
+  },
+  "diagnostics": {
+    "every": 10,
+    "gradient_step": 1,
+    "save_waveforms": false
+  }
+}

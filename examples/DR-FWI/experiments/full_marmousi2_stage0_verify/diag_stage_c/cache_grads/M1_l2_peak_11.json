@@ -1,0 +1,20 @@
+{
+  "key": "M1_l2_peak_11",
+  "loss": 1809.367820739746,
+  "band_loss_unweighted": {},
+  "valid_traces": 21568,
+  "pair": [
+    2,
+    1
+  ],
+  "seconds": 19.200728715397418,
+  "peak_bytes": 6042091520,
+  "peak_fraction": 0.25510373489908744,
+  "nonallocator": 306380800,
+  "peak_reserved": 5735710720,
+  "peak_allocated": 5709424640,
+  "sinkhorn_max_relative": null,
+  "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "fallback": null,
+  "sha256": "77bdd4b5908e6368f458f8ca57bc05214cbc6fedc123b2ffe7ceaf98df722a27"
+}

@@ -1,0 +1,32 @@
+{
+  "pid": 2609228,
+  "time": "2026-12-16T20:53:23+08:00",
+  "step": 1,
+  "update": 201,
+  "mean_m_s": -0.2689396896091857,
+  "rms_m_s": 1.0023909369575754,
+  "dc_fraction": 0.0719839270820171,
+  "direction_cosine": 0.1887223724069711,
+  "retries": 2,
+  "lr": 9.917633638890339e-05,
+  "seconds": 30.125905913300812,
+  "peak_fraction": 0.6854278614949557,
+  "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "max_absolute_m_s": 0.0,
+  "target_rms_m_s": 1.0,
+  "gate_passed": true,
+  "backoff": true,
+  "calibration": [
+    {
+      "lr": 0.00018990908051405128,
+      "rms_m_s": 1.9148628335024864
+    },
+    {
+      "lr": 9.917633638890339e-05,
+      "rms_m_s": 1.0023909369575754
+    }
+  ],
+  "loss_before": 11.524496704339981,
+  "loss_after": 11.431320130825043,
+  "below_soft_limit": true
+}

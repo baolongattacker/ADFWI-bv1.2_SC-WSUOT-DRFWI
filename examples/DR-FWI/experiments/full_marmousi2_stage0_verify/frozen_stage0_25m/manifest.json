@@ -1,0 +1,148 @@
+{
+  "format": "dual_backend_observation_v1",
+  "backend_fingerprint": {
+    "backend": "deepwave",
+    "pml_type": "deepwave_cpml",
+    "pml_cells": 32,
+    "max_vel_m_s": 4800.0,
+    "pml_freq_hz": 3.5,
+    "accuracy": 4,
+    "strict_step_ratio_one": true,
+    "free_surface": false,
+    "reference_pml_cells": 120,
+    "inversion_pml_cells": 32
+  },
+  "shape_zx": [
+    141,
+    681
+  ],
+  "dx_m": 25.0,
+  "dz_m": 25.0,
+  "dt_s": 0.002,
+  "water_rows": 19,
+  "vp_bounds_m_s": [
+    900.0,
+    4800.0
+  ],
+  "bands": {
+    "band_4p5_off6km": {
+      "file": "bands/band_4p5_off6km.npz",
+      "nt": 4501,
+      "obs_preprocessed": true,
+      "has_direct": true,
+      "band_hz": [
+        1.5,
+        4.5
+      ],
+      "preprocessing": {
+        "subtract_direct": true,
+        "record_taper_s": 0.5
+      }
+    },
+    "band_4p5_off11km": {
+      "file": "bands/band_4p5_off11km.npz",
+      "nt": 4501,
+      "obs_preprocessed": true,
+      "has_direct": true,
+      "band_hz": [
+        1.5,
+        4.5
+      ],
+      "preprocessing": {
+        "subtract_direct": true,
+        "record_taper_s": 0.5
+      }
+    }
+  },
+  "files": {
+    "models_and_geometry.npz": "28aa58598813b06cd09f1c524a343847e948346c1b56a53ec48a35e60dd32c81",
+    "bands/band_4p5_off6km.npz": "d2a4f86878ae6e2e8dddbf425d4db08c46112a3eaab311cc153b9a2801f28242",
+    "bands/band_4p5_off11km.npz": "f778a7ab61aadfd5d323c8b9d46681811231d556b3e16fdf1b386f2ba0d67778"
+  },
+  "preparation": {
+    "model": {
+      "source_bundle": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/full_marmousi2_17km_overnight/frozen_full_12p5m",
+      "source_manifest_sha256": "19ee39da04dd3e74e7126333729c4985bf5ef353fc2577cfc5e05d5c6a1430a3",
+      "source_models_sha256": "4101daaf17f4546248b15c80ba30af75123d00b4b758f576dd476a5faaa9400a",
+      "source_qc_sha256": "443610d94ed873e54cbebbcf1ef15c1a701412d23b17bc9fd74d849e36e0c422",
+      "anti_alias_sigma_fine": 0.7,
+      "anti_alias_mode": "nearest",
+      "anti_alias_sediment_only": true,
+      "linear_slope_intercept": [
+        0.8862013077202359,
+        1093.6898534234333
+      ],
+      "vp_start_exact_match_fine_even_nodes": true,
+      "fine_vp_min_max": [
+        1027.9998779296875,
+        4700.0
+      ],
+      "coarse_vp_min_max": [
+        1042.02734375,
+        4700.0
+      ],
+      "water_vp_m_s": 1500.0,
+      "water_rho_kg_m3": 1009.999267578125
+    },
+    "wavelet": {
+      "ricker_hz": 3.5,
+      "delay_s": 1.0,
+      "padding_s": 2.0,
+      "source_taper_s": 0.25,
+      "butter_order": 4,
+      "zero_phase": true,
+      "band_hz": [
+        1.5,
+        4.5
+      ],
+      "dt_fine_s": 0.001,
+      "nt_fine": 9001,
+      "dt_coarse_s": 0.002,
+      "nt_coarse": 4501,
+      "duration_s": 9.0,
+      "max_abs": 0.6044684648513794,
+      "abs_t0": 0.0,
+      "abs_t0_before_taper": 0.005073710344731808,
+      "peak_freq_hz": 3.4436791824039097,
+      "energy_frac_1p5_3p5": 0.6423965473484786,
+      "energy_frac_1p5_4p5": 0.978695020264789,
+      "energy_frac_above_4p5": 0.01949127094000969,
+      "peak_in_target_range": true,
+      "t0_lt_1e4": true
+    },
+    "runtime": {
+      "time": "2026-12-17T15:49:31+08:00",
+      "hostname": "mars",
+      "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+      "executable": "/home1/jiangdx/.conda/envs/deepwave01/bin/python",
+      "seed": 1234,
+      "tf32": false,
+      "packages": {
+        "torch": "2.14.1+cu132",
+        "deepwave": "0.1.0",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "matplotlib": "3.11.2"
+      },
+      "cuda": "13.2",
+      "git": "a730dbfca5c8725ec3153fa77103aeff2ee98184",
+      "gpus": [
+        "0, NVIDIA A100-SXM4-80GB, GPU-bf65db4a-d143-f365-b1ae-065a4321f08d, 615.71.10, 81920 MiB",
+        "1, NVIDIA A100-SXM4-80GB, GPU-7c07fa17-9c5f-fed3-2ecb-38e1991d3157, 615.71.10, 81920 MiB"
+      ]
+    },
+    "gpu": {
+      "hostname": "mars",
+      "cuda_visible_devices": "GPU-7c07fa17-9c5f-fed3-2ecb-38e1991d3157",
+      "pytorch_cuda_alloc_conf": "expandable_segments:True",
+      "nvidia_tf32_override": "0",
+      "device_name": "NVIDIA A100-SXM4-80GB",
+      "device_uuid": "GPU-7c07fa17-9c5f-fed3-2ecb-38e1991d3157",
+      "total_memory_bytes": 85125496832,
+      "matmul_tf32": false,
+      "cudnn_tf32": false
+    },
+    "script_sha256": "298c36f068daaf8d9e07e0330bd74eecff211f86562c2951fdf14da493cb27a6",
+    "reference_dx_m": 25.0
+  }
+}

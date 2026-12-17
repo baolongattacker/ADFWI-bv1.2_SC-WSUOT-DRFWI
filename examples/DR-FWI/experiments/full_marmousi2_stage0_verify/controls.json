@@ -1,0 +1,214 @@
+{
+  "created": "2026-12-17T15:57:40+08:00",
+  "gpu_uuid": "GPU-7c07fa17-9c5f-fed3-2ecb-38e1991d3157",
+  "seed": 1234,
+  "allow_tf32": false,
+  "selected_pair": [
+    6,
+    1
+  ],
+  "steps": [
+    60,
+    60
+  ],
+  "probe_sha256": "59bdf864a58ec12c1bfe1d544eae4a8b7d8dd9a44cbd02285f4c3a849e56d7af",
+  "bundles": {
+    "frozen_stage0_25m": {
+      "manifest_sha256": "b18d92ab6c6088376a544eb04f9e24405d19199e3bf716b983dc66a0b7b3c65f",
+      "qc_sha256": "11b755581ddcf389fb2889370ae43ae51fc3407f23d47c0d49af73ec50316f80"
+    },
+    "frozen_full_12p5m": {
+      "manifest_sha256": "19ee39da04dd3e74e7126333729c4985bf5ef353fc2577cfc5e05d5c6a1430a3",
+      "qc_sha256": "443610d94ed873e54cbebbcf1ef15c1a701412d23b17bc9fd74d849e36e0c422"
+    }
+  },
+  "runtime": {
+    "time": "2026-12-17T15:57:40+08:00",
+    "hostname": "mars",
+    "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+    "executable": "/home1/jiangdx/.conda/envs/deepwave01/bin/python",
+    "seed": 1234,
+    "tf32": false,
+    "packages": {
+      "torch": "2.14.1+cu132",
+      "deepwave": "0.1.0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "cuda": "13.2",
+    "git": "a730dbfca5c8725ec3153fa77103aeff2ee98184",
+    "gpus": [
+      "0, NVIDIA A100-SXM4-80GB, GPU-bf65db4a-d143-f365-b1ae-065a4321f08d, 615.71.10, 81920 MiB",
+      "1, NVIDIA A100-SXM4-80GB, GPU-7c07fa17-9c5f-fed3-2ecb-38e1991d3157, 615.71.10, 81920 MiB"
+    ]
+  },
+  "configs": {
+    "s0_ws_v2_strip.yaml": "4101a1c1ed4ccb7315b8f5fa673983c4479a6ef39c48436ea01ec566044c9d6f",
+    "s0_l2_strip.yaml": "84c38d136ec992b70e5ddfd0308abf9f23497ec9963bf2a73a3aba287700a88e"
+  },
+  "ws_resolved": {
+    "s0_ws_v2_strip/stage_0a_off6km": {
+      "per_band_matched": true,
+      "frequencies": [
+        1.8,
+        2.8,
+        4.2
+      ],
+      "bands": [
+        {
+          "frequencies": [
+            1.8
+          ],
+          "J": 8,
+          "epsilon": 0.15999999999999998,
+          "rho": 1.5555555555555554,
+          "time_bin": 83,
+          "amplitude_floor": 0.001,
+          "mass_floor": 1e-06,
+          "max_iter": 512,
+          "tolerance": 1e-05,
+          "chunk_size": 1024,
+          "cache_observed": true,
+          "pre_trace_normalize": true,
+          "trace_normalize": false,
+          "relative_tolerance": true,
+          "symmetric_self": true
+        },
+        {
+          "frequencies": [
+            2.8
+          ],
+          "J": 8,
+          "epsilon": 0.06612244897959182,
+          "rho": 0.6428571428571429,
+          "time_bin": 54,
+          "amplitude_floor": 0.001,
+          "mass_floor": 1e-06,
+          "max_iter": 512,
+          "tolerance": 1e-05,
+          "chunk_size": 1024,
+          "cache_observed": true,
+          "pre_trace_normalize": true,
+          "trace_normalize": false,
+          "relative_tolerance": true,
+          "symmetric_self": true
+        },
+        {
+          "frequencies": [
+            4.2
+          ],
+          "J": 7,
+          "epsilon": 0.029387755102040815,
+          "rho": 0.28571428571428575,
+          "time_bin": 36,
+          "amplitude_floor": 0.001,
+          "mass_floor": 1e-06,
+          "max_iter": 512,
+          "tolerance": 1e-05,
+          "chunk_size": 1024,
+          "cache_observed": true,
+          "pre_trace_normalize": true,
+          "trace_normalize": false,
+          "relative_tolerance": true,
+          "symmetric_self": true
+        }
+      ]
+    },
+    "s0_ws_v2_strip/stage_0b_off11km": {
+      "per_band_matched": true,
+      "frequencies": [
+        1.8,
+        2.8,
+        4.2
+      ],
+      "bands": [
+        {
+          "frequencies": [
+            1.8
+          ],
+          "J": 8,
+          "epsilon": 0.15999999999999998,
+          "rho": 1.5555555555555554,
+          "time_bin": 83,
+          "amplitude_floor": 0.001,
+          "mass_floor": 1e-06,
+          "max_iter": 512,
+          "tolerance": 1e-05,
+          "chunk_size": 1024,
+          "cache_observed": true,
+          "pre_trace_normalize": true,
+          "trace_normalize": false,
+          "relative_tolerance": true,
+          "symmetric_self": true
+        },
+        {
+          "frequencies": [
+            2.8
+          ],
+          "J": 8,
+          "epsilon": 0.06612244897959182,
+          "rho": 0.6428571428571429,
+          "time_bin": 54,
+          "amplitude_floor": 0.001,
+          "mass_floor": 1e-06,
+          "max_iter": 512,
+          "tolerance": 1e-05,
+          "chunk_size": 1024,
+          "cache_observed": true,
+          "pre_trace_normalize": true,
+          "trace_normalize": false,
+          "relative_tolerance": true,
+          "symmetric_self": true
+        },
+        {
+          "frequencies": [
+            4.2
+          ],
+          "J": 7,
+          "epsilon": 0.029387755102040815,
+          "rho": 0.28571428571428575,
+          "time_bin": 36,
+          "amplitude_floor": 0.001,
+          "mass_floor": 1e-06,
+          "max_iter": 512,
+          "tolerance": 1e-05,
+          "chunk_size": 1024,
+          "cache_observed": true,
+          "pre_trace_normalize": true,
+          "trace_normalize": false,
+          "relative_tolerance": true,
+          "symmetric_self": true
+        }
+      ]
+    }
+  },
+  "sources": {
+    "ADFWI/fwi/misfit/ws_duot.py": "7eee74a0bfdb1f5572fa29e3f64bc3fec46636d188c600781ce41e9d7b81d608",
+    "ADFWI/propagator/acoustic_deepwave.py": "507b6ad1b86fa098075908ba3cc983cde6277c3c2346bdf3dabd7a6dd4e6fbc3",
+    "examples/DR-FWI/experiments/full_marmousi2_stage0_verify/check_startup.py": "ffc8e34084f6eef02cc1dfb7f992c8b35d13fd229b356cc07084368508aee892",
+    "examples/DR-FWI/experiments/full_marmousi2_stage0_verify/env.sh": "7c1e21f8e5c8fde09f294899bdaa5d4395fc7550c21ca5fd974d5e5e2a8a975f",
+    "examples/DR-FWI/experiments/full_marmousi2_stage0_verify/launch_stage0_gpu1.sh": "5d85e87a24bba59c59a5889cf79c23b520fd82e68f77c1ed111aa28942295c81",
+    "examples/DR-FWI/experiments/full_marmousi2_stage0_verify/prepare_stage0_bundle.py": "298c36f068daaf8d9e07e0330bd74eecff211f86562c2951fdf14da493cb27a6",
+    "examples/DR-FWI/experiments/full_marmousi2_stage0_verify/prepare_stage0_configs.py": "21cc7525ae037fa530f31d16e3f9b4eb9132a340bc2a0f6f6ec7a5a204eb5b30",
+    "examples/DR-FWI/experiments/full_marmousi2_stage0_verify/probe_stage0_a100.py": "6a1529080e9af56790adc7ca624c6b5709ec0135d17c2f009a1ca2a189ba1cfd",
+    "examples/DR-FWI/experiments/full_marmousi2_stage0_verify/run_stage0_verify.py": "dd480da5532a58914e553a123305abc2c5e1d9c0cb51b30c13430a699aff569d",
+    "examples/DR-FWI/experiments/full_marmousi2_stage0_verify/stage0_common.py": "671527cc3a57eb476dc37aaefbe5c6c5e76ca5292229c955a89eef6b1e142b0c",
+    "examples/DR-FWI/experiments/full_marmousi2_stage0_verify/stage0_metrics.py": "48382a6bd722aabdf95feb233b855502ef27d9baf90844b7e83b727c3a340a1c",
+    "examples/DR-FWI/experiments/full_marmousi2_stage0_verify/summarize_stage0.py": "5aa482c0791a21c05fea531b9e1fea7564c46c259443d5b4696d8374cf348c7e",
+    "examples/DR-FWI/workflow/__init__.py": "f36bdabdb578b37b0ec39f3849048b084eda0257be25b67d9d2cdc7c833b4db7",
+    "examples/DR-FWI/workflow/_comparison.py": "200b58459205fbdb6a7f3e937efc233c745b5258746bc5a9ce240fda6b7a1297",
+    "examples/DR-FWI/workflow/_comparison_plots.py": "6cfea947bc108d4d515d4d5d0daf4f7d7666ab38654d1c19b2cb0f5104a22fe8",
+    "examples/DR-FWI/workflow/_event_matching.py": "56c2065059d3a09e60ac1e651aef6ef26a8447419b2640f4e68f674f87098837",
+    "examples/DR-FWI/workflow/_marmousi_25m.py": "febcdf8b2e08701b05bd02c835c4e45621387e975e265256a1a448ba2efb6c3f",
+    "examples/DR-FWI/workflow/_step_guard.py": "f9615b23c0781f54698b07a7821e4f053099149510a7291e425026c6ac752906",
+    "examples/DR-FWI/workflow/config.py": "874bc0f2c9206e376bd6affc6c8ff9c976341873b220acf752516b57085ddac7",
+    "examples/DR-FWI/workflow/data_io.py": "1aa39e3385444ab60546ff354408af72c87d7e60ca0e4efae6ac5bad0f059acc",
+    "examples/DR-FWI/workflow/data_prepare.py": "cefdc148edaab6cf22b3a1480521a2ae26f464fd71cb8c1873284b17f69fdd54",
+    "examples/DR-FWI/workflow/engine.py": "0d79c350078e5b1a43cd2c0b177418b438054f8e2035ad431be7d0c3554d7f0a",
+    "examples/DR-FWI/workflow/evaluate.py": "dadd454999621c0fe459634f9815b04179b4ac29ed6fec4e0c3d7481903b8032",
+    "examples/DR-FWI/workflow/experiment_checks.py": "b5b40ba06ad99306ac59bf4e2e338f3b9162c0b0081ad591df93e286a11ef733",
+    "examples/DR-FWI/workflow/model_loss.py": "3e41fea47675581989f901e165ef6de27f37ba69b03dca9e2749faf722adb9cf"
+  },
+  "passed": true
+}

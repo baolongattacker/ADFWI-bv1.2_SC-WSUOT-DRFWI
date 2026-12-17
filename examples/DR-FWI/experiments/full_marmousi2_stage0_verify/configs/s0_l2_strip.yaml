@@ -1,0 +1,98 @@
+{
+  "dataset": "custom_acoustic",
+  "backend": "deepwave",
+  "observations": "examples/DR-FWI/experiments/full_marmousi2_stage0_verify/frozen_stage0_25m",
+  "pml": {
+    "type": "deepwave_cpml",
+    "cells": 32,
+    "max_vel_m_s": 4800.0,
+    "pml_freq_hz": 3.5,
+    "accuracy": 4,
+    "strict_step_ratio_one": true,
+    "free_surface": false
+  },
+  "preprocessing": {
+    "subtract_direct": true,
+    "record_taper_s": 0.5
+  },
+  "stages": [
+    {
+      "name": "stage_0a_off6km",
+      "file": "band_4p5_off6km",
+      "band_hz": [
+        1.5,
+        4.5
+      ],
+      "updates": 60,
+      "grad_sigma_zx": [
+        3.0,
+        6.0
+      ],
+      "first_step_rms_targets_m_s": [
+        10.0,
+        8.0,
+        6.0,
+        4.0,
+        2.0
+      ],
+      "eta_min_fraction": 0.3,
+      "loss_type": "l2_peak"
+    },
+    {
+      "name": "stage_0b_off11km",
+      "file": "band_4p5_off11km",
+      "band_hz": [
+        1.5,
+        4.5
+      ],
+      "updates": 60,
+      "grad_sigma_zx": [
+        2.0,
+        4.0
+      ],
+      "first_step_rms_targets_m_s": [
+        8.0,
+        6.0,
+        4.0,
+        2.0,
+        1.0
+      ],
+      "eta_min_fraction": 0.25,
+      "loss_type": "l2_peak"
+    }
+  ],
+  "training": {
+    "loss_type": "l2_peak",
+    "parameterization": "grid",
+    "center_sediment": false,
+    "updates": 120,
+    "batch_size": 6,
+    "checkpoint_segments": 1,
+    "allow_segment_fallback": false,
+    "lr": 2.0,
+    "adam_eps": 1e-08,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "scheduler_type": "cosine",
+    "decay_every": 1,
+    "decay": 1.0,
+    "subsequent_guard": true,
+    "guard_config": {
+      "max_rms": 35.0,
+      "max_p99": 100.0,
+      "max_clip": 0.05,
+      "max_retries": 5,
+      "backoff": 0.5,
+      "max_loss_multiple": 1.25
+    },
+    "memory_soft_limit_fraction": 0.82,
+    "memory_hard_limit_fraction": 0.9
+  },
+  "diagnostics": {
+    "every": 10,
+    "save_waveforms": false,
+    "gradient_step": 1
+  }
+}

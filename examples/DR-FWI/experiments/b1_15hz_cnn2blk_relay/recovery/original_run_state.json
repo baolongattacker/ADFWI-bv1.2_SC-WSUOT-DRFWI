@@ -1,0 +1,38 @@
+{
+  "pid": 2609216,
+  "sid": 2609216,
+  "started": "2026-12-16T20:52:34+08:00",
+  "state": "incomplete",
+  "jobs": {
+    "b1_cnn2blk_b_15hz": {
+      "pid": 2609228,
+      "gpu": 0,
+      "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/b1_15hz_cnn2blk_relay/logs/b1_cnn2blk_b_15hz.log",
+      "started": "2026-12-16T20:52:34+08:00",
+      "state": "failed",
+      "ended": "2026-12-16T20:53:26+08:00",
+      "exit_code": 1
+    },
+    "b1_smooth_grid_15hz": {
+      "pid": 2609229,
+      "gpu": 1,
+      "uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+      "log": "/vega/scratch/jiangdx/ADFWI/ADFWI-bv1.2_SC-WSUOT-DRFWI/examples/DR-FWI/experiments/b1_15hz_cnn2blk_relay/logs/b1_smooth_grid_15hz.log",
+      "started": "2026-12-16T20:52:34+08:00",
+      "state": "completed",
+      "ended": "2026-12-16T21:21:18+08:00",
+      "exit_code": 0
+    }
+  },
+  "inventory": [
+    "0, GPU-a73531db-f258-696a-7e8f-042e6a0da27f, NVIDIA A10, 22588, 23028",
+    "1, GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb, NVIDIA A10, 22588, 23028"
+  ],
+  "selected": [
+    2,
+    1
+  ],
+  "summary": "skipped_incomplete",
+  "ended": "2026-12-16T21:21:18+08:00"
+}

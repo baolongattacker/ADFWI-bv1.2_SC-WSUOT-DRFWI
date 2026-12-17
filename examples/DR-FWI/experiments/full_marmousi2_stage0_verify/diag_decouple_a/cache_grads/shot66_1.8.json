@@ -1,0 +1,81 @@
+{
+  "task_id": "shot66_1.8",
+  "uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+  "pair": [
+    2,
+    1
+  ],
+  "seconds": 0.31787198409438133,
+  "indices": [
+    66
+  ],
+  "loss": 12.262338638305664,
+  "bands": [
+    {
+      "frequencies": [
+        1.8
+      ],
+      "J": 8,
+      "epsilon": 0.15999999999999998,
+      "rho": 1.5555555555555554,
+      "time_bin": 83,
+      "amplitude_floor": 0.001,
+      "mass_floor": 1e-06,
+      "max_iter": 512,
+      "tolerance": 1e-05,
+      "chunk_size": 1024,
+      "cache_observed": false,
+      "pre_trace_normalize": true,
+      "trace_normalize": false,
+      "relative_tolerance": true,
+      "symmetric_self": true,
+      "normalize_mass": false
+    }
+  ],
+  "sigma_f_hz": [
+    0.45
+  ],
+  "weights": [
+    1.0
+  ],
+  "mode": "equal",
+  "early": false,
+  "replay": null,
+  "density": "true",
+  "sinkhorn_iter_relative": [
+    [
+      64,
+      5.960464477539063e-06
+    ]
+  ],
+  "g_raw_l2": 0.004289699167332887,
+  "adjoint_windows_s": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    9
+  ],
+  "energy": [
+    107350938.00933054,
+    422089095.5707519,
+    1152351588.6953976,
+    886978479.3136001,
+    81976802.39733964
+  ],
+  "fractions": [
+    0.04049837343877947,
+    0.15923402379004128,
+    0.4347271280265923,
+    0.33461454882006497,
+    0.03092592592452184
+  ],
+  "peak_reserved_bytes": 2933915648,
+  "peak_allocated_bytes": 2898434048,
+  "nonallocator_bytes": 548929536,
+  "total_bytes": 23684841472,
+  "peak_bytes": 3482845184,
+  "peak_fraction": 0.14704954593499758,
+  "sha256": "059a262dd4398f5de1d18e3eb422e17ee1346e695b002beb4f4d5f5700d9f6ca"
+}

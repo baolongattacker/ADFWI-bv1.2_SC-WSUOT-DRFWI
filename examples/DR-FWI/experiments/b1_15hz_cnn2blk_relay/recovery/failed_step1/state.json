@@ -1,0 +1,9 @@
+{
+  "arm": "b1_cnn2blk_b_15hz",
+  "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "pid": 2609228,
+  "started": "2026-12-16T20:52:37+08:00",
+  "state": "failed",
+  "error": "OutOfMemoryError('acoustic propagation ran out of GPU memory for this configuration: padded model shape (264, 644), nt=5502, n_shots=2, dtype=torch.float32. deepwave.estimate_memory predicts at least 7.49 GB (forward + backward) for this configuration. To reduce memory use, consider: shot batching (chunk n_shots across calls), storage_mode=\"cpu\" or \"disk\", storage_compression=True, model_gradient_sampling_interval, or checkpointing via torch.utils.checkpoint over deepwave.checkpointing.run_segments.')",
+  "ended": "2026-12-16T20:53:24+08:00"
+}

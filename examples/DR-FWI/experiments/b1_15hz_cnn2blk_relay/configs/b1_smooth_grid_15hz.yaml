@@ -1,0 +1,73 @@
+{
+  "dataset": "custom_acoustic",
+  "backend": "deepwave",
+  "observations": "examples/DR-FWI/experiments/formal_dw_56shot_multiscale/frozen_56shot",
+  "pml": {
+    "type": "deepwave_cpml",
+    "cells": 20,
+    "max_vel_m_s": 4800.0,
+    "pml_freq_hz": 10.0,
+    "accuracy": 4,
+    "strict_step_ratio_one": true,
+    "free_surface": false
+  },
+  "preprocessing": {
+    "subtract_direct": true,
+    "record_taper_s": 0.25
+  },
+  "training": {
+    "loss_type": "l2_peak",
+    "parameterization": "smooth_grid",
+    "center_sediment": false,
+    "updates": 80,
+    "batch_size": 2,
+    "checkpoint_segments": 1,
+    "allow_segment_fallback": false,
+    "lr": 2.0,
+    "adam_eps": 1e-08,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "scheduler_type": "cosine",
+    "decay_every": 1,
+    "decay": 1.0,
+    "subsequent_guard": true,
+    "guard_config": {
+      "max_rms": 35.0,
+      "max_p99": 100.0,
+      "max_clip": 0.05,
+      "max_retries": 5,
+      "backoff": 0.5,
+      "max_loss_multiple": 1.25
+    },
+    "memory_soft_limit_fraction": 0.85,
+    "memory_hard_limit_fraction": 0.92,
+    "grid_sigma": 1.55
+  },
+  "diagnostics": {
+    "every": 10,
+    "save_waveforms": true,
+    "gradient_step": 1
+  },
+  "stages": [
+    {
+      "name": "stage_3_15hz",
+      "file": "band_15",
+      "band_hz": [
+        2.5,
+        15.0
+      ],
+      "updates": 80,
+      "first_step_rms_targets_m_s": [
+        3.0,
+        2.0,
+        1.0,
+        0.5
+      ],
+      "eta_min_fraction": 0.25,
+      "loss_type": "l2_peak"
+    }
+  ],
+  "initial_vp": "examples/DR-FWI/experiments/b1_15hz_cnn2blk_relay/inputs/stage_2_11hz_vp.npy"
+}

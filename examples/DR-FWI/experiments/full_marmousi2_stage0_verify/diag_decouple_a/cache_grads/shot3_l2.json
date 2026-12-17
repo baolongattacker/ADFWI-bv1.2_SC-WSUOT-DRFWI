@@ -1,0 +1,51 @@
+{
+  "task_id": "shot3_l2",
+  "uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+  "pair": [
+    2,
+    1
+  ],
+  "seconds": 0.24060013983398676,
+  "indices": [
+    3
+  ],
+  "loss": 10.268228530883789,
+  "bands": [],
+  "sigma_f_hz": [],
+  "weights": [],
+  "mode": "equal",
+  "early": false,
+  "replay": null,
+  "density": "true",
+  "sinkhorn_iter_relative": [],
+  "g_raw_l2": 0.0026455447759192027,
+  "adjoint_windows_s": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    9
+  ],
+  "energy": [
+    111903.45630357262,
+    3856856.3232380673,
+    4067319.3618054097,
+    9806.940965675461,
+    2847.1197239283924
+  ],
+  "fractions": [
+    0.013903238372375983,
+    0.47918799473464063,
+    0.5053365864799959,
+    0.001218445278220169,
+    0.0003537351347672894
+  ],
+  "peak_reserved_bytes": 2891972608,
+  "peak_allocated_bytes": 2861390848,
+  "nonallocator_bytes": 548929536,
+  "total_bytes": 23684841472,
+  "peak_bytes": 3440902144,
+  "peak_fraction": 0.14527866475559073,
+  "sha256": "5393cb8e5598250fab83b015b021da43c686843141a32e3dc15b505740742265"
+}

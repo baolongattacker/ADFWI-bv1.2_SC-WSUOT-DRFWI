@@ -1,0 +1,153 @@
+{
+  "format": "dual_backend_observation_v1",
+  "backend_fingerprint": {
+    "backend": "deepwave",
+    "pml_type": "deepwave_cpml",
+    "pml_cells": 20,
+    "max_vel_m_s": 4800.0,
+    "pml_freq_hz": 10.0,
+    "accuracy": 4,
+    "strict_step_ratio_one": true,
+    "free_surface": false,
+    "reference_pml_cells": 120,
+    "inversion_pml_cells": 20
+  },
+  "shape_zx": [
+    141,
+    681
+  ],
+  "dx_m": 25.0,
+  "dz_m": 25.0,
+  "dt_s": 0.002,
+  "water_rows": 19,
+  "vp_bounds_m_s": [
+    900.0,
+    4800.0
+  ],
+  "bands": {
+    "band_8p5": {
+      "file": "bands/band_8p5.npz",
+      "nt": 4501,
+      "obs_preprocessed": true,
+      "has_direct": true,
+      "band_hz": [
+        2.5,
+        8.5
+      ],
+      "preprocessing": {
+        "subtract_direct": true,
+        "record_taper_s": 0.5
+      }
+    }
+  },
+  "files": {
+    "models_and_geometry.npz": "b6541d7bda865ee0632c8a7c132e3fb267d95eec234aa77f0d19180e1c3ac277",
+    "bands/band_8p5.npz": "0975613c64ce159c14dcc917d4d11f7bf9e0e01609b293d6888c0a13a425c2e0"
+  },
+  "preparation": {
+    "source": {
+      "hashes": {
+        "density_marmousi-ii.segy.gz": "9832e20ce1f79470fa8c100e79d66566cf8c1c162baa4289f37e7ee0b96f1e67",
+        "vp_marmousi-ii.segy.gz": "2c7a0c4170c95a15620c2146573711c61a4cef8dc27338ef6c211a81ffa68920",
+        "vs_marmousi-ii.segy.gz": "c88bec68fc4bd7c6e624737a20ecd3241c90e10512103e28e61b344fb5baed7d"
+      },
+      "vp_m_s": {
+        "format_code": 1,
+        "shape_zx": [
+          2801,
+          13601
+        ],
+        "scale_to_SI": 1000,
+        "min": 1027.9998779296875,
+        "max": 4700.0,
+        "last_water_row": 360,
+        "d1_header": 1.25
+      },
+      "rho_kg_m3": {
+        "format_code": 1,
+        "shape_zx": [
+          2801,
+          13601
+        ],
+        "scale_to_SI": 1000,
+        "min": 1009.999267578125,
+        "max": 2626.999755859375,
+        "last_water_row": 360,
+        "d1_header": 1.25
+      },
+      "extent_xz_m": [
+        17000,
+        3500
+      ],
+      "extent_source": "ADFWI/utils/velocityDemo.py endpoint convention",
+      "spacing_raw_xz_m": [
+        1.25,
+        1.25
+      ],
+      "seafloor_z_m": 450,
+      "vp_bounds_m_s": [
+        900,
+        4800
+      ],
+      "linear_slope_intercept": [
+        0.8862013077202359,
+        1093.6898534234333
+      ],
+      "settings": {
+        "init_mode": "linear_1d",
+        "init_smooth_sigma_m": 500.0,
+        "rho_mode": "true_segy",
+        "constant_rho": 2200.0
+      },
+      "sampling": "raw every 10th node, coarse every other fine node",
+      "grids": [
+        {
+          "shape_zx": [
+            141,
+            681
+          ],
+          "water_rows": 19,
+          "vp_m_s": [
+            1027.9998779296875,
+            4700.0
+          ],
+          "low_speed_nodes": 27
+        },
+        {
+          "shape_zx": [
+            281,
+            1361
+          ],
+          "water_rows": 37,
+          "vp_m_s": [
+            1027.9998779296875,
+            4700.0
+          ],
+          "low_speed_nodes": 145
+        }
+      ]
+    },
+    "runtime": {
+      "time": "2026-12-16T22:45:25+08:00",
+      "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]",
+      "executable": "/home1/jiangdx/.conda/envs/deepwave01/bin/python",
+      "seed": 1234,
+      "tf32": false,
+      "packages": {
+        "torch": "2.14.1+cu132",
+        "deepwave": "0.1.0",
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "matplotlib": "3.11.2"
+      },
+      "cuda": "13.2",
+      "git": "a730dbfca5c8725ec3153fa77103aeff2ee98184",
+      "gpus": [
+        "0, NVIDIA A10, GPU-a73531db-f258-696a-7e8f-042e6a0da27f, 580.178.04, 23028 MiB",
+        "1, NVIDIA A10, GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb, 580.178.04, 23028 MiB"
+      ]
+    },
+    "script_sha256": "a27f29576fe52d1442056079a4c6cd476e356d2de2a72087507a43951b7e8174",
+    "reference_dx_m": 25.0
+  }
+}
