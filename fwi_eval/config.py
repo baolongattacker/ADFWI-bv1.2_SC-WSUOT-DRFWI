@@ -65,7 +65,7 @@ class PlotStyle:
     error_limits_m_s: Tuple[float, float]
     methods: Mapping[str, Mapping] = field(default_factory=_methods)
     show_method_starts: bool = False
-    vp_cmap: str = "viridis"
+    vp_cmap: str = "jet"
     error_cmap: str = "RdBu_r"
     gather_cmap: str = "gray"
     residual_gain: float = 1.0

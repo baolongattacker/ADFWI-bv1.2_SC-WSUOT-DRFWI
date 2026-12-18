@@ -1,0 +1,25 @@
+{
+  "key": "beta_025_L2",
+  "model": "beta_025",
+  "kind": "L2",
+  "band": null,
+  "pair": [
+    2,
+    1
+  ],
+  "loss": 336.2436473245107,
+  "density_loss": null,
+  "gradient_passes": 1,
+  "check": null,
+  "valid_traces": 14368,
+  "seconds": 18.717127195559442,
+  "peak_bytes": 6019022848,
+  "peak_allocated": 5697146880,
+  "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "true_pressure_sha256": null,
+  "sinkhorn_max_relative": null,
+  "sha256": "e340492bf66212389a0767a340ba9777b7145b56e972362b99e75bccd32da2a2",
+  "fallback": null,
+  "finished": "2026-12-17T20:57:24+08:00",
+  "wall_s": 19.0427284585312
+}

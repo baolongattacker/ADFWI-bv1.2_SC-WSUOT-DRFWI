@@ -1,0 +1,27 @@
+{
+  "model": "M0_linear",
+  "method": "PS2_smooth-WS-dUOT",
+  "loss": 561.9942312240601,
+  "density_loss": null,
+  "valid_traces": 14368,
+  "pair": [
+    2,
+    1
+  ],
+  "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "peak_bytes": 7325548544,
+  "peak_allocated": 6873148928,
+  "sinkhorn_max_relative": 9.91571096726406e-06,
+  "iterations": 72,
+  "seconds": 48.71161202713847,
+  "energy": {
+    "PS2_smooth-WS-dUOT": [
+      252099611.9845908,
+      3192464994.34199,
+      2050857574.1420774
+    ]
+  },
+  "finished": "2026-12-18T00:25:15+08:00",
+  "fallback": false,
+  "sha256": "c390a3e92189c01f9a00cfd2c78dd63332dba855c18a5426cc1528618143977b"
+}

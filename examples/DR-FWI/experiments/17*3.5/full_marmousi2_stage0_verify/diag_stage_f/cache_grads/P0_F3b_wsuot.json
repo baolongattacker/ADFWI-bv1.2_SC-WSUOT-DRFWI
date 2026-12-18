@@ -1,0 +1,27 @@
+{
+  "key": "P0_F3b_wsuot",
+  "phase": "P0",
+  "level": "F3b",
+  "objective": "WS-UOT",
+  "pair": [
+    2,
+    1
+  ],
+  "loss": 433.8850746154785,
+  "band_losses": [
+    751.8629704602063,
+    358.2864741832018,
+    191.50573998969048
+  ],
+  "valid_traces": 7248,
+  "seconds": 26.436131819151342,
+  "peak_bytes": 8139243520,
+  "peak_allocated": 7768324096,
+  "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "sinkhorn_max_relative": 9.701276818911236e-06,
+  "stageloss_check": null,
+  "sha256": "637a43183bff5afc44e0a9a0768b6038ed6f54ca3985d1cce43257e0b7ffd383",
+  "fallback": null,
+  "finished": "2026-12-17T21:25:53+08:00",
+  "wall_s": 26.889618056826293
+}

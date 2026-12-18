@@ -1,0 +1,25 @@
+{
+  "key": "E3_smw_f4p2",
+  "model": "M0_linear",
+  "kind": "E3",
+  "band": 1,
+  "pair": [
+    2,
+    1
+  ],
+  "loss": 502.5765347480774,
+  "density_loss": null,
+  "gradient_passes": 1,
+  "check": null,
+  "valid_traces": 14368,
+  "seconds": 20.405901692807674,
+  "peak_bytes": 6186795008,
+  "peak_allocated": 5852573696,
+  "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "true_pressure_sha256": null,
+  "sinkhorn_max_relative": null,
+  "sha256": "5fc91b7a1a7fdb8c6a8afe11fe361ce87beffdb5d4bd0ac6a00314c77b7e4b48",
+  "fallback": null,
+  "finished": "2026-12-17T20:57:05+08:00",
+  "wall_s": 20.748460421338677
+}

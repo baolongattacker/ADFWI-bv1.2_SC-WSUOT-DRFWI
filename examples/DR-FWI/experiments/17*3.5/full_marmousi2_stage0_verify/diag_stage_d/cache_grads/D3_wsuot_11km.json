@@ -1,0 +1,25 @@
+{
+  "loss": 2036.068130493164,
+  "band_totals": [
+    2571.3000989742577,
+    1500.836194831878
+  ],
+  "valid_traces": 21568,
+  "pair": [
+    2,
+    1
+  ],
+  "peak_bytes": 6465716224,
+  "peak_allocated": 6050122752,
+  "seconds": 31.57445531897247,
+  "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "sinkhorn_max_relative": 9.91571096726406e-06,
+  "key": "D3_wsuot_11km",
+  "model": "M0_linear",
+  "objective": "WS-UOT",
+  "band": null,
+  "offset": "11",
+  "fallback": null,
+  "sha256": "7e41becb72bec82add9124b614404a6a46b1c4a3de433f00450c2e64853c2521",
+  "finished": "2026-12-17T20:18:54+08:00"
+}

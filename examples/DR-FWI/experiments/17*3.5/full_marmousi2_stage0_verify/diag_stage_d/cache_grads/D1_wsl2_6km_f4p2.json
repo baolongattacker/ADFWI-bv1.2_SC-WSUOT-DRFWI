@@ -1,0 +1,24 @@
+{
+  "loss": 135.5487095117569,
+  "band_totals": [
+    135.54870866207784
+  ],
+  "valid_traces": 14368,
+  "pair": [
+    2,
+    1
+  ],
+  "peak_bytes": 6123880448,
+  "peak_allocated": 5813091328,
+  "seconds": 20.734726445749402,
+  "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "sinkhorn_max_relative": null,
+  "key": "D1_wsl2_6km_f4p2",
+  "model": "M0_linear",
+  "objective": "WS-L2",
+  "band": 1,
+  "offset": "6",
+  "fallback": null,
+  "sha256": "6a4ba97e73086531f52d64238a4eae6eb69420bca81c4d258d060ab65392aaec",
+  "finished": "2026-12-17T20:17:03+08:00"
+}

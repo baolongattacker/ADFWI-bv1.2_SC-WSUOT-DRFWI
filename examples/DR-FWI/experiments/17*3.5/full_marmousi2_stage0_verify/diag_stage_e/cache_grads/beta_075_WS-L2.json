@@ -1,0 +1,25 @@
+{
+  "key": "beta_075_WS-L2",
+  "model": "beta_075",
+  "kind": "WS-L2",
+  "band": null,
+  "pair": [
+    2,
+    1
+  ],
+  "loss": 39.06516144057332,
+  "density_loss": null,
+  "gradient_passes": 1,
+  "check": null,
+  "valid_traces": 14368,
+  "seconds": 23.86285967286676,
+  "peak_bytes": 6228738048,
+  "peak_allocated": 5886887936,
+  "uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+  "true_pressure_sha256": null,
+  "sinkhorn_max_relative": null,
+  "sha256": "138943e246b505516f420d16c67151c392974e3e6e6b3a9ccf216f15d822a86f",
+  "fallback": null,
+  "finished": "2026-12-17T20:58:08+08:00",
+  "wall_s": 24.147169139236212
+}

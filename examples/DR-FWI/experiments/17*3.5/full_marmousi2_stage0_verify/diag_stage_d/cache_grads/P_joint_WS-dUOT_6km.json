@@ -1,0 +1,25 @@
+{
+  "loss": 143.7071777563542,
+  "band_totals": [
+    170.21859913505614,
+    117.19575737789273
+  ],
+  "valid_traces": 14368,
+  "pair": [
+    2,
+    1
+  ],
+  "peak_bytes": 6356664320,
+  "peak_allocated": 5976862720,
+  "seconds": 28.074664207175374,
+  "uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+  "sinkhorn_max_relative": 9.634014632966784e-06,
+  "key": "P_joint_WS-dUOT_6km",
+  "model": "P_joint",
+  "objective": "WS-dUOT",
+  "band": null,
+  "offset": "6",
+  "fallback": null,
+  "sha256": "552918787cc3dbcb21aa4bf562cc46c63f76c6cecee8332ab34dc71d5dd222c6",
+  "finished": "2026-12-17T20:18:42+08:00"
+}

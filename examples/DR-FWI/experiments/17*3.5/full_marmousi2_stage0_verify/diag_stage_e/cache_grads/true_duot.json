@@ -1,0 +1,25 @@
+{
+  "key": "true_duot",
+  "model": "true",
+  "kind": "WS-dUOT",
+  "band": null,
+  "pair": [
+    2,
+    1
+  ],
+  "loss": 0.14487590827047825,
+  "density_loss": null,
+  "gradient_passes": 1,
+  "check": null,
+  "valid_traces": 14368,
+  "seconds": 27.59067971073091,
+  "peak_bytes": 6356664320,
+  "peak_allocated": 5976863744,
+  "uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+  "true_pressure_sha256": "b0390a281f395152546daa4eb233844294f9dc4875b534eee48187043233aa13",
+  "sinkhorn_max_relative": 6.084640820821127e-06,
+  "sha256": "09682cd073dab4d68a88a420bdbaa85a0fbdcc03dbbc04a6fc7a8569b3d6c7f9",
+  "fallback": null,
+  "finished": "2026-12-17T20:59:04+08:00",
+  "wall_s": 27.905363835394382
+}

@@ -1,0 +1,25 @@
+{
+  "loss": 43.50128222467265,
+  "band_totals": [
+    42.487514579346666,
+    44.515050350363666
+  ],
+  "valid_traces": 14368,
+  "pair": [
+    2,
+    1
+  ],
+  "peak_bytes": 6228738048,
+  "peak_allocated": 5886886912,
+  "seconds": 24.15506436023861,
+  "uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+  "sinkhorn_max_relative": null,
+  "key": "P_joint_WS-L2_6km",
+  "model": "P_joint",
+  "objective": "WS-L2",
+  "band": null,
+  "offset": "6",
+  "fallback": null,
+  "sha256": "703a52fa20382d971389595162f2a5e193ec0bc180dbf2dc4575e2ef8f2f5c67",
+  "finished": "2026-12-17T20:18:13+08:00"
+}

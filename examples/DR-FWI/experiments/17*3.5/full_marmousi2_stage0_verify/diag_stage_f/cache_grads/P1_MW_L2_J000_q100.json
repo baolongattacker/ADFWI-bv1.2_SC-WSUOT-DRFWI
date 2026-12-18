@@ -1,0 +1,21 @@
+{
+  "key": "P1_MW_L2_J000_q100",
+  "phase": "P1",
+  "objective": "MW-L2",
+  "a_beta": 0.0,
+  "b_beta": 1.0,
+  "pair": [
+    2,
+    1
+  ],
+  "valid_traces": 14368,
+  "seconds": 18.527558697387576,
+  "peak_bytes": 6012731392,
+  "peak_allocated": 5694223360,
+  "uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+  "sha256": "ac67963f5e7e2e24dac4507cfaeea70e20e2de48efb466cd7567d02014a8489d",
+  "fallback": null,
+  "loss_b": 179.4049939876677,
+  "finished": "2026-12-17T21:26:17+08:00",
+  "wall_s": 18.844367262907326
+}

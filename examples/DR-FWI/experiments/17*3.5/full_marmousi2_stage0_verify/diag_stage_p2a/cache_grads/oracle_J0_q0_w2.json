@@ -1,0 +1,26 @@
+{
+  "key": "oracle_J0_q0_w2",
+  "group_id": "oracle_J0_q0",
+  "family": "oracle",
+  "label": "J0^T q0",
+  "objective": "WS-dUOT",
+  "jac_model": "beta_000",
+  "adj_model": "beta_000",
+  "adj_id": "WS_dUOT_beta_000",
+  "window": "w2",
+  "window_label": "3–6 s",
+  "pair": [
+    2,
+    1
+  ],
+  "valid_traces": 14368,
+  "g_raw_l2": 0.001751096043268295,
+  "seconds": 18.172348105348647,
+  "peak_bytes": 5998051328,
+  "peak_allocated": 5681926144,
+  "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "sha256": "1b8350fa528b5f168b03d2f8b6531f77752d0e67c202fed55eb0e7fba7f5800d",
+  "fallback": null,
+  "finished": "2026-12-17T22:46:07+08:00",
+  "wall_s": 18.447671502828598
+}

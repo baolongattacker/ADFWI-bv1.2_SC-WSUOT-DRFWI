@@ -1,0 +1,25 @@
+{
+  "key": "beta_075_WS-dUOT",
+  "model": "beta_075",
+  "kind": "WS-dUOT",
+  "band": null,
+  "pair": [
+    2,
+    1
+  ],
+  "loss": 125.42582593718544,
+  "density_loss": null,
+  "gradient_passes": 1,
+  "check": null,
+  "valid_traces": 14368,
+  "seconds": 27.48120206221938,
+  "peak_bytes": 6356664320,
+  "peak_allocated": 5976863744,
+  "uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+  "true_pressure_sha256": null,
+  "sinkhorn_max_relative": 9.253724581665463e-06,
+  "sha256": "726987ba5f12720dc91fb19d4e2691825d56913fe7fa59480fc28acdc7357db8",
+  "fallback": null,
+  "finished": "2026-12-17T20:58:36+08:00",
+  "wall_s": 27.798452384769917
+}

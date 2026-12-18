@@ -1,0 +1,32 @@
+{
+  "key": "P0_F3_wsl2",
+  "phase": "P0",
+  "level": "F3",
+  "objective": "WS-L2",
+  "pair": [
+    2,
+    1
+  ],
+  "loss": 60.86158621311188,
+  "band_losses": [
+    53.23404533764642,
+    70.53073617229529,
+    58.8199709081091
+  ],
+  "valid_traces": 7248,
+  "seconds": 24.712257410399616,
+  "peak_bytes": 8411873280,
+  "peak_allocated": 8047013888,
+  "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "sinkhorn_max_relative": null,
+  "stageloss_check": {
+    "value_rel": 0.0,
+    "adjoint_rel": 1.7731161608192432e-07,
+    "val_ours": 2.832115650177002,
+    "val_ref": 2.832115650177002
+  },
+  "sha256": "af0abf8671f1647804d1f74eeaa419de38f7dcd724170b5143882f5fde7f9029",
+  "fallback": null,
+  "finished": "2026-12-17T21:25:26+08:00",
+  "wall_s": 25.09749329276383
+}

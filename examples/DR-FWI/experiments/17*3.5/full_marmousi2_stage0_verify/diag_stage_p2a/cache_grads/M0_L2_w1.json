@@ -1,0 +1,26 @@
+{
+  "key": "M0_L2_w1",
+  "group_id": "M0_L2",
+  "family": "m0",
+  "label": "M0 L2",
+  "objective": "L2",
+  "jac_model": "M0_linear",
+  "adj_model": "M0_linear",
+  "adj_id": "L2_M0_linear",
+  "window": "w1",
+  "window_label": "0–3 s",
+  "pair": [
+    2,
+    1
+  ],
+  "valid_traces": 14368,
+  "g_raw_l2": 0.033915435020369124,
+  "seconds": 18.19162871595472,
+  "peak_bytes": 5998051328,
+  "peak_allocated": 5681926144,
+  "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "sha256": "01278ef3ff28477f6d68f151ec7d447bbbec5be284c6d2a2649ee81622d99fa3",
+  "fallback": null,
+  "finished": "2026-12-17T22:48:52+08:00",
+  "wall_s": 18.528867379762232
+}

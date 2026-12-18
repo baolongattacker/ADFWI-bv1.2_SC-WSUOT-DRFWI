@@ -1,0 +1,18 @@
+{
+  "gpu": 0,
+  "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "models": [
+    "beta_000",
+    "M0_linear"
+  ],
+  "seconds": 14.471816178411245,
+  "pred_sha256": {
+    "beta_000": "f1437bef9c69b1828020564ffcedddbe7e29addb949a28c11cc13e4e7c597ca6",
+    "M0_linear": "f629b47c7b8ac1a57e5b1f209ceeb5581217ba073ff869bb5df4b29853425d35"
+  },
+  "syn_sha256": {
+    "beta_000": "6b903b3693af3c61514c96d3f92f0ba967a1c417f50a30a0f662d061c70f638f",
+    "M0_linear": "916a6c2031c4e25075eae1f6030204b852120c2659c4e74e6434af824a25d6d3"
+  },
+  "finished": "2026-12-17T22:45:16+08:00"
+}

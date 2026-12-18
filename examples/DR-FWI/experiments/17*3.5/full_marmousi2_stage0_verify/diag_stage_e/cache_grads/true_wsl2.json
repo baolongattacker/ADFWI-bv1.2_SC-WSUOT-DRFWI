@@ -1,0 +1,25 @@
+{
+  "key": "true_wsl2",
+  "model": "true",
+  "kind": "WS-L2",
+  "band": null,
+  "pair": [
+    2,
+    1
+  ],
+  "loss": 0.0006161526653158944,
+  "density_loss": null,
+  "gradient_passes": 1,
+  "check": null,
+  "valid_traces": 14368,
+  "seconds": 24.313433730974793,
+  "peak_bytes": 6228738048,
+  "peak_allocated": 5886887936,
+  "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "true_pressure_sha256": "b0390a281f395152546daa4eb233844294f9dc4875b534eee48187043233aa13",
+  "sinkhorn_max_relative": null,
+  "sha256": "853d9b5b5c54f9122ad36a212e269f7a5398b1ffaa63a78501c594d21ceb0fe4",
+  "fallback": null,
+  "finished": "2026-12-17T20:58:41+08:00",
+  "wall_s": 24.598022690974176
+}

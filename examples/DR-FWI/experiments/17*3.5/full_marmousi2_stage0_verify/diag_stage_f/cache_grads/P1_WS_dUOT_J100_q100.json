@@ -1,0 +1,21 @@
+{
+  "key": "P1_WS_dUOT_J100_q100",
+  "phase": "P1",
+  "objective": "WS-dUOT",
+  "a_beta": 1.0,
+  "b_beta": 1.0,
+  "pair": [
+    2,
+    1
+  ],
+  "valid_traces": 14368,
+  "seconds": 18.58655844256282,
+  "peak_bytes": 6019022848,
+  "peak_allocated": 5694223360,
+  "uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+  "sha256": "7a94b6e76254a47008c2aa1f6e323428cd410cf0008f3ed145b104070011d897",
+  "fallback": null,
+  "loss_b": 143.7071777563542,
+  "finished": "2026-12-17T21:28:16+08:00",
+  "wall_s": 18.95851077325642
+}

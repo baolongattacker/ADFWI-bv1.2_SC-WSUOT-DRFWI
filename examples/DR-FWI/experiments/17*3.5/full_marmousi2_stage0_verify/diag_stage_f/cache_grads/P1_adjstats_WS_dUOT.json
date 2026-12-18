@@ -1,0 +1,370 @@
+{
+  "objective": "WS-dUOT",
+  "seconds": 42.96567345224321,
+  "uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+  "by_beta": {
+    "beta_000": {
+      "beta": 0.0,
+      "loss": 5.922586565371603,
+      "band_losses": [
+        7.71385863237083,
+        4.131314359605312
+      ],
+      "sinkhorn_max_relative": 6.084640820821127e-06,
+      "total_energy": 63401512.20548037,
+      "norm": 7962.506653402581,
+      "norm_ratio_vs_q0": 1.0,
+      "cos_vs_q0": 1.0,
+      "rel_l2_vs_q0": 0.0,
+      "windows": [
+        {
+          "window": "0–2 s",
+          "energy": 3738.977949418032,
+          "energy_share": 5.897300899228139e-05,
+          "energy_ratio_vs_q0": 1.0,
+          "cos_vs_q0": 1.0
+        },
+        {
+          "window": "2–4 s",
+          "energy": 3071069.22656458,
+          "energy_share": 0.04843842236146411,
+          "energy_ratio_vs_q0": 1.0,
+          "cos_vs_q0": 1.0
+        },
+        {
+          "window": "4–6 s",
+          "energy": 19183829.71729957,
+          "energy_share": 0.3025768479326797,
+          "energy_ratio_vs_q0": 1.0,
+          "cos_vs_q0": 1.0
+        },
+        {
+          "window": "6–8 s",
+          "energy": 26643435.859520487,
+          "energy_share": 0.42023344448269256,
+          "energy_ratio_vs_q0": 1.0,
+          "cos_vs_q0": 1.0
+        },
+        {
+          "window": "8–9 s",
+          "energy": 14499438.424146298,
+          "energy_share": 0.22869231221417113,
+          "energy_ratio_vs_q0": 1.0,
+          "cos_vs_q0": 1.0
+        }
+      ],
+      "offsets": {
+        "0-1km": {
+          "n_traces": 2880,
+          "energy_share": 0.18424864277215897,
+          "energy_ratio_vs_q0": 1.0,
+          "cos_vs_q0": 1.0
+        },
+        "1-2.5km": {
+          "n_traces": 3896,
+          "energy_share": 0.2942245503162913,
+          "energy_ratio_vs_q0": 1.0,
+          "cos_vs_q0": 1.0
+        },
+        "2.5-4.5km": {
+          "n_traces": 4596,
+          "energy_share": 0.34976908949760327,
+          "energy_ratio_vs_q0": 1.0,
+          "cos_vs_q0": 1.0
+        },
+        "4.5-6km": {
+          "n_traces": 2996,
+          "energy_share": 0.17175771741394635,
+          "energy_ratio_vs_q0": 1.0,
+          "cos_vs_q0": 1.0
+        }
+      },
+      "flanks": {
+        "mid_0_4km": {
+          "n_traces": 2546,
+          "energy_share": 0.6189622098304135,
+          "energy_ratio_vs_q0": 1.0,
+          "cos_vs_q0": 1.0,
+          "rel_l2_vs_q0": 0.0
+        },
+        "mid_0_8km": {
+          "n_traces": 6675,
+          "energy_share": 0.725284536899549,
+          "energy_ratio_vs_q0": 1.0,
+          "cos_vs_q0": 1.0,
+          "rel_l2_vs_q0": 0.0
+        },
+        "mid_gt8km": {
+          "n_traces": 7693,
+          "energy_share": 0.2747154631004508,
+          "energy_ratio_vs_q0": 1.0,
+          "cos_vs_q0": 1.0,
+          "rel_l2_vs_q0": 0.0
+        },
+        "shot_0_4km": {
+          "n_traces": 2765,
+          "energy_share": 0.5070261634367842,
+          "energy_ratio_vs_q0": 1.0,
+          "cos_vs_q0": 1.0,
+          "rel_l2_vs_q0": 0.0
+        },
+        "shot_0_8km": {
+          "n_traces": 6702,
+          "energy_share": 0.7358959362577778,
+          "energy_ratio_vs_q0": 1.0,
+          "cos_vs_q0": 1.0,
+          "rel_l2_vs_q0": 0.0
+        },
+        "shot_gt8km": {
+          "n_traces": 7666,
+          "energy_share": 0.264104063742222,
+          "energy_ratio_vs_q0": 1.0,
+          "cos_vs_q0": 1.0,
+          "rel_l2_vs_q0": 0.0
+        }
+      }
+    },
+    "beta_050": {
+      "beta": 0.5,
+      "loss": 129.6259238263592,
+      "band_losses": [
+        174.2468258086592,
+        85.00502183195204
+      ],
+      "sinkhorn_max_relative": 9.634014632966784e-06,
+      "total_energy": 626309238.214407,
+      "norm": 25026.171065794442,
+      "norm_ratio_vs_q0": 3.1430015892168988,
+      "cos_vs_q0": -0.0322771677655185,
+      "rel_l2_vs_q0": 3.328866679364742,
+      "windows": [
+        {
+          "window": "0–2 s",
+          "energy": 2596403.377450451,
+          "energy_share": 0.0041455613601561045,
+          "energy_ratio_vs_q0": 694.4152687112205,
+          "cos_vs_q0": 0.15526946589053223
+        },
+        {
+          "window": "2–4 s",
+          "energy": 55460480.15806794,
+          "energy_share": 0.08855127271662873,
+          "energy_ratio_vs_q0": 18.0590133489463,
+          "cos_vs_q0": -0.09700144070344394
+        },
+        {
+          "window": "4–6 s",
+          "energy": 163092337.3615276,
+          "energy_share": 0.26040225404705836,
+          "energy_ratio_vs_q0": 8.50155259741773,
+          "cos_vs_q0": -0.1277398800367026
+        },
+        {
+          "window": "6–8 s",
+          "energy": 224847316.17563063,
+          "energy_share": 0.3590036717591219,
+          "energy_ratio_vs_q0": 8.439126145785211,
+          "cos_vs_q0": -0.017761628243947277
+        },
+        {
+          "window": "8–9 s",
+          "energy": 180312701.1417303,
+          "energy_share": 0.2878972401170349,
+          "energy_ratio_vs_q0": 12.435840331681453,
+          "cos_vs_q0": 0.06529490496086017
+        }
+      ],
+      "offsets": {
+        "0-1km": {
+          "n_traces": 2880,
+          "energy_share": 0.11634806666014645,
+          "energy_ratio_vs_q0": 6.237981391636968,
+          "cos_vs_q0": 0.05484860144227321
+        },
+        "1-2.5km": {
+          "n_traces": 3896,
+          "energy_share": 0.2845987550790335,
+          "energy_ratio_vs_q0": 9.55527717717571,
+          "cos_vs_q0": -0.0410537704107234
+        },
+        "2.5-4.5km": {
+          "n_traces": 4596,
+          "energy_share": 0.28882336182448903,
+          "energy_ratio_vs_q0": 8.157180896640368,
+          "cos_vs_q0": -0.08694707794944806
+        },
+        "4.5-6km": {
+          "n_traces": 2996,
+          "energy_share": 0.3102298164363311,
+          "energy_ratio_vs_q0": 17.84253170819578,
+          "cos_vs_q0": -0.0034345273177008367
+        }
+      },
+      "flanks": {
+        "mid_0_4km": {
+          "n_traces": 2546,
+          "energy_share": 0.27169787923184385,
+          "energy_ratio_vs_q0": 4.336220071251503,
+          "cos_vs_q0": -0.17846236988608785,
+          "rel_l2_vs_q0": 2.4656572362818094
+        },
+        "mid_0_8km": {
+          "n_traces": 6675,
+          "energy_share": 0.6134194110074956,
+          "energy_ratio_vs_q0": 8.354843081448886,
+          "cos_vs_q0": -0.11058514351223639,
+          "rel_l2_vs_q0": 3.161349421635295
+        },
+        "mid_gt8km": {
+          "n_traces": 7693,
+          "energy_share": 0.3865805889925043,
+          "energy_ratio_vs_q0": 13.90100306522072,
+          "cos_vs_q0": 0.1272982846428347,
+          "rel_l2_vs_q0": 3.735206014385788
+        },
+        "shot_0_4km": {
+          "n_traces": 2765,
+          "energy_share": 0.2850561793331964,
+          "energy_ratio_vs_q0": 5.55378791155583,
+          "cos_vs_q0": -0.14687241211968133,
+          "rel_l2_vs_q0": 2.69184712542752
+        },
+        "shot_0_8km": {
+          "n_traces": 6702,
+          "energy_share": 0.6530733044757633,
+          "energy_ratio_vs_q0": 8.76667139706853,
+          "cos_vs_q0": -0.10999591666658252,
+          "rel_l2_vs_q0": 3.227698197408812
+        },
+        "shot_gt8km": {
+          "n_traces": 7666,
+          "energy_share": 0.34692669552423666,
+          "energy_ratio_vs_q0": 12.976328670031133,
+          "cos_vs_q0": 0.1452857162648221,
+          "rel_l2_vs_q0": 3.595777070659702
+        }
+      }
+    },
+    "beta_100": {
+      "beta": 1.0,
+      "loss": 143.7071777563542,
+      "band_losses": [
+        170.21859913505614,
+        117.19575737789273
+      ],
+      "sinkhorn_max_relative": 9.634014632966784e-06,
+      "total_energy": 827272141.9568484,
+      "norm": 28762.33895142828,
+      "norm_ratio_vs_q0": 3.6122216537348075,
+      "cos_vs_q0": -0.0029070429327848406,
+      "rel_l2_vs_q0": 3.750886167637044,
+      "windows": [
+        {
+          "window": "0–2 s",
+          "energy": 12008917.935988847,
+          "energy_share": 0.0145162846987482,
+          "energy_ratio_vs_q0": 3211.8183360396715,
+          "cos_vs_q0": 0.12155655134198694
+        },
+        {
+          "window": "2–4 s",
+          "energy": 87064456.28465757,
+          "energy_share": 0.10524282381697675,
+          "energy_ratio_vs_q0": 28.349883985536636,
+          "cos_vs_q0": -0.00041834537664259096
+        },
+        {
+          "window": "4–6 s",
+          "energy": 167027706.88984942,
+          "energy_share": 0.20190176656348935,
+          "energy_ratio_vs_q0": 8.70669252965832,
+          "cos_vs_q0": -0.07352260127915465
+        },
+        {
+          "window": "6–8 s",
+          "energy": 307458637.26319426,
+          "energy_share": 0.37165356074474426,
+          "energy_ratio_vs_q0": 11.53975181295284,
+          "cos_vs_q0": -0.004244984297432311
+        },
+        {
+          "window": "8–9 s",
+          "energy": 253712423.58315843,
+          "energy_share": 0.3066855641760416,
+          "energy_ratio_vs_q0": 17.498086212818038,
+          "cos_vs_q0": 0.06366353497009081
+        }
+      ],
+      "offsets": {
+        "0-1km": {
+          "n_traces": 2880,
+          "energy_share": 0.1251582991960443,
+          "energy_ratio_vs_q0": 8.863477341270332,
+          "cos_vs_q0": 0.050021729028191776
+        },
+        "1-2.5km": {
+          "n_traces": 3896,
+          "energy_share": 0.28623199255844123,
+          "energy_ratio_vs_q0": 12.693694722088146,
+          "cos_vs_q0": 0.0167375406390892
+        },
+        "2.5-4.5km": {
+          "n_traces": 4596,
+          "energy_share": 0.3105458499611501,
+          "energy_ratio_vs_q0": 11.584921271580486,
+          "cos_vs_q0": -0.026793667088686687
+        },
+        "4.5-6km": {
+          "n_traces": 2996,
+          "energy_share": 0.2780638582843646,
+          "energy_ratio_vs_q0": 21.12404422605815,
+          "cos_vs_q0": -0.029879605685101496
+        }
+      },
+      "flanks": {
+        "mid_0_4km": {
+          "n_traces": 2546,
+          "energy_share": 0.2680654678285092,
+          "energy_ratio_vs_q0": 5.651002778644686,
+          "cos_vs_q0": -0.09715327809637249,
+          "rel_l2_vs_q0": 2.66700303235885
+        },
+        "mid_0_8km": {
+          "n_traces": 6675,
+          "energy_share": 0.6009706154118235,
+          "energy_ratio_vs_q0": 10.811690443378001,
+          "cos_vs_q0": -0.05822518128619279,
+          "rel_l2_vs_q0": 3.4920756655028478
+        },
+        "mid_gt8km": {
+          "n_traces": 7693,
+          "energy_share": 0.3990293845881767,
+          "energy_ratio_vs_q0": 18.952676782814102,
+          "cos_vs_q0": 0.10732387295412782,
+          "rel_l2_vs_q0": 4.360987830578902
+        },
+        "shot_0_4km": {
+          "n_traces": 2765,
+          "energy_share": 0.2600240659744162,
+          "energy_ratio_vs_q0": 6.691630595583978,
+          "cos_vs_q0": -0.07860451922946576,
+          "rel_l2_vs_q0": 2.8457515464626937
+        },
+        "shot_0_8km": {
+          "n_traces": 6702,
+          "energy_share": 0.656780184037748,
+          "energy_ratio_vs_q0": 11.645346622121563,
+          "cos_vs_q0": -0.06309613525842153,
+          "rel_l2_vs_q0": 3.61607262996351
+        },
+        "shot_gt8km": {
+          "n_traces": 7666,
+          "energy_share": 0.34321981596225215,
+          "energy_ratio_vs_q0": 16.95688417937122,
+          "cos_vs_q0": 0.1360403114859274,
+          "rel_l2_vs_q0": 4.103229280155452
+        }
+      }
+    }
+  }
+}

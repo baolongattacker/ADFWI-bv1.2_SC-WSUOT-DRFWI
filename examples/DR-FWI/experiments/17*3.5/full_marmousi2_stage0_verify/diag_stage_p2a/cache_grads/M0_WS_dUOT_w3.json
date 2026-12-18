@@ -1,0 +1,26 @@
+{
+  "key": "M0_WS_dUOT_w3",
+  "group_id": "M0_WS_dUOT",
+  "family": "m0",
+  "label": "M0 WS-dUOT",
+  "objective": "WS-dUOT",
+  "jac_model": "M0_linear",
+  "adj_model": "M0_linear",
+  "adj_id": "WS_dUOT_M0_linear",
+  "window": "w3",
+  "window_label": "6–9 s",
+  "pair": [
+    2,
+    1
+  ],
+  "valid_traces": 14368,
+  "g_raw_l2": 0.033582816746404294,
+  "seconds": 18.346560942940414,
+  "peak_bytes": 5998051328,
+  "peak_allocated": 5681926144,
+  "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "sha256": "afaab2eb419d94117332320a7e7dd95132c77b3ae815f428409531ce01f80f1c",
+  "fallback": null,
+  "finished": "2026-12-17T22:48:30+08:00",
+  "wall_s": 18.666198149323463
+}

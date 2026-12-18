@@ -1,0 +1,44 @@
+{
+  "key": "E3b_bm_f2p8",
+  "model": "M0_linear",
+  "kind": "E3b",
+  "band": 0,
+  "pair": [
+    2,
+    1
+  ],
+  "loss": 27.78247109055519,
+  "density_loss": 257.24523735046387,
+  "gradient_passes": 2,
+  "check": {
+    "2.8": {
+      "value_rel": 0.0,
+      "adjoint_rel": 1.690420413226773e-07,
+      "bitwise_bins": true,
+      "tail_samples": 19,
+      "pad_samples": 35,
+      "tail_s": 0.038,
+      "nominal_s": 0.108
+    },
+    "4.2": {
+      "value_rel": 0.0,
+      "adjoint_rel": 1.3280412373653453e-07,
+      "bitwise_bins": true,
+      "tail_samples": 1,
+      "pad_samples": 35,
+      "tail_s": 0.002,
+      "nominal_s": 0.07200000000000001
+    }
+  },
+  "valid_traces": 14368,
+  "seconds": 37.85848560463637,
+  "peak_bytes": 6207766528,
+  "peak_allocated": 5871798272,
+  "uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+  "true_pressure_sha256": null,
+  "sinkhorn_max_relative": null,
+  "sha256": "5994cf99f464cff32e1af12d0a440e89ec042d08c891f8975aafca0f9e3ef907",
+  "fallback": null,
+  "finished": "2026-12-17T20:55:42+08:00",
+  "wall_s": 38.34390094410628
+}

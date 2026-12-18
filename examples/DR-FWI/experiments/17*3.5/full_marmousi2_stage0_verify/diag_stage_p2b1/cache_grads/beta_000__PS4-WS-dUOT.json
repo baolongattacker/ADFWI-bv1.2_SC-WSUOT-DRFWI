@@ -1,0 +1,27 @@
+{
+  "model": "beta_000",
+  "method": "PS4-WS-dUOT",
+  "loss": 6.497216482763179,
+  "density_loss": null,
+  "valid_traces": 14368,
+  "pair": [
+    2,
+    1
+  ],
+  "uuid": "GPU-98dd48d0-b95d-0ccc-d1a7-f5ee5cbefecb",
+  "peak_bytes": 8017608704,
+  "peak_allocated": 7535857152,
+  "sinkhorn_max_relative": 9.69035389982624e-06,
+  "iterations": 72,
+  "seconds": 78.05872895568609,
+  "energy": {
+    "PS4-WS-dUOT": [
+      1720226.1049872066,
+      23349556.3278022,
+      36936777.66287291
+    ]
+  },
+  "finished": "2026-12-18T00:24:06+08:00",
+  "fallback": false,
+  "sha256": "f08501dab26c1b011b839b0bdd98545b81df5b38f069ded2d9cbe537c74ae31e"
+}

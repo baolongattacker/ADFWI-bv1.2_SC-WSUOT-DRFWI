@@ -1,0 +1,27 @@
+{
+  "key": "P0_F4_wsduot",
+  "phase": "P0",
+  "level": "F4",
+  "objective": "WS-dUOT",
+  "pair": [
+    2,
+    1
+  ],
+  "loss": 199.27208614349365,
+  "band_losses": [
+    308.56261621788144,
+    188.55472001386806,
+    100.69890239951201
+  ],
+  "valid_traces": 7248,
+  "seconds": 26.962214303202927,
+  "peak_bytes": 8181186560,
+  "peak_allocated": 7805694464,
+  "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "sinkhorn_max_relative": 9.701276818911236e-06,
+  "stageloss_check": null,
+  "sha256": "78719b1c0e15b873b61a25c34504ad0e6c39d273f9f4ce45747463e1797b64cd",
+  "fallback": null,
+  "finished": "2026-12-17T21:26:20+08:00",
+  "wall_s": 27.37215832993388
+}

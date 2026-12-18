@@ -1,0 +1,27 @@
+{
+  "key": "P0_F1_cw",
+  "phase": "P0",
+  "level": "F1",
+  "objective": "CW-L2",
+  "pair": [
+    2,
+    1
+  ],
+  "loss": 219.97922945022583,
+  "band_losses": [
+    6.421436294913292,
+    165.331702709198,
+    488.18452739715576
+  ],
+  "valid_traces": 7248,
+  "seconds": 16.498672449029982,
+  "peak_bytes": 8028094464,
+  "peak_allocated": 7677645824,
+  "uuid": "GPU-a73531db-f258-696a-7e8f-042e6a0da27f",
+  "sinkhorn_max_relative": null,
+  "stageloss_check": null,
+  "sha256": "2f04cb7651378e3c36b2c4f5f83b565126d38744a8105513b14c5e24da334477",
+  "fallback": null,
+  "finished": "2026-12-17T21:24:44+08:00",
+  "wall_s": 16.92944232467562
+}
